@@ -67,7 +67,15 @@ namespace Cosmos
             try { SetProcessDPIAware(); } catch { }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainForm(new Core(home, manifest), noInstall));
+            var core = new Core(home, manifest);
+            Application.Run(new MainForm(core, noInstall));
+            if (core.SwapOnExit)
+            {
+                // 창이 닫힌 뒤 받아 둔 새 런처로 교체 (다음 실행부터 새 버전)
+                string exe = Path.Combine(home, "cosmos.exe"), tmp = Path.Combine(home, "cosmos.new.exe");
+                string cmd = "/c for /L %i in (1,1,15) do @(ping 127.0.0.1 -n 3 > nul & move /y \"" + tmp + "\" \"" + exe + "\" > nul 2>&1 && exit)";
+                try { Process.Start(new ProcessStartInfo("cmd.exe", cmd) { CreateNoWindow = true, UseShellExecute = false, WindowStyle = ProcessWindowStyle.Hidden }); } catch { }
+            }
         }
     }
 
@@ -86,7 +94,7 @@ namespace Cosmos
 
         public readonly string Home, ManifestSource, PrismDir, InstanceDir, GameDir;
         public string McVersion = "?", NeoForge = "?", PackVersion = "?";
-        public bool PendingSelfUpdate;
+        public bool PendingSelfUpdate, SwapOnExit;
         public string ServerAddress = "", Notice = "";
         public List<Dictionary<string, object>> Changelog = new List<Dictionary<string, object>>();
         public Settings Settings;
@@ -244,7 +252,15 @@ namespace Cosmos
                 if (last.Length == 2 && last[0] == want.ToString() && long.TryParse(last[1], out ticks) &&
                     DateTime.UtcNow - new DateTime(ticks, DateTimeKind.Utc) < TimeSpan.FromMinutes(30))
                 {
-                    Log("런처 업데이트(" + want + ")를 받았지만 버전이 그대로입니다. 업데이트를 건너뜁니다. 관리자에게 알려 주세요.");
+                    string pending = Path.Combine(Home, "cosmos.new.exe");
+                    if (File.Exists(pending))
+                    {
+                        Log("런처 업데이트(" + want + ") 파일을 받았지만 교체하지 못했습니다(파일 사용 중). 이 창을 닫으면 다시 교체를 시도합니다.");
+                        SwapOnExit = true;
+                    }
+                    else
+                        Log("런처 업데이트(" + want + ") 파일이 사라졌습니다. 백신(Windows 보안)이 지웠을 수 있습니다. 보호 기록을 확인하거나 새 cosmos.exe를 직접 받아 주세요.");
+                    Status("런처를 새 버전으로 바꾸지 못했어요. '자세히'를 확인해 주세요.");
                     return false;
                 }
             }
