@@ -153,7 +153,7 @@ namespace Cosmos
                 if (!same && !older)
                 {
                     try { File.Copy(self, target, true); Log("cosmos 런처를 설치했습니다: " + target); }
-                    catch (Exception ex) { Log("런처 복사 실패(계속 진행): " + ex.Message); return; }
+                    catch (Exception ex) { Log("런처를 복사하지 못했습니다. 계속 진행합니다: " + ex.Message); return; }
                 }
             }
             try
@@ -161,7 +161,7 @@ namespace Cosmos
                 MakeShortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "cosmos.lnk"), target);
                 MakeShortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "cosmos.lnk"), target);
             }
-            catch (Exception ex) { Log("바로 가기 만들기 실패(계속 진행): " + ex.Message); }
+            catch (Exception ex) { Log("바로 가기를 만들지 못했습니다. 계속 진행합니다: " + ex.Message); }
         }
 
         public static Version FileVer(string path)
@@ -187,7 +187,7 @@ namespace Cosmos
         public bool Sync(bool full)
         {
             Directory.CreateDirectory(Home);
-            Status("팩 정보를 받는 중...");
+            Status("팩 정보를 받고 있습니다...");
             Progress(0);
             var m = LoadManifest();
             ReadInfo(m);
@@ -205,7 +205,7 @@ namespace Cosmos
             SyncFiles(m, full);
 
             Progress(1);
-            Status("준비 완료! 플레이를 누르세요.");
+            Status("준비가 끝났습니다. 플레이를 눌러 주십시오.");
             return true;
         }
 
@@ -228,7 +228,7 @@ namespace Cosmos
             }
             catch (Exception ex)
             {
-                if (!File.Exists(cache)) throw new Exception("팩 정보를 받지 못했습니다. 인터넷 연결을 확인하세요. (" + ex.Message + ")");
+                if (!File.Exists(cache)) throw new Exception("팩 정보를 받지 못했습니다. 인터넷 연결을 확인해 주십시오. (" + ex.Message + ")");
                 Log("팩 정보를 받지 못해 마지막으로 받은 정보로 진행합니다. (" + ex.Message + ")");
                 return Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(cache, Encoding.UTF8));
             }
@@ -259,8 +259,8 @@ namespace Cosmos
                         SwapOnExit = true;
                     }
                     else
-                        Log("런처 업데이트(" + want + ") 파일이 사라졌습니다. 백신(Windows 보안)이 지웠을 수 있습니다. 보호 기록을 확인하거나 새 cosmos.exe를 직접 받아 주세요.");
-                    Status("런처를 새 버전으로 바꾸지 못했어요. '자세히'를 확인해 주세요.");
+                        Log("런처 업데이트(" + want + ") 파일이 사라졌습니다. 백신(Windows 보안)이 지웠을 수 있습니다. 보호 기록을 확인하거나 새 cosmos.exe를 직접 받아 주십시오.");
+                    Status("런처를 새 버전으로 바꾸지 못했습니다. '자세히'를 확인해 주십시오.");
                     return false;
                 }
             }
@@ -272,12 +272,12 @@ namespace Cosmos
             if (others.Count > 0)
             {
                 Log("다른 COSMOS 창이 열려 있어서 런처 업데이트(" + want + ")를 미뤘습니다.");
-                Status("다른 COSMOS 창을 모두 닫고 다시 켜면 새 런처로 바뀌어요.");
+                Status("다른 COSMOS 창을 모두 닫고 다시 켜면 새 런처로 바뀝니다.");
                 return false;
             }
             File.WriteAllText(mark, want + "|" + DateTime.UtcNow.Ticks);
-            Status("새 런처(" + want + ")로 업데이트하는 중...");
-            Log("런처 업데이트: " + have.ToString(3) + " -> " + want);
+            Status("새 런처(" + want + ")로 업데이트하고 있습니다...");
+            Log("런처를 업데이트합니다: " + have.ToString(3) + " -> " + want);
             string exe = Path.Combine(Home, "cosmos.exe");
             string tmp = Path.Combine(Home, "cosmos.new.exe");
             Download(url, tmp, Str(l, "sha256"), "SHA256", 0, null);
@@ -298,9 +298,9 @@ namespace Cosmos
             string exe = Path.Combine(PrismDir, "prismlauncher.exe");
             if (File.Exists(exe) && File.Exists(marker) && File.ReadAllText(marker).Trim() == ver) return;
             if (Process.GetProcessesByName("prismlauncher").Any(x => SafePath(x).StartsWith(PrismDir, StringComparison.OrdinalIgnoreCase)))
-                throw new Exception("Prism Launcher가 열려 있어서 업데이트할 수 없습니다. Prism 창을 닫고 '다시 검사'를 누르세요.");
-            Status("Prism Launcher " + ver + " 설치 중...");
-            Log("Prism Launcher " + ver + " 내려받는 중");
+                throw new Exception("Prism Launcher가 열려 있어서 업데이트할 수 없습니다. Prism 창을 닫고 런처를 다시 켜 주십시오.");
+            Status("Prism Launcher " + ver + " 설치를 진행하고 있습니다...");
+            Log("Prism Launcher " + ver + " 파일을 내려받고 있습니다.");
             string zip = Path.Combine(Home, "tmp", "prism.zip");
             Download(Str(p, "url"), zip, Str(p, "sha256"), "SHA256", 0, null);
             string tmpDir = Path.Combine(Home, "tmp", "prism");
@@ -311,7 +311,7 @@ namespace Cosmos
             File.WriteAllText(marker, ver);
             Directory.Delete(tmpDir, true);
             File.Delete(zip);
-            Log("Prism Launcher 설치 완료");
+            Log("Prism Launcher를 설치했습니다.");
         }
 
         static string SafePath(Process p)
@@ -326,8 +326,8 @@ namespace Cosmos
             string dir = Path.Combine(Home, "java", ver.Replace("+", "_"));
             javaw = FindFile(dir, "javaw.exe");
             if (javaw != null) return;
-            Status("Java " + ver + " (Eclipse Temurin) 설치 중...");
-            Log("Java " + ver + " 내려받는 중");
+            Status("Java " + ver + " (Eclipse Temurin) 설치를 진행하고 있습니다...");
+            Log("Java " + ver + " 파일을 내려받고 있습니다.");
             string zip = Path.Combine(Home, "tmp", "java.zip");
             Download(Str(j, "url"), zip, Str(j, "sha256"), "SHA256", 0, null);
             string tmpDir = dir + ".tmp";
@@ -338,7 +338,7 @@ namespace Cosmos
             File.Delete(zip);
             javaw = FindFile(dir, "javaw.exe");
             if (javaw == null) throw new Exception("Java 설치 파일에서 javaw.exe를 찾지 못했습니다.");
-            Log("Java 설치 완료");
+            Log("Java를 설치했습니다.");
         }
 
         static string FindFile(string dir, string name)
@@ -368,7 +368,7 @@ namespace Cosmos
         {
             lastWantMem = want;
             int mem = Settings.MemoryGB > 0 ? Settings.MemoryGB * 1024 : AutoMemoryMb();
-            Log("PC 메모리 " + (RamMb / 1024) + "GB -> 게임에 " + (mem / 1024) + "GB 할당" + (Settings.MemoryGB > 0 ? " (직접 설정)" : ""));
+            Log("PC 메모리 " + (RamMb / 1024) + "GB 중 게임에 " + (mem / 1024) + "GB를 할당합니다" + (Settings.MemoryGB > 0 ? " (직접 설정한 값)" : ""));
             return mem;
         }
 
@@ -450,7 +450,7 @@ namespace Cosmos
         // ---------- 모드/설정 파일 동기화
         void SyncFiles(Dictionary<string, object> m, bool full)
         {
-            Status("모드 파일 확인 중...");
+            Status("모드 파일을 확인하고 있습니다...");
             var files = new List<FileEntry>();
             foreach (var o in (System.Collections.ArrayList)m["files"])
             {
@@ -461,7 +461,7 @@ namespace Cosmos
                     Side = Str(d, "side"), Kind = Str(d, "kind"), Size = Convert.ToInt64(d["size"])
                 };
                 if (f.Side == "server") continue;
-                if (f.Path.Contains("..") || Path.IsPathRooted(f.Path)) throw new Exception("잘못된 파일 경로: " + f.Path);
+                if (f.Path.Contains("..") || Path.IsPathRooted(f.Path)) throw new Exception("파일 경로가 잘못되었습니다: " + f.Path);
                 files.Add(f);
             }
 
@@ -499,7 +499,7 @@ namespace Cosmos
                 if (Str(kv.Value, "kind") == "mod")
                 {
                     string target = Full(kv.Key);
-                    if (File.Exists(target)) { File.Delete(target); Log("삭제: " + kv.Key); }
+                    if (File.Exists(target)) { File.Delete(target); Log("팩에서 빠진 파일을 지웠습니다: " + kv.Key); }
                 }
                 state.Remove(kv.Key);
             }
@@ -509,7 +509,7 @@ namespace Cosmos
             {
                 long total = todo.Sum(x => x.Size), done = 0;
                 int count = 0;
-                Log("받을 파일 " + todo.Count + "개, " + (total / 1048576.0).ToString("0.0") + "MB");
+                Log("받을 파일은 " + todo.Count + "개, " + (total / 1048576.0).ToString("0.0") + "MB입니다.");
                 var errors = new List<string>();
                 var opts = new ParallelOptions { MaxDegreeOfParallelism = 4 };
                 Parallel.ForEach(todo, opts, delegate(FileEntry f)
@@ -522,8 +522,8 @@ namespace Cosmos
                             Progress(total > 0 ? (double)d / total : 0);
                         });
                         int c = Interlocked.Increment(ref count);
-                        Status("파일 받는 중... " + c + " / " + todo.Count);
-                        Log("받음: " + f.Path);
+                        Status("파일을 받고 있습니다... " + c + " / " + todo.Count);
+                        Log("받았습니다: " + f.Path);
                     }
                     catch (Exception ex)
                     {
@@ -532,7 +532,7 @@ namespace Cosmos
                 });
                 if (errors.Count > 0)
                 {
-                    foreach (var e in errors) Log("실패: " + e);
+                    foreach (var e in errors) Log("받지 못했습니다: " + e);
                     SaveState(statePath, state, files);
                     throw new Exception(errors.Count + "개 파일을 받지 못했습니다.");
                 }
@@ -615,7 +615,7 @@ namespace Cosmos
         public bool LoginAndWait()
         {
             OpenPrism(false);
-            Log("로그인 대기 중 (Prism 창)");
+            Log("Prism 창에서 로그인을 기다리고 있습니다.");
             DateTime start = DateTime.UtcNow;
             while (DateTime.UtcNow - start < TimeSpan.FromMinutes(20))
             {
@@ -656,7 +656,7 @@ namespace Cosmos
             // 로그인 때 열어 둔 Prism 창이 남아 있으면 닫고 새로 실행 (메인 창 없이 게임만 뜨게)
             if (OurPrism().Any() && !OurGame().Any()) ClosePrism();
             OpenPrism(true);
-            Log("게임 실행 요청");
+            Log("게임 실행을 요청했습니다.");
             DateTime start = DateTime.UtcNow;
             bool sawPrism = false;
             while (DateTime.UtcNow - start < TimeSpan.FromMinutes(15))
@@ -669,7 +669,7 @@ namespace Cosmos
                         g.Refresh();
                         if (g.MainWindowHandle != IntPtr.Zero && g.MainWindowTitle.StartsWith("Minecraft"))
                         {
-                            Log("게임 창 확인: " + g.MainWindowTitle);
+                            Log("게임 창을 확인했습니다: " + g.MainWindowTitle);
                             return LaunchResult.Started;
                         }
                     }
@@ -679,7 +679,7 @@ namespace Cosmos
                 if (prism) sawPrism = true;
                 if (sawPrism && !prism && !OurGame().Any())
                 {
-                    Log("Prism 이 게임 없이 종료됨. 게임 로그: " + Path.Combine(GameDir, "logs", "latest.log"));
+                    Log("Prism이 게임을 켜지 못하고 종료되었습니다. 게임 로그: " + Path.Combine(GameDir, "logs", "latest.log"));
                     return LaunchResult.Failed;
                 }
             }
@@ -712,7 +712,7 @@ namespace Cosmos
             string name = Path.GetFileName(Str(file, "filename"));
             string sha1 = Str(Obj(file, "hashes"), "sha1");
             Download(Str(file, "url"), Path.Combine(ShaderDir, name), sha1, "SHA1", 0, null);
-            Log("셰이더 받음: " + name);
+            Log("셰이더를 받았습니다: " + name);
         }
 
         public void ApplyShaders()
@@ -730,7 +730,7 @@ namespace Cosmos
             if (Settings.Shaders && HasShaderPack())
                 set("shaderPack", Path.GetFileName(Directory.GetFiles(ShaderDir, "ComplementaryReimagined*.zip").OrderBy(x => x).Last()));
             File.WriteAllLines(path, lines);
-            Log("셰이더 " + (Settings.Shaders ? "켬" : "끔"));
+            Log(Settings.Shaders ? "셰이더를 켰습니다." : "셰이더를 껐습니다.");
         }
 
         // ---------- 공통
@@ -772,7 +772,7 @@ namespace Cosmos
                         h.TransformFinalBlock(buf, 0, 0);
                         string hex = Hex(h.Hash);
                         if (!string.IsNullOrEmpty(expectHash) && hex != expectHash.ToLowerInvariant())
-                            throw new Exception("파일 검증 실패(해시 불일치)");
+                            throw new Exception("파일 검증에 실패했습니다(해시 불일치).");
                     }
                     if (File.Exists(dest)) File.Delete(dest);
                     File.Move(tmp, dest);

@@ -255,7 +255,7 @@ namespace Cosmos
         readonly StringBuilder logBuf = new StringBuilder();
         Bitmap bgCache;
 
-        volatile string statusText = "준비 중...";
+        volatile string statusText = "준비하고 있습니다...";
         volatile bool statusError;
         double progress = -1; // -1 숨김, -2 진행 중(움직임), 0~1 진행률
         bool busy, ready, dirty, closingOk;
@@ -329,7 +329,7 @@ namespace Cosmos
             FormClosing += delegate(object o, FormClosingEventArgs e)
             {
                 if (busy && !core.PendingSelfUpdate && !closingOk &&
-                    MessageBox.Show(this, "작업 중입니다. 정말 닫을까요?", "COSMOS", MessageBoxButtons.YesNo) != DialogResult.Yes)
+                    MessageBox.Show(this, "작업 중입니다. 정말 닫으시겠습니까?", "COSMOS", MessageBoxButtons.YesNo) != DialogResult.Yes)
                     e.Cancel = true;
             };
         }
@@ -454,21 +454,21 @@ namespace Cosmos
             var c1 = Window(g, R(36, 62, 400, 150), "SERVER.SYS", false);
             string addr = core.ServerAddress;
             Color dot; string head, sub2 = "", names = "";
-            if (string.IsNullOrEmpty(addr)) { dot = Theme.Disabled; head = "서버 주소 없음"; }
-            else if (ping == null) { dot = Theme.Disabled; head = "확인 중..."; sub2 = addr; }
+            if (string.IsNullOrEmpty(addr)) { dot = Theme.Disabled; head = "서버 주소가 없습니다"; }
+            else if (ping == null) { dot = Theme.Disabled; head = "확인하고 있습니다..."; sub2 = addr; }
             else if (ping.Online)
             {
                 dot = Theme.Green;
                 head = "온라인  " + ping.Players + " / " + ping.Max + "명";
                 sub2 = addr + "  ·  " + ping.LatencyMs + " ms";
-                names = ping.Names.Count > 0 ? string.Join(", ", ping.Names) : (ping.Players == 0 ? "지금은 아무도 없어요" : "");
+                names = ping.Names.Count > 0 ? string.Join(", ", ping.Names) : (ping.Players == 0 ? "지금은 접속한 사람이 없습니다" : "");
             }
-            else { dot = Theme.Red; head = "꺼져 있음"; sub2 = addr + "  ·  점검 중일 수 있어요"; }
+            else { dot = Theme.Red; head = "꺼져 있습니다"; sub2 = addr + "  ·  점검 중일 수 있습니다"; }
             using (var b = new SolidBrush(dot)) g.FillRectangle(b, c1.X, c1.Y + S(9), S(12), S(12));
             using (var f = F(22, FontStyle.Bold)) Txt(g, head, f, Theme.Ink, c1.X + S(22), c1.Y);
             using (var f = M(12)) Box(g, sub2, f, Theme.Muted, new Rectangle(c1.X, c1.Y + S(40), c1.Width, S(18)));
             using (var p = new Pen(Theme.Hair)) g.DrawLine(p, c1.X, c1.Y + S(66), c1.Right, c1.Y + S(66));
-            using (var f = F(12)) Box(g, names == "" ? "접속자 이름은 서버가 켜져 있을 때 보여요" : names, f, names == "" ? Theme.Disabled : Theme.Ink,
+            using (var f = F(12)) Box(g, names == "" ? "접속자 이름은 서버가 켜져 있을 때 보입니다" : names, f, names == "" ? Theme.Disabled : Theme.Ink,
                 new Rectangle(c1.X, c1.Y + S(76), c1.Width, S(20)));
 
             // NOTICE.TXT
@@ -511,7 +511,7 @@ namespace Cosmos
             using (var p = new Pen(Theme.Hair)) g.DrawLine(p, c3.X, c3.Y + S(110), c3.Right, c3.Y + S(110));
             string acc = core.AccountName();
             using (var f = F(13))
-                Box(g, acc != null ? "▶ " + acc + " 계정으로 플레이" : "처음이면 플레이를 누르면 로그인 안내가 나와요",
+                Box(g, acc != null ? "▶ " + acc + " 계정으로 플레이합니다" : "처음이시면 플레이를 누를 때 로그인 안내가 나옵니다",
                     f, Theme.Ink, new Rectangle(c3.X, c3.Y + S(124), c3.Width, S(20)));
             using (var f = F(13))
                 Box(g, statusText, f, statusError ? Theme.Red : Theme.Ink, new Rectangle(c3.X, S(374), c3.Width, S(40)), true);
@@ -563,7 +563,7 @@ namespace Cosmos
                 }
                 catch (Exception ex)
                 {
-                    core.Log("오류: " + ex.Message);
+                    core.Log("오류가 발생했습니다: " + ex.Message);
                     SetStatus("문제가 생겼습니다: " + ex.Message, true);
                     progress = -1;
                 }
@@ -600,7 +600,7 @@ namespace Cosmos
             {
                 var ans = MessageBox.Show(this,
                     "처음 한 번은 Microsoft 계정으로 로그인해야 합니다.\n\n" +
-                    "확인을 누르면 Prism Launcher 창이 열립니다. 'Microsoft 계정 추가'를 눌러 로그인해 주세요.\n" +
+                    "확인을 누르면 Prism Launcher 창이 열립니다. 'Microsoft 계정 추가'를 눌러 로그인해 주십시오.\n" +
                     "로그인이 끝나면 COSMOS가 알아서 그 창을 닫고 게임을 시작합니다.",
                     "COSMOS · 첫 로그인", MessageBoxButtons.OKCancel, MessageBoxIcon.Information);
                 if (ans != DialogResult.OK) return;
@@ -613,36 +613,36 @@ namespace Cosmos
                 {
                     if (needLogin)
                     {
-                        SetStatus("Prism 창에서 로그인해 주세요. 끝나면 자동으로 이어집니다.", false);
+                        SetStatus("Prism 창에서 로그인해 주십시오. 로그인이 끝나면 자동으로 이어집니다.", false);
                         progress = -2;
                         if (!core.LoginAndWait())
                         {
-                            SetStatus("로그인이 끝나지 않았어요. 다시 플레이를 눌러 주세요.", true);
+                            SetStatus("로그인이 끝나지 않았습니다. 다시 플레이를 눌러 주십시오.", true);
                             progress = -1;
                             Ui(delegate { busy = false; dirty = true; });
                             return;
                         }
-                        core.Log("로그인 확인: " + core.AccountName());
+                        core.Log("로그인을 확인했습니다: " + core.AccountName());
                     }
-                    SetStatus("게임을 켜는 중... 처음에는 몇 분 걸릴 수 있어요.", false);
+                    SetStatus("게임을 켜고 있습니다... 처음에는 몇 분 걸릴 수 있습니다.", false);
                     progress = -2;
                     var result = core.LaunchAndWait();
                     if (result == LaunchResult.Started)
                     {
-                        SetStatus("게임이 켜졌습니다. 즐거운 시간 보내세요!", false);
+                        SetStatus("게임이 켜졌습니다. 즐거운 시간 보내십시오!", false);
                         progress = -1;
                         Thread.Sleep(1500);
                         Ui(delegate { closingOk = true; Close(); });
                         return;
                     }
                     SetStatus(result == LaunchResult.Timeout
-                        ? "게임 창이 아직 안 보여요. 조금 더 기다리거나 '자세히'를 확인하세요."
-                        : "게임이 켜지지 않았어요. '자세히'에서 내용을 확인하세요.", true);
+                        ? "게임 창이 아직 보이지 않습니다. 조금 더 기다리시거나 '자세히'를 확인해 주십시오."
+                        : "게임이 켜지지 않았습니다. '자세히'에서 내용을 확인해 주십시오.", true);
                     progress = -1;
                 }
                 catch (Exception ex)
                 {
-                    core.Log("실행 오류: " + ex.Message);
+                    core.Log("실행 중 오류가 발생했습니다: " + ex.Message);
                     SetStatus("실행 중 문제가 생겼습니다: " + ex.Message, true);
                     progress = -1;
                 }
@@ -659,7 +659,7 @@ namespace Cosmos
                 if (f.ShowDialog(this) == DialogResult.OK)
                 {
                     try { core.ApplySettings(); SetStatus("설정을 저장했습니다.", false); }
-                    catch (Exception ex) { SetStatus("설정 저장 실패: " + ex.Message, true); }
+                    catch (Exception ex) { SetStatus("설정을 저장하지 못했습니다: " + ex.Message, true); }
                     if (f.RepairRequested) StartSync(true);
                 }
             }
@@ -688,7 +688,7 @@ namespace Cosmos
                 string all = text;
                 try { all += "\r\n---- cosmos.log ----\r\n" + File.ReadAllText(Path.Combine(core.Home, "cosmos.log")); } catch { }
                 Clipboard.SetText(all);
-                copy.Text = "복사했어요";
+                copy.Text = "복사했습니다";
             };
             open.Click += delegate { Process.Start("explorer.exe", "\"" + core.Home + "\""); };
             bar.Controls.Add(copy);
@@ -753,11 +753,11 @@ namespace Cosmos
             win.Items.AddRange(WinNames);
             win.SelectedIndex = Math.Max(0, Array.IndexOf(WinKeys, st.Window));
 
-            join = new CheckBox { Text = "게임을 켜면 서버에 바로 접속", AutoSize = true, Checked = st.AutoJoin, Enabled = !string.IsNullOrEmpty(core.ServerAddress), Margin = new Padding(0, 10, 0, 2) };
+            join = new CheckBox { Text = "게임을 켜면 서버에 바로 접속합니다", AutoSize = true, Checked = st.AutoJoin, Enabled = !string.IsNullOrEmpty(core.ServerAddress), Margin = new Padding(0, 10, 0, 2) };
             shaders = new CheckBox { Text = "셰이더 켜기 (Complementary Reimagined)", AutoSize = true, Checked = st.Shaders, Margin = new Padding(0, 8, 0, 2) };
             var note = new Label
             {
-                Text = "그래픽이 훨씬 예뻐지지만 사양을 많이 탑니다. 처음 켤 때 셰이더 파일(약 0.6MB)을 받습니다.\n게임 안에서는 K 키로 켜고 끌 수 있어요.",
+                Text = "그래픽이 훨씬 예뻐지지만 사양을 많이 탑니다. 처음 켤 때 셰이더 파일(약 0.6MB)을 받습니다.\n게임 안에서는 K 키로 켜고 끌 수 있습니다.",
                 AutoSize = true, ForeColor = Theme.Muted, MaximumSize = new Size(460, 0), Margin = new Padding(18, 0, 0, 4)
             };
 
@@ -780,7 +780,7 @@ namespace Cosmos
             var repair = Btn("파일 복구");
             repair.Click += delegate
             {
-                if (MessageBox.Show(this, "모든 모드와 퀘스트·설정 파일을 팩 기본값으로 다시 맞춥니다.\n직접 고친 퀘스트·설정은 되돌아갑니다. 계속할까요?", "COSMOS", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                if (MessageBox.Show(this, "모든 모드와 퀘스트·설정 파일을 팩 기본값으로 다시 맞춥니다.\n직접 고친 퀘스트·설정은 되돌아갑니다. 계속하시겠습니까?", "COSMOS", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     RepairRequested = true;
                     Save();
