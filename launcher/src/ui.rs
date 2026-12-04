@@ -25,8 +25,8 @@ const HOVER_LIGHT: Color32 = Color32::from_rgb(0xF4, 0xF4, 0xF5);
 const W: f32 = 880.0;
 const H: f32 = 482.0;
 
-static REGULAR_GZ: &[u8] = include_bytes!("../assets/CosmosSans-Regular.ttf.gz");
-static BOLD_GZ: &[u8] = include_bytes!("../assets/CosmosSans-Bold.ttf.gz");
+static REGULAR_GZ: &[u8] = include_bytes!("../assets/Pretendard-Regular.ttf.gz");
+static BOLD_GZ: &[u8] = include_bytes!("../assets/Pretendard-Bold.ttf.gz");
 static ICON_PNG: &[u8] = include_bytes!("../assets/icon.png");
 
 const WIN_KEYS: [&str; 5] = ["default", "1280x720", "1600x900", "1920x1080", "max"];
