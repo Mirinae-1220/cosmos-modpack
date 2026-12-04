@@ -95,6 +95,7 @@ namespace Cosmos
         public readonly string Home, ManifestSource, PrismDir, InstanceDir, GameDir;
         public string McVersion = "?", NeoForge = "?", PackVersion = "?";
         public bool PendingSelfUpdate, SwapOnExit;
+        public string SyncedStamp = "";
         public string ServerAddress = "", Notice = "";
         public List<Dictionary<string, object>> Changelog = new List<Dictionary<string, object>>();
         public Settings Settings;
@@ -195,6 +196,14 @@ namespace Cosmos
             Log("팩 '" + Str(m, "name") + "' 버전 " + PackVersion + " (Minecraft " + McVersion + ", NeoForge " + NeoForge + ")");
 
             if (CheckSelfUpdate(Obj(m, "launcher"))) return false;
+            if (GameRunning())
+            {
+                // 게임이 켜져 있으면 모드 파일이 잠겨 있으므로 파일 동기화는 게임을 끈 뒤에 한다
+                Log("게임이 켜져 있어서 모드 업데이트는 게임을 끈 뒤에 적용합니다.");
+                Status("게임이 켜져 있습니다. 모드 업데이트는 게임을 끈 뒤 다시 확인해 주십시오.");
+                return javaw != null;
+            }
+            SyncedStamp = Str(m, "generated");
 
             EnsurePrism(Obj(m, "prism"));
             EnsureJava(Obj(m, "java"));
@@ -208,6 +217,28 @@ namespace Cosmos
             Status("준비가 끝났습니다. 플레이를 눌러 주십시오.");
             return true;
         }
+
+        // 켜 둔 상태에서 새 업데이트가 있는지 확인 (파일은 건드리지 않음)
+        public UpdateInfo CheckRemote()
+        {
+            var info = new UpdateInfo();
+            if (!ManifestSource.StartsWith("http", StringComparison.OrdinalIgnoreCase) && !File.Exists(ManifestSource)) return info;
+            string text;
+            if (ManifestSource.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                using (var wc = NewClient()) text = Encoding.UTF8.GetString(wc.DownloadData(ManifestSource + (ManifestSource.Contains("?") ? "&" : "?") + "t=" + DateTime.UtcNow.Ticks));
+            else text = File.ReadAllText(ManifestSource, Encoding.UTF8);
+            var m = Json.Deserialize<Dictionary<string, object>>(text.TrimStart((char)0xFEFF));
+            Version want, have = Assembly.GetExecutingAssembly().GetName().Version;
+            var l = Obj(m, "launcher");
+            if (l != null && Version.TryParse(Str(l, "version"), out want) && want > new Version(have.Major, have.Minor, have.Build))
+                info.Launcher = want.ToString();
+            string stamp = Str(m, "generated");
+            if (stamp != SyncedStamp)   // 아직 한 번도 맞추지 못했거나 팩이 바뀜
+                info.Pack = Str(m, "packVersion");
+            return info;
+        }
+
+        public bool GameRunning() { return OurGame().Any(); }
 
         Dictionary<string, object> LoadManifest()
         {
@@ -825,6 +856,19 @@ namespace Cosmos
     }
 
     enum LaunchResult { Started, Failed, Timeout }
+
+    class UpdateInfo
+    {
+        public string Launcher, Pack;   // null 이면 없음
+        public bool Any { get { return Launcher != null || Pack != null; } }
+        public string Describe()
+        {
+            var parts = new List<string>();
+            if (Launcher != null) parts.Add("런처 " + Launcher);
+            if (Pack != null) parts.Add("모드팩 " + Pack);
+            return string.Join(", ", parts.ToArray());
+        }
+    }
 
     // ------------------------------------------------------------------ 사용자 설정 (%LOCALAPPDATA%\cosmos\settings.json)
     class Settings

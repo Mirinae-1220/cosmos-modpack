@@ -250,8 +250,10 @@ namespace Cosmos
         readonly Core core;
         readonly bool noInstall;
         readonly float s;
-        readonly RetroButton play, settingsBtn, folderBtn, detailsBtn;
-        readonly System.Windows.Forms.Timer repaint, pingTimer;
+        readonly RetroButton play, settingsBtn, folderBtn, detailsBtn, updateBtn;
+        readonly System.Windows.Forms.Timer repaint, pingTimer, updateTimer;
+        UpdateInfo pendingUpdate;
+        bool checking;
         readonly StringBuilder logBuf = new StringBuilder();
         Bitmap bgCache;
 
@@ -286,7 +288,7 @@ namespace Cosmos
             core.Status = delegate(string t) { statusText = t; statusError = false; dirty = true; };
             core.Progress = delegate(double p) { progress = p; dirty = true; };
 
-            Text = "COSMOS · 마인크래프트";
+            Text = "COSMOS";
             AutoScaleMode = AutoScaleMode.None;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -303,7 +305,9 @@ namespace Cosmos
             settingsBtn = new RetroButton { Text = "설정", Bounds = R(482, 448, 112, 40), Font = F(13), Shadow = S(3), Enabled = false };
             folderBtn = new RetroButton { Text = "게임 폴더", Bounds = R(606, 448, 112, 40), Font = F(13), Shadow = S(3) };
             detailsBtn = new RetroButton { Text = "자세히", Bounds = R(730, 448, 112, 40), Font = F(13), Shadow = S(3) };
-            Controls.AddRange(new Control[] { play, settingsBtn, folderBtn, detailsBtn });
+            updateBtn = new RetroButton { Text = "업데이트 확인", Bounds = R(752, 6, 112, 24), Font = F(12), Shadow = S(2) };
+            Controls.AddRange(new Control[] { play, settingsBtn, folderBtn, detailsBtn, updateBtn });
+            updateBtn.Click += delegate { OnUpdateClick(); };
 
             play.Click += delegate { OnPlay(); };
             settingsBtn.Click += delegate { OpenSettings(); };
@@ -324,6 +328,8 @@ namespace Cosmos
             pingTimer = new System.Windows.Forms.Timer { Interval = 20000 };
             pingTimer.Tick += delegate { RefreshPing(); };
             Activated += delegate { if (ready) RefreshPing(); };
+            updateTimer = new System.Windows.Forms.Timer { Interval = 10 * 60 * 1000 };
+            updateTimer.Tick += delegate { CheckUpdates(false); };
 
             Shown += delegate { StartSync(false); };
             FormClosing += delegate(object o, FormClosingEventArgs e)
@@ -352,6 +358,10 @@ namespace Cosmos
         {
             play.Enabled = ready && !busy;
             settingsBtn.Enabled = ready && !busy;
+            updateBtn.Enabled = !busy && !checking;
+            string ut = pendingUpdate != null && pendingUpdate.Any ? "지금 업데이트" : (checking ? "확인 중..." : "업데이트 확인");
+            if (updateBtn.Text != ut) updateBtn.Text = ut;
+            updateBtn.Primary = pendingUpdate != null && pendingUpdate.Any;
             string want = busy && ready ? "실행 중..." : "플레이  →";
             if (play.Text != want) play.Text = want;
         }
@@ -442,13 +452,20 @@ namespace Cosmos
             using (var b = new SolidBrush(Theme.Ink))
             using (var st = Theme.Star(S(24), S(17), S(7))) g.FillPath(b, st);
             using (var f = F(14, FontStyle.Bold)) Txt(g, "COSMOS", f, Theme.Ink, S(36), S(8));
-            using (var f = F(13)) Txt(g, "마인크래프트", f, Theme.Ink, S(110), S(9));
             using (var f = M(11))
             {
-                string right = "MC " + core.McVersion + "  ·  NEOFORGE " + core.NeoForge + "  ·  PACK " + core.PackVersion;
+                string right = "PACK " + core.PackVersion + "   LAUNCHER " + Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
                 var sz = TextRenderer.MeasureText(g, right, f, Size.Empty, TextFormatFlags.NoPadding);
-                Txt(g, right, f, Theme.Ink, ClientSize.Width - sz.Width - S(18), S(11));
+                Txt(g, right, f, Theme.Ink, S(740) - sz.Width, S(11));
             }
+            if (pendingUpdate != null && pendingUpdate.Any)
+                using (var f = F(12, FontStyle.Bold))
+                using (var b = new SolidBrush(Theme.Ink))
+                using (var st = Theme.Star(S(124), S(17), S(5)))
+                {
+                    g.FillPath(b, st);
+                    Txt(g, "새 업데이트가 있습니다: " + pendingUpdate.Describe(), f, Theme.Ink, S(134), S(9));
+                }
 
             // SERVER.SYS
             var c1 = Window(g, R(36, 62, 400, 150), "SERVER.SYS", false);
@@ -460,16 +477,16 @@ namespace Cosmos
             {
                 dot = Theme.Green;
                 head = "온라인  " + ping.Players + " / " + ping.Max + "명";
-                sub2 = addr + "  ·  " + ping.LatencyMs + " ms";
+                sub2 = addr + "   " + ping.LatencyMs + "ms";
                 names = ping.Names.Count > 0 ? string.Join(", ", ping.Names) : (ping.Players == 0 ? "지금은 접속한 사람이 없습니다" : "");
             }
-            else { dot = Theme.Red; head = "꺼져 있습니다"; sub2 = addr + "  ·  점검 중일 수 있습니다"; }
+            else { dot = Theme.Red; head = "꺼져 있습니다"; sub2 = addr; }
             using (var b = new SolidBrush(dot)) g.FillRectangle(b, c1.X, c1.Y + S(9), S(12), S(12));
             using (var f = F(22, FontStyle.Bold)) Txt(g, head, f, Theme.Ink, c1.X + S(22), c1.Y);
             using (var f = M(12)) Box(g, sub2, f, Theme.Muted, new Rectangle(c1.X, c1.Y + S(40), c1.Width, S(18)));
             using (var p = new Pen(Theme.Hair)) g.DrawLine(p, c1.X, c1.Y + S(66), c1.Right, c1.Y + S(66));
-            using (var f = F(12)) Box(g, names == "" ? "접속자 이름은 서버가 켜져 있을 때 보입니다" : names, f, names == "" ? Theme.Disabled : Theme.Ink,
-                new Rectangle(c1.X, c1.Y + S(76), c1.Width, S(20)));
+            if (names != "")
+                using (var f = F(12)) Box(g, names, f, Theme.Ink, new Rectangle(c1.X, c1.Y + S(76), c1.Width, S(20)));
 
             // NOTICE.TXT
             var c2 = Window(g, R(36, 236, 400, 254), "NOTICE.TXT", false);
@@ -482,7 +499,7 @@ namespace Cosmos
             using (var f = M(11, FontStyle.Bold))
             {
                 string h2 = "UPDATE.LOG";
-                if (core.Changelog.Count > 0) h2 += "   PACK " + Core.Str(core.Changelog[0], "version") + "  " + Core.Str(core.Changelog[0], "date");
+                if (core.Changelog.Count > 0) h2 += "   " + Core.Str(core.Changelog[0], "version") + "   " + Core.Str(core.Changelog[0], "date");
                 Txt(g, h2, f, Theme.Ink, c2.X, y);
             }
             y += S(22);
@@ -502,17 +519,12 @@ namespace Cosmos
             // COSMOS.EXE (실행 창)
             var c3 = Window(g, R(468, 62, 388, 362), "COSMOS.EXE", true);
             Theme.Moon(g, new RectangleF(c3.X, c3.Y + S(2), S(64), S(64)));
-            using (var f = M(11)) Txt(g, "MINECRAFT  ·  " + core.McVersion, f, Theme.Muted, c3.X + S(80), c3.Y + S(2));
-            using (var f = F(26, FontStyle.Bold)) Txt(g, "COSMOS 서버", f, Theme.Ink, c3.X + S(78), c3.Y + S(18));
-            using (var f = F(12)) Txt(g, "모험 · 보스 · 농사 · 건축 · 한국어 퀘스트", f, Theme.Muted, c3.X + S(80), c3.Y + S(54));
-            using (var f = M(11))
-                Box(g, "MODS " + core.ModCount + "  ·  JAVA 21  ·  " + (string.IsNullOrEmpty(core.ServerAddress) ? "SINGLE" : core.ServerAddress.ToUpperInvariant()),
-                    f, Theme.Muted, new Rectangle(c3.X, c3.Y + S(84), c3.Width, S(16)));
-            using (var p = new Pen(Theme.Hair)) g.DrawLine(p, c3.X, c3.Y + S(110), c3.Right, c3.Y + S(110));
+            using (var f = F(26, FontStyle.Bold)) Txt(g, "COSMOS 서버", f, Theme.Ink, c3.X + S(80), c3.Y + S(16));
+            using (var p = new Pen(Theme.Hair)) g.DrawLine(p, c3.X, c3.Y + S(84), c3.Right, c3.Y + S(84));
             string acc = core.AccountName();
             using (var f = F(13))
                 Box(g, acc != null ? "▶ " + acc + " 계정으로 플레이합니다" : "처음이시면 플레이를 누를 때 로그인 안내가 나옵니다",
-                    f, Theme.Ink, new Rectangle(c3.X, c3.Y + S(124), c3.Width, S(20)));
+                    f, Theme.Ink, new Rectangle(c3.X, c3.Y + S(98), c3.Width, S(20)));
             using (var f = F(13))
                 Box(g, statusText, f, statusError ? Theme.Red : Theme.Ink, new Rectangle(c3.X, S(374), c3.Width, S(40)), true);
             if (progress != -1)
@@ -532,8 +544,6 @@ namespace Cosmos
                     using (var f = M(11)) Txt(g, ((int)(progress * 100)) + "%", f, Theme.Ink, c3.Right - S(40), y0 - S(2));
             }
 
-            using (var f = M(10))
-                Txt(g, "cosmos launcher " + Assembly.GetExecutingAssembly().GetName().Version.ToString(3) + "  ·  dash.dalbitnest.com", f, Theme.Ink, S(36), S(528));
         }
 
         static void Txt(Graphics g, string t, Font f, Color c, int x, int y)
@@ -572,7 +582,8 @@ namespace Cosmos
                     busy = false;
                     if (core.PendingSelfUpdate) { closingOk = true; Close(); return; }
                     ready = ok;
-                    if (ok) { progress = -1; pingTimer.Start(); RefreshPing(); }
+                    if (ok) { progress = -1; pingTimer.Start(); RefreshPing(); updateTimer.Start(); }
+                    pendingUpdate = null;
                     dirty = true;
                 });
             });
@@ -592,6 +603,54 @@ namespace Cosmos
             });
         }
 
+        void OnUpdateClick()
+        {
+            if (busy || checking) return;
+            if (pendingUpdate != null && pendingUpdate.Any)
+            {
+                if (core.GameRunning() && pendingUpdate.Pack != null && pendingUpdate.Launcher == null)
+                {
+                    SetStatus("게임이 켜져 있습니다. 게임을 끈 뒤 업데이트해 주십시오.", true);
+                    return;
+                }
+                SetStatus("업데이트를 시작합니다...", false);
+                StartSync(false);
+                return;
+            }
+            CheckUpdates(true);
+        }
+
+        void CheckUpdates(bool manual)
+        {
+            if (busy || checking) return;
+            checking = true;
+            dirty = true;
+            if (manual) SetStatus("업데이트를 확인하고 있습니다...", false);
+            ThreadPool.QueueUserWorkItem(delegate
+            {
+                UpdateInfo info = null;
+                string err = null;
+                try { info = core.CheckRemote(); }
+                catch (Exception ex) { err = ex.Message; }
+                Ui(delegate
+                {
+                    checking = false;
+                    if (err != null) { if (manual) SetStatus("업데이트를 확인하지 못했습니다: " + err, true); }
+                    else
+                    {
+                        pendingUpdate = info;
+                        if (info.Any)
+                        {
+                            core.Log("새 업데이트가 있습니다: " + info.Describe());
+                            SetStatus("새 업데이트가 있습니다. 위의 '지금 업데이트'를 눌러 주십시오.", false);
+                        }
+                        else if (manual) SetStatus("이미 최신 버전입니다.", false);
+                    }
+                    dirty = true;
+                });
+            });
+        }
+
         void OnPlay()
         {
             if (busy) return;
@@ -602,7 +661,7 @@ namespace Cosmos
                     "처음 한 번은 Microsoft 계정으로 로그인해야 합니다.\n\n" +
                     "확인을 누르면 Prism Launcher 창이 열립니다. 'Microsoft 계정 추가'를 눌러 로그인해 주십시오.\n" +
                     "로그인이 끝나면 COSMOS가 알아서 그 창을 닫고 게임을 시작합니다.",
-                    "COSMOS · 첫 로그인", MessageBoxButtons.OKCancel, MessageBoxIcon.Information);
+                    "COSMOS 첫 로그인", MessageBoxButtons.OKCancel, MessageBoxIcon.Information);
                 if (ans != DialogResult.OK) return;
             }
             busy = true;
@@ -672,7 +731,7 @@ namespace Cosmos
             lock (logBuf) text = logBuf.ToString();
             var f = new Form
             {
-                Text = "COSMOS · 자세히", StartPosition = FormStartPosition.CenterParent, Size = new Size(S(720), S(480)),
+                Text = "COSMOS 기록", StartPosition = FormStartPosition.CenterParent, Size = new Size(S(720), S(480)),
                 BackColor = Theme.Paper, Font = new Font(Theme.Sans, 9.5f), ShowInTaskbar = false
             };
             var box = new TextBox
@@ -722,7 +781,7 @@ namespace Cosmos
         public SettingsForm(Core core)
         {
             this.core = core;
-            Text = "COSMOS · 설정";
+            Text = "COSMOS 설정";
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = MinimizeBox = false;
             StartPosition = FormStartPosition.CenterParent;
@@ -780,7 +839,7 @@ namespace Cosmos
             var repair = Btn("파일 복구");
             repair.Click += delegate
             {
-                if (MessageBox.Show(this, "모든 모드와 퀘스트·설정 파일을 팩 기본값으로 다시 맞춥니다.\n직접 고친 퀘스트·설정은 되돌아갑니다. 계속하시겠습니까?", "COSMOS", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                if (MessageBox.Show(this, "모든 모드와 퀘스트, 설정 파일을 팩 기본값으로 다시 맞춥니다.\n직접 고친 퀘스트와 설정은 되돌아갑니다. 계속하시겠습니까?", "COSMOS", MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     RepairRequested = true;
                     Save();
