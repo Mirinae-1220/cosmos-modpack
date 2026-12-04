@@ -9,6 +9,7 @@
                                                  CurseForge 모드 추가/교체. 이름은 목록에서 쓸 짧은 이름(같은 이름이면 교체),
                                                  파일ID는 CurseForge 파일 페이지 주소 끝 숫자
   python tools/pack.py build                     manifest.json 다시 만들기 (설정 파일 변경 반영)
+  python tools/pack.py notice "공지 내용"          런처 첫 화면 공지 바꾸기 (빈 값이면 공지 없음, 줄을 바꾸려면 \\n)
   python tools/pack.py release-launcher <버전>   런처(cosmos.exe) 새 버전 배포. 예: release-launcher 1.0.1
                                                  launcher/Cosmos.cs 를 고친 뒤 실행. 빌드 -> GitHub Release 업로드 ->
                                                  manifest 갱신 -> commit/push 까지 한 번에 합니다. (gh 로그인 필요)
@@ -158,13 +159,17 @@ def resolve(meta, mods, upgrade=()):
 def diff(old, new):
     o = {m["id"]: m["version"] for m in old}
     n = {m["id"]: m["version"] for m in new}
+    lines = []
     for k in sorted(set(o) | set(n)):
         if k not in o:
-            print(f"  + {k} {n[k]}")
+            lines.append(f"추가: {k} {n[k]}")
         elif k not in n:
-            print(f"  - {k} {o[k]}")
+            lines.append(f"제거: {k}")
         elif o[k] != n[k]:
-            print(f"  ~ {k} {o[k]} -> {n[k]}")
+            lines.append(f"업데이트: {k} {o[k]} → {n[k]}")
+    for line in lines:
+        print("  " + line)
+    return lines
 
 
 # ---------------------------------------------------------------- build
@@ -198,6 +203,8 @@ def build():
         sys.exit("같은 경로가 두 번 들어 있습니다: " + ", ".join(sorted(dup)))
     manifest = {k: meta[k] for k in ("name", "packVersion", "minecraft", "neoforge", "memoryMB",
                                      "server", "prism", "java", "launcher")}
+    manifest["notice"] = meta.get("notice", "")
+    manifest["changelog"] = meta.get("changelog", [])[:10]
     manifest["generated"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     manifest["files"] = files
     save(MANIFEST, manifest)
@@ -222,11 +229,20 @@ def apply(new, problems, old):
         print("바뀐 것이 없습니다.")
         return
     print("변경 내용:")
-    diff(old, new)
+    lines = diff(old, new)
     save(MODS_JSON, new)
     meta = load(PACK_JSON)
     bump(meta)
+    add_changelog(meta, lines)
     build()
+
+
+def add_changelog(meta, lines):
+    if not lines:
+        return
+    entry = {"version": meta["packVersion"], "date": time.strftime("%Y-%m-%d"), "changes": lines[:40]}
+    meta["changelog"] = [entry] + meta.get("changelog", [])[:19]
+    save(PACK_JSON, meta)
 
 
 def main():
@@ -285,6 +301,11 @@ def main():
                  "side": side, "dep": False, "requiredBy": []}
         new = [m for m in mods if m["id"] != cid] + [entry]
         apply(new, [], mods)
+    elif cmd == "notice":
+        meta["notice"] = " ".join(args).replace("\\n", "\n")
+        save(PACK_JSON, meta)
+        print("공지:", meta["notice"] or "(없음)")
+        build()
     elif cmd == "release-launcher":
         release_launcher(args)
     else:

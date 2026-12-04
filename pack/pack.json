@@ -23,5 +23,15 @@
   "version": "1.0.1",
   "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v1.0.1/cosmos.exe",
   "sha256": "ad955ff2486eee2edf38677ca191cadced5c1f51214e2fe5594c2d151662e735"
- }
+ },
+ "notice": "cosmos 서버에 오신 걸 환영합니다!\n퀘스트북은 인벤토리(E) 왼쪽 위 책 아이콘으로 열 수 있어요.",
+ "changelog": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-05",
+   "changes": [
+    "첫 배포: 모드 144개, 한국어 퀘스트 70개"
+   ]
+  }
+ ]
 }

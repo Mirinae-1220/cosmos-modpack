@@ -11,11 +11,14 @@ Minecraft 1.21.1 · NeoForge 친구 서버용 모드팩과 전용 런처입니�
 3. **처음 한 번만** Microsoft 계정 로그인이 필요합니다. '플레이'를 누르면 안내가 나오고 Prism 창이 열립니다. 거기서 로그인한 뒤 Prism 창을 닫고 다시 '플레이'를 누르세요.
 4. 이후에는 cosmos를 켤 때마다 모드가 자동으로 최신 상태로 맞춰집니다.
 
-| 버튼 | 하는 일 |
+| 화면 | 하는 일 |
 |---|---|
-| 플레이 | 게임 실행 |
-| 다시 검사 | 모든 파일을 처음부터 다시 확인. 게임이 이상할 때 누르세요. 직접 고친 퀘스트·설정 파일도 팩 기본값으로 돌아갑니다. |
-| 게임 폴더 열기 | 스크린샷, 셰이더팩, 리소스팩 폴더가 있는 곳 |
+| SERVER.SYS | 서버 켜짐/꺼짐, 접속자 수와 이름 (20초마다 갱신) |
+| NOTICE.TXT | 관리자 공지와 최근 모드 업데이트 내역 |
+| 플레이 | 게임 실행. 처음이면 로그인 창을 띄우고, 로그인이 끝나면 알아서 게임까지 이어짐. 게임 창이 뜨면 런처는 자동으로 닫힘 |
+| 설정 | 메모리, 게임 창 크기, 서버 자동 접속, 셰이더(Complementary Reimagined) 켜기, 계정 관리, 파일 복구 |
+| 게임 폴더 | 스크린샷, 셰이더팩, 리소스팩 폴더가 있는 곳 |
+| 자세히 | 진행 기록. 문제가 생기면 '전체 복사'해서 관리자에게 보내기 |
 
 - 설치 위치: `%LOCALAPPDATA%\cosmos` (관리자 권한 필요 없음)
 - 직접 넣은 모드(예: 미니맵 대신 다른 클라이언트 모드)는 지우지 않습니다. 팩에서 빠진 모드만 지웁니다.
@@ -35,11 +38,12 @@ python tools/pack.py update <slug>               특정 모드만 최신 버전�
 python tools/pack.py add-cf <이름> <파일ID> <파일명> [both|client|server]
                                                  CurseForge 전용 모드 추가/교체
 python tools/pack.py build                       설정 파일만 바꿨을 때 manifest 다시 만들기
+python tools/pack.py notice "공지 내용"            런처 첫 화면 공지 바꾸기 (줄을 바꾸려면 \n 입력)
 ```
 
 - slug는 Modrinth 주소의 마지막 부분입니다. 예: `modrinth.com/mod/farmers-delight` → `farmers-delight`
 - CurseForge 파일ID는 파일 페이지 주소 끝 숫자입니다. 예: `.../files/9650792` → `9650792`. 이름이 같으면 교체됩니다. (현재 CurseForge 모드: ftb-quests, ftb-library, ftb-teams, ftb-ultimine, twilight-forest, iceandfire-ce)
-- 명령이 끝나면 팩 버전이 자동으로 올라가고 `manifest.json`이 다시 만들어집니다. 그다음 올리면 끝입니다.
+- 명령이 끝나면 팩 버전이 자동으로 올라가고, 바뀐 모드 목록이 런처의 UPDATE.LOG 에 자동으로 기록되며, `manifest.json`이 다시 만들어집니다. 그다음 올리면 끝입니다.
 
 ```
 git add -A

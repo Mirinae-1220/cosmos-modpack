@@ -28,6 +28,9 @@ namespace Cosmos
         public const string DefaultManifestUrl = "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/manifest.json";
         public const string InstanceName = "cosmos";
 
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        static extern bool SetProcessDPIAware();
+
         [STAThread]
         static void Main(string[] args)
         {
@@ -45,151 +48,10 @@ namespace Cosmos
             if (string.IsNullOrEmpty(manifest)) manifest = DefaultManifestUrl;
             if (string.IsNullOrEmpty(home))
                 home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "cosmos");
+            try { SetProcessDPIAware(); } catch { }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             Application.Run(new MainForm(new Core(home, manifest), noInstall));
-        }
-    }
-
-    // ------------------------------------------------------------------ UI
-    class MainForm : Form
-    {
-        readonly Core core;
-        readonly bool noInstall;
-        readonly Label title, sub, status;
-        readonly ProgressBar bar;
-        readonly TextBox log;
-        readonly Button play, recheck, folder;
-        bool busy;
-
-        public MainForm(Core core, bool noInstall)
-        {
-            this.core = core;
-            this.noInstall = noInstall;
-            string logFile = Path.Combine(core.Home, "cosmos.log");
-            core.Log = delegate(string s)
-            {
-                AppendLog(s);
-                try
-                {
-                    lock (this.core)
-                    {
-                        Directory.CreateDirectory(core.Home);
-                        File.AppendAllText(logFile, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss ") + s + Environment.NewLine, new UTF8Encoding(false));
-                    }
-                }
-                catch { }
-            };
-            core.Status = SetStatus;
-            core.Progress = SetProgress;
-
-            Text = "cosmos";
-            Font = new Font("Malgun Gothic", 9.5f);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
-            StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(600, 400);
-            BackColor = Color.FromArgb(18, 20, 38);
-            ForeColor = Color.FromArgb(230, 232, 245);
-            try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
-
-            title = new Label { Text = "cosmos", Font = new Font("Malgun Gothic", 26f, FontStyle.Bold), AutoSize = true, Location = new Point(22, 14) };
-            sub = new Label { Text = "Minecraft 1.21.1 · NeoForge 모드 서버", AutoSize = true, Location = new Point(26, 66), ForeColor = Color.FromArgb(160, 165, 200) };
-            status = new Label { Text = "준비 중...", AutoSize = false, Location = new Point(24, 100), Size = new Size(552, 22) };
-            bar = new ProgressBar { Location = new Point(24, 126), Size = new Size(552, 16), Minimum = 0, Maximum = 1000 };
-            log = new TextBox
-            {
-                Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Location = new Point(24, 152), Size = new Size(552, 170),
-                BackColor = Color.FromArgb(28, 31, 56), ForeColor = Color.FromArgb(200, 204, 230), BorderStyle = BorderStyle.None, Font = new Font("Malgun Gothic", 9f)
-            };
-            play = MakeButton("플레이", new Point(24, 336), new Size(220, 46), Color.FromArgb(92, 107, 255));
-            play.Font = new Font("Malgun Gothic", 13f, FontStyle.Bold);
-            recheck = MakeButton("다시 검사", new Point(256, 336), new Size(150, 46), Color.FromArgb(48, 52, 88));
-            folder = MakeButton("게임 폴더 열기", new Point(418, 336), new Size(158, 46), Color.FromArgb(48, 52, 88));
-            play.Enabled = recheck.Enabled = false;
-            Controls.AddRange(new Control[] { title, sub, status, bar, log, play, recheck, folder });
-
-            play.Click += delegate { OnPlay(); };
-            recheck.Click += delegate { StartSync(true); };
-            folder.Click += delegate
-            {
-                Directory.CreateDirectory(core.GameDir);
-                Process.Start("explorer.exe", "\"" + core.GameDir + "\"");
-            };
-            Shown += delegate { StartSync(false); };
-            FormClosing += delegate(object s, FormClosingEventArgs e)
-            {
-                if (busy && MessageBox.Show(this, "설치/업데이트 중입니다. 정말 닫을까요?", "cosmos", MessageBoxButtons.YesNo) != DialogResult.Yes)
-                    e.Cancel = true;
-            };
-        }
-
-        Button MakeButton(string text, Point loc, Size size, Color back)
-        {
-            var b = new Button { Text = text, Location = loc, Size = size, FlatStyle = FlatStyle.Flat, BackColor = back, ForeColor = Color.White, Cursor = Cursors.Hand };
-            b.FlatAppearance.BorderSize = 0;
-            return b;
-        }
-
-        void Ui(Action a)
-        {
-            if (IsDisposed) return;
-            if (InvokeRequired) { try { BeginInvoke(a); } catch { } }
-            else a();
-        }
-
-        void AppendLog(string s) { Ui(delegate { log.AppendText(s + Environment.NewLine); }); }
-        void SetStatus(string s) { Ui(delegate { status.Text = s; }); }
-        void SetProgress(double p) { Ui(delegate { bar.Value = Math.Max(0, Math.Min(1000, (int)(p * 1000))); }); }
-
-        void StartSync(bool full)
-        {
-            if (busy) return;
-            busy = true;
-            play.Enabled = recheck.Enabled = false;
-            var t = new Thread(delegate()
-            {
-                bool ok = false;
-                try
-                {
-                    if (!noInstall) core.SelfInstall();
-                    ok = core.Sync(full);
-                }
-                catch (Exception ex)
-                {
-                    AppendLog("오류: " + ex.Message);
-                    SetStatus("문제가 생겼습니다. '다시 검사'를 눌러 보세요. 계속되면 아래 내용을 관리자에게 보내 주세요.");
-                }
-                Ui(delegate
-                {
-                    busy = false;
-                    recheck.Enabled = true;
-                    play.Enabled = ok;
-                    if (core.PendingSelfUpdate) { Close(); }
-                    if (ok) sub.Text = "Minecraft " + core.McVersion + " · NeoForge " + core.NeoForge + " · 팩 버전 " + core.PackVersion;
-                });
-            });
-            t.IsBackground = true;
-            t.Start();
-        }
-
-        void OnPlay()
-        {
-            if (!core.HasAccount())
-            {
-                MessageBox.Show(this,
-                    "처음 한 번은 Microsoft 계정으로 로그인해야 합니다.\n\n" +
-                    "1. 잠시 뒤 Prism Launcher 창이 열립니다.\n" +
-                    "2. 'Microsoft 계정 추가'를 눌러 안내대로 로그인한 뒤 '마침'을 누릅니다.\n" +
-                    "   (그 화면이 안 보이면 오른쪽 위 계정 메뉴 → '계정 관리' → 'Microsoft 추가')\n" +
-                    "3. 로그인이 끝나면 Prism 창을 닫고, 여기서 다시 '플레이'를 누르세요.",
-                    "cosmos - 첫 로그인", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                core.OpenPrism(false);
-                return;
-            }
-            core.OpenPrism(true);
-            AppendLog("게임을 실행했습니다. 게임 창이 뜰 때까지 1~3분 걸릴 수 있습니다.");
-            SetStatus("게임 실행 중... 이 창은 닫아도 됩니다.");
         }
     }
 
@@ -209,6 +71,12 @@ namespace Cosmos
         public readonly string Home, ManifestSource, PrismDir, InstanceDir, GameDir;
         public string McVersion = "?", NeoForge = "?", PackVersion = "?";
         public bool PendingSelfUpdate;
+        public string ServerAddress = "", Notice = "";
+        public List<Dictionary<string, object>> Changelog = new List<Dictionary<string, object>>();
+        public Settings Settings;
+        public int RamMb = 8192, ModCount;
+        Dictionary<string, object> lastManifest;
+        int lastWantMem = 8192;
         string javaw;
 
         public Core(string home, string manifestSource)
@@ -218,6 +86,32 @@ namespace Cosmos
             PrismDir = Path.Combine(home, "prism");
             InstanceDir = Path.Combine(PrismDir, "instances", Program.InstanceName);
             GameDir = Path.Combine(InstanceDir, "minecraft");
+            Settings = Settings.Load(home);
+            RamMb = DetectRamMb();
+            // 지난번에 받은 팩 정보로 화면을 먼저 채운다
+            try
+            {
+                string cache = Path.Combine(home, "manifest.json");
+                if (File.Exists(cache)) ReadInfo(Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(cache, Encoding.UTF8).TrimStart((char)0xFEFF)));
+            }
+            catch { }
+        }
+
+        void ReadInfo(Dictionary<string, object> m)
+        {
+            McVersion = Str(m, "minecraft");
+            NeoForge = Str(m, "neoforge");
+            PackVersion = Str(m, "packVersion");
+            ServerAddress = Str(m, "server");
+            Notice = Str(m, "notice");
+            var files = m.ContainsKey("files") ? m["files"] as System.Collections.ArrayList : null;
+            if (files != null)
+                ModCount = files.Cast<object>().Select(o => o as Dictionary<string, object>)
+                    .Count(d => d != null && Str(d, "kind") == "mod" && Str(d, "side") != "server");
+            var list = new List<Dictionary<string, object>>();
+            var cl = m.ContainsKey("changelog") ? m["changelog"] as System.Collections.ArrayList : null;
+            if (cl != null) foreach (var o in cl) { var d = o as Dictionary<string, object>; if (d != null) list.Add(d); }
+            Changelog = list;
         }
 
         static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
@@ -254,7 +148,7 @@ namespace Cosmos
             Type st = sc.GetType();
             st.InvokeMember("TargetPath", BindingFlags.SetProperty, null, sc, new object[] { exe });
             st.InvokeMember("WorkingDirectory", BindingFlags.SetProperty, null, sc, new object[] { Path.GetDirectoryName(exe) });
-            st.InvokeMember("Description", BindingFlags.SetProperty, null, sc, new object[] { "cosmos 모드 서버" });
+            st.InvokeMember("Description", BindingFlags.SetProperty, null, sc, new object[] { "COSMOS 마인크래프트" });
             st.InvokeMember("Save", BindingFlags.InvokeMethod, null, sc, null);
         }
 
@@ -265,22 +159,22 @@ namespace Cosmos
             Status("팩 정보를 받는 중...");
             Progress(0);
             var m = LoadManifest();
-            McVersion = Str(m, "minecraft");
-            NeoForge = Str(m, "neoforge");
-            PackVersion = Str(m, "packVersion");
+            ReadInfo(m);
+            lastManifest = m;
             Log("팩 '" + Str(m, "name") + "' 버전 " + PackVersion + " (Minecraft " + McVersion + ", NeoForge " + NeoForge + ")");
 
             if (CheckSelfUpdate(Obj(m, "launcher"))) return false;
 
             EnsurePrism(Obj(m, "prism"));
             EnsureJava(Obj(m, "java"));
-            int mem = PickMemory(Convert.ToInt32(m["memoryMB"]));
+            lastWantMem = Convert.ToInt32(m["memoryMB"]);
+            int mem = PickMemory(lastWantMem);
             WritePrismConfig(mem);
             WriteInstance(m, mem);
             SyncFiles(m, full);
 
             Progress(1);
-            Status("준비 완료! '플레이'를 누르세요.");
+            Status("준비 완료! 플레이를 누르세요.");
             return true;
         }
 
@@ -401,19 +295,38 @@ namespace Cosmos
             return Directory.GetFiles(dir, name, SearchOption.AllDirectories).FirstOrDefault();
         }
 
-        int PickMemory(int want)
+        static int DetectRamMb()
         {
             try
             {
                 var ci = Activator.CreateInstance(Type.GetType("Microsoft.VisualBasic.Devices.ComputerInfo, Microsoft.VisualBasic, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"));
                 ulong total = (ulong)ci.GetType().GetProperty("TotalPhysicalMemory").GetValue(ci, null);
-                int ramMb = (int)(total / (1024 * 1024));
-                int half = (ramMb / 2) / 1024 * 1024;
-                int mem = Math.Max(4096, Math.Min(want, half));
-                Log("PC 메모리 " + (ramMb / 1024) + "GB -> 게임에 " + (mem / 1024) + "GB 할당");
-                return mem;
+                return (int)(total / (1024 * 1024));
             }
-            catch { return want; }
+            catch { return 8192; }
+        }
+
+        public int AutoMemoryMb()
+        {
+            int half = (RamMb / 2) / 1024 * 1024;
+            return Math.Max(4096, Math.Min(lastWantMem, half));
+        }
+
+        int PickMemory(int want)
+        {
+            lastWantMem = want;
+            int mem = Settings.MemoryGB > 0 ? Settings.MemoryGB * 1024 : AutoMemoryMb();
+            Log("PC 메모리 " + (RamMb / 1024) + "GB -> 게임에 " + (mem / 1024) + "GB 할당" + (Settings.MemoryGB > 0 ? " (직접 설정)" : ""));
+            return mem;
+        }
+
+        // 설정 창에서 저장했을 때
+        public void ApplySettings()
+        {
+            if (lastManifest == null || javaw == null) return;
+            int mem = PickMemory(lastWantMem);
+            WritePrismConfig(mem);
+            WriteInstance(lastManifest, mem);
         }
 
         // ---------- Prism 설정 (첫 실행 마법사 건너뛰기, Java 지정)
@@ -433,6 +346,9 @@ namespace Cosmos
             ini.Set("MaxMemAlloc", mem.ToString());
             ini.SetIfMissing("MinMemAlloc", "2048");
             ini.Set("SelectedInstance", Program.InstanceName);
+            ini.Set("ShowConsole", "false");
+            ini.Set("AutoCloseConsole", "true");
+            ini.Set("ShowConsoleOnError", "true");
             ini.Save(cfg);
         }
 
@@ -452,7 +368,15 @@ namespace Cosmos
             ini.Set("MaxMemAlloc", mem.ToString());
             ini.Set("MinMemAlloc", "2048");
             string server = Str(m, "server");
-            ini.Set("JoinServerOnLaunch", string.IsNullOrEmpty(server) ? "false" : "true");
+            ini.Set("JoinServerOnLaunch", string.IsNullOrEmpty(server) || !Settings.AutoJoin ? "false" : "true");
+            ini.Set("OverrideWindow", Settings.Window == "default" ? "false" : "true");
+            ini.Set("LaunchMaximized", Settings.Window == "max" ? "true" : "false");
+            if (Settings.Window.Contains("x"))
+            {
+                var wh = Settings.Window.Split('x');
+                ini.Set("MinecraftWinWidth", wh[0]);
+                ini.Set("MinecraftWinHeight", wh[1]);
+            }
             ini.Set("JoinServerOnLaunchAddress", server ?? "");
             ini.Save(cfg);
 
@@ -601,6 +525,159 @@ namespace Cosmos
             Process.Start(psi);
         }
 
+        // ---------- 계정
+        public string AccountName()
+        {
+            string acc = Path.Combine(PrismDir, "accounts.json");
+            if (!File.Exists(acc)) return null;
+            try
+            {
+                var d = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(acc));
+                var list = d.ContainsKey("accounts") ? d["accounts"] as System.Collections.ArrayList : null;
+                if (list == null || list.Count == 0) return null;
+                string first = null;
+                foreach (var o in list)
+                {
+                    var a = o as Dictionary<string, object>;
+                    if (a == null) continue;
+                    var prof = Obj(a, "profile");
+                    string name = prof != null ? Str(prof, "name") : "";
+                    if (string.IsNullOrEmpty(name)) name = "Microsoft 계정";
+                    if (first == null) first = name;
+                    if (Str(a, "active").ToLowerInvariant() == "true") return name;
+                }
+                return first;
+            }
+            catch { return null; }
+        }
+
+        IEnumerable<Process> OurPrism()
+        {
+            return Process.GetProcessesByName("prismlauncher").Where(x => SafePath(x).StartsWith(PrismDir, StringComparison.OrdinalIgnoreCase));
+        }
+
+        // Prism 을 열어 로그인하게 하고, 계정이 생기면 Prism 을 닫는다
+        public bool LoginAndWait()
+        {
+            OpenPrism(false);
+            Log("로그인 대기 중 (Prism 창)");
+            DateTime start = DateTime.UtcNow;
+            while (DateTime.UtcNow - start < TimeSpan.FromMinutes(20))
+            {
+                Thread.Sleep(1500);
+                if (AccountName() != null)
+                {
+                    Thread.Sleep(2000); // Prism 이 파일을 다 쓸 시간
+                    ClosePrism();
+                    return true;
+                }
+                if (DateTime.UtcNow - start > TimeSpan.FromSeconds(10) && !OurPrism().Any()) return AccountName() != null;
+            }
+            return false;
+        }
+
+        void ClosePrism()
+        {
+            foreach (var p in OurPrism().ToList())
+            {
+                try
+                {
+                    p.CloseMainWindow();
+                    if (!p.WaitForExit(5000)) { p.Kill(); p.WaitForExit(3000); }
+                }
+                catch { }
+            }
+        }
+
+        IEnumerable<Process> OurGame()
+        {
+            string javaDir = Path.Combine(Home, "java");
+            return Process.GetProcessesByName("javaw").Concat(Process.GetProcessesByName("java"))
+                .Where(x => SafePath(x).StartsWith(javaDir, StringComparison.OrdinalIgnoreCase));
+        }
+
+        public LaunchResult LaunchAndWait()
+        {
+            // 로그인 때 열어 둔 Prism 창이 남아 있으면 닫고 새로 실행 (메인 창 없이 게임만 뜨게)
+            if (OurPrism().Any() && !OurGame().Any()) ClosePrism();
+            OpenPrism(true);
+            Log("게임 실행 요청");
+            DateTime start = DateTime.UtcNow;
+            bool sawPrism = false;
+            while (DateTime.UtcNow - start < TimeSpan.FromMinutes(15))
+            {
+                Thread.Sleep(1000);
+                foreach (var g in OurGame())
+                {
+                    try
+                    {
+                        g.Refresh();
+                        if (g.MainWindowHandle != IntPtr.Zero && g.MainWindowTitle.StartsWith("Minecraft"))
+                        {
+                            Log("게임 창 확인: " + g.MainWindowTitle);
+                            return LaunchResult.Started;
+                        }
+                    }
+                    catch { }
+                }
+                bool prism = OurPrism().Any();
+                if (prism) sawPrism = true;
+                if (sawPrism && !prism && !OurGame().Any())
+                {
+                    Log("Prism 이 게임 없이 종료됨. 게임 로그: " + Path.Combine(GameDir, "logs", "latest.log"));
+                    return LaunchResult.Failed;
+                }
+            }
+            return LaunchResult.Timeout;
+        }
+
+        // ---------- 셰이더 (Iris + Complementary Reimagined, Modrinth 에서 받음)
+        string ShaderDir { get { return Path.Combine(GameDir, "shaderpacks"); } }
+
+        public bool HasShaderPack()
+        {
+            return Directory.Exists(ShaderDir) && Directory.GetFiles(ShaderDir, "ComplementaryReimagined*.zip").Length > 0;
+        }
+
+        public void DownloadShaderPack()
+        {
+            string q = "https://api.modrinth.com/v2/project/complementary-reimagined/version?loaders=" + Uri.EscapeDataString("[\"iris\"]") +
+                       "&game_versions=" + Uri.EscapeDataString("[\"" + McVersion + "\"]");
+            string text;
+            using (var wc = NewClient()) text = Encoding.UTF8.GetString(wc.DownloadData(q));
+            var vs = Json.Deserialize<System.Collections.ArrayList>(text);
+            if (vs == null || vs.Count == 0) throw new Exception("맞는 셰이더 버전을 찾지 못했습니다.");
+            var v = (Dictionary<string, object>)vs[0];
+            Dictionary<string, object> file = null;
+            foreach (var o in (System.Collections.ArrayList)v["files"])
+            {
+                var f = (Dictionary<string, object>)o;
+                if (file == null || Str(f, "primary").ToLowerInvariant() == "true") file = f;
+            }
+            string name = Path.GetFileName(Str(file, "filename"));
+            string sha1 = Str(Obj(file, "hashes"), "sha1");
+            Download(Str(file, "url"), Path.Combine(ShaderDir, name), sha1, "SHA1", 0, null);
+            Log("셰이더 받음: " + name);
+        }
+
+        public void ApplyShaders()
+        {
+            string cfgDir = Path.Combine(GameDir, "config");
+            Directory.CreateDirectory(cfgDir);
+            string path = Path.Combine(cfgDir, "iris.properties");
+            var lines = File.Exists(path) ? File.ReadAllLines(path).ToList() : new List<string>();
+            Action<string, string> set = delegate(string k, string v)
+            {
+                int i = lines.FindIndex(l => l.StartsWith(k + "="));
+                if (i >= 0) lines[i] = k + "=" + v; else lines.Add(k + "=" + v);
+            };
+            set("enableShaders", Settings.Shaders ? "true" : "false");
+            if (Settings.Shaders && HasShaderPack())
+                set("shaderPack", Path.GetFileName(Directory.GetFiles(ShaderDir, "ComplementaryReimagined*.zip").OrderBy(x => x).Last()));
+            File.WriteAllLines(path, lines);
+            Log("셰이더 " + (Settings.Shaders ? "켬" : "끔"));
+        }
+
         // ---------- 공통
         static WebClient NewClient()
         {
@@ -679,7 +756,7 @@ namespace Cosmos
                 File.Copy(f, dst + f.Substring(src.Length), true);
         }
 
-        static string Str(Dictionary<string, object> d, string k)
+        public static string Str(Dictionary<string, object> d, string k)
         {
             object v;
             return d != null && d.TryGetValue(k, out v) && v != null ? v.ToString() : "";
@@ -689,6 +766,40 @@ namespace Cosmos
         {
             object v;
             return d != null && d.TryGetValue(k, out v) ? v as Dictionary<string, object> : null;
+        }
+    }
+
+    enum LaunchResult { Started, Failed, Timeout }
+
+    // ------------------------------------------------------------------ 사용자 설정 (%LOCALAPPDATA%\cosmos\settings.json)
+    class Settings
+    {
+        public int MemoryGB { get; set; }          // 0 = 자동
+        public string Window { get; set; }          // default, 1280x720, ..., max
+        public bool AutoJoin { get; set; }
+        public bool Shaders { get; set; }
+
+        public Settings() { Window = "default"; AutoJoin = true; }
+
+        public static Settings Load(string home)
+        {
+            try
+            {
+                string p = Path.Combine(home, "settings.json");
+                if (File.Exists(p))
+                {
+                    var st = new JavaScriptSerializer().Deserialize<Settings>(File.ReadAllText(p, Encoding.UTF8));
+                    if (st != null) { if (string.IsNullOrEmpty(st.Window)) st.Window = "default"; return st; }
+                }
+            }
+            catch { }
+            return new Settings();
+        }
+
+        public void Save(string home)
+        {
+            Directory.CreateDirectory(home);
+            File.WriteAllText(Path.Combine(home, "settings.json"), new JavaScriptSerializer().Serialize(this), new UTF8Encoding(false));
         }
     }
 
