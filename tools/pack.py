@@ -9,6 +9,9 @@
                                                  CurseForge 모드 추가/교체. 이름은 목록에서 쓸 짧은 이름(같은 이름이면 교체),
                                                  파일ID는 CurseForge 파일 페이지 주소 끝 숫자
   python tools/pack.py build                     manifest.json 다시 만들기 (설정 파일 변경 반영)
+  python tools/pack.py release-launcher <버전>   런처(cosmos.exe) 새 버전 배포. 예: release-launcher 1.0.1
+                                                 launcher/Cosmos.cs 를 고친 뒤 실행. 빌드 -> GitHub Release 업로드 ->
+                                                 manifest 갱신 -> commit/push 까지 한 번에 합니다. (gh 로그인 필요)
 
 add / remove / update / add-cf 는 끝나면 자동으로 build 까지 합니다.
 그 다음 git commit + push 하면 친구들 런처가 다음 실행 때 자동으로 맞춥니다.
@@ -17,6 +20,7 @@ add / remove / update / add-cf 는 끝나면 자동으로 build 까지 합니다
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.error
@@ -281,8 +285,48 @@ def main():
                  "side": side, "dep": False, "requiredBy": []}
         new = [m for m in mods if m["id"] != cid] + [entry]
         apply(new, [], mods)
+    elif cmd == "release-launcher":
+        release_launcher(args)
     else:
         print(__doc__)
+
+
+def run(cmd, **kw):
+    print(">", " ".join(cmd))
+    subprocess.run(cmd, check=True, cwd=ROOT, **kw)
+
+
+def release_launcher(args):
+    import re
+    if len(args) != 1 or not re.fullmatch(r"\d+\.\d+\.\d+", args[0]):
+        sys.exit("사용법: release-launcher <버전>  (예: 1.0.1)")
+    ver = args[0]
+    meta = load(PACK_JSON)
+    cur = tuple(int(x) for x in meta["launcher"]["version"].split("."))
+    if tuple(int(x) for x in ver.split(".")) <= cur:
+        sys.exit(f"지금 런처 버전({meta['launcher']['version']})보다 높아야 합니다.")
+    if subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip():
+        sys.exit("커밋하지 않은 변경이 있습니다. 먼저 commit 하거나 정리하세요.")
+    src = os.path.join(ROOT, "launcher", "Cosmos.cs")
+    code = open(src, encoding="utf-8").read()
+    code = re.sub(r'Assembly(File)?Version\("[0-9.]+"\)', lambda m: f'Assembly{m.group(1) or ""}Version("{ver}.0")', code)
+    open(src, "w", encoding="utf-8", newline="").write(code)
+    run(["cmd", "/c", os.path.join(ROOT, "launcher", "build.bat")])
+    exe = os.path.join(ROOT, "launcher", "bin", "cosmos.exe")
+    sha = hashlib.sha256(open(exe, "rb").read()).hexdigest()
+    repo = meta["rawBase"].split("githubusercontent.com/")[1].rsplit("/", 1)[0]
+    tag = "v" + ver
+    # 1) exe 를 먼저 올린다 (manifest 보다 먼저 올라가야 친구들이 옛 exe 를 받지 않음)
+    run(["gh", "release", "create", tag, exe, "--repo", repo, "--title", f"cosmos 런처 {ver}",
+         "--notes", "cosmos.exe 를 받아 실행하세요. 이미 설치한 사람은 자동으로 업데이트됩니다."])
+    # 2) 그 다음 manifest 에 새 버전을 알린다
+    meta["launcher"] = {"version": ver, "url": f"https://github.com/{repo}/releases/download/{tag}/cosmos.exe", "sha256": sha}
+    save(PACK_JSON, meta)
+    build()
+    run(["git", "add", "-A"])
+    run(["git", "commit", "-m", f"런처 {ver}"])
+    run(["git", "push"])
+    print(f"런처 {ver} 배포 완료. 친구들 런처는 다음 실행 때 자동으로 바뀝니다.")
 
 
 if __name__ == "__main__":

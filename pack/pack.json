@@ -21,7 +21,7 @@
  },
  "launcher": {
   "version": "1.0.0",
-  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/latest/download/cosmos.exe",
+  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v1.0.0/cosmos.exe",
   "sha256": "f4019c7867fe206a3c93b2505198c09e457d4841a04fdb6403ab842427e91cb3"
  }
 }

@@ -51,6 +51,16 @@ git push
 - 서버: `run-server.bat`이 서버를 켤 때마다 `server-sync.ps1`로 자동 반영합니다. 매일 재시작을 걸어 두면 그때 반영되고, 바로 반영하려면 서버에서 `stop`을 입력하면 10초 뒤 업데이트 후 다시 켜집니다.
 - 퀘스트·설정 파일은 `pack/files/` 아래에 있습니다. `both`는 클라이언트와 서버 모두, `server`는 서버에만 들어갑니다. 고친 뒤 `python tools/pack.py build` 후 올리세요.
 
+### 런처(cosmos.exe) 새 버전 배포
+
+`launcher/Cosmos.cs`를 고치고 commit 한 뒤 아래 한 줄이면 됩니다. 빌드, GitHub Release 업로드, manifest 갱신, push 까지 순서대로 합니다. 이미 설치한 친구들의 런처는 다음 실행 때 스스로 새 버전으로 바뀝니다.
+
+```
+python tools/pack.py release-launcher 1.0.1
+```
+
+순서가 중요해서(새 exe 를 먼저 올리고, 그다음 manifest 로 알림) 직접 하지 말고 이 명령을 쓰세요.
+
 ### 주의
 
 - **새 모드는 먼저 시험해 보고 올리세요.** 올리는 순간 모두에게 퍼집니다. 서버가 안 켜지면 `git revert`로 되돌린 뒤 올리면 됩니다.
