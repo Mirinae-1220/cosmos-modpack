@@ -20,11 +20,11 @@
   "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
  },
  "launcher": {
-  "version": "1.2.2",
-  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v1.2.2/cosmos.exe",
-  "sha256": "78b97e266fabdc13fceb2fe903714f6065419218c7b8ee51dff13ffec48ce3ad"
+  "version": "1.2.3",
+  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v1.2.3/cosmos.exe",
+  "sha256": "b6e0b7305d78c71d4ec184ed2777f43ee700c057f4728aff9f1f5b6798773a0b"
  },
- "notice": "COSMOS 마인크래프트 서버에 오신 것을 환영합니다!\n퀘스트북은 인벤토리(E) 왼쪽 위의 책 아이콘으로 열 수 있습니다.",
+ "notice": "",
  "changelog": [
   {
    "version": "1.0.1",

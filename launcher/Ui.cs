@@ -547,58 +547,64 @@ namespace Cosmos
                 using (var f = F(14)) Box(g, names, f, Theme.Ink, new Rectangle(c1.X + S(56), c1.Y + S(71), c1.Width - S(56), S(22)));
             }
 
-            var c2 = Window(g, R(36, 228, 400, 218), "NOTICE.TXT", false);
+            bool hasNotice = !string.IsNullOrEmpty(core.Notice);
+            var c2 = Window(g, R(36, 228, 400, 218), hasNotice ? "NOTICE.TXT" : "UPDATE.LOG", false);
             int y = c2.Y;
-            string notice = string.IsNullOrEmpty(core.Notice) ? "공지 없음" : core.Notice;
-            using (var f = F(13))
+            if (hasNotice)
             {
-                int lh = S(20);
-                var lines = WrapWords(g, notice, f, c2.Width);
-                if (lines.Count > 3) { lines = lines.Take(3).ToList(); lines[2] = lines[2] + "…"; }
-                foreach (var line in lines) { Txt(g, line, f, Theme.Ink, c2.X, y); y += lh; }
+                using (var f = F(13))
+                {
+                    int lh = S(20);
+                    var lines = WrapWords(g, core.Notice, f, c2.Width);
+                    if (lines.Count > 3) { lines = lines.Take(3).ToList(); lines[2] = lines[2] + "…"; }
+                    foreach (var line in lines) { Txt(g, line, f, Theme.Ink, c2.X, y); y += lh; }
+                    y += S(10);
+                }
+                using (var p = new Pen(Theme.Hair)) g.DrawLine(p, c2.X, y, c2.Right, y);
                 y += S(10);
             }
-            using (var p = new Pen(Theme.Hair)) g.DrawLine(p, c2.X, y, c2.Right, y);
-            y += S(10);
-            using (var f = M(12, FontStyle.Bold))
-            {
-                string h2 = "UPDATE.LOG";
-                if (core.Changelog.Count > 0) h2 += "   " + Core.Str(core.Changelog[0], "version") + "   " + Core.Str(core.Changelog[0], "date");
-                Txt(g, h2, f, Theme.Ink, c2.X, y);
-            }
-            y += S(24);
-            var groups = new List<KeyValuePair<string, List<string>>>();
-            if (core.Changelog.Count > 0)
-            {
-                var ch = core.Changelog[0].ContainsKey("changes") ? core.Changelog[0]["changes"] as ArrayList : null;
-                if (ch != null)
-                    foreach (var o in ch)
-                    {
-                        string line = Convert.ToString(o), key = "", val = line;
-                        int colon = line.IndexOf(": ");
-                        if (colon > 0 && colon <= 6) { key = line.Substring(0, colon); val = line.Substring(colon + 2); }
-                        var grp = groups.FirstOrDefault(x => x.Key == key);
-                        if (grp.Value == null) { grp = new KeyValuePair<string, List<string>>(key, new List<string>()); groups.Add(grp); }
-                        grp.Value.Add(val);
-                    }
-            }
             int bottom = c2.Bottom;
+            if (hasNotice)
+                using (var f = M(12, FontStyle.Bold)) { Txt(g, "UPDATE.LOG", f, Theme.Ink, c2.X, y); y += S(24); }
+            using (var fh = M(12, FontStyle.Bold))
             using (var fk = M(12, FontStyle.Bold))
             using (var f = F(13))
             {
-                if (groups.Count == 0) Txt(g, "기록 없음", f, Theme.Muted, c2.X, y);
-                int shown = 0, total = groups.Sum(x => x.Value.Count);
-                foreach (var grp in groups)
+                if (core.Changelog.Count == 0) Txt(g, "기록 없음", f, Theme.Muted, c2.X, y);
+                for (int ei = 0; ei < core.Changelog.Count; ei++)
                 {
-                    if (y + S(20) > bottom) break;
-                    if (grp.Key != "") { Txt(g, grp.Key, fk, Theme.Muted, c2.X, y); y += S(20); }
-                    foreach (var item in grp.Value)
+                    int need = (ei > 0 ? S(8) : 0) + S(22) + S(20) + S(20);
+                    if (y + need > bottom) break;
+                    var entry = core.Changelog[ei];
+                    if (ei > 0) y += S(8);
+                    Txt(g, Core.Str(entry, "version") + "   " + Core.Str(entry, "date"), fh, Theme.Ink, c2.X, y);
+                    y += S(22);
+                    var groups = new List<KeyValuePair<string, List<string>>>();
+                    var ch = entry.ContainsKey("changes") ? entry["changes"] as ArrayList : null;
+                    if (ch != null)
+                        foreach (var o in ch)
+                        {
+                            string line = Convert.ToString(o), key = "", val = line;
+                            int colon = line.IndexOf(": ");
+                            if (colon > 0 && colon <= 6) { key = line.Substring(0, colon); val = line.Substring(colon + 2); }
+                            var grp = groups.FirstOrDefault(x => x.Key == key);
+                            if (grp.Value == null) { grp = new KeyValuePair<string, List<string>>(key, new List<string>()); groups.Add(grp); }
+                            grp.Value.Add(val);
+                        }
+                    int shown = 0, total = groups.Sum(x => x.Value.Count);
+                    foreach (var grp in groups)
                     {
-                        bool last = y + S(40) > bottom && shown < total - 1;
-                        if (last) { Txt(g, "외 " + (total - shown) + "개", f, Theme.Muted, c2.X + S(14), y); y = bottom; break; }
-                        Box(g, "✦ " + item, f, Theme.Ink, new Rectangle(c2.X + S(14), y, c2.Width - S(14), S(20)));
-                        y += S(20);
-                        shown++;
+                        if (y + (grp.Key != "" ? S(40) : S(20)) > bottom) break;
+                        if (grp.Key != "") { Txt(g, grp.Key, fk, Theme.Muted, c2.X, y); y += S(20); }
+                        foreach (var item in grp.Value)
+                        {
+                            if (y + S(20) > bottom) break;
+                            bool last = y + S(40) > bottom && shown < total - 1;
+                            if (last) { Txt(g, "외 " + (total - shown) + "개", f, Theme.Muted, c2.X + S(14), y); y = bottom; break; }
+                            Box(g, "✦ " + item, f, Theme.Ink, new Rectangle(c2.X + S(14), y, c2.Width - S(14), S(20)));
+                            y += S(20);
+                            shown++;
+                        }
                     }
                 }
             }
