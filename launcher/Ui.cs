@@ -45,7 +45,7 @@ namespace Cosmos
             try
             {
                 var asm = Assembly.GetExecutingAssembly();
-                foreach (var name in new[] { "Pretendard-Regular.ttf.gz", "Pretendard-Bold.ttf.gz" })
+                foreach (var name in new[] { "CosmosSans-Regular.ttf.gz", "CosmosSans-Bold.ttf.gz" })
                 {
                     byte[] data;
                     using (var rs = asm.GetManifestResourceStream(name))
@@ -57,7 +57,7 @@ namespace Cosmos
                     uint n = 0;
                     AddFontMemResourceEx(mem, (uint)data.Length, IntPtr.Zero, ref n);
                 }
-                sans = fonts.Families.FirstOrDefault(f => f.Name == "Pretendard");
+                sans = fonts.Families.FirstOrDefault(f => f.Name == "COSMOS Sans");
             }
             catch { sans = null; }
         }
@@ -550,12 +550,13 @@ namespace Cosmos
             var c2 = Window(g, R(36, 228, 400, 218), "NOTICE.TXT", false);
             int y = c2.Y;
             string notice = string.IsNullOrEmpty(core.Notice) ? "공지 없음" : core.Notice;
-            using (var f = F(14))
+            using (var f = F(13))
             {
-                var flags = TextFormatFlags.NoPadding | TextFormatFlags.WordBreak | TextFormatFlags.EndEllipsis;
-                int h = Math.Min(S(66), TextRenderer.MeasureText(g, notice, f, new Size(c2.Width, int.MaxValue), flags).Height);
-                TextRenderer.DrawText(g, notice, f, new Rectangle(c2.X, y, c2.Width, h), Theme.Ink, flags);
-                y += h + S(12);
+                int lh = S(20);
+                var lines = WrapWords(g, notice, f, c2.Width);
+                if (lines.Count > 3) { lines = lines.Take(3).ToList(); lines[2] = lines[2] + "…"; }
+                foreach (var line in lines) { Txt(g, line, f, Theme.Ink, c2.X, y); y += lh; }
+                y += S(10);
             }
             using (var p = new Pen(Theme.Hair)) g.DrawLine(p, c2.X, y, c2.Right, y);
             y += S(10);
@@ -627,6 +628,27 @@ namespace Cosmos
             }
             using (var f = F(14))
                 Box(g, statusText, f, statusError ? Theme.Red : Theme.Ink, new Rectangle(c3.X, S(318), c3.Width, S(42)), true);
+        }
+
+        static List<string> WrapWords(Graphics g, string text, Font f, int width)
+        {
+            var result = new List<string>();
+            foreach (var para in (text ?? "").Replace("\r", "").Split('\n'))
+            {
+                string line = "";
+                foreach (var word in para.Split(' '))
+                {
+                    string next = line.Length == 0 ? word : line + " " + word;
+                    if (line.Length > 0 && TextRenderer.MeasureText(g, next, f, Size.Empty, TextFormatFlags.NoPadding).Width > width)
+                    {
+                        result.Add(line);
+                        line = word;
+                    }
+                    else line = next;
+                }
+                result.Add(line);
+            }
+            return result;
         }
 
         static void Txt(Graphics g, string t, Font f, Color c, int x, int y)
