@@ -18,8 +18,8 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("cosmos")]
 [assembly: AssemblyProduct("cosmos launcher")]
-[assembly: AssemblyVersion("1.2.1.0")]
-[assembly: AssemblyFileVersion("1.2.1.0")]
+[assembly: AssemblyVersion("1.2.2.0")]
+[assembly: AssemblyFileVersion("1.2.2.0")]
 
 namespace Cosmos
 {
@@ -124,7 +124,7 @@ namespace Cosmos
                 {
                     var cm = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(cache, Encoding.UTF8).TrimStart((char)0xFEFF));
                     ReadInfo(cm);
-                    if (string.IsNullOrEmpty(SyncedStamp)) SyncedStamp = Str(cm, "generated"); // 예전 버전에서 넘어온 경우
+                    if (!SyncedStamp.StartsWith("v2:")) SyncedStamp = PackStamp(cm);
                 }
             }
             catch { }
@@ -223,7 +223,7 @@ namespace Cosmos
             WritePrismConfig(mem);
             WriteInstance(m, mem);
             SyncFiles(m, full);
-            SyncedStamp = Str(m, "generated");
+            SyncedStamp = PackStamp(m);
             try { File.WriteAllText(Path.Combine(Home, "synced.txt"), SyncedStamp); } catch { }
 
             Progress(1);
@@ -236,22 +236,61 @@ namespace Cosmos
         {
             var info = new UpdateInfo();
             if (!ManifestSource.StartsWith("http", StringComparison.OrdinalIgnoreCase) && !File.Exists(ManifestSource)) return info;
-            string text;
-            if (ManifestSource.StartsWith("http", StringComparison.OrdinalIgnoreCase))
-                using (var wc = NewClient()) text = Encoding.UTF8.GetString(wc.DownloadData(ManifestSource + (ManifestSource.Contains("?") ? "&" : "?") + "t=" + DateTime.UtcNow.Ticks));
-            else text = File.ReadAllText(ManifestSource, Encoding.UTF8);
-            var m = Json.Deserialize<Dictionary<string, object>>(text.TrimStart((char)0xFEFF));
+            var m = Json.Deserialize<Dictionary<string, object>>(FetchManifestText());
             Version want, have = Assembly.GetExecutingAssembly().GetName().Version;
             var l = Obj(m, "launcher");
             if (l != null && Version.TryParse(Str(l, "version"), out want) && want > new Version(have.Major, have.Minor, have.Build))
                 info.Launcher = want.ToString();
-            string stamp = Str(m, "generated");
-            if (stamp != SyncedStamp)   // 아직 한 번도 맞추지 못했거나 팩이 바뀜
+            if (PackStamp(m) != SyncedStamp)
                 info.Pack = Str(m, "packVersion");
             return info;
         }
 
         public bool GameRunning() { return OurGame().Any(); }
+
+        string FetchManifestText()
+        {
+            if (!ManifestSource.StartsWith("http", StringComparison.OrdinalIgnoreCase))
+                return File.ReadAllText(ManifestSource, Encoding.UTF8).TrimStart((char)0xFEFF);
+            string url = ManifestSource;
+            // raw.githubusercontent.com 은 브랜치 주소를 5분 캐시한다. 최신 커밋 번호로 받으면 캐시를 피한다. 실패하면 브랜치 주소로 받는다.
+            var gh = System.Text.RegularExpressions.Regex.Match(ManifestSource, @"^https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/([^/]+)/(.+)$");
+            if (gh.Success)
+            {
+                try
+                {
+                    var req = (HttpWebRequest)WebRequest.Create("https://api.github.com/repos/" + gh.Groups[1].Value + "/" + gh.Groups[2].Value + "/commits/" + gh.Groups[3].Value);
+                    req.UserAgent = "cosmos-launcher/1.0";
+                    req.Accept = "application/vnd.github.sha";
+                    req.Timeout = 10000;
+                    using (var resp = req.GetResponse())
+                    using (var sr = new StreamReader(resp.GetResponseStream()))
+                    {
+                        string sha = sr.ReadToEnd().Trim();
+                        if (System.Text.RegularExpressions.Regex.IsMatch(sha, "^[0-9a-f]{40}$"))
+                            url = "https://raw.githubusercontent.com/" + gh.Groups[1].Value + "/" + gh.Groups[2].Value + "/" + sha + "/" + gh.Groups[4].Value;
+                    }
+                }
+                catch (Exception ex) { Log("[manifest] commit lookup failed: " + ex.Message); }
+            }
+            using (var wc = NewClient()) return Encoding.UTF8.GetString(wc.DownloadData(url)).TrimStart((char)0xFEFF);
+        }
+
+        static string PackStamp(Dictionary<string, object> m)
+        {
+            var parts = new List<string> { Str(m, "minecraft"), Str(m, "neoforge") };
+            var files = m.ContainsKey("files") ? m["files"] as System.Collections.ArrayList : null;
+            if (files != null)
+                foreach (var o in files)
+                {
+                    var d = o as Dictionary<string, object>;
+                    if (d == null || Str(d, "side") == "server") continue;
+                    parts.Add(Str(d, "path") + "|" + Str(d, "sha1"));
+                }
+            parts.Sort(StringComparer.Ordinal);
+            using (var h = SHA1.Create())
+                return "v2:" + Hex(h.ComputeHash(Encoding.UTF8.GetBytes(string.Join("\n", parts.ToArray()))));
+        }
 
         Dictionary<string, object> LoadManifest()
         {
@@ -259,13 +298,7 @@ namespace Cosmos
             string text;
             try
             {
-                if (ManifestSource.StartsWith("http", StringComparison.OrdinalIgnoreCase))
-                {
-                    string url = ManifestSource + (ManifestSource.Contains("?") ? "&" : "?") + "t=" + DateTime.UtcNow.Ticks;
-                    using (var wc = NewClient()) text = Encoding.UTF8.GetString(wc.DownloadData(url));
-                }
-                else text = File.ReadAllText(ManifestSource, Encoding.UTF8);
-                text = text.TrimStart((char)0xFEFF);
+                text = FetchManifestText();
                 var parsed = Json.Deserialize<Dictionary<string, object>>(text);
                 File.WriteAllText(cache, text, new UTF8Encoding(false));
                 return parsed;

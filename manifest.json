@@ -16,9 +16,9 @@
   "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
  },
  "launcher": {
-  "version": "1.2.1",
-  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v1.2.1/cosmos.exe",
-  "sha256": "6f0ed4207fbcb1c9d634d24f32676451abea5aabe7ec5354ee075350e77b170c"
+  "version": "1.2.2",
+  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v1.2.2/cosmos.exe",
+  "sha256": "78b97e266fabdc13fceb2fe903714f6065419218c7b8ee51dff13ffec48ce3ad"
  },
  "notice": "COSMOS 마인크래프트 서버에 오신 것을 환영합니다!\n퀘스트북은 인벤토리(E) 왼쪽 위의 책 아이콘으로 열 수 있습니다.",
  "changelog": [
@@ -39,7 +39,7 @@
    ]
   }
  ],
- "generated": "2026-12-04T20:34:19Z",
+ "generated": "2026-12-04T20:43:30Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",

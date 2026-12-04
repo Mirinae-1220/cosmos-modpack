@@ -48,7 +48,19 @@ try {
     Set-Location $ServerDir
     $wc = New-Object Net.WebClient
     $wc.Headers.Add("User-Agent", "cosmos-server-sync/1.0")
-    $text = [Text.Encoding]::UTF8.GetString($wc.DownloadData($ManifestUrl + "?t=" + [DateTime]::UtcNow.Ticks))
+    $url = $ManifestUrl
+    if ($ManifestUrl -match '^https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/([^/]+)/(.+)$') {
+        $gh = @($Matches[1], $Matches[2], $Matches[3], $Matches[4])
+        try {
+            $api = New-Object Net.WebClient
+            $api.Headers.Add("User-Agent", "cosmos-server-sync/1.0")
+            $api.Headers.Add("Accept", "application/vnd.github.sha")
+            $sha = $api.DownloadString("https://api.github.com/repos/$($gh[0])/$($gh[1])/commits/$($gh[2])").Trim()
+            $api.Dispose()
+            if ($sha -match '^[0-9a-f]{40}$') { $url = "https://raw.githubusercontent.com/$($gh[0])/$($gh[1])/$sha/$($gh[3])" }
+        } catch { }
+    }
+    $text = [Text.Encoding]::UTF8.GetString($wc.DownloadData($url))
     $wc.Dispose()
     $m = $text.TrimStart([char]0xFEFF) | ConvertFrom-Json
 } catch {
