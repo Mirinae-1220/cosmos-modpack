@@ -48,6 +48,22 @@ namespace Cosmos
             if (string.IsNullOrEmpty(manifest)) manifest = DefaultManifestUrl;
             if (string.IsNullOrEmpty(home))
                 home = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "cosmos");
+            // 예전에 받은 cosmos.exe(다운로드 폴더 등)를 다시 실행해도, 설치된 쪽이 더 새 버전이면 그걸 대신 켠다
+            if (!noInstall)
+            {
+                string installed = Path.Combine(home, "cosmos.exe");
+                string self = Application.ExecutablePath;
+                if (File.Exists(installed) && !string.Equals(Path.GetFullPath(installed), Path.GetFullPath(self), StringComparison.OrdinalIgnoreCase)
+                    && Core.FileVer(installed) > Core.FileVer(self))
+                {
+                    try
+                    {
+                        Process.Start(new ProcessStartInfo(installed, string.Join(" ", args.Select(a => "\"" + a + "\"").ToArray())) { UseShellExecute = false });
+                        return;
+                    }
+                    catch { }
+                }
+            }
             try { SetProcessDPIAware(); } catch { }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
@@ -125,7 +141,8 @@ namespace Cosmos
             if (!string.Equals(Path.GetFullPath(self), Path.GetFullPath(target), StringComparison.OrdinalIgnoreCase))
             {
                 bool same = File.Exists(target) && Hash("SHA256", target) == Hash("SHA256", self);
-                if (!same)
+                bool older = File.Exists(target) && FileVer(self) < FileVer(target);
+                if (!same && !older)
                 {
                     try { File.Copy(self, target, true); Log("cosmos 런처를 설치했습니다: " + target); }
                     catch (Exception ex) { Log("런처 복사 실패(계속 진행): " + ex.Message); return; }
@@ -137,6 +154,12 @@ namespace Cosmos
                 MakeShortcut(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), "cosmos.lnk"), target);
             }
             catch (Exception ex) { Log("바로 가기 만들기 실패(계속 진행): " + ex.Message); }
+        }
+
+        public static Version FileVer(string path)
+        {
+            try { return new Version(FileVersionInfo.GetVersionInfo(path).FileVersion); }
+            catch { return new Version(0, 0); }
         }
 
         static void MakeShortcut(string lnk, string exe)
