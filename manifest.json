@@ -4,7 +4,7 @@
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
- "server": "",
+ "server": "stellaris.kro.kr",
  "prism": {
   "version": "12.0.0",
   "url": "https://github.com/PrismLauncher/PrismLauncher/releases/download/12.0.0/PrismLauncher-Windows-MinGW-w64-Portable-12.0.0.zip",
@@ -20,7 +20,7 @@
   "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/latest/download/cosmos.exe",
   "sha256": "f4019c7867fe206a3c93b2505198c09e457d4841a04fdb6403ab842427e91cb3"
  },
- "generated": "2026-12-04T18:25:31Z",
+ "generated": "2026-12-04T18:28:42Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",

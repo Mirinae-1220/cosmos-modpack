@@ -4,7 +4,7 @@
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
- "server": "",
+ "server": "stellaris.kro.kr",
  "rawBase": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main",
  "forceSide": {
   "lithostitched": "both"
