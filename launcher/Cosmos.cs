@@ -96,6 +96,7 @@ namespace Cosmos
         public string McVersion = "?", NeoForge = "?", PackVersion = "?";
         public bool PendingSelfUpdate, SwapOnExit;
         public string SyncedStamp = "";
+        public bool DeferredSync;
         public string ServerAddress = "", Notice = "";
         public List<Dictionary<string, object>> Changelog = new List<Dictionary<string, object>>();
         public Settings Settings;
@@ -112,12 +113,18 @@ namespace Cosmos
             InstanceDir = Path.Combine(PrismDir, "instances", Program.InstanceName);
             GameDir = Path.Combine(InstanceDir, "minecraft");
             Settings = Settings.Load(home);
+            try { SyncedStamp = File.ReadAllText(Path.Combine(home, "synced.txt")).Trim(); } catch { }
             RamMb = DetectRamMb();
             // 지난번에 받은 팩 정보로 화면을 먼저 채운다
             try
             {
                 string cache = Path.Combine(home, "manifest.json");
-                if (File.Exists(cache)) ReadInfo(Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(cache, Encoding.UTF8).TrimStart((char)0xFEFF)));
+                if (File.Exists(cache))
+                {
+                    var cm = Json.Deserialize<Dictionary<string, object>>(File.ReadAllText(cache, Encoding.UTF8).TrimStart((char)0xFEFF));
+                    ReadInfo(cm);
+                    if (string.IsNullOrEmpty(SyncedStamp)) SyncedStamp = Str(cm, "generated"); // 예전 버전에서 넘어온 경우
+                }
             }
             catch { }
         }
@@ -199,11 +206,14 @@ namespace Cosmos
             if (GameRunning())
             {
                 // 게임이 켜져 있으면 모드 파일이 잠겨 있으므로 파일 동기화는 게임을 끈 뒤에 한다
-                Log("게임이 켜져 있어서 모드 업데이트는 게임을 끈 뒤에 적용합니다.");
-                Status("게임이 켜져 있습니다. 모드 업데이트는 게임을 끈 뒤 다시 확인해 주십시오.");
-                return javaw != null;
+                javaw = FindFile(Path.Combine(Home, "java", Str(Obj(m, "java"), "version").Replace("+", "_")), "javaw.exe");
+                DeferredSync = true;
+                Log("게임이 켜져 있어서 모드 확인은 게임을 끈 뒤에 합니다.");
+                Progress(-1);
+                Status("게임이 켜져 있습니다. 게임을 끄면 자동으로 업데이트를 확인합니다.");
+                return true;
             }
-            SyncedStamp = Str(m, "generated");
+            DeferredSync = false;
 
             EnsurePrism(Obj(m, "prism"));
             EnsureJava(Obj(m, "java"));
@@ -212,6 +222,8 @@ namespace Cosmos
             WritePrismConfig(mem);
             WriteInstance(m, mem);
             SyncFiles(m, full);
+            SyncedStamp = Str(m, "generated");
+            try { File.WriteAllText(Path.Combine(Home, "synced.txt"), SyncedStamp); } catch { }
 
             Progress(1);
             Status("준비가 끝났습니다. 플레이를 눌러 주십시오.");

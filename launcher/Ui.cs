@@ -253,7 +253,8 @@ namespace Cosmos
         readonly RetroButton play, settingsBtn, folderBtn, detailsBtn, updateBtn;
         readonly System.Windows.Forms.Timer repaint, pingTimer, updateTimer;
         UpdateInfo pendingUpdate;
-        bool checking;
+        bool checking, gameRunning;
+        readonly System.Windows.Forms.Timer gameTimer;
         readonly StringBuilder logBuf = new StringBuilder();
         Bitmap bgCache;
 
@@ -328,10 +329,29 @@ namespace Cosmos
             pingTimer = new System.Windows.Forms.Timer { Interval = 20000 };
             pingTimer.Tick += delegate { RefreshPing(); };
             Activated += delegate { if (ready) RefreshPing(); };
+            // 3초마다 게임이 켜져 있는지 확인, 게임을 끄면 미뤄 둔 업데이트를 바로 한다
+            gameTimer = new System.Windows.Forms.Timer { Interval = 3000 };
+            gameTimer.Tick += delegate
+            {
+                bool now = core.GameRunning();
+                if (now != gameRunning)
+                {
+                    gameRunning = now;
+                    dirty = true;
+                    if (!now && core.DeferredSync && !busy) StartSync(false);
+                }
+            };
             updateTimer = new System.Windows.Forms.Timer { Interval = 10 * 60 * 1000 };
             updateTimer.Tick += delegate { CheckUpdates(false); };
 
-            Shown += delegate { StartSync(false); };
+            Shown += delegate
+            {
+                pingTimer.Start(); RefreshPing();
+                updateTimer.Start();
+                gameRunning = core.GameRunning();
+                gameTimer.Start();
+                StartSync(false);
+            };
             FormClosing += delegate(object o, FormClosingEventArgs e)
             {
                 if (busy && !core.PendingSelfUpdate && !closingOk &&
@@ -356,13 +376,13 @@ namespace Cosmos
 
         void UpdateControls()
         {
-            play.Enabled = ready && !busy;
-            settingsBtn.Enabled = ready && !busy;
+            play.Enabled = ready && !busy && !gameRunning;
+            settingsBtn.Enabled = ready && !busy && !gameRunning;
             updateBtn.Enabled = !busy && !checking;
             string ut = pendingUpdate != null && pendingUpdate.Any ? "지금 업데이트" : (checking ? "확인 중..." : "업데이트 확인");
             if (updateBtn.Text != ut) updateBtn.Text = ut;
             updateBtn.Primary = pendingUpdate != null && pendingUpdate.Any;
-            string want = busy && ready ? "실행 중..." : "플레이  →";
+            string want = gameRunning ? "게임 실행 중" : (busy && ready ? "실행 중..." : "플레이  →");
             if (play.Text != want) play.Text = want;
         }
 
@@ -582,7 +602,7 @@ namespace Cosmos
                     busy = false;
                     if (core.PendingSelfUpdate) { closingOk = true; Close(); return; }
                     ready = ok;
-                    if (ok) { progress = -1; pingTimer.Start(); RefreshPing(); updateTimer.Start(); }
+                    if (ok) progress = -1;
                     pendingUpdate = null;
                     dirty = true;
                 });
