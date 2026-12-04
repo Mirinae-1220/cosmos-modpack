@@ -337,8 +337,7 @@ def release_launcher(args):
     repo = meta["rawBase"].split("githubusercontent.com/")[1].rsplit("/", 1)[0]
     tag = "v" + ver
     # 1) exe 를 먼저 올린다 (manifest 보다 먼저 올라가야 친구들이 옛 exe 를 받지 않음)
-    run(["gh", "release", "create", tag, exe, "--repo", repo, "--title", f"cosmos 런처 {ver}",
-         "--notes", "cosmos.exe 를 받아 실행하세요. 이미 설치한 사람은 자동으로 업데이트됩니다."])
+    run(["gh", "release", "create", tag, exe, "--repo", repo, "--title", tag, "--notes", ""])
     # 2) 그 다음 manifest 에 새 버전을 알린다
     meta["launcher"] = {"version": ver, "url": f"https://github.com/{repo}/releases/download/{tag}/cosmos.exe", "sha256": sha}
     save(PACK_JSON, meta)
