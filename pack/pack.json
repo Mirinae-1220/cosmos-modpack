@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.0.0",
+ "packVersion": "1.0.1",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -26,6 +26,15 @@
  },
  "notice": "COSMOS 마인크래프트 서버에 오신 것을 환영합니다!\n퀘스트북은 인벤토리(E) 왼쪽 위의 책 아이콘으로 열 수 있습니다.",
  "changelog": [
+  {
+   "version": "1.0.1",
+   "date": "2026-12-05",
+   "changes": [
+    "추가: Create Aeronautics (블록으로 비행선·비행기 만들기)",
+    "추가: Sable (Aeronautics 물리 엔진)",
+    "추가: Iris Flywheel Compat (셰이더와 Create 호환)"
+   ]
+  },
   {
    "version": "1.0.0",
    "date": "2026-12-05",
