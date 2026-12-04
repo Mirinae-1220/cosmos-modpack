@@ -385,6 +385,9 @@ namespace Cosmos
             ini.Set("ShowConsole", "false");
             ini.Set("AutoCloseConsole", "true");
             ini.Set("ShowConsoleOnError", "true");
+            // 게임 창이 뜨면 Prism 창을 닫고, 게임을 끄면 Prism 도 같이 끈다
+            ini.Set("CloseAfterLaunch", "true");
+            ini.Set("QuitAfterGameStop", "true");
             ini.Save(cfg);
         }
 
