@@ -20,9 +20,9 @@
   "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
  },
  "launcher": {
-  "version": "1.1.0",
-  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v1.1.0/cosmos.exe",
-  "sha256": "452331d5d5c65790ea13e42955b919326a682ca436bcbea07a4459e557982973"
+  "version": "1.1.1",
+  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v1.1.1/cosmos.exe",
+  "sha256": "78ea36da4f6c87e72e57acbaa0edb2523d9ff7e89feeb55a49d86e5657150c86"
  },
  "notice": "cosmos 서버에 오신 걸 환영합니다!\n퀘스트북은 인벤토리(E) 왼쪽 위 책 아이콘으로 열 수 있어요.",
  "changelog": [
