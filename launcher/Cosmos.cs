@@ -35,7 +35,7 @@ namespace Cosmos
             ServicePointManager.DefaultConnectionLimit = 16;
             string manifest = Environment.GetEnvironmentVariable("COSMOS_MANIFEST");
             string home = Environment.GetEnvironmentVariable("COSMOS_HOME");
-            bool noInstall = false;
+            bool noInstall = Environment.GetEnvironmentVariable("COSMOS_NO_SELF_INSTALL") == "1";
             for (int i = 0; i < args.Length; i++)
             {
                 if (args[i] == "--manifest" && i + 1 < args.Length) manifest = args[++i];
@@ -318,6 +318,20 @@ namespace Cosmos
             if (want <= new Version(have.Major, have.Minor, have.Build)) return false;
             string url = Str(l, "url");
             if (string.IsNullOrEmpty(url)) return false;
+            // 같은 버전으로 방금 업데이트했는데도 또 오래된 버전이면(업로드 실수) 무한 반복하지 않도록 막는다
+            string mark = Path.Combine(Home, ".self-update");
+            if (File.Exists(mark))
+            {
+                string[] last = File.ReadAllText(mark).Split('|');
+                long ticks;
+                if (last.Length == 2 && last[0] == want.ToString() && long.TryParse(last[1], out ticks) &&
+                    DateTime.UtcNow - new DateTime(ticks, DateTimeKind.Utc) < TimeSpan.FromMinutes(30))
+                {
+                    Log("런처 업데이트(" + want + ")를 받았지만 버전이 그대로입니다. 업데이트를 건너뜁니다. 관리자에게 알려 주세요.");
+                    return false;
+                }
+            }
+            File.WriteAllText(mark, want + "|" + DateTime.UtcNow.Ticks);
             Status("새 런처(" + want + ")로 업데이트하는 중...");
             Log("런처 업데이트: " + have.ToString(3) + " -> " + want);
             string exe = Path.Combine(Home, "cosmos.exe");

@@ -18,9 +18,9 @@
  "launcher": {
   "version": "1.0.0",
   "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/latest/download/cosmos.exe",
-  "sha256": "e05c014f4402e09147fa1ddb9f24c059e198c86df1970d125515b5e64dc3ce48"
+  "sha256": "f4019c7867fe206a3c93b2505198c09e457d4841a04fdb6403ab842427e91cb3"
  },
- "generated": "2026-12-04T18:23:32Z",
+ "generated": "2026-12-04T18:25:31Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
