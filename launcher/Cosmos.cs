@@ -18,8 +18,8 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("cosmos")]
 [assembly: AssemblyProduct("cosmos launcher")]
-[assembly: AssemblyVersion("1.1.7.0")]
-[assembly: AssemblyFileVersion("1.1.7.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 namespace Cosmos
 {
@@ -65,6 +65,7 @@ namespace Cosmos
                 }
             }
             try { SetProcessDPIAware(); } catch { }
+            Theme.LoadFonts();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             var core = new Core(home, manifest);
@@ -195,7 +196,7 @@ namespace Cosmos
         public bool Sync(bool full)
         {
             Directory.CreateDirectory(Home);
-            Status("팩 정보를 받고 있습니다...");
+            Status("팩 정보 확인 중");
             Progress(0);
             var m = LoadManifest();
             ReadInfo(m);
@@ -210,7 +211,7 @@ namespace Cosmos
                 DeferredSync = true;
                 Log("게임이 켜져 있어서 모드 확인은 게임을 끈 뒤에 합니다.");
                 Progress(-1);
-                Status("게임이 켜져 있습니다. 게임을 끄면 자동으로 업데이트를 확인합니다.");
+                Status("모드 확인 대기 (게임 종료 후)");
                 return true;
             }
             DeferredSync = false;
@@ -226,7 +227,7 @@ namespace Cosmos
             try { File.WriteAllText(Path.Combine(Home, "synced.txt"), SyncedStamp); } catch { }
 
             Progress(1);
-            Status("준비가 끝났습니다. 플레이를 눌러 주십시오.");
+            Status("준비 완료");
             return true;
         }
 
@@ -303,7 +304,7 @@ namespace Cosmos
                     }
                     else
                         Log("런처 업데이트(" + want + ") 파일이 사라졌습니다. 백신(Windows 보안)이 지웠을 수 있습니다. 보호 기록을 확인하거나 새 cosmos.exe를 직접 받아 주십시오.");
-                    Status("런처를 새 버전으로 바꾸지 못했습니다. '자세히'를 확인해 주십시오.");
+                    Status("런처를 새 버전으로 바꾸지 못했습니다. '기록'을 확인해 주십시오.");
                     return false;
                 }
             }
@@ -319,7 +320,7 @@ namespace Cosmos
                 return false;
             }
             File.WriteAllText(mark, want + "|" + DateTime.UtcNow.Ticks);
-            Status("새 런처(" + want + ")로 업데이트하고 있습니다...");
+            Status("런처 업데이트 중 " + want);
             Log("런처를 업데이트합니다: " + have.ToString(3) + " -> " + want);
             string exe = Path.Combine(Home, "cosmos.exe");
             string tmp = Path.Combine(Home, "cosmos.new.exe");
@@ -342,7 +343,7 @@ namespace Cosmos
             if (File.Exists(exe) && File.Exists(marker) && File.ReadAllText(marker).Trim() == ver) return;
             if (Process.GetProcessesByName("prismlauncher").Any(x => SafePath(x).StartsWith(PrismDir, StringComparison.OrdinalIgnoreCase)))
                 throw new Exception("Prism Launcher가 열려 있어서 업데이트할 수 없습니다. Prism 창을 닫고 런처를 다시 켜 주십시오.");
-            Status("Prism Launcher " + ver + " 설치를 진행하고 있습니다...");
+            Status("Prism Launcher " + ver + " 설치 중");
             Log("Prism Launcher " + ver + " 파일을 내려받고 있습니다.");
             string zip = Path.Combine(Home, "tmp", "prism.zip");
             Download(Str(p, "url"), zip, Str(p, "sha256"), "SHA256", 0, null);
@@ -369,7 +370,7 @@ namespace Cosmos
             string dir = Path.Combine(Home, "java", ver.Replace("+", "_"));
             javaw = FindFile(dir, "javaw.exe");
             if (javaw != null) return;
-            Status("Java " + ver + " (Eclipse Temurin) 설치를 진행하고 있습니다...");
+            Status("Java " + ver + " 설치 중");
             Log("Java " + ver + " 파일을 내려받고 있습니다.");
             string zip = Path.Combine(Home, "tmp", "java.zip");
             Download(Str(j, "url"), zip, Str(j, "sha256"), "SHA256", 0, null);
@@ -493,7 +494,7 @@ namespace Cosmos
         // ---------- 모드/설정 파일 동기화
         void SyncFiles(Dictionary<string, object> m, bool full)
         {
-            Status("모드 파일을 확인하고 있습니다...");
+            Status("모드 확인 중");
             var files = new List<FileEntry>();
             foreach (var o in (System.Collections.ArrayList)m["files"])
             {
@@ -565,7 +566,7 @@ namespace Cosmos
                             Progress(total > 0 ? (double)d / total : 0);
                         });
                         int c = Interlocked.Increment(ref count);
-                        Status("파일을 받고 있습니다... " + c + " / " + todo.Count);
+                        Status("파일 받는 중  " + c + " / " + todo.Count);
                         Log("받았습니다: " + f.Path);
                     }
                     catch (Exception ex)

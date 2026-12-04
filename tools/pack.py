@@ -10,9 +10,10 @@
                                                  파일ID는 CurseForge 파일 페이지 주소 끝 숫자
   python tools/pack.py build                     manifest.json 다시 만들기 (설정 파일 변경 반영)
   python tools/pack.py notice "공지 내용"          런처 첫 화면 공지 바꾸기 (빈 값이면 공지 없음, 줄을 바꾸려면 \\n)
-  python tools/pack.py release-launcher <버전>   런처(cosmos.exe) 새 버전 배포. 예: release-launcher 1.0.1
-                                                 launcher/Cosmos.cs 를 고친 뒤 실행. 빌드 -> GitHub Release 업로드 ->
-                                                 manifest 갱신 -> commit/push 까지 한 번에 합니다. (gh 로그인 필요)
+  python tools/pack.py release-launcher <버전> "<커밋 제목>"
+                                                 런처(cosmos.exe) 새 버전 배포. 예: release-launcher 1.0.1 "fix: ~ 수정"
+                                                 런처 코드를 고친 뒤 실행. 빌드 -> GitHub Release 업로드 ->
+                                                 manifest 갱신 -> 고친 내용과 함께 commit 1개 -> push. (gh 로그인 필요)
 
 add / remove / update / add-cf 는 끝나면 자동으로 build 까지 합니다.
 그 다음 git commit + push 하면 친구들 런처가 다음 실행 때 자동으로 맞춥니다.
@@ -319,15 +320,13 @@ def run(cmd, **kw):
 
 def release_launcher(args):
     import re
-    if len(args) != 1 or not re.fullmatch(r"\d+\.\d+\.\d+", args[0]):
-        sys.exit("사용법: release-launcher <버전>  (예: 1.0.1)")
+    if len(args) != 2 or not re.fullmatch(r"\d+\.\d+\.\d+", args[0]) or not re.match(r"(feat|fix|docs): ", args[1]):
+        sys.exit('사용법: release-launcher <버전> "<커밋 제목>"  (예: 1.0.1 "fix: 런처 업데이트 이슈 수정")')
     ver = args[0]
     meta = load(PACK_JSON)
     cur = tuple(int(x) for x in meta["launcher"]["version"].split("."))
     if tuple(int(x) for x in ver.split(".")) <= cur:
         sys.exit(f"지금 런처 버전({meta['launcher']['version']})보다 높아야 합니다.")
-    if subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip():
-        sys.exit("커밋하지 않은 변경이 있습니다. 먼저 commit 하거나 정리하세요.")
     src = os.path.join(ROOT, "launcher", "Cosmos.cs")
     code = open(src, encoding="utf-8").read()
     code = re.sub(r'Assembly(File)?Version\("[0-9.]+"\)', lambda m: f'Assembly{m.group(1) or ""}Version("{ver}.0")', code)
@@ -345,7 +344,7 @@ def release_launcher(args):
     save(PACK_JSON, meta)
     build()
     run(["git", "add", "-A"])
-    run(["git", "commit", "-m", f"런처 {ver}"])
+    run(["git", "commit", "-m", args[1]])
     run(["git", "push"])
     print(f"런처 {ver} 배포 완료. 친구들 런처는 다음 실행 때 자동으로 바뀝니다.")
 
