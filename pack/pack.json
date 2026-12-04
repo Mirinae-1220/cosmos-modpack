@@ -20,9 +20,9 @@
   "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
  },
  "launcher": {
-  "version": "1.2.3",
-  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v1.2.3/cosmos.exe",
-  "sha256": "b6e0b7305d78c71d4ec184ed2777f43ee700c057f4728aff9f1f5b6798773a0b"
+  "version": "2.0.0",
+  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v2.0.0/cosmos.exe",
+  "sha256": "b421a64dadae3711d22029af89812c953f28438b89720b1065f383cbd9788ca3"
  },
  "notice": "",
  "changelog": [

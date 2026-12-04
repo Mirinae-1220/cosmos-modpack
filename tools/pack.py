@@ -12,7 +12,7 @@
   python tools/pack.py notice "공지 내용"          런처 첫 화면 공지 바꾸기 (빈 값이면 공지 없음, 줄을 바꾸려면 \\n)
   python tools/pack.py release-launcher <버전> "<커밋 제목>"
                                                  런처(cosmos.exe) 새 버전 배포. 예: release-launcher 1.0.1 "fix: ~ 수정"
-                                                 런처 코드를 고친 뒤 실행. 빌드 -> GitHub Release 업로드 ->
+                                                 launcher/ (Rust) 코드를 고친 뒤 실행. cargo 빌드 -> GitHub Release 업로드 ->
                                                  manifest 갱신 -> 고친 내용과 함께 commit 1개 -> push. (gh 로그인 필요)
 
 add / remove / update / add-cf 는 끝나면 자동으로 build 까지 합니다.
@@ -327,12 +327,14 @@ def release_launcher(args):
     cur = tuple(int(x) for x in meta["launcher"]["version"].split("."))
     if tuple(int(x) for x in ver.split(".")) <= cur:
         sys.exit(f"지금 런처 버전({meta['launcher']['version']})보다 높아야 합니다.")
-    src = os.path.join(ROOT, "launcher", "Cosmos.cs")
-    code = open(src, encoding="utf-8").read()
-    code = re.sub(r'Assembly(File)?Version\("[0-9.]+"\)', lambda m: f'Assembly{m.group(1) or ""}Version("{ver}.0")', code)
-    open(src, "w", encoding="utf-8", newline="").write(code)
-    run(["cmd", "/c", os.path.join(ROOT, "launcher", "build.bat")])
-    exe = os.path.join(ROOT, "launcher", "bin", "cosmos.exe")
+    cargo_toml = os.path.join(ROOT, "launcher", "Cargo.toml")
+    text = open(cargo_toml, encoding="utf-8").read()
+    text = re.sub(r'(?m)^version = "[0-9.]+"', f'version = "{ver}"', text, count=1)
+    open(cargo_toml, "w", encoding="utf-8", newline="\n").write(text)
+    # 저장소 경로가 길면 MSVC 링커가 파일을 못 여는 일이 있어 빌드 결과는 짧은 임시 경로에 둔다
+    target = os.environ.get("CARGO_TARGET_DIR") or os.path.join(os.environ.get("TEMP", ROOT), "cosmos-launcher-target")
+    run(["cargo", "build", "--release", "--manifest-path", cargo_toml], env=dict(os.environ, CARGO_TARGET_DIR=target))
+    exe = os.path.join(target, "release", "cosmos.exe")
     sha = hashlib.sha256(open(exe, "rb").read()).hexdigest()
     repo = meta["rawBase"].split("githubusercontent.com/")[1].rsplit("/", 1)[0]
     tag = "v" + ver
