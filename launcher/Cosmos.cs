@@ -248,13 +248,26 @@ namespace Cosmos
                     return false;
                 }
             }
+            // 다른 cosmos 창이 같은 exe 로 떠 있으면 파일을 바꿀 수 없으니 이번엔 미룬다
+            string exePath = Path.Combine(Home, "cosmos.exe");
+            int me = Process.GetCurrentProcess().Id;
+            var others = Process.GetProcessesByName("cosmos").Where(x => x.Id != me &&
+                string.Equals(SafePath(x), exePath, StringComparison.OrdinalIgnoreCase)).ToList();
+            if (others.Count > 0)
+            {
+                Log("다른 COSMOS 창이 열려 있어서 런처 업데이트(" + want + ")를 미뤘습니다.");
+                Status("다른 COSMOS 창을 모두 닫고 다시 켜면 새 런처로 바뀌어요.");
+                return false;
+            }
             File.WriteAllText(mark, want + "|" + DateTime.UtcNow.Ticks);
             Status("새 런처(" + want + ")로 업데이트하는 중...");
             Log("런처 업데이트: " + have.ToString(3) + " -> " + want);
             string exe = Path.Combine(Home, "cosmos.exe");
             string tmp = Path.Combine(Home, "cosmos.new.exe");
             Download(url, tmp, Str(l, "sha256"), "SHA256", 0, null);
-            string cmd = "/c ping 127.0.0.1 -n 3 > nul & move /y \"" + tmp + "\" \"" + exe + "\" > nul & start \"\" \"" + exe + "\"";
+            // 이 창이 완전히 꺼질 때까지 최대 30초 동안 2초마다 교체를 다시 시도한다
+            string cmd = "/c for /L %i in (1,1,15) do @(ping 127.0.0.1 -n 3 > nul & move /y \"" + tmp + "\" \"" + exe + "\" > nul 2>&1 && (start \"\" \"" + exe + "\" & exit))" +
+                         " & start \"\" \"" + exe + "\"";
             var psi = new ProcessStartInfo("cmd.exe", cmd) { CreateNoWindow = true, UseShellExecute = false, WindowStyle = ProcessWindowStyle.Hidden };
             Process.Start(psi);
             PendingSelfUpdate = true;
