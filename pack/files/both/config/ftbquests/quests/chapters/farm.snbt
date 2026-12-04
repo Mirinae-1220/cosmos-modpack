@@ -1,0 +1,252 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "farm"
+	icon: {
+		id: "farmersdelight:cooking_pot"
+	}
+	id: "123DBDED0CED7D87"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			id: "2E73D1B7F524C50C"
+			rewards: [
+				{
+					count: 4
+					id: "4F41D51F206EE899"
+					item: { count: 1, id: "farmersdelight:onion" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "515B53FE5B9FE598"
+					item: { count: 1, id: "farmersdelight:cutting_board" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2E73D1B7F524C50C"]
+			id: "1A8717AACE959A97"
+			rewards: [
+				{
+					count: 16
+					id: "5182C11EF5C82220"
+					item: { count: 1, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 4L
+					id: "749B82923A09D190"
+					item: { count: 1, id: "farmersdelight:cabbage" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "65E0AA159F5660F4"
+					item: { count: 1, id: "farmersdelight:tomato" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3F2237EA87138D48"
+					item: { count: 1, id: "farmersdelight:onion" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "629A0D5D9283E498"
+					item: { count: 1, id: "farmersdelight:rice" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["2E73D1B7F524C50C"]
+			id: "2449E90CA38D437F"
+			rewards: [
+				{
+					id: "1AE2E69CCF26CB90"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "4273BAF89CDB13EE"
+					item: { count: 1, id: "farmersdelight:cooking_pot" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["1A8717AACE959A97", "2449E90CA38D437F"]
+			id: "0C0B709813640297"
+			rewards: [
+				{
+					id: "3726C5D32751B546"
+					item: { count: 1, id: "farmersdelight:apple_pie" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "2C4A44126CB76365"
+					item: { count: 1, id: "farmersdelight:beef_stew" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1A8717AACE959A97"]
+			id: "33E5C0E749C51AF5"
+			rewards: [
+				{
+					count: 16
+					id: "1C478860643AD0A1"
+					item: { count: 1, id: "minecraft:bone_meal" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "1147D96476D70D8E"
+					item: { count: 1, id: "sereneseasons:calendar" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0C0B709813640297"]
+			id: "210E8763D4803CC3"
+			rewards: [
+				{
+					id: "338D210572E0D434"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "57D3261418F16EC8"
+					item: { count: 1, id: "vinery:apple_press" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["0C0B709813640297"]
+			id: "22C75104FB9137DA"
+			rewards: [
+				{
+					count: 4
+					id: "18079C63D19738A8"
+					item: { count: 1, id: "bakery:baguette" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "049225D4A77D7125"
+					item: { count: 1, id: "bakery:baker_station" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["210E8763D4803CC3", "22C75104FB9137DA"]
+			id: "3BE2152B1B502AF8"
+			rewards: [
+				{
+					id: "42D22A825EA50C4D"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "36A6D72D204FCF9D"
+					item: { count: 1, id: "farm_and_charm:water_sprinkler" }
+					type: "item"
+				}
+				{
+					id: "1AB11A07308124F1"
+					item: { count: 1, id: "farm_and_charm:scarecrow" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3BE2152B1B502AF8"]
+			id: "4B617B3E1B19EF8A"
+			rewards: [
+				{
+					id: "7A20377934C52BC9"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "796B8F62A70B612E"
+					item: { count: 1, id: "cookingforblockheads:white_cooking_table" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2449E90CA38D437F"]
+			id: "784916F5AA554946"
+			rewards: [
+				{
+					count: 8
+					id: "25573E4FF37301DD"
+					item: { count: 1, id: "tide:bait" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "6C62CD03B0E2AD2E"
+					item: { count: 1, id: "minecraft:fishing_rod" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+	]
+}

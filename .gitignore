@@ -1,0 +1,3 @@
+launcher/bin/
+*.local.json
+__pycache__/

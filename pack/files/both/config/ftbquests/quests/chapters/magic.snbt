@@ -1,0 +1,183 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "magic"
+	icon: {
+		id: "irons_spellbooks:copper_spell_book"
+	}
+	id: "7680758EEC120880"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			id: "21AC209B17991962"
+			rewards: [
+				{
+					id: "447240DCB873A011"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					count: 4L
+					id: "507104F654FD5AE1"
+					item: { count: 1, id: "irons_spellbooks:arcane_essence" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["21AC209B17991962"]
+			id: "0F1AC7AFE80E0734"
+			rewards: [
+				{
+					id: "2F5269C849E5979E"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "07F8A2C92D55FCD0"
+					item: { count: 1, id: "irons_spellbooks:copper_spell_book" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0F1AC7AFE80E0734"]
+			id: "1632B067CB2071A6"
+			rewards: [
+				{
+					id: "6BC2A759C1A2F210"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "4F18F3FCB1C66AA2"
+					item: { count: 1, id: "irons_spellbooks:inscription_table" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["0F1AC7AFE80E0734"]
+			id: "050FC505F0F471BA"
+			rewards: [
+				{
+					id: "1CA045583BE23E66"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "126B6E104E25CCA4"
+					item: { count: 1, id: "irons_spellbooks:alchemist_cauldron" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["21AC209B17991962"]
+			id: "0A65780BBF50A0F6"
+			rewards: [
+				{
+					id: "20C8ED5DCF1AA823"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "5A0772D26C6E75A8"
+					item: { count: 1, id: "apotheosis:gem" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0A65780BBF50A0F6"]
+			id: "0A368AE80032571C"
+			rewards: [
+				{
+					id: "2A4416675DC70576"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "2614DF524A7EB552"
+					item: { count: 1, id: "apotheosis:salvaging_table" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0A368AE80032571C"]
+			id: "6DB89F2F2016F0BA"
+			rewards: [
+				{
+					id: "371DCED37443D11F"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 4L
+					id: "0B96B999BD08469E"
+					item: { count: 1, id: "apothic_enchanting:hellshelf" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["1632B067CB2071A6", "050FC505F0F471BA"]
+			id: "606CED3BDDF93141"
+			rewards: [
+				{
+					id: "5DE8D24CBAB779F7"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "537F80219D3B2520"
+					item: { count: 1, id: "simplyswords:iron_longsword" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+}

@@ -1,0 +1,27 @@
+{
+ "name": "cosmos",
+ "packVersion": "1.0.0",
+ "minecraft": "1.21.1",
+ "neoforge": "21.1.268",
+ "memoryMB": 8192,
+ "server": "",
+ "rawBase": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main",
+ "forceSide": {
+  "lithostitched": "both"
+ },
+ "prism": {
+  "version": "12.0.0",
+  "url": "https://github.com/PrismLauncher/PrismLauncher/releases/download/12.0.0/PrismLauncher-Windows-MinGW-w64-Portable-12.0.0.zip",
+  "sha256": "5bbcca31731ec5e267e8492899f51f983b4ee2ba79e220d1ba467c651073e593"
+ },
+ "java": {
+  "version": "21.0.13.1+2",
+  "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+  "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
+ },
+ "launcher": {
+  "version": "1.0.0",
+  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/latest/download/cosmos.exe",
+  "sha256": "e05c014f4402e09147fa1ddb9f24c059e198c86df1970d125515b5e64dc3ce48"
+ }
+}
