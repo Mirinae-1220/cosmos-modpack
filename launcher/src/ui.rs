@@ -628,18 +628,26 @@ impl App {
                     core.status_err(format!("문제가 생겼습니다: {}", e));
                     false
                 });
+                // never call core.* (which locks `shared`) while holding `st`: the UI thread locks them the other way round
+                let self_update = core.pending_self_update.load(Ordering::SeqCst);
+                core.progress(-1.0);
                 let mut s = st.lock().unwrap();
                 s.busy = false;
                 s.ready = ok;
                 s.pending = None;
-                core.progress(-1.0);
+                if self_update {
+                    s.request_close = true;
+                }
             }
         });
     }
 
     fn on_play(&mut self) {
-        if self.st.lock().unwrap().busy {
-            return;
+        {
+            let s = self.st.lock().unwrap();
+            if s.busy || s.checking {
+                return;
+            }
         }
         let need_login = self.core.account_name().is_none();
         if need_login
@@ -666,9 +674,12 @@ impl App {
                             st.lock().unwrap().pending = None;
                         }
                         Ok(false) => {
-                            let mut s = st.lock().unwrap();
-                            if core.pending_self_update.load(Ordering::SeqCst) {
+                            let self_update = core.pending_self_update.load(Ordering::SeqCst);
+                            if self_update {
                                 core.status("런처 업데이트 후 다시 켭니다. 켜지면 플레이를 다시 눌러 주십시오.");
+                            }
+                            let mut s = st.lock().unwrap();
+                            if self_update {
                                 s.request_close = true;
                             } else {
                                 s.busy = false;
@@ -1290,8 +1301,6 @@ impl eframe::App for App {
         if self.log_open {
             self.draw_log(ctx);
         }
-        let animating = self.core.shared.lock().unwrap().progress == -2.0 || self.st.lock().unwrap().busy;
-        let _ = animating;
         let since = self.t0.elapsed().as_secs_f32();
         if motion_on() && since < 0.6 {
             let a = 1.0 - (since / 0.6);

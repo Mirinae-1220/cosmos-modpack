@@ -902,16 +902,17 @@ impl Core {
     }
 
     /// Default Options only applies pack key defaults to keys missing from options.txt.
-    /// For existing installs, drop the pack-managed key lines that are still on the mod's original default,
-    /// so the next game start picks up the pack layout. Keys the player changed are kept.
-    /// Runs once per keybindings.txt version (marker: cosmos-keys.txt).
+    /// For existing installs, drop the key lines that are still on the previous default (the mod's original
+    /// default the first time, afterwards the previous pack layout) when the pack default for that key changed,
+    /// so the next game start picks up the new layout. Keys the player chose themselves are kept.
+    /// Runs once per keybindings.txt version (marker: cosmos-keys.txt, previous layout: cosmos-keys-prev.txt).
     fn migrate_keys(&self) {
         let defaults_path = self.game_dir.join("config").join("defaultoptions").join("keybindings.txt");
         let originals_path = self.game_dir.join("cosmos").join("original-keys.txt");
         let options_path = self.game_dir.join("options.txt");
         let marker_path = self.game_dir.join("cosmos-keys.txt");
+        let prev_path = self.game_dir.join("cosmos-keys-prev.txt");
         let Ok(defaults_text) = fs::read_to_string(&defaults_path) else { return };
-        let Ok(originals_text) = fs::read_to_string(&originals_path) else { return };
         let version = net::bytes_hash(Algo::Sha1, defaults_text.as_bytes());
         if fs::read_to_string(&marker_path).map(|t| t.trim() == version).unwrap_or(false) {
             return;
@@ -924,16 +925,27 @@ impl Core {
                 .collect()
         };
         let new_defaults = parse(&defaults_text);
-        let originals = parse(&originals_text);
-        if let Ok(options) = fs::read_to_string(&options_path) {
+        // what the player's untouched keys look like right now
+        let baseline = match fs::read_to_string(&prev_path) {
+            Ok(prev) => parse(&prev),
+            Err(_) => match fs::read_to_string(&originals_path) {
+                Ok(orig) => parse(&orig),
+                Err(_) => return,
+            },
+        };
+        if options_path.exists() {
+            let Ok(options) = fs::read_to_string(&options_path) else {
+                self.log("단축키 정리를 하지 못했습니다. options.txt 를 읽을 수 없습니다.");
+                return;
+            };
             let crlf = options.contains("\r\n");
             let mut removed = 0;
             let kept: Vec<&str> = options
                 .lines()
                 .filter(|line| {
                     let Some((name, value)) = line.strip_prefix("key_").and_then(|l| l.split_once(':')) else { return true };
-                    match (originals.get(name), new_defaults.get(name)) {
-                        (Some(orig), Some(new)) if value.trim() == orig && value.trim() != new => {
+                    match (baseline.get(name), new_defaults.get(name)) {
+                        (Some(old), Some(new)) if old != new && value.trim() == old => {
                             removed += 1;
                             false
                         }
@@ -943,13 +955,17 @@ impl Core {
                 .collect();
             if removed > 0 {
                 let nl = if crlf { "\r\n" } else { "\n" };
-                if fs::write(&options_path, kept.join(nl) + nl).is_err() {
+                // write to a temp file and swap, so an interruption can't leave a truncated options.txt
+                let tmp = self.game_dir.join("options.txt.cosmos-tmp");
+                if fs::write(&tmp, kept.join(nl) + nl).and_then(|_| fs::rename(&tmp, &options_path)).is_err() {
+                    let _ = fs::remove_file(&tmp);
                     self.log("단축키 정리를 하지 못했습니다. options.txt 를 쓸 수 없습니다.");
                     return;
                 }
                 self.log(format!("단축키 {}개를 팩 배치로 정리했습니다. 직접 바꾼 키는 그대로 둡니다.", removed));
             }
         }
+        let _ = fs::write(&prev_path, &defaults_text);
         let _ = fs::write(&marker_path, version);
     }
 
