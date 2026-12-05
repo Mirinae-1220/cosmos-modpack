@@ -7,7 +7,6 @@ key_key.lightmanscurrency.open_wallet:key.keyboard.v
 key_gui.xaero_pac_key_open_party_screen:key.keyboard.g
 key_gui.xaero_new_waypoint:key.keyboard.b
 key_gui.xaero_enlarge_map:key.keyboard.z
-key_key.corpse.death_history:key.keyboard.u
 key_iris.keybind.reload:key.keyboard.r
 key_iris.keybind.toggleShaders:key.keyboard.k
 key_iris.keybind.shaderPackSelection:key.keyboard.o

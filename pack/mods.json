@@ -424,21 +424,6 @@
   "requiredBy": []
  },
  {
-  "id": "corpse",
-  "title": "Corpse",
-  "source": "modrinth",
-  "project": "WrpuIfhw",
-  "versionId": "SElnDbg1",
-  "version": "neoforge-1.21.1-1.1.22",
-  "file": "corpse-neoforge-1.21.1-1.1.22.jar",
-  "url": "https://cdn.modrinth.com/data/WrpuIfhw/versions/SElnDbg1/corpse-neoforge-1.21.1-1.1.22.jar",
-  "sha1": "0d73e082e4d5c0f185aa8030bcefb68c259d1107",
-  "size": 256780,
-  "side": "both",
-  "dep": false,
-  "requiredBy": []
- },
- {
   "id": "create",
   "title": "Create",
   "source": "modrinth",
@@ -2662,10 +2647,10 @@
   "dep": true,
   "requiredBy": [
    "cooking-for-blockheads",
+   "default-options",
    "farming-for-blockheads",
    "netherportalfix",
-   "waystones",
-   "default-options"
+   "waystones"
   ]
  },
  {
@@ -3165,8 +3150,8 @@
   "requiredBy": [
    "apotheosis",
    "gateways-to-eternity",
-   "apothic-attributes",
    "apothic-spawners",
+   "apothic-attributes",
    "apothic-enchanting"
   ]
  },

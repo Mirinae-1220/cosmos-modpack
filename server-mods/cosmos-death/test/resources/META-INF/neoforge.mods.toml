@@ -1,0 +1,7 @@
+modLoader = "javafml"
+loaderVersion = "*"
+license = "All rights reserved"
+[[mods]]
+modId = "cosmosdeathtest"
+version = "1.0.0"
+displayName = "Cosmos Death Penalty self test"

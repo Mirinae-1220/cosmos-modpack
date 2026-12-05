@@ -1,0 +1,25 @@
+modLoader = "javafml"
+loaderVersion = "*"
+license = "All rights reserved"
+[[mods]]
+modId = "cosmosdeath"
+version = "1.0.0"
+displayName = "Cosmos Death Penalty"
+displayTest = "IGNORE_SERVER_VERSION"
+description = '''
+Server-only death penalty for the cosmos pack. Inventory is kept (keepInventory),
+but on death every damageable item loses 1/7 of its max durability (never below 1),
+all experience is lost, and 20% of wallet, inventory and bank coins are destroyed.
+'''
+[[dependencies.cosmosdeath]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "SERVER"
+[[dependencies.cosmosdeath]]
+modId = "lightmanscurrency"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "SERVER"

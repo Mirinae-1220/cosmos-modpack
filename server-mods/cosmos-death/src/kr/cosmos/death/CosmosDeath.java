@@ -1,0 +1,101 @@
+package kr.cosmos.death;
+
+import com.mojang.logging.LogUtils;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameRules;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import org.slf4j.Logger;
+
+/**
+ * Inventory is kept on death, but the player pays for it:
+ * every damageable item (inventory, armor, offhand) loses 1/7 of its max durability, never below 1 left,
+ * all experience is lost, and a share of coins (wallet, loose coins, personal bank account) is destroyed.
+ */
+@Mod(CosmosDeath.MODID)
+public final class CosmosDeath {
+    public static final String MODID = "cosmosdeath";
+    static final Logger LOG = LogUtils.getLogger();
+    static final int DURABILITY_DIVISOR = 7;
+    static final int COIN_PERCENT = 20;
+
+    public CosmosDeath(IEventBus modBus) {
+        // LOWEST: run after anything that might cancel the death (revive items, totems from other mods)
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, CosmosDeath::onDeath);
+        NeoForge.EVENT_BUS.addListener(CosmosDeath::onServerStarted);
+    }
+
+    private static void onServerStarted(ServerStartedEvent event) {
+        GameRules.BooleanValue keep = event.getServer().getGameRules().getRule(GameRules.RULE_KEEPINVENTORY);
+        if (!keep.get()) {
+            keep.set(true, event.getServer());
+            LOG.info("keepInventory was off; turned it on (cosmos death penalty replaces item loss)");
+        }
+        if (ModList.get().isLoaded("lightmanscurrency")) {
+            Coins.keepWallet(event.getServer());
+        }
+    }
+
+    private static void onDeath(LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator() || player.isCreative()) {
+            return;
+        }
+        // Without keepInventory the player already loses everything; don't stack a second penalty on top.
+        if (!player.serverLevel().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) {
+            return;
+        }
+        int worn = wearDown(player.getInventory());
+
+        int levels = player.experienceLevel;
+        player.experienceLevel = 0;
+        player.experienceProgress = 0.0F;
+        player.totalExperience = 0;
+
+        Component coins = null;
+        if (ModList.get().isLoaded("lightmanscurrency")) {
+            try {
+                coins = Coins.take(player, COIN_PERCENT);
+            } catch (Throwable t) {
+                LOG.error("Failed to take coins from {} on death", player.getGameProfile().getName(), t);
+            }
+        }
+
+        MutableComponent msg = Component.literal("[사망 패널티] ").withStyle(ChatFormatting.RED)
+                .append(Component.literal("내구도 " + worn + "개 감소, 경험치 " + levels + "레벨 소멸").withStyle(ChatFormatting.GRAY));
+        if (coins != null) {
+            msg.append(Component.literal(", 코인 ").withStyle(ChatFormatting.GRAY)).append(coins).append(Component.literal(" 소멸").withStyle(ChatFormatting.GRAY));
+        }
+        player.sendSystemMessage(msg);
+        LOG.info("Death penalty for {}: {} items worn, {} levels lost, coins {}", player.getGameProfile().getName(), worn, levels,
+                coins == null ? "none" : coins.getString());
+    }
+
+    /** Main inventory, armor and offhand all live in Inventory's 41 slots. */
+    static int wearDown(Inventory inv) {
+        int count = 0;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack stack = inv.getItem(i);
+            if (stack.isEmpty() || !stack.isDamageableItem()) {
+                continue;
+            }
+            int max = stack.getMaxDamage();
+            int loss = (max + DURABILITY_DIVISOR - 1) / DURABILITY_DIVISOR;
+            int target = Math.min(stack.getDamageValue() + loss, max - 1);
+            if (target > stack.getDamageValue()) {
+                stack.setDamageValue(target);
+                count++;
+            }
+        }
+        return count;
+    }
+}
