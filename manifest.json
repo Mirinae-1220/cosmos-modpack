@@ -95,7 +95,7 @@
    ]
   }
  ],
- "generated": "2026-12-05T09:14:18Z",
+ "generated": "2026-12-05T09:22:48Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2082,10 +2082,10 @@
    "kind": "config"
   },
   {
-   "path": "mods/cosmos-death-1.0.0.jar",
-   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.0.jar",
-   "sha1": "33efeb2bf083117068b638dbf51079a1700beb8c",
-   "size": 6839,
+   "path": "mods/cosmos-death-1.0.1.jar",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.1.jar",
+   "sha1": "fe8a9a9924b7a5932003ebec7e2c5c59bc18c4e1",
+   "size": 7059,
    "side": "server",
    "kind": "config"
   },

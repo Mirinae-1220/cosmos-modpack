@@ -44,6 +44,13 @@ public final class CosmosDeath {
         if (ModList.get().isLoaded("lightmanscurrency")) {
             Coins.keepWallet(event.getServer());
         }
+        // Accessories (used by the Aether) has its own keep rule that ignores keepInventory.
+        if (ModList.get().isLoaded("accessories")) {
+            var server = event.getServer();
+            server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),
+                    "gamerule accessories.keepAccessoryInventory true");
+            LOG.info("accessories.keepAccessoryInventory set to true");
+        }
     }
 
     private static void onDeath(LivingDeathEvent event) {
