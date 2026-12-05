@@ -16,9 +16,9 @@
   "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
  },
  "launcher": {
-  "version": "2.0.1",
-  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v2.0.1/cosmos.exe",
-  "sha256": "79d7b5fa173d8084464016f5c35f7cdcc57da3f9df7a948d8eadee49a3d16ccf"
+  "version": "2.1.0",
+  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v2.1.0/cosmos.exe",
+  "sha256": "76cce87215c8962fcef61e924c1900de0057186a08e2ba9400fbdf6b5e0714a8"
  },
  "notice": "",
  "changelog": [
@@ -39,7 +39,7 @@
    ]
   }
  ],
- "generated": "2026-12-04T22:16:25Z",
+ "generated": "2026-12-05T01:02:37Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
