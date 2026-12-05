@@ -1,0 +1,128 @@
+{
+ "0_0": {
+  "x": 0,
+  "y": 0,
+  "definition": "root",
+  "root": true
+ },
+ "0_-2": {
+  "x": 0,
+  "y": -64,
+  "definition": "eat"
+ },
+ "0_-4": {
+  "x": 0,
+  "y": -128,
+  "definition": "heal"
+ },
+ "0_-6": {
+  "x": 0,
+  "y": -192,
+  "definition": "eat"
+ },
+ "0_-8": {
+  "x": 0,
+  "y": -256,
+  "definition": "heal"
+ },
+ "0_-10": {
+  "x": 0,
+  "y": -320,
+  "definition": "health"
+ },
+ "0_-12": {
+  "x": 0,
+  "y": -384,
+  "definition": "k_meal"
+ },
+ "2_0": {
+  "x": 64,
+  "y": 0,
+  "definition": "luck"
+ },
+ "4_0": {
+  "x": 128,
+  "y": 0,
+  "definition": "fortune"
+ },
+ "6_0": {
+  "x": 192,
+  "y": 0,
+  "definition": "luck"
+ },
+ "8_0": {
+  "x": 256,
+  "y": 0,
+  "definition": "fortune"
+ },
+ "10_0": {
+  "x": 320,
+  "y": 0,
+  "definition": "luck"
+ },
+ "12_0": {
+  "x": 384,
+  "y": 0,
+  "definition": "k_harvest"
+ },
+ "0_2": {
+  "x": 0,
+  "y": 64,
+  "definition": "tamed_damage"
+ },
+ "0_4": {
+  "x": 0,
+  "y": 128,
+  "definition": "tamed_resistance"
+ },
+ "0_6": {
+  "x": 0,
+  "y": 192,
+  "definition": "tamed_damage"
+ },
+ "0_8": {
+  "x": 0,
+  "y": 256,
+  "definition": "tamed_resistance"
+ },
+ "0_10": {
+  "x": 0,
+  "y": 320,
+  "definition": "health"
+ },
+ "0_12": {
+  "x": 0,
+  "y": 384,
+  "definition": "k_companion"
+ },
+ "-2_0": {
+  "x": -64,
+  "y": 0,
+  "definition": "experience"
+ },
+ "-4_0": {
+  "x": -128,
+  "y": 0,
+  "definition": "heal"
+ },
+ "-6_0": {
+  "x": -192,
+  "y": 0,
+  "definition": "experience"
+ },
+ "-8_0": {
+  "x": -256,
+  "y": 0,
+  "definition": "eat"
+ },
+ "-10_0": {
+  "x": -320,
+  "y": 0,
+  "definition": "experience"
+ },
+ "-12_0": {
+  "x": -384,
+  "y": 0,
+  "definition": "k_learning"
+ }
+}

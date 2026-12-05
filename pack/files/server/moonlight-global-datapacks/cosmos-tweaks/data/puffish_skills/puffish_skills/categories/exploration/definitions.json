@@ -1,0 +1,327 @@
+{
+ "root": {
+  "title": "탐험",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "compass"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.movement_speed",
+     "value": 0.02,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "이동 속도가 2% 빨라집니다.",
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  }
+ },
+ "speed": {
+  "title": "이동 속도 +2%",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "speed"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.movement_speed",
+     "value": 0.02,
+     "operation": "multiply_total"
+    }
+   }
+  ]
+ },
+ "sprint": {
+  "title": "달리기 속도 +4%",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "sugar"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.sprinting_speed",
+     "value": 0.04,
+     "operation": "multiply_total"
+    }
+   }
+  ]
+ },
+ "stamina": {
+  "title": "스태미나 +5%",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "saturation"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.stamina",
+     "value": 0.05,
+     "operation": "multiply_total"
+    }
+   }
+  ]
+ },
+ "jump": {
+  "title": "점프력 +5%",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "jump_boost"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.jump",
+     "value": 0.05,
+     "operation": "multiply_total"
+    }
+   }
+  ]
+ },
+ "safe_fall": {
+  "title": "안전 낙하 +1칸",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "feather"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.safe_fall_distance",
+     "value": 1,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "낙하 피해를 받기 시작하는 높이가 1칸 높아집니다."
+ },
+ "oxygen": {
+  "title": "숨 참기 +1",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "turtle_helmet"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.oxygen_bonus",
+     "value": 1,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "물속에서 숨이 더 오래 갑니다."
+ },
+ "swim": {
+  "title": "물속 이동 +10%",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "prismarine_shard"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.water_movement_efficiency",
+     "value": 0.1,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "물속에서 덜 느려집니다."
+ },
+ "mount": {
+  "title": "탈것 속도 +5%",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "saddle"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.mount_speed",
+     "value": 0.05,
+     "operation": "multiply_total"
+    }
+   }
+  ]
+ },
+ "luck": {
+  "title": "행운 +0.25",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "luck"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.luck",
+     "value": 0.25,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "상자 전리품과 낚시에 영향을 줍니다."
+ },
+ "k_step": {
+  "title": "산길 걸음",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "rabbit_foot"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.step_height",
+     "value": 0.5,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "한 칸 높이를 점프 없이 걸어서 오릅니다.",
+  "cost": 3,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  }
+ },
+ "k_diver": {
+  "title": "잠수부",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "heart_of_the_sea"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.oxygen_bonus",
+     "value": 3,
+     "operation": "addition"
+    }
+   },
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.water_movement_efficiency",
+     "value": 0.2,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "숨이 훨씬 오래 가고, 물속에서 더 빠르게 움직입니다.",
+  "cost": 3,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  }
+ },
+ "k_glide": {
+  "title": "새의 깃털",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "phantom_membrane"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.safe_fall_distance",
+     "value": 3,
+     "operation": "addition"
+    }
+   },
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.jump",
+     "value": 0.1,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "낙하 피해를 받기 시작하는 높이가 3칸 높아지고, 점프력이 10% 늘어납니다.",
+  "cost": 3,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  }
+ },
+ "k_rider": {
+  "title": "기수",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "golden_horse_armor"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.mount_speed",
+     "value": 0.15,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "탈것의 속도가 15% 빨라집니다.",
+  "cost": 3,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  }
+ }
+}

@@ -1,3 +1,6 @@
 {
- "block.tradingpost.trading_post": "거래소"
+ "block.tradingpost.trading_post": "거래소",
+ "container.trading_post": "거래소",
+ "trading_post.no_trader_found": "근처에서 이용 가능한 상인을 찾지 못했습니다.",
+ "trading_post.trader_gone": "상인을 더 이상 이용할 수 없습니다."
 }

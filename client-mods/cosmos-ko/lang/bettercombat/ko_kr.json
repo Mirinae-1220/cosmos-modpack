@@ -1,9 +1,14 @@
 {
+ "text.autoconfig.bettercombat.option.client.firstPersonAnimations": "1인칭 플레이어 애니메이션",
  "text.autoconfig.bettercombat.option.client.firstPersonAnimations.@Tooltip": "표시할 공격 플레이어 애니메이션입니다. 커스텀 카메라 모드를 사용할 때만 변경하는 것을 권장합니다.",
+ "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails": "무기 휘두름 궤적 표시",
  "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails.@Tooltip": "모든 시점에서 공격 시 무기 궤적 입자를 표시합니다",
+ "text.autoconfig.bettercombat.option.client.isSwingThruGrassSmart": "풀 사이로 똑똑하게 휘두르기",
  "text.autoconfig.bettercombat.option.client.isSwingThruGrassSmart.@Tooltip": "공격 범위 안에 적이 있을 때만 풀 사이로 휘두릅니다",
  "text.autoconfig.bettercombat.option.client.isTooltipAttackRangeReformat": "아이템 툴팁: 바닐라 범위 표기 변경",
  "text.autoconfig.bettercombat.option.client.isTooltipAttackRangeReformat.@Tooltip": "개체 상호작용 범위를 공격 범위로 표기합니다",
+ "text.autoconfig.bettercombat.option.client.legAnimationThreshold": "다리 애니메이션 끄기",
  "text.autoconfig.bettercombat.option.client.legAnimationThreshold.@Tooltip": "실험적 기능: 이 속도 이상으로 달리는 동안 다리 애니메이션을 끕니다",
+ "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist": "무기로 채굴 허용 목록",
  "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist.@Tooltip": "ID가 이 정규식과 일치하는 무기는 '무기로 채굴'이 꺼져 있어도 항상 블록을 채굴할 수 있습니다"
 }

@@ -1,0 +1,12 @@
+{
+ "unlocked_by_default": true,
+ "title": "채광",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "diamond_pickaxe"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/stone.png",
+ "description": "곡괭이에 맞는 블록을 캐면 경험치를 얻습니다. 광석과 깊은 곳의 블록일수록 많이 줍니다."
+}

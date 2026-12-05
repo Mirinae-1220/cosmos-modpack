@@ -1,0 +1,12 @@
+{
+ "unlocked_by_default": true,
+ "title": "전투",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "diamond_sword"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/adventure.png",
+ "description": "몹을 처치하면 경험치를 얻습니다. 강한 몹일수록 많이 줍니다. 한 청크에서 너무 많이 잡으면 잠시 오르지 않습니다."
+}

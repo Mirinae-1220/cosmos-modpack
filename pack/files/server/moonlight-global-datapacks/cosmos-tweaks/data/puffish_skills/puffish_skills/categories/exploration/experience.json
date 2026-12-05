@@ -1,0 +1,153 @@
+{
+ "experience_per_level": {
+  "type": "expression",
+  "data": {
+   "expression": "min(1200 + level * 300, 9000)"
+  }
+ },
+ "sources": [
+  {
+   "type": "puffish_skills:increase_stat",
+   "data": {
+    "variables": {
+     "walk": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.custom:minecraft.walk_one_cm"
+        }
+       }
+      ]
+     },
+     "sprint": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.custom:minecraft.sprint_one_cm"
+        }
+       }
+      ]
+     },
+     "swim": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.custom:minecraft.swim_one_cm"
+        }
+       }
+      ]
+     },
+     "under": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.custom:minecraft.walk_under_water_one_cm"
+        }
+       }
+      ]
+     },
+     "boat": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.custom:minecraft.boat_one_cm"
+        }
+       }
+      ]
+     },
+     "horse": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.custom:minecraft.horse_one_cm"
+        }
+       }
+      ]
+     },
+     "pig": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.custom:minecraft.pig_one_cm"
+        }
+       }
+      ]
+     },
+     "strider": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.custom:minecraft.strider_one_cm"
+        }
+       }
+      ]
+     },
+     "aviate": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.custom:minecraft.aviate_one_cm"
+        }
+       }
+      ]
+     },
+     "climb": {
+      "operations": [
+       {
+        "type": "get_stat"
+       },
+       {
+        "type": "puffish_skills:test",
+        "data": {
+         "stat": "minecraft.custom:minecraft.climb_one_cm"
+        }
+       }
+      ]
+     }
+    },
+    "experience": [
+     {
+      "condition": "walk | sprint | swim | under | boat | horse | pig | strider | aviate | climb",
+      "expression": "1"
+     }
+    ]
+   }
+  }
+ ]
+}

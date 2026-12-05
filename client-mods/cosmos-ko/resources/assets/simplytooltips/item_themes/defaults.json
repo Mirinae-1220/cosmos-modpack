@@ -1,0 +1,1031 @@
+{
+  "items": {
+    "minecraft:wooden_sword": {
+      "theme": "wood",
+      "badges": [
+        "검",
+        "나무"
+      ]
+    },
+    "minecraft:wooden_axe": {
+      "theme": "wood",
+      "badges": [
+        "도끼",
+        "나무"
+      ]
+    },
+    "minecraft:wooden_pickaxe": {
+      "theme": "wood",
+      "badges": [
+        "곡괭이",
+        "나무"
+      ]
+    },
+    "minecraft:wooden_shovel": {
+      "theme": "wood",
+      "badges": [
+        "삽",
+        "나무"
+      ]
+    },
+    "minecraft:wooden_hoe": {
+      "theme": "wood",
+      "badges": [
+        "괭이",
+        "나무"
+      ]
+    },
+    "minecraft:stone_sword": {
+      "theme": "stone",
+      "badges": [
+        "검",
+        "돌"
+      ]
+    },
+    "minecraft:stone_axe": {
+      "theme": "stone",
+      "badges": [
+        "도끼",
+        "돌"
+      ]
+    },
+    "minecraft:stone_pickaxe": {
+      "theme": "stone",
+      "badges": [
+        "곡괭이",
+        "돌"
+      ]
+    },
+    "minecraft:stone_shovel": {
+      "theme": "stone",
+      "badges": [
+        "삽",
+        "돌"
+      ]
+    },
+    "minecraft:stone_hoe": {
+      "theme": "stone",
+      "badges": [
+        "괭이",
+        "돌"
+      ]
+    },
+    "minecraft:iron_sword": {
+      "theme": "iron",
+      "badges": [
+        "검",
+        "철"
+      ]
+    },
+    "minecraft:iron_axe": {
+      "theme": "iron",
+      "badges": [
+        "도끼",
+        "철"
+      ]
+    },
+    "minecraft:iron_pickaxe": {
+      "theme": "iron",
+      "badges": [
+        "곡괭이",
+        "철"
+      ]
+    },
+    "minecraft:iron_shovel": {
+      "theme": "iron",
+      "badges": [
+        "삽",
+        "철"
+      ]
+    },
+    "minecraft:iron_hoe": {
+      "theme": "iron",
+      "badges": [
+        "괭이",
+        "철"
+      ]
+    },
+    "minecraft:golden_sword": {
+      "theme": "gold",
+      "badges": [
+        "검",
+        "금"
+      ]
+    },
+    "minecraft:golden_axe": {
+      "theme": "gold",
+      "badges": [
+        "도끼",
+        "금"
+      ]
+    },
+    "minecraft:golden_pickaxe": {
+      "theme": "gold",
+      "badges": [
+        "곡괭이",
+        "금"
+      ]
+    },
+    "minecraft:golden_shovel": {
+      "theme": "gold",
+      "badges": [
+        "삽",
+        "금"
+      ]
+    },
+    "minecraft:golden_hoe": {
+      "theme": "gold",
+      "badges": [
+        "괭이",
+        "금"
+      ]
+    },
+    "minecraft:diamond_sword": {
+      "theme": "diamond",
+      "badges": [
+        "검",
+        "다이아몬드"
+      ]
+    },
+    "minecraft:diamond_axe": {
+      "theme": "diamond",
+      "badges": [
+        "도끼",
+        "다이아몬드"
+      ]
+    },
+    "minecraft:diamond_pickaxe": {
+      "theme": "diamond",
+      "badges": [
+        "곡괭이",
+        "다이아몬드"
+      ]
+    },
+    "minecraft:diamond_shovel": {
+      "theme": "diamond",
+      "badges": [
+        "삽",
+        "다이아몬드"
+      ]
+    },
+    "minecraft:diamond_hoe": {
+      "theme": "diamond",
+      "badges": [
+        "괭이",
+        "다이아몬드"
+      ]
+    },
+    "minecraft:netherite_sword": {
+      "theme": "netherite",
+      "badges": [
+        "검",
+        "네더라이트"
+      ]
+    },
+    "minecraft:netherite_axe": {
+      "theme": "netherite",
+      "badges": [
+        "도끼",
+        "네더라이트"
+      ]
+    },
+    "minecraft:netherite_pickaxe": {
+      "theme": "netherite",
+      "badges": [
+        "곡괭이",
+        "네더라이트"
+      ]
+    },
+    "minecraft:netherite_shovel": {
+      "theme": "netherite",
+      "badges": [
+        "삽",
+        "네더라이트"
+      ]
+    },
+    "minecraft:netherite_hoe": {
+      "theme": "netherite",
+      "badges": [
+        "괭이",
+        "네더라이트"
+      ]
+    },
+    "minecraft:iron_helmet": {
+      "theme": "iron",
+      "badges": [
+        "방어구",
+        "철"
+      ]
+    },
+    "minecraft:iron_chestplate": {
+      "theme": "iron",
+      "badges": [
+        "방어구",
+        "철"
+      ]
+    },
+    "minecraft:iron_leggings": {
+      "theme": "iron",
+      "badges": [
+        "방어구",
+        "철"
+      ]
+    },
+    "minecraft:iron_boots": {
+      "theme": "iron",
+      "badges": [
+        "방어구",
+        "철"
+      ]
+    },
+    "minecraft:golden_helmet": {
+      "theme": "gold",
+      "badges": [
+        "방어구",
+        "금"
+      ]
+    },
+    "minecraft:golden_chestplate": {
+      "theme": "gold",
+      "badges": [
+        "방어구",
+        "금"
+      ]
+    },
+    "minecraft:golden_leggings": {
+      "theme": "gold",
+      "badges": [
+        "방어구",
+        "금"
+      ]
+    },
+    "minecraft:golden_boots": {
+      "theme": "gold",
+      "badges": [
+        "방어구",
+        "금"
+      ]
+    },
+    "minecraft:diamond_helmet": {
+      "theme": "diamond",
+      "badges": [
+        "방어구",
+        "다이아몬드"
+      ]
+    },
+    "minecraft:diamond_chestplate": {
+      "theme": "diamond",
+      "badges": [
+        "방어구",
+        "다이아몬드"
+      ]
+    },
+    "minecraft:diamond_leggings": {
+      "theme": "diamond",
+      "badges": [
+        "방어구",
+        "다이아몬드"
+      ]
+    },
+    "minecraft:diamond_boots": {
+      "theme": "diamond",
+      "badges": [
+        "방어구",
+        "다이아몬드"
+      ]
+    },
+    "minecraft:netherite_helmet": {
+      "theme": "netherite",
+      "badges": [
+        "방어구",
+        "네더라이트"
+      ]
+    },
+    "minecraft:netherite_chestplate": {
+      "theme": "netherite",
+      "badges": [
+        "방어구",
+        "네더라이트"
+      ]
+    },
+    "minecraft:netherite_leggings": {
+      "theme": "netherite",
+      "badges": [
+        "방어구",
+        "네더라이트"
+      ]
+    },
+    "minecraft:netherite_boots": {
+      "theme": "netherite",
+      "badges": [
+        "방어구",
+        "네더라이트"
+      ]
+    },
+    "minecraft:enchanted_book": {
+      "theme": "enchanted",
+      "badges": [
+        "마법 부여"
+      ]
+    },
+    "simplyswords:watcher_claymore": {
+      "theme": "echo",
+      "badges": [
+        "고유",
+        "클레이모어"
+      ]
+    },
+    "simplyswords:brimstone_claymore": {
+      "theme": "ember",
+      "badges": [
+        "고유",
+        "클레이모어"
+      ]
+    },
+    "simplyswords:storms_edge": {
+      "theme": "lightning",
+      "badges": [
+        "고유",
+        "쌍날검"
+      ]
+    },
+    "simplyswords:stormbringer": {
+      "theme": "lightning",
+      "badges": [
+        "고유",
+        "롱소드"
+      ]
+    },
+    "simplyswords:bramblethorn": {
+      "theme": "autumn",
+      "badges": [
+        "고유",
+        "레이피어"
+      ]
+    },
+    "simplyswords:watching_warglaive": {
+      "theme": "echo",
+      "badges": [
+        "고유",
+        "워글레이브"
+      ]
+    },
+    "simplyswords:toxic_longsword": {
+      "theme": "poison",
+      "badges": [
+        "고유",
+        "롱소드"
+      ]
+    },
+    "simplyswords:emberblade": {
+      "theme": "ember",
+      "badges": [
+        "고유",
+        "롱소드"
+      ]
+    },
+    "simplyswords:frostfall": {
+      "theme": "ice",
+      "badges": [
+        "고유",
+        "망치"
+      ]
+    },
+    "simplyswords:soulpyre": {
+      "theme": "soul",
+      "badges": [
+        "고유",
+        "그레이트 액스"
+      ]
+    },
+    "simplyswords:molten_edge": {
+      "theme": "ember",
+      "badges": [
+        "고유",
+        "도끼"
+      ]
+    },
+    "simplyswords:livyatan": {
+      "theme": "bubble",
+      "badges": [
+        "고유",
+        "도끼"
+      ]
+    },
+    "simplyswords:icewhisper": {
+      "theme": "ice",
+      "badges": [
+        "고유",
+        "할버드"
+      ]
+    },
+    "simplyswords:arcanethyst": {
+      "theme": "amethyst",
+      "badges": [
+        "고유",
+        "할버드"
+      ]
+    },
+    "simplyswords:thunderbrand": {
+      "theme": "lightning",
+      "badges": [
+        "고유",
+        "할버드"
+      ]
+    },
+    "simplyswords:hearthflame": {
+      "theme": "ember",
+      "badges": [
+        "고유",
+        "그레이트 해머"
+      ]
+    },
+    "simplyswords:twisted_blade": {
+      "theme": "echo",
+      "badges": [
+        "고유",
+        "클레이모어"
+      ]
+    },
+    "simplyswords:soulrender": {
+      "theme": "echo",
+      "badges": [
+        "고유",
+        "낫"
+      ]
+    },
+    "simplyswords:soulkeeper": {
+      "theme": "soul",
+      "badges": [
+        "고유",
+        "그레이트 해머"
+      ]
+    },
+    "simplyswords:soulstealer": {
+      "theme": "soul",
+      "badges": [
+        "고유",
+        "단검"
+      ]
+    },
+    "simplyswords:mjolnir": {
+      "theme": "lightning",
+      "badges": [
+        "고유",
+        "망치"
+      ]
+    },
+    "simplyswords:slumbering_lichblade": {
+      "theme": "echo",
+      "badges": [
+        "고유",
+        "클레이모어"
+      ]
+    },
+    "simplyswords:waking_lichblade": {
+      "theme": "echo",
+      "badges": [
+        "고유",
+        "클레이모어"
+      ]
+    },
+    "simplyswords:awakened_lichblade": {
+      "theme": "echo",
+      "badges": [
+        "고유",
+        "클레이모어"
+      ]
+    },
+    "simplyswords:shadowsting": {
+      "theme": "echo",
+      "badges": [
+        "고유",
+        "레이피어"
+      ]
+    },
+    "simplyswords:dormant_relic": {
+      "theme": "earth",
+      "badges": [
+        "고유",
+        "롱소드"
+      ]
+    },
+    "simplyswords:tainted_relic": {
+      "theme": "earth",
+      "badges": [
+        "고유",
+        "롱소드"
+      ]
+    },
+    "simplyswords:righteous_relic": {
+      "theme": "earth",
+      "badges": [
+        "고유",
+        "롱소드"
+      ]
+    },
+    "simplyswords:sunfire": {
+      "theme": "ember",
+      "badges": [
+        "고유",
+        "롱소드"
+      ]
+    },
+    "simplyswords:harbinger": {
+      "theme": "echo",
+      "badges": [
+        "고유",
+        "롱소드"
+      ]
+    },
+    "simplyswords:whisperwind": {
+      "theme": "blossom",
+      "badges": [
+        "고유",
+        "카타나"
+      ]
+    },
+    "simplyswords:emberlash": {
+      "theme": "ember",
+      "badges": [
+        "고유",
+        "단검"
+      ]
+    },
+    "simplyswords:waxweaver": {
+      "theme": "candle",
+      "badges": [
+        "고유",
+        "대검"
+      ]
+    },
+    "simplyswords:hiveheart": {
+      "theme": "honey",
+      "badges": [
+        "고유",
+        "그레이트 해머"
+      ]
+    },
+    "simplyswords:stars_edge": {
+      "theme": "cosmic",
+      "badges": [
+        "고유",
+        "쌍날검"
+      ]
+    },
+    "simplyswords:sword_on_a_stick": {
+      "theme": "unstable",
+      "badges": [
+        "아주 특별함",
+        "창"
+      ]
+    },
+    "simplyswords:wickpiercer": {
+      "theme": "candle",
+      "badges": [
+        "고유",
+        "창"
+      ]
+    },
+    "simplyswords:tempest": {
+      "theme": "lightning",
+      "badges": [
+        "고유",
+        "차크람"
+      ]
+    },
+    "simplyswords:flamewind": {
+      "theme": "earth",
+      "badges": [
+        "고유",
+        "글레이브"
+      ]
+    },
+    "simplyswords:ribboncleaver": {
+      "theme": "autumn",
+      "badges": [
+        "고유",
+        "클레이모어"
+      ]
+    },
+    "simplyswords:decaying_relic": {
+      "theme": "deepdark",
+      "badges": [
+        "고유",
+        "???"
+      ]
+    },
+    "simplyswords:magiscythe": {
+      "theme": "deepdark",
+      "badges": [
+        "고유",
+        "낫"
+      ]
+    },
+    "simplyswords:magiblade": {
+      "theme": "deepdark",
+      "badges": [
+        "고유",
+        "쌍날검"
+      ]
+    },
+    "simplyswords:magispear": {
+      "theme": "deepdark",
+      "badges": [
+        "고유",
+        "창"
+      ]
+    },
+    "simplyswords:enigma": {
+      "theme": "jade",
+      "badges": [
+        "고유",
+        "클레이모어"
+      ]
+    },
+    "simplyswords:caelestis": {
+      "theme": "cosmic",
+      "badges": [
+        "고유",
+        "클레이모어"
+      ]
+    },
+    "simplyswords:wraithfang": {
+      "theme": "echo",
+      "badges": [
+        "고유",
+        "커틀러스"
+      ]
+    },
+    "simplyswords:chompolotl": {
+      "theme": "bubble",
+      "badges": [
+        "고유",
+        "차크람"
+      ]
+    },
+    "simplyswords:dreadtide": {
+      "theme": "bubble",
+      "badges": [
+        "고유",
+        "쌍날검"
+      ]
+    },
+    "simplyswords:stormscale": {
+      "theme": "lightning",
+      "badges": [
+        "고유",
+        "글레이브"
+      ]
+    },
+    "simplyswords:ionbound_stormscale": {
+      "theme": "lightning",
+      "badges": [
+        "고유",
+        "글레이브"
+      ]
+    },
+    "simplyswords:bloodwake": {
+      "theme": "blood",
+      "badges": [
+        "고유",
+        "커틀러스"
+      ]
+    },
+    "simplyswords:riftmane": {
+      "theme": "spectral",
+      "badges": [
+        "고유",
+        "클레이모어"
+      ]
+    },
+    "simplyswords:dawnquiver": {
+      "theme": "radiant",
+      "badges": [
+        "고유",
+        "클레이모어"
+      ]
+    },
+    "simplyswords:the_devourer": {
+      "theme": "corrupted_eye",
+      "badges": [
+        "고유",
+        "클레이모어"
+      ]
+    },
+    "simplyswords:wraithmaw": {
+      "theme": "corrupted_eye",
+      "badges": [
+        "고유",
+        "커틀러스"
+      ]
+    },
+    "simplyswords:soulstalker": {
+      "theme": "corrupted_eye",
+      "badges": [
+        "고유",
+        "낫"
+      ]
+    },
+    "simplyswords:gloampiercer": {
+      "theme": "corrupted_eye",
+      "badges": [
+        "고유",
+        "창"
+      ]
+    },
+    "simplyswords:dreadwhisper": {
+      "theme": "corrupted_eye",
+      "badges": [
+        "고유",
+        "카타나"
+      ]
+    },
+    "simplyswords:contained_remnant": {
+      "theme": "autumn",
+      "badges": [
+        "강화"
+      ]
+    },
+    "simplyswords:tampered_remnant": {
+      "theme": "obfuscated",
+      "badges": [
+        "강화"
+      ]
+    },
+    "simplyswords:empowered_remnant": {
+      "theme": "autumn",
+      "badges": [
+        "강화"
+      ]
+    },
+    "simplyswords:netherfused_gem": {
+      "theme": "ember",
+      "badges": [
+        "강화"
+      ]
+    },
+    "simplyswords:runefused_gem": {
+      "theme": "runic",
+      "badges": [
+        "강화"
+      ]
+    },
+    "simplyswords:runic_tablet": {
+      "theme": "runic",
+      "badges": [
+        "강화"
+      ]
+    },
+    "simplyswords:runic_forge": {
+      "theme": "runic",
+      "badges": [
+        "작업대"
+      ]
+    },
+    "simplybows:upgrades/rune_etching_grace": {
+      "theme": "autumn",
+      "badges": [
+        "강화"
+      ]
+    },
+    "simplybows:upgrades/rune_etching_pain": {
+      "theme": "autumn",
+      "badges": [
+        "강화"
+      ]
+    },
+    "simplybows:upgrades/rune_etching_chaos": {
+      "theme": "autumn",
+      "badges": [
+        "강화"
+      ]
+    },
+    "simplybows:upgrades/rune_etching_bounty": {
+      "theme": "autumn",
+      "badges": [
+        "강화"
+      ]
+    },
+    "simplybows:upgrades/reinforced_bow_frame": {
+      "theme": "autumn",
+      "badges": [
+        "강화"
+      ]
+    },
+    "simplybows:upgrades/enchanted_bow_string": {
+      "theme": "autumn",
+      "badges": [
+        "강화"
+      ]
+    }
+  },
+  "components": [
+    {
+      "component": "apotheosis:rarity=apotheosis:common",
+      "border": "rarity_common",
+      "badges": [
+        "일반"
+      ]
+    },
+    {
+      "component": "apotheosis:rarity=apotheosis:uncommon",
+      "border": "rarity_uncommon",
+      "badges": [
+        "고급"
+      ]
+    },
+    {
+      "component": "apotheosis:rarity=apotheosis:rare",
+      "border": "rarity_rare",
+      "badges": [
+        "희귀"
+      ]
+    },
+    {
+      "component": "apotheosis:rarity=apotheosis:epic",
+      "border": "rarity_epic",
+      "badges": [
+        "영웅"
+      ]
+    },
+    {
+      "component": "apotheosis:rarity=apotheosis:mythic",
+      "border": "rarity_mythic",
+      "badges": [
+        "신화"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "tag": "minecraft:swords",
+      "badges": [
+        "검"
+      ]
+    },
+    {
+      "tag": "minecraft:axes",
+      "badges": [
+        "도끼"
+      ]
+    },
+    {
+      "tag": "minecraft:pickaxes",
+      "badges": [
+        "곡괭이"
+      ]
+    },
+    {
+      "tag": "minecraft:shovels",
+      "badges": [
+        "삽"
+      ]
+    },
+    {
+      "tag": "minecraft:arrows",
+      "badges": [
+        "화살"
+      ]
+    },
+    {
+      "tag": "minecraft:hoes",
+      "badges": [
+        "괭이"
+      ]
+    },
+    {
+      "tag": "minecraft:tridents",
+      "theme": "bubble",
+      "badges": [
+        "삼지창"
+      ]
+    },
+    {
+      "tag": "c:arrows",
+      "badges": [
+        "화살"
+      ]
+    },
+    {
+      "tag": "c:armors",
+      "badges": [
+        "방어구"
+      ]
+    },
+    {
+      "tag": "c:dyes",
+      "badges": [
+        "염료"
+      ]
+    },
+    {
+      "tag": "c:foods",
+      "badges": [
+        "음식"
+      ]
+    },
+    {
+      "tag": "c:ingots",
+      "badges": [
+        "주괴"
+      ]
+    },
+    {
+      "tag": "c:nuggets",
+      "badges": [
+        "조각"
+      ]
+    },
+    {
+      "tag": "c:music_discs",
+      "badges": [
+        "음악"
+      ]
+    },
+    {
+      "tag": "c:ores",
+      "badges": [
+        "광석"
+      ]
+    },
+    {
+      "tag": "c:potions",
+      "badges": [
+        "물약"
+      ]
+    },
+    {
+      "tag": "c:seeds",
+      "badges": [
+        "씨앗"
+      ]
+    },
+    {
+      "tag": "c:storage_blocks",
+      "badges": [
+        "보관"
+      ]
+    },
+    {
+      "tag": "c:tools",
+      "badges": [
+        "도구"
+      ]
+    },
+    {
+      "tag": "c:tools/ranged_weapon",
+      "badges": [
+        "원거리"
+      ]
+    },
+    {
+      "tag": "c:tools/melee_weapon",
+      "badges": [
+        "근접"
+      ]
+    },
+    {
+      "tag": "simplyswords:uniques",
+      "theme": "rarity_rare",
+      "badges": [
+        "고유"
+      ]
+    },
+    {
+      "tag": "simplyswords:iron_gear",
+      "theme": "iron",
+      "badges": [
+        "철"
+      ]
+    },
+    {
+      "tag": "simplyswords:gold_gear",
+      "theme": "gold",
+      "badges": [
+        "금"
+      ]
+    },
+    {
+      "tag": "simplyswords:diamond_gear",
+      "theme": "diamond",
+      "badges": [
+        "다이아몬드"
+      ]
+    },
+    {
+      "tag": "simplyswords:netherite_gear",
+      "theme": "netherite",
+      "badges": [
+        "네더라이트"
+      ]
+    },
+    {
+      "tag": "simplyswords:runic_gear",
+      "theme": "runic",
+      "badges": [
+        "룬"
+      ]
+    }
+  ]
+}

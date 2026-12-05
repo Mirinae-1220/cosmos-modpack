@@ -77,6 +77,19 @@ public final class DeathTest {
                     return 1;
                 })));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(
+                Commands.literal("cdskills").requires(s -> s.hasPermission(2)).executes(ctx -> {
+                    String out;
+                    try {
+                        out = skills(ctx.getSource().getServer().overworld());
+                    } catch (Throwable t) {
+                        out = "ERROR " + t;
+                        t.printStackTrace();
+                    }
+                    String o = out;
+                    ctx.getSource().sendSuccess(() -> Component.literal(o), false);
+                    return 1;
+                })));
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(
                 Commands.literal("cdguard").requires(s -> s.hasPermission(2)).executes(ctx -> {
                     String out;
                     try {
@@ -88,6 +101,85 @@ public final class DeathTest {
                     ctx.getSource().sendSuccess(() -> Component.literal(o), false);
                     return 1;
                 })));
+    }
+
+    /** Skill trees: categories load, crop harvest gives life experience, new nodes give their attributes. */
+    static String skills(ServerLevel level) {
+        StringBuilder sb = new StringBuilder();
+        net.puffish.skillsmod.api.SkillsAPI.streamCategories().forEach(c ->
+                sb.append(c.getId()).append(" skills=").append(c.streamSkills().count()).append("\n"));
+        FakePlayer fp = FakePlayerFactory.get(level, new GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000c0d3"), "cdskills"));
+        fp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        var life = net.puffish.skillsmod.api.SkillsAPI.getCategory(ResourceLocation.parse("puffish_skills:life")).orElseThrow();
+        var lifeXp = life.getExperience().orElseThrow();
+        var pos = new net.minecraft.core.BlockPos(0, 250, 0);
+        level.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.FARMLAND.defaultBlockState(), 3);
+        // control: the default mining tree (known to work for real players) with a stone block and a pickaxe
+        var mining = net.puffish.skillsmod.api.SkillsAPI.getCategory(ResourceLocation.parse("puffish_skills:mining")).orElseThrow();
+        fp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_PICKAXE));
+        level.setBlock(pos, net.minecraft.world.level.block.Blocks.IRON_ORE.defaultBlockState(), 3);
+        fp.setPos(0.5, 251, 2.5);
+        int m0 = mining.getExperience().orElseThrow().getTotal(fp);
+        boolean mb = fp.gameMode.destroyBlock(pos);
+        sb.append("control: iron ore with pickaxe broke=").append(mb).append(" mining xp +")
+                .append(mining.getExperience().orElseThrow().getTotal(fp) - m0)
+                .append(" unlocked life=").append(life.isUnlocked(fp)).append(" mining=").append(mining.isUnlocked(fp)).append("\n");
+        fp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        String[][] cases = {{"wheat age 7", "7"}, {"wheat age 0", "0"}};
+        for (String[] cs : cases) {
+            int before = lifeXp.getTotal(fp);
+            level.setBlock(pos, net.minecraft.world.level.block.Blocks.WHEAT.defaultBlockState()
+                    .setValue(net.minecraft.world.level.block.CropBlock.AGE, Integer.parseInt(cs[1])), 3);
+            fp.setPos(0.5, 251, 2.5);
+            boolean broke = fp.gameMode.destroyBlock(pos);
+            sb.append(cs[0]).append(" broke=").append(broke).append(" life xp +").append(lifeXp.getTotal(fp) - before).append("\n");
+        }
+        level.setBlock(pos, net.minecraft.world.level.block.Blocks.NETHER_WART.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.NetherWartBlock.AGE, 3), 2);
+        int b2 = lifeXp.getTotal(fp);
+        fp.gameMode.destroyBlock(pos);
+        sb.append("nether wart age 3 life xp +").append(lifeXp.getTotal(fp) - b2).append("\n");
+        level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+        level.setBlock(pos.below(), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+
+        var expl = net.puffish.skillsmod.api.SkillsAPI.getCategory(ResourceLocation.parse("puffish_skills:exploration")).orElseThrow();
+        int e0 = expl.getExperience().orElseThrow().getTotal(fp);
+        fp.awardStat(net.minecraft.stats.Stats.CUSTOM.get(net.minecraft.stats.Stats.WALK_ONE_CM), 30);
+        sb.append("walk stat exploration xp +").append(expl.getExperience().orElseThrow().getTotal(fp) - e0).append(" (fake players may not record stats)\n");
+
+        String[][] nodes = {
+                {"exploration", "0_-12", "minecraft:generic.step_height"},
+                {"exploration", "2_0", "minecraft:generic.oxygen_bonus"},
+                {"mining", "-1_-15", "minecraft:player.block_interaction_range"},
+                {"mining", "15_-1", "puffish_attributes:pickaxe_speed"},
+                {"life", "0_-12", "minecraft:generic.max_health"},
+                {"life", "0_2", "puffish_attributes:tamed_damage"},
+                {"combat", "-19_0", "puffish_attributes:melee_damage"},
+                {"combat", "0_19", "minecraft:generic.knockback_resistance"},
+                {"combat", "-14_14", "minecraft:generic.safe_fall_distance"}};
+        for (String[] n : nodes) {
+            var cat = net.puffish.skillsmod.api.SkillsAPI.getCategory(ResourceLocation.parse("puffish_skills:" + n[0])).orElseThrow();
+            var holder = BuiltInRegistries.ATTRIBUTE.getHolder(ResourceLocation.parse(n[2]));
+            if (holder.isEmpty()) {
+                sb.append(n[0]).append(" ").append(n[1]).append(" attribute missing ").append(n[2]).append("\n");
+                continue;
+            }
+            var inst = fp.getAttribute(holder.get());
+            int mods0 = inst == null ? -1 : inst.getModifiers().size();
+            double v0 = inst == null ? Double.NaN : inst.getValue();
+            var skill = cat.getSkill(n[1]);
+            if (skill.isEmpty()) {
+                sb.append(n[0]).append(" ").append(n[1]).append(" NO SUCH SKILL\n");
+                continue;
+            }
+            skill.get().unlock(fp);
+            int mods1 = inst == null ? -1 : inst.getModifiers().size();
+            double v1 = inst == null ? Double.NaN : inst.getValue();
+            sb.append(n[0]).append(" ").append(n[1]).append(" ").append(n[2]).append(" modifiers ").append(mods0).append("->").append(mods1)
+                    .append(" value ").append(v0).append("->").append(v1).append("\n");
+            skill.get().lock(fp);
+        }
+        return sb.toString();
     }
 
     /** Join protection: guarded after login, no damage, not targetable; ends when the player moves. */

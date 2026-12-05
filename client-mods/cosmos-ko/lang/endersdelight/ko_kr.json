@@ -4,6 +4,7 @@
  "block.endersdelight.ethereal_saffron_bush": "영묘한 사프란",
  "block.endersdelight.stuffed_shulker": "속 채운 셜커",
  "block.endersdelight.voidpepper_bush": "공허 고추",
+ "death.attack.endersdelight.watered.player": "%1$s이(가) %2$s에 의해 물에 젖어 죽었습니다",
  "effect.endersdelight.phasing.description": "엔더맨을 흉내 냅니다. 물에 닿으면 피해를 입고, 어떤 피해든 받으면 근처 어딘가로 순간이동합니다.",
  "item.endersdelight.amberveil_stew": "앰버베일 스튜",
  "item.endersdelight.amberveiled_curry": "앰버베일 커리",

@@ -29,5 +29,7 @@
  "item.railways.track_incomplete_twilightforest_minewood_wide": "미완성된 넓은 광산나무 기차 선로",
  "item.railways.track_incomplete_twilightforest_sortingwood": "미완성된 분류나무 기차 선로",
  "item.railways.track_incomplete_twilightforest_sortingwood_narrow": "미완성된 좁은 분류나무 기차 선로",
- "item.railways.track_incomplete_twilightforest_sortingwood_wide": "미완성된 넓은 분류나무 기차 선로"
+ "item.railways.track_incomplete_twilightforest_sortingwood_wide": "미완성된 넓은 분류나무 기차 선로",
+ "railways.display_source.coupler.coupling.to": "연결 대상: ",
+ "railways.station.icon_type": "열차 아이콘"
 }

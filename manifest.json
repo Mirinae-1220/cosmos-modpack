@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.12",
+ "packVersion": "1.1.13",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,16 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.13",
+   "date": "2026-12-06",
+   "changes": [
+    "feat: 스킬트리 생활과 탐험 추가",
+    "feat: 전투와 채광 스킬트리 확장과 한국어 번역 추가",
+    "feat: 모드 화면 글자와 메시지 한국어 번역 추가",
+    "fix: 아이템 툴팁 네모 글자와 영어 꼬리표 수정"
+   ]
+  },
   {
    "version": "1.1.12",
    "date": "2026-12-06",
@@ -89,17 +99,9 @@
     "fix: FTB Ultimine 제거",
     "fix: Create Deco 장식 코인 제작 제거"
    ]
-  },
-  {
-   "version": "1.1.3",
-   "date": "2026-12-05",
-   "changes": [
-    "feat: 사망 시 인벤토리 유지와 패널티 추가",
-    "fix: Corpse 제거"
-   ]
   }
  ],
- "generated": "2026-12-05T17:25:22Z",
+ "generated": "2026-12-05T17:48:25Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2214,6 +2216,14 @@
    "kind": "config"
   },
   {
+   "path": "config/foundation-common.toml",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/config/foundation-common.toml",
+   "sha1": "a9b39d4ea33ce62565422092b9ed643c4825af22",
+   "size": 800,
+   "side": "client",
+   "kind": "config"
+  },
+  {
    "path": "config/ftblibrary-client.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/config/ftblibrary-client.snbt",
    "sha1": "3a77a8afbc2610ff4c45c26b1a3d3604aa739c1c",
@@ -2264,8 +2274,8 @@
   {
    "path": "mods/cosmos-ko.jar",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/mods/cosmos-ko.jar",
-   "sha1": "5bab5ef6df8c26b7afb1c538d431abefe667b950",
-   "size": 261618,
+   "sha1": "e73fa68c64739344c060affb5edb0df619e8188a",
+   "size": 469604,
    "side": "client",
    "kind": "mod"
   },
@@ -2594,6 +2604,174 @@
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/createdeco/recipe/pressing/coins/zinc_coin.json",
    "sha1": "de064852ee89c9219498ff9f0694ed7f75503427",
    "size": 53,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/config.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/config.json",
+   "sha1": "d0ecb999e178b70e03318741e04d7363ccd3f921",
+   "size": 89,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/combat/category.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/combat/category.json",
+   "sha1": "c2589dc4dba7d4d86f77ffe07b8a16412b555a86",
+   "size": 375,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/combat/connections.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/combat/connections.json",
+   "sha1": "9f37242a72d7939a2082cae934e323bc75634621",
+   "size": 7706,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/combat/definitions.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/combat/definitions.json",
+   "sha1": "2e5dd5bb0caac4fb2e12d83b42985e732547376a",
+   "size": 9894,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/combat/experience.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/combat/experience.json",
+   "sha1": "2d325464fe2b4141170ecf87dff08ebc325b34b3",
+   "size": 660,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/combat/skills.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/combat/skills.json",
+   "sha1": "cfc3bef01c651845f7e6e7e6ba8deb23a01509e0",
+   "size": 11223,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/exploration/category.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/exploration/category.json",
+   "sha1": "b4f0585c16de3e901745138b0b0d37774998b2f7",
+   "size": 302,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/exploration/connections.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/exploration/connections.json",
+   "sha1": "6add3a147787376fe80307eb762d626062ba1a08",
+   "size": 846,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/exploration/definitions.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/exploration/definitions.json",
+   "sha1": "828206657f9c7a595cef01e145b85143a28f3492",
+   "size": 5909,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/exploration/experience.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/exploration/experience.json",
+   "sha1": "235c1389eab0a8471e3091b264822f9c71454357",
+   "size": 2847,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/exploration/skills.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/exploration/skills.json",
+   "sha1": "9921b11e8d6762608ee8e4d1a7ee45ee9ffe1441",
+   "size": 1561,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/life/category.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/life/category.json",
+   "sha1": "bd8d27e969ec216d4ca5fed9577445f0f020a16f",
+   "size": 318,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/life/connections.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/life/connections.json",
+   "sha1": "6add3a147787376fe80307eb762d626062ba1a08",
+   "size": 846,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/life/definitions.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/life/definitions.json",
+   "sha1": "a43c943c284889fcc2c0531f90a4837545fa9b06",
+   "size": 5649,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/life/experience.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/life/experience.json",
+   "sha1": "ed1114fac369dceac66ed1978681e05563c19bd1",
+   "size": 3402,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/life/skills.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/life/skills.json",
+   "sha1": "479833cabe16db282ca250d5e8f5021f89c1e67d",
+   "size": 1605,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/mining/category.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/mining/category.json",
+   "sha1": "c6f48244c309f47e9d90d6be21c1d33c87c3c42e",
+   "size": 338,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/mining/connections.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/mining/connections.json",
+   "sha1": "d281b441fceb770aedf53886fbbe3b1e4446e44d",
+   "size": 3234,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/mining/definitions.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/mining/definitions.json",
+   "sha1": "b4ec910caa2f10b181bcefb3018615a1fc1e927e",
+   "size": 4662,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/mining/experience.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/mining/experience.json",
+   "sha1": "cd6986cda873e553fe41afe33d93a8867a0edd23",
+   "size": 5652,
+   "side": "server",
+   "kind": "config"
+  },
+  {
+   "path": "moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/mining/skills.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/moonlight-global-datapacks/cosmos-tweaks/data/puffish_skills/puffish_skills/categories/mining/skills.json",
+   "sha1": "5d85ff92f93059a59a9c62364070fe9f423e0e2d",
+   "size": 6748,
    "side": "server",
    "kind": "config"
   }

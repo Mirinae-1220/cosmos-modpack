@@ -1,0 +1,12 @@
+{
+ "unlocked_by_default": true,
+ "title": "생활",
+ "description": "다 자란 작물을 수확하거나, 낚시, 동물 교배, 음식 만들기로 경험치를 얻습니다.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "wheat"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/husbandry.png"
+}

@@ -1,0 +1,257 @@
+{
+ "fortune+0.1": {
+  "title": "채굴 행운 +0.1",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "diamond"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.fortune",
+     "value": 0.1,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "광석을 캘 때 더 많이 나올 확률이 조금 오릅니다."
+ },
+ "mining_speed+3%": {
+  "title": "채굴 속도 +3%",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "haste"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.mining_speed",
+     "value": 0.03,
+     "operation": "multiply_base"
+    }
+   }
+  ]
+ },
+ "m_reach": {
+  "title": "긴 팔",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "scaffolding"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "player.block_interaction_range",
+     "value": 0.5,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "블록에 손이 닿는 거리가 0.5칸 늘어납니다.",
+  "cost": 2,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  }
+ },
+ "m_pickaxe": {
+  "title": "곡괭이 숙련",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "diamond_pickaxe"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.pickaxe_speed",
+     "value": 0.1,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "곡괭이로 캐는 속도가 10% 빨라집니다.",
+  "cost": 2,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  }
+ },
+ "m_shovel": {
+  "title": "삽 숙련",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "diamond_shovel"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.shovel_speed",
+     "value": 0.1,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "삽으로 파는 속도가 10% 빨라집니다.",
+  "cost": 2,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  }
+ },
+ "m_axe": {
+  "title": "도끼 숙련",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "diamond_axe"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.axe_speed",
+     "value": 0.1,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "도끼로 베는 속도가 10% 빨라집니다.",
+  "cost": 2,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  }
+ },
+ "m_experience": {
+  "title": "광맥의 지혜",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "experience_bottle"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.experience",
+     "value": 0.1,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "얻는 경험치가 10% 늘어납니다.",
+  "cost": 2,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  }
+ },
+ "m_fortune": {
+  "title": "큰 행운",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "emerald"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.fortune",
+     "value": 0.25,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "채굴 행운이 0.25 늘어납니다.",
+  "cost": 3,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  }
+ },
+ "m_landing": {
+  "title": "동굴 발걸음",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "leather_boots"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.safe_fall_distance",
+     "value": 1,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "낙하 피해를 받기 시작하는 높이가 1칸 높아집니다.",
+  "cost": 2,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  }
+ },
+ "m_breaking": {
+  "title": "힘센 손",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "iron_pickaxe"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.breaking_speed",
+     "value": 0.05,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "모든 블록을 부수는 속도가 5% 빨라집니다.",
+  "cost": 2,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "goal"
+   }
+  }
+ }
+}

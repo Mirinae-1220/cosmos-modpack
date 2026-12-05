@@ -1,0 +1,308 @@
+{
+ "root": {
+  "title": "생활",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "wheat"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.consuming_speed",
+     "value": 0.05,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "먹고 마시는 속도가 5% 빨라집니다.",
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  }
+ },
+ "eat": {
+  "title": "빨리 먹기 +5%",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "bread"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.consuming_speed",
+     "value": 0.05,
+     "operation": "multiply_total"
+    }
+   }
+  ]
+ },
+ "heal": {
+  "title": "회복량 +5%",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "regeneration"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.healing",
+     "value": 0.05,
+     "operation": "multiply_total"
+    }
+   }
+  ]
+ },
+ "health": {
+  "title": "최대 체력 +하트 1칸",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "health_boost"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.max_health",
+     "value": 2,
+     "operation": "addition"
+    }
+   }
+  ]
+ },
+ "luck": {
+  "title": "행운 +0.25",
+  "icon": {
+   "type": "effect",
+   "data": {
+    "effect": "luck"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.luck",
+     "value": 0.25,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "상자 전리품과 낚시에 영향을 줍니다."
+ },
+ "fortune": {
+  "title": "수확 행운 +0.1",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "carrot"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.fortune",
+     "value": 0.1,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "블록을 부술 때 더 많이 나올 확률이 조금 오릅니다."
+ },
+ "tamed_damage": {
+  "title": "동료 공격력 +5%",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "bone"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.tamed_damage",
+     "value": 0.05,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "길들인 동물이 주는 피해가 늘어납니다."
+ },
+ "tamed_resistance": {
+  "title": "동료 보호 +5%",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "leather"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.tamed_resistance",
+     "value": 0.05,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "길들인 동물이 받는 피해가 줄어듭니다."
+ },
+ "experience": {
+  "title": "경험치 +5%",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "experience_bottle"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.experience",
+     "value": 0.05,
+     "operation": "multiply_total"
+    }
+   }
+  ]
+ },
+ "k_meal": {
+  "title": "든든한 몸",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "golden_carrot"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.max_health",
+     "value": 4,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "최대 체력이 하트 2칸 늘어납니다.",
+  "cost": 3,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  }
+ },
+ "k_harvest": {
+  "title": "풍년",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "hay_block"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.fortune",
+     "value": 0.3,
+     "operation": "addition"
+    }
+   },
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "generic.luck",
+     "value": 0.5,
+     "operation": "addition"
+    }
+   }
+  ],
+  "description": "수확 행운이 0.3, 행운이 0.5 늘어납니다.",
+  "cost": 3,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  }
+ },
+ "k_companion": {
+  "title": "든든한 동료",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "lead"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.tamed_damage",
+     "value": 0.1,
+     "operation": "multiply_total"
+    }
+   },
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.tamed_resistance",
+     "value": 0.1,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "길들인 동물의 공격력이 10% 늘고, 받는 피해가 10% 줄어듭니다.",
+  "cost": 3,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  }
+ },
+ "k_learning": {
+  "title": "배움",
+  "icon": {
+   "type": "item",
+   "data": {
+    "item": "enchanted_book"
+   }
+  },
+  "rewards": [
+   {
+    "type": "puffish_skills:attribute",
+    "data": {
+     "attribute": "puffish_skills:player.experience",
+     "value": 0.15,
+     "operation": "multiply_total"
+    }
+   }
+  ],
+  "description": "얻는 경험치가 15% 늘어납니다.",
+  "cost": 3,
+  "frame": {
+   "type": "advancement",
+   "data": {
+    "frame": "challenge"
+   }
+  }
+ }
+}

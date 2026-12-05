@@ -1,3 +1,12 @@
 {
+ "command.puffish_skills.experience.get.success": "%3$s의 카테고리 %2$s 경험치는 %1$s입니다",
+ "command.puffish_skills.level.add.success.multiple": "레벨 %s개를 카테고리 %s에 추가: 플레이어 %s명",
+ "command.puffish_skills.level.add.success.single": "레벨 %s개를 카테고리 %s에 추가: %s",
+ "command.puffish_skills.level.get.success": "%3$s의 카테고리 %2$s 레벨은 %1$s입니다",
+ "command.puffish_skills.level.set.success.multiple": "레벨 %s(으)로 설정, 카테고리 %s: 플레이어 %s명",
+ "command.puffish_skills.level.set.success.single": "레벨 %s(으)로 설정, 카테고리 %s: %s",
+ "command.puffish_skills.no_level": "ID가 %s인 카테고리에는 레벨이 활성화되어 있지 않습니다",
+ "command.puffish_skills.points.get.success": "%3$s의 카테고리 %2$s 포인트는 %1$s입니다",
+ "text.puffish_skills.buy_point": "포인트 구매",
  "tooltip.puffish_skills.cost": "비용: %s"
 }

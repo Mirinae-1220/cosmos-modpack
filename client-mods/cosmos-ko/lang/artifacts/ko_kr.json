@@ -1,6 +1,9 @@
 {
  "artifacts.config.client.showArtifactsOnPlayers.description.0": "착용 중인 유물을 플레이어에게 표시할지 여부입니다",
  "artifacts.config.client.showArtifactsOnPlayers.description.1": "이 설정은 클라이언트 전용이며 다른 플레이어에게 보이는 모습은 바뀌지 않습니다",
+ "artifacts.config.client.showArtifactsOnPlayers.title": "플레이어에게 유물 표시",
  "artifacts.config.general.campsite.minimalistCampsites.description": "야영지를 상자/미믹 하나로 대체합니다",
- "artifacts.config.items.scarf_of_invisibility.hidesEffectParticles.description": "투명화 스카프가 모든 상태 효과의 입자 생성을 막을지 여부입니다"
+ "artifacts.config.general.campsite.minimalistCampsites.title": "간소한 야영지",
+ "artifacts.config.items.scarf_of_invisibility.hidesEffectParticles.description": "투명화 스카프가 모든 상태 효과의 입자 생성을 막을지 여부입니다",
+ "artifacts.config.items.scarf_of_invisibility.hidesEffectParticles.title": "효과 입자 숨김"
 }

@@ -1,0 +1,23 @@
+{
+ "desc.sereneseasons.day_counter": "%s/%s일째",
+ "desc.sereneseasons.early_autumn": "가을 초반",
+ "desc.sereneseasons.early_dry": "건기 초반",
+ "desc.sereneseasons.early_spring": "봄 초반",
+ "desc.sereneseasons.early_summer": "여름 초반",
+ "desc.sereneseasons.early_wet": "우기 초반",
+ "desc.sereneseasons.early_winter": "겨울 초반",
+ "desc.sereneseasons.late_autumn": "가을 후반",
+ "desc.sereneseasons.late_dry": "건기 후반",
+ "desc.sereneseasons.late_spring": "봄 후반",
+ "desc.sereneseasons.late_summer": "여름 후반",
+ "desc.sereneseasons.late_wet": "우기 후반",
+ "desc.sereneseasons.late_winter": "겨울 후반",
+ "desc.sereneseasons.mid_autumn": "가을 중반",
+ "desc.sereneseasons.mid_dry": "건기 중반",
+ "desc.sereneseasons.mid_spring": "봄 중반",
+ "desc.sereneseasons.mid_summer": "여름 중반",
+ "desc.sereneseasons.mid_wet": "우기 중반",
+ "desc.sereneseasons.mid_winter": "겨울 중반",
+ "desc.sereneseasons.tropical_day_counter": " (%s/%s)",
+ "gamerule.doSeasonCycle": "계절 주기 진행"
+}

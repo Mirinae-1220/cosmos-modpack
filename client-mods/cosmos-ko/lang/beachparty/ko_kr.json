@@ -1,4 +1,5 @@
 {
+ "advancement.beachparty.get_all_music_discs": "여름 믹스테이프",
  "advancement.beachparty.get_all_music_discs.desc": "현재 사용 가능한 모든 비치파티 음반을 수집하십시오",
  "item.beachparty.music_disc_beachparty": "음반",
  "item.beachparty.music_disc_beachparty.desc": "Kevin MacLeod - 비치파티",
@@ -10,10 +11,16 @@
  "item.beachparty.music_disc_vocalista.desc": "Pecan Pie - 보칼리스타",
  "item.beachparty.music_disc_wild_veins": "음반",
  "item.beachparty.music_disc_wild_veins.desc": "Adams - 와일드 베인스",
+ "text.autoconfig.beachparty.category.message_in_a_bottle": "병 속의 메시지 동작",
+ "text.autoconfig.beachparty.option.allowBottleSpawning": "생성 켜기",
  "text.autoconfig.beachparty.option.allowBottleSpawning.@Tooltip": "병 속의 편지가 해변 바이옴에서 생성될지 여부입니다.",
+ "text.autoconfig.beachparty.option.bottleMaxCount": "최대 병 수",
  "text.autoconfig.beachparty.option.bottleMaxCount.@Tooltip": "월드에 동시에 존재할 수 있는 병 속의 편지의 최대 개수입니다.",
+ "text.autoconfig.beachparty.option.bottleSpawnInterval": "생성 간격 (틱)",
  "text.autoconfig.beachparty.option.bottleSpawnInterval.@Tooltip": "생성 시도 간격입니다 (20틱 = 1초).",
+ "text.autoconfig.beachparty.option.spawnPalms": "야자나무 생성",
  "text.autoconfig.beachparty.option.spawnPalms.@Tooltip": "활성화하면 해변 바이옴에 야자나무가 자연 생성됩니다.",
+ "text.autoconfig.beachparty.option.spawnSandwaves": "모래 물결 생성",
  "text.autoconfig.beachparty.option.spawnSandwaves.@Tooltip": "활성화하면 해변에 장식용 모래 물결 블록 무늬가 나타납니다.",
  "text.autoconfig.beachparty.option.spawnSeashells.@Tooltip": "활성화하면 해변에 조개껍데기가 흩어져 생성됩니다."
 }

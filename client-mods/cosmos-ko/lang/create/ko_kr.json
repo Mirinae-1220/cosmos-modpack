@@ -1,6 +1,15 @@
 {
+ "create.gui.stock_keeper.click_to_cycle": "클릭하여 전환",
+ "create.gui.stock_keeper.jei_sync.none": "동기화 안 함",
  "create.gui.stock_keeper.jei_sync.none.description": "재고 관리자와 레시피 뷰어의 검색은 서로 독립적으로 유지됩니다",
+ "create.gui.stock_keeper.jei_sync.sync_both": "레시피 뷰어와 양방향 동기화",
  "create.gui.stock_keeper.jei_sync.sync_both.description": "재고 관리자와 레시피 뷰어의 검색이 동기화됩니다",
+ "create.gui.stock_keeper.jei_sync.sync_from_jei": "레시피 뷰어에서 동기화",
  "create.gui.stock_keeper.jei_sync.sync_from_jei.description": "레시피 뷰어에서 검색하면 재고 관리자에도 똑같이 반영됩니다",
- "create.gui.stock_keeper.jei_sync.sync_from_stock_keeper.description": "재고 관리자에서 검색하면 레시피 뷰어에도 똑같이 반영됩니다"
+ "create.gui.stock_keeper.jei_sync.sync_from_stock_keeper": "재고 관리인에서 동기화",
+ "create.gui.stock_keeper.jei_sync.sync_from_stock_keeper.description": "재고 관리자에서 검색하면 레시피 뷰어에도 똑같이 반영됩니다",
+ "create.keyinfo.alt_modifier": "Alt 보조키",
+ "create.keyinfo.ctrl_modifier": "Ctrl 보조키",
+ "create.keyinfo.shift_modifier": "Shift 보조키",
+ "tag.item.c.foods.dough.wheat": "밀가루 반죽"
 }

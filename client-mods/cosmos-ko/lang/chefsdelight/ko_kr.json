@@ -1,4 +1,17 @@
 {
+ "chefsdelight.configuration.chefHouseDesert": "사막 주방장의 집",
+ "chefsdelight.configuration.chefHousePlains": "평원 주방장의 집",
+ "chefsdelight.configuration.chefHouseSavanna": "사바나 주방장의 집",
+ "chefsdelight.configuration.chefHouseSnowy": "눈 덮인 주방장의 집",
+ "chefsdelight.configuration.chefHouseTaiga": "타이가 주방장의 집",
+ "chefsdelight.configuration.cookHouseDesert": "사막 요리사의 집",
+ "chefsdelight.configuration.cookHousePlains": "평원 요리사의 집",
+ "chefsdelight.configuration.cookHouseSavanna": "사바나 요리사의 집",
+ "chefsdelight.configuration.cookHouseSnowy": "눈 덮인 요리사의 집",
+ "chefsdelight.configuration.cookHouseTaiga": "타이가 요리사의 집",
+ "chefsdelight.configuration.section.chefsdelight.common.toml": "마을 구조물 생성",
+ "chefsdelight.configuration.section.chefsdelight.common.toml.title": "마을 구조물 생성 설정",
+ "chefsdelight.configuration.title": "마을 구조물 생성 설정",
  "entity.minecraft.villager.chefsdelight.chef": "요리사",
  "entity.minecraft.villager.chefsdelight.cook": "조리사"
 }

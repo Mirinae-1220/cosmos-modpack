@@ -1,4 +1,10 @@
 {
+ "config.jade.plugin_cookingforblockheads.preservation_chamber": "보존 장치",
+ "container.cookingforblockheads.cooking_table": "요리 테이블",
+ "gui.cookingforblockheads.cooking_pot_obstructed": "조리용 냄비가 막혀 있습니다",
+ "gui.cookingforblockheads.feedback_stacked": "%s x%d",
+ "gui.cookingforblockheads.moved_to_cooking_pot": "조리용 냄비로 옮겼습니다",
+ "gui.cookingforblockheads.moved_to_oven": "오븐으로 옮겼습니다",
  "tooltip.cookingforblockheads.kitchen_upgrade": "주방 업그레이드",
  "tooltip.cookingforblockheads.missing_cooking_pot": "요리하려면 조리용 냄비가 필요합니다",
  "tooltip.cookingforblockheads.sort_by_eatenness": "먹은 순서로 정렬"

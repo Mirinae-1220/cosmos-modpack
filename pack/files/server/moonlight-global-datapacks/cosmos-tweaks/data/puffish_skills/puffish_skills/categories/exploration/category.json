@@ -1,0 +1,12 @@
+{
+ "unlocked_by_default": true,
+ "title": "탐험",
+ "description": "걷기, 달리기, 수영, 배, 말, 겉날개로 이동하면 경험치를 얻습니다.",
+ "icon": {
+  "type": "item",
+  "data": {
+   "item": "compass"
+  }
+ },
+ "background": "textures/gui/advancements/backgrounds/adventure.png"
+}
