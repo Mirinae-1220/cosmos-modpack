@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.9",
+ "packVersion": "1.1.10",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.10",
+   "date": "2026-12-05",
+   "changes": [
+    "fix: 퀘스트 속 1년 표현 정리"
+   ]
+  },
   {
    "version": "1.1.9",
    "date": "2026-12-05",
@@ -92,33 +99,9 @@
     "fix: 첫 실행 안내 화면과 후원 메시지 제거",
     "feat: 새로 설치할 때 한국어 기본 설정 추가"
    ]
-  },
-  {
-   "version": "1.1.0",
-   "date": "2026-12-05",
-   "changes": [
-    "feat: Joy of Painting 추가",
-    "feat: MineColonies 추가",
-    "feat: Ars Nouveau 추가",
-    "feat: Steam 'n' Rails 추가",
-    "feat: Pufferfish's Skills 기술 나무 추가",
-    "feat: Paragliders 추가",
-    "feat: Spice of Life Onion 추가",
-    "feat: Gateways to Eternity 추가",
-    "feat: 지하정원, 깊은 에테르, BetterEnd, Galosphere 지역 추가",
-    "feat: Brewin' And Chewin' 등 요리 모드 9종 추가",
-    "feat: Repurposed Structures 등 구조물 모드 6종 추가",
-    "feat: Critters and Companions 등 생물 모드 5종 추가",
-    "feat: FramedBlocks 등 건축과 음악 모드 5종 추가",
-    "feat: Ping Wheel 등 편의 모드 12종 추가",
-    "feat: AmbientSounds 등 분위기 모드 4종 추가",
-    "feat: Noisium 등 성능 모드 6종 추가",
-    "fix: 단축키 충돌 수정",
-    "fix: 인벤토리 버튼과 사이드바 아이콘 겹침 수정"
-   ]
   }
  ],
- "generated": "2026-12-05T13:37:27Z",
+ "generated": "2026-12-05T14:30:54Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2131,16 +2114,16 @@
   {
    "path": "config/ftbquests/quests/lang/en_us.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/en_us.snbt",
-   "sha1": "4c99f07c8e73d9ebff1f9b13487182b281bd4f81",
-   "size": 176462,
+   "sha1": "3c296b5e7bd3945e1593a9db84a587b2cbf1dbef",
+   "size": 176246,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/lang/ko_kr.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/ko_kr.snbt",
-   "sha1": "4c99f07c8e73d9ebff1f9b13487182b281bd4f81",
-   "size": 176462,
+   "sha1": "3c296b5e7bd3945e1593a9db84a587b2cbf1dbef",
+   "size": 176246,
    "side": "both",
    "kind": "config"
   },
