@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.0",
+ "packVersion": "1.1.1",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,14 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.1",
+   "date": "2026-12-05",
+   "changes": [
+    "fix: 첫 실행 안내 화면과 후원 메시지 제거",
+    "feat: 새로 설치할 때 한국어 기본 설정 추가"
+   ]
+  },
   {
    "version": "1.1.0",
    "date": "2026-12-05",
@@ -63,7 +71,7 @@
    ]
   }
  ],
- "generated": "2026-12-05T08:12:01Z",
+ "generated": "2026-12-05T08:14:46Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -1986,6 +1994,14 @@
    "kind": "config"
   },
   {
+   "path": "config/ars_nouveau-client.toml",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/config/ars_nouveau-client.toml",
+   "sha1": "996918fb3c60ddae43f90a33f830872cb66b8307",
+   "size": 2721,
+   "side": "client",
+   "kind": "config"
+  },
+  {
    "path": "config/ftblibrary-client.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/config/ftblibrary-client.snbt",
    "sha1": "3a77a8afbc2610ff4c45c26b1a3d3604aa739c1c",
@@ -2002,10 +2018,26 @@
    "kind": "config"
   },
   {
+   "path": "config/defaultoptions/options.txt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/config/defaultoptions/options.txt",
+   "sha1": "f1f4fa343291d1ace011b6be354fb1493610c048",
+   "size": 107,
+   "side": "client",
+   "kind": "config"
+  },
+  {
    "path": "config/inventoryprofilesnext/inventoryprofiles.json",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/config/inventoryprofilesnext/inventoryprofiles.json",
    "sha1": "c6a77a74d6d72786ebb3962581fcf21c33570c7f",
    "size": 1383,
+   "side": "client",
+   "kind": "config"
+  },
+  {
+   "path": "config/wover/client.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/config/wover/client.json",
+   "sha1": "cab2ff6f19c8e7c85175208d3096c0806eebf84a",
+   "size": 310,
    "side": "client",
    "kind": "config"
   },

@@ -1,0 +1,5 @@
+lang:ko_kr
+onboardAccessibility:false
+skipMultiplayerWarning:true
+joinedFirstServer:true
+tutorialStep:none

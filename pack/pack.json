@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.0",
+ "packVersion": "1.1.1",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -29,6 +29,14 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.1",
+   "date": "2026-12-05",
+   "changes": [
+    "fix: 첫 실행 안내 화면과 후원 메시지 제거",
+    "feat: 새로 설치할 때 한국어 기본 설정 추가"
+   ]
+  },
   {
    "version": "1.1.0",
    "date": "2026-12-05",
