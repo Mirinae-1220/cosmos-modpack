@@ -76,6 +76,72 @@ public final class DeathTest {
                     ctx.getSource().sendSuccess(() -> Component.literal(out), false);
                     return 1;
                 })));
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(
+                Commands.literal("cdguard").requires(s -> s.hasPermission(2)).executes(ctx -> {
+                    String out;
+                    try {
+                        out = guard(ctx.getSource().getServer().overworld());
+                    } catch (Throwable t) {
+                        out = "ERROR " + t;
+                    }
+                    String o = out;
+                    ctx.getSource().sendSuccess(() -> Component.literal(o), false);
+                    return 1;
+                })));
+    }
+
+    /** Join protection: guarded after login, no damage, not targetable; ends when the player moves. */
+    static String guard(ServerLevel level) throws Exception {
+        StringBuilder sb = new StringBuilder();
+        Class<?> jg = Class.forName("kr.cosmos.death.JoinGuard");
+        var isGuarded = jg.getDeclaredMethod("isGuarded", net.minecraft.world.entity.Entity.class);
+        isGuarded.setAccessible(true);
+        // posting the real login event makes other mods send packets to the fake player's missing connection
+        var start = jg.getDeclaredMethod("start", net.minecraft.world.entity.Entity.class);
+        start.setAccessible(true);
+        FakePlayer fp = FakePlayerFactory.get(level, new GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000c0d2"), "cdguard"));
+        fp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        fp.setPos(0.5, 200, 0.5);
+        start.invoke(null, fp);
+        sb.append("after login guarded=").append(isGuarded.invoke(null, fp)).append("\n");
+
+        var dmg = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(fp,
+                new net.neoforged.neoforge.common.damagesource.DamageContainer(level.damageSources().generic(), 5f));
+        NeoForge.EVENT_BUS.post(dmg);
+        sb.append("damage canceled=").append(dmg.isCanceled()).append("\n");
+
+        var zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        zombie.setPos(2.5, 200, 0.5);
+        zombie.setTarget(fp);
+        sb.append("zombie target while guarded=").append(zombie.getTarget()).append("\n");
+
+        NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(fp));
+        sb.append("still guarded when not moving=").append(isGuarded.invoke(null, fp)).append("\n");
+
+        fp.setPos(1.5, 200, 0.5);
+        NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(fp));
+        sb.append("after move guarded=").append(isGuarded.invoke(null, fp)).append("\n");
+
+        var dmg2 = new net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent(fp,
+                new net.neoforged.neoforge.common.damagesource.DamageContainer(level.damageSources().generic(), 5f));
+        NeoForge.EVENT_BUS.post(dmg2);
+        sb.append("damage canceled after move=").append(dmg2.isCanceled()).append("\n");
+        zombie.setTarget(fp);
+        sb.append("zombie target after move=").append(zombie.getTarget() == fp).append("\n");
+
+        start.invoke(null, fp);
+        NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.player.AttackEntityEvent(fp, zombie));
+        sb.append("after attack guarded=").append(isGuarded.invoke(null, fp)).append("\n");
+
+        start.invoke(null, fp);
+        try {
+            NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent(fp));
+        } catch (Throwable t) {
+            sb.append("(logout event: other mod threw ").append(t.getClass().getSimpleName()).append(") ");
+        }
+        sb.append("after logout guarded=").append(isGuarded.invoke(null, fp)).append("\n");
+        zombie.discard();
+        return sb.toString();
     }
 
     static ItemStack coins(String id, int n) {

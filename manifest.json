@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.11",
+ "packVersion": "1.1.12",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.12",
+   "date": "2026-12-06",
+   "changes": [
+    "fix: 접속 직후 몹에게 죽는 문제 수정"
+   ]
+  },
   {
    "version": "1.1.11",
    "date": "2026-12-05",
@@ -90,17 +97,9 @@
     "feat: 사망 시 인벤토리 유지와 패널티 추가",
     "fix: Corpse 제거"
    ]
-  },
-  {
-   "version": "1.1.2",
-   "date": "2026-12-05",
-   "changes": [
-    "fix: 기존 설치의 단축키 충돌 수정",
-    "fix: Iris 단축키 제거"
-   ]
   }
  ],
- "generated": "2026-12-05T16:45:18Z",
+ "generated": "2026-12-05T17:25:22Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2295,10 +2294,10 @@
    "kind": "config"
   },
   {
-   "path": "mods/cosmos-death-1.0.2.jar",
-   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.2.jar",
-   "sha1": "36e9df71e8e04a960f0f7f5c00bea303342f3989",
-   "size": 8064,
+   "path": "mods/cosmos-death-1.0.3.jar",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.3.jar",
+   "sha1": "10bcf4ddcc2d1842bd0720c70d272a61e1369240",
+   "size": 11887,
    "side": "server",
    "kind": "mod"
   },

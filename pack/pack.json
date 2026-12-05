@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.11",
+ "packVersion": "1.1.12",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -34,6 +34,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.12",
+   "date": "2026-12-06",
+   "changes": [
+    "fix: 접속 직후 몹에게 죽는 문제 수정"
+   ]
+  },
   {
    "version": "1.1.11",
    "date": "2026-12-05",

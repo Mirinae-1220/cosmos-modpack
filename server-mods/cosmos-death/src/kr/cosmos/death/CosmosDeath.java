@@ -35,6 +35,7 @@ public final class CosmosDeath {
         // instead of in the lava the player died in.
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, CosmosDeath::onRespawn);
         NeoForge.EVENT_BUS.addListener(CosmosDeath::onServerStarted);
+        JoinGuard.register();
     }
 
     private static void onServerStarted(ServerStartedEvent event) {
