@@ -317,7 +317,7 @@
  "item.aether.flying_cow_spawn_egg": "날아다니는 소 생성 알",
  "item.aether.gingerbread_man": "진저브레드맨",
  "item.aether.gold_dungeon_key": "금 열쇠",
- "item.aether.golden_amber": "황금 호박",
+ "item.aether.golden_amber": "황금 호박석",
  "item.aether.golden_dart": "황금 다트",
  "item.aether.golden_dart_shooter": "황금 다트 발사기",
  "item.aether.golden_feather": "황금 깃털",
@@ -483,7 +483,7 @@
  "pack.aether.tips.description": "프로 팁을 팁 UI로 옮깁니다",
  "pack.aether.tooltips.description": "아이템 능력 툴팁을 추가합니다",
  "pack.aether.tooltips.title": "에테르 아이템 툴팁",
- "trim_material.aether.golden_amber": "황금 호박 재료",
+ "trim_material.aether.golden_amber": "황금 호박석 재료",
  "trim_material.aether.gravitite": "그래비타이트 재료",
  "trim_material.aether.zanite": "자나이트 재료"
 }

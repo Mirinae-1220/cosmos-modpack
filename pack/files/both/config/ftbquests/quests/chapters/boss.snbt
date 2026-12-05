@@ -7,7 +7,7 @@
 		id: "cataclysm:gauntlet_of_guard"
 	}
 	id: "6C6058B49962DB96"
-	order_index: 10
+	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
@@ -522,7 +522,7 @@
 			tasks: [
 				{
 					entity: "minecraft:zombie"
-					entity_type_tag: "c:bosses"
+					entityTypeTag: "c:bosses"
 					id: "28AC52ABFE43DB1E"
 					type: "kill"
 					value: 10L

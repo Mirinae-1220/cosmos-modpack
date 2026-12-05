@@ -13,7 +13,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import org.slf4j.Logger;
 
@@ -30,8 +30,10 @@ public final class CosmosDeath {
     static final int COIN_PERCENT = 20;
 
     public CosmosDeath(IEventBus modBus) {
-        // LOWEST: run after anything that might cancel the death (revive items, totems from other mods)
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, CosmosDeath::onDeath);
+        // Applied on respawn, not on LivingDeathEvent: by then the death is final (no other mod can cancel it),
+        // it runs exactly once per death, and coin change that does not fit lands at the respawn point
+        // instead of in the lava the player died in.
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, CosmosDeath::onRespawn);
         NeoForge.EVENT_BUS.addListener(CosmosDeath::onServerStarted);
     }
 
@@ -53,8 +55,9 @@ public final class CosmosDeath {
         }
     }
 
-    private static void onDeath(LivingDeathEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator() || player.isCreative()) {
+    private static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        // Leaving the End through its exit portal also "respawns" the player; that is not a death.
+        if (event.isEndConquered() || !(event.getEntity() instanceof ServerPlayer player) || player.isSpectator() || player.isCreative()) {
             return;
         }
         // Without keepInventory the player already loses everything; don't stack a second penalty on top.
@@ -67,13 +70,14 @@ public final class CosmosDeath {
         player.experienceLevel = 0;
         player.experienceProgress = 0.0F;
         player.totalExperience = 0;
+        player.setExperienceLevels(0); // also resyncs the XP bar
 
         Component coins = null;
         if (ModList.get().isLoaded("lightmanscurrency")) {
             try {
                 coins = Coins.take(player, COIN_PERCENT);
             } catch (Throwable t) {
-                LOG.error("Failed to take coins from {} on death", player.getGameProfile().getName(), t);
+                LOG.error("Failed to take coins from {} after death", player.getGameProfile().getName(), t);
             }
         }
 

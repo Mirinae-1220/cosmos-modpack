@@ -3,7 +3,7 @@ loaderVersion = "*"
 license = "All rights reserved"
 [[mods]]
 modId = "cosmosko"
-version = "1.0.1"
+version = "1.0.2"
 displayName = "Cosmos 한국어 보충"
 displayTest = "IGNORE_ALL_VERSION"
 description = '''

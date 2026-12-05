@@ -37,8 +37,11 @@ final class Coins {
     /** Destroys {@code percent}% of the wallet, loose inventory coins and the personal bank account. Returns what was lost, or null if nothing. */
     static Component take(ServerPlayer player, int percent) {
         List<MoneyValue> lost = new ArrayList<>();
+        // Loose coins first, then the wallet: change the wallet cannot hold spills into the inventory,
+        // and must not be cut a second time. Only the 36 main slots are offered, so change never lands
+        // in armor or offhand slots; change that does not fit is dropped at the (respawned) player.
+        takeFrom(MoneyAPI.getApi().GetContainersMoneyHandler(new MainInventory(player.getInventory()), player), percent, lost);
         takeFrom(MoneyAPI.getApi().GetPlayersMoneyHandler(player), percent, lost);
-        takeFrom(MoneyAPI.getApi().GetContainersMoneyHandler(player.getInventory(), player), percent, lost);
 
         BankReference ref = PlayerBankReference.of(player);
         IBankAccount account = ref == null ? null : ref.get();

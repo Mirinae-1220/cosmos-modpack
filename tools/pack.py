@@ -206,8 +206,11 @@ def build():
                 full = os.path.join(dp, fn)
                 rel = os.path.relpath(full, base).replace(os.sep, "/")
                 url = raw + side + "/" + urllib.parse.quote(rel)
+                # pack-built jars (Korean supplement, server mods) are mods: the launcher replaces them
+                # unconditionally and deletes them when they leave the pack, unlike user-editable configs
+                kind = "mod" if rel.startswith("mods/") and rel.endswith(".jar") else "config"
                 files.append({"path": rel, "url": url, "sha1": sha1_file(full),
-                              "size": os.path.getsize(full), "side": side, "kind": "config"})
+                              "size": os.path.getsize(full), "side": side, "kind": kind})
     paths = [f["path"] for f in files if f["side"] != "server"]
     dup = {p for p in paths if paths.count(p) > 1}
     if dup:

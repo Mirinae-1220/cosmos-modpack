@@ -7,7 +7,7 @@
 		id: "irons_spellbooks:gold_spell_book"
 	}
 	id: "7680758EEC120880"
-	order_index: 17
+	order_index: 0
 	quest_links: [ ]
 	quests: [
 		{

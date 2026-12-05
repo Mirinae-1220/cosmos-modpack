@@ -98,7 +98,8 @@ public final class DeathTest {
         inv.setItem(2, unbreakable);
         p.setItemSlot(EquipmentSlot.CHEST, chest);
         p.setItemSlot(EquipmentSlot.OFFHAND, shield);
-        inv.setItem(5, coins("lightmanscurrency:coin_iron", 50));       // loose coins
+        inv.setItem(5, coins("lightmanscurrency:coin_gold", 1));       // loose coin: 20% cut forces change
+        for (int i = 6; i < 36; i++) inv.setItem(i, new ItemStack(Items.DIRT, 64));
         p.experienceLevel = 30;
         p.totalExperience = 1395;
         // wallet with coins
@@ -116,6 +117,8 @@ public final class DeathTest {
             sb.append("bank: no account for fake player\n");
         }
         boolean cancelled = NeoForge.EVENT_BUS.post(new LivingDeathEvent(p, level.damageSources().generic())).isCanceled();
+        NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent(p, false));
+        sb.append("(respawn event posted)\n");
         java.util.List<net.minecraft.world.entity.item.ItemEntity> drops = new java.util.ArrayList<>();
         NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.living.LivingDropsEvent(p, level.damageSources().generic(), drops, true));
         sb.append("drops=").append(drops.size()).append(" ").append(drops.stream().map(e -> e.getItem().toString()).toList()).append("\n");
@@ -125,10 +128,11 @@ public final class DeathTest {
         sb.append("chest damage=").append(p.getItemBySlot(EquipmentSlot.CHEST).getDamageValue()).append(" (want 85)\n");
         sb.append("shield damage=").append(p.getItemBySlot(EquipmentSlot.OFFHAND).getDamageValue()).append(" (want 48)\n");
         sb.append("wallet item after=").append(WalletHandler.get(p).getWallet()).append("\n");
+        sb.append("offhand=").append(p.getItemBySlot(EquipmentSlot.OFFHAND)).append(" head=").append(p.getItemBySlot(EquipmentSlot.HEAD)).append("\n");
         sb.append("stone=").append(inv.getItem(2).getCount()).append("\n");
         sb.append("xp level=").append(p.experienceLevel).append(" total=").append(p.totalExperience).append(" (want 0)\n");
         sb.append("wallet after=").append(MoneyAPI.getApi().GetPlayersMoneyHandler(p).getStoredMoney().getString()).append(" (want 8 gold)\n");
-        sb.append("inv coins after=").append(MoneyAPI.getApi().GetContainersMoneyHandler(inv, p).getStoredMoney().getString()).append(" (want 40 iron)\n");
+        sb.append("inv coins after=").append(MoneyAPI.getApi().GetContainersMoneyHandler(inv, p).getStoredMoney().getString()).append(" (want 8 iron as change in main slots or dropped)\n");
         if (acc != null) {
             sb.append("bank after=").append(acc.getMoneyStorage().getAllValueText().getString()).append(" (want 8 gold)\n");
             acc.withdrawMoney(acc.getMoneyStorage().allValues().get(0));
