@@ -42,6 +42,7 @@
     "추가: 편의 (Ping Wheel, Chat Heads, Trading Post, RightClickHarvest, Pick Up Notifier, Better Advancements, Villager Names, Watut, NetherPortalFix, Leaves Be Gone, Smarter Farmers, Just Enough Breeding)",
     "추가: 분위기 (AmbientSounds, Particle Rain, Falling Leaves, Snow! Real Magic!)",
     "추가: 성능 (Noisium, Structure Layout Optimizer, Alternate Current, Neruina, Dynamic FPS, Packet Fixer)",
+    "변경: 클라이언트 기본 설정 (단축키 충돌 정리, 인벤토리 정리 버튼만 남김, 관리자용 사이드바 버튼 숨김)",
     "추가: 퀘스트 255개 (총 16장 325개)"
    ]
   },
@@ -62,7 +63,7 @@
    ]
   }
  ],
- "generated": "2026-12-05T04:04:03Z",
+ "generated": "2026-12-05T08:03:31Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -366,6 +367,14 @@
    "sha1": "b6094adde68bd4b909bc75c64901e1f3fb99ad8f",
    "size": 3906057,
    "side": "both",
+   "kind": "mod"
+  },
+  {
+   "path": "mods/defaultoptions-neoforge-1.21.1-21.1.8.jar",
+   "url": "https://cdn.modrinth.com/data/WEg59z5b/versions/1zt17WsC/defaultoptions-neoforge-1.21.1-21.1.8.jar",
+   "sha1": "d682687ec41236092c5206a21e2ed34bdb7f6b79",
+   "size": 105507,
+   "side": "client",
    "kind": "mod"
   },
   {
@@ -2046,6 +2055,30 @@
    "sha1": "4cff05b2d099e132c0a237be406948055bdba995",
    "size": 69294,
    "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftblibrary-client.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/config/ftblibrary-client.snbt",
+   "sha1": "3a77a8afbc2610ff4c45c26b1a3d3604aa739c1c",
+   "size": 1646,
+   "side": "client",
+   "kind": "config"
+  },
+  {
+   "path": "config/defaultoptions/keybindings.txt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/config/defaultoptions/keybindings.txt",
+   "sha1": "eea58cf11d2ade2f8bd93190af2163eb6b45404e",
+   "size": 1515,
+   "side": "client",
+   "kind": "config"
+  },
+  {
+   "path": "config/inventoryprofilesnext/inventoryprofiles.json",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/config/inventoryprofilesnext/inventoryprofiles.json",
+   "sha1": "c6a77a74d6d72786ebb3962581fcf21c33570c7f",
+   "size": 1383,
+   "side": "client",
    "kind": "config"
   },
   {

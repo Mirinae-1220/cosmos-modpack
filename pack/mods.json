@@ -578,6 +578,21 @@
   "requiredBy": []
  },
  {
+  "id": "default-options",
+  "title": "Default Options",
+  "source": "modrinth",
+  "project": "WEg59z5b",
+  "versionId": "1zt17WsC",
+  "version": "21.1.8+neoforge-1.21.1",
+  "file": "defaultoptions-neoforge-1.21.1-21.1.8.jar",
+  "url": "https://cdn.modrinth.com/data/WEg59z5b/versions/1zt17WsC/defaultoptions-neoforge-1.21.1-21.1.8.jar",
+  "sha1": "d682687ec41236092c5206a21e2ed34bdb7f6b79",
+  "size": 105507,
+  "side": "client",
+  "dep": false,
+  "requiredBy": []
+ },
+ {
   "id": "default-skill-trees",
   "title": "Default Skill Trees",
   "source": "modrinth",
@@ -2649,7 +2664,8 @@
    "cooking-for-blockheads",
    "farming-for-blockheads",
    "netherportalfix",
-   "waystones"
+   "waystones",
+   "default-options"
   ]
  },
  {
@@ -2877,9 +2893,9 @@
   "dep": true,
   "requiredBy": [
    "aquamirae",
+   "creeper-overhaul",
    "critters-and-companions",
-   "mowzies-mobs",
-   "creeper-overhaul"
+   "mowzies-mobs"
   ]
  },
  {
@@ -3094,9 +3110,9 @@
   "dep": true,
   "requiredBy": [
    "amendments",
+   "smarter-farmers-farmers-replant",
    "supplementaries",
-   "supplementaries-squared",
-   "smarter-farmers-farmers-replant"
+   "supplementaries-squared"
   ]
  },
  {
@@ -3223,8 +3239,8 @@
   "dep": true,
   "requiredBy": [
    "better-archeology",
-   "structure-layout-optimizer",
-   "creeper-overhaul"
+   "creeper-overhaul",
+   "structure-layout-optimizer"
   ]
  },
  {
@@ -3241,11 +3257,11 @@
   "side": "both",
   "dep": true,
   "requiredBy": [
+   "creeper-overhaul",
    "friends-and-foes-forge",
    "handcrafted",
    "the-bumblezone",
-   "variants-and-ventures",
-   "creeper-overhaul"
+   "variants-and-ventures"
   ]
  },
  {
@@ -3402,8 +3418,8 @@
   "dep": true,
   "requiredBy": [
    "betterend-neoforge",
-   "bclib-neoforge",
-   "worldweaver-neoforge"
+   "worldweaver-neoforge",
+   "bclib-neoforge"
   ]
  },
  {
