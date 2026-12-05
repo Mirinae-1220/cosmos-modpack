@@ -15,7 +15,7 @@ if exist "%~dp0server-sync.ps1" powershell -NoProfile -ExecutionPolicy Bypass -F
 set "NEO=21.1.268"
 if exist "%~dp0.neoforge-version" set /p NEO=<"%~dp0.neoforge-version"
 echo [%date% %time%] Starting server (NeoForge %NEO%)...
-"%JAVA%" -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 @user_jvm_args.txt @libraries/net/neoforged/neoforge/%NEO%/win_args.txt nogui
+"%JAVA%" -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Dneoforge.readTimeout=120 @user_jvm_args.txt @libraries/net/neoforged/neoforge/%NEO%/win_args.txt nogui
 echo [%date% %time%] Server stopped (exit code %errorlevel%). Restarting in 10 seconds. Press Ctrl+C to quit.
 timeout /t 10 /nobreak > nul
 goto loop
