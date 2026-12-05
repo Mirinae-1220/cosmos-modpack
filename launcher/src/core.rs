@@ -325,6 +325,7 @@ impl Core {
         self.write_prism_config(mem)?;
         self.write_instance(&m, mem)?;
         self.sync_files(&m, full)?;
+        self.migrate_keys();
         let stamp = pack_stamp(&m);
         let _ = fs::write(self.home.join("synced.txt"), &stamp);
         self.state.lock().unwrap().synced_stamp = stamp;
@@ -896,6 +897,58 @@ impl Core {
         net::download(&s(file, "url"), &self.shader_dir().join(&name), &sha1, Algo::Sha1, &|_| {})?;
         self.log(format!("셰이더를 받았습니다: {}", name));
         Ok(())
+    }
+
+    /// Default Options only applies pack key defaults to keys missing from options.txt.
+    /// For existing installs, drop the pack-managed key lines that are still on the mod's original default,
+    /// so the next game start picks up the pack layout. Keys the player changed are kept.
+    /// Runs once per keybindings.txt version (marker: cosmos-keys.txt).
+    fn migrate_keys(&self) {
+        let defaults_path = self.game_dir.join("config").join("defaultoptions").join("keybindings.txt");
+        let originals_path = self.game_dir.join("cosmos").join("original-keys.txt");
+        let options_path = self.game_dir.join("options.txt");
+        let marker_path = self.game_dir.join("cosmos-keys.txt");
+        let Ok(defaults_text) = fs::read_to_string(&defaults_path) else { return };
+        let Ok(originals_text) = fs::read_to_string(&originals_path) else { return };
+        let version = net::bytes_hash(Algo::Sha1, defaults_text.as_bytes());
+        if fs::read_to_string(&marker_path).map(|t| t.trim() == version).unwrap_or(false) {
+            return;
+        }
+        let parse = |text: &str| -> HashMap<String, String> {
+            text.lines()
+                .filter_map(|l| l.trim().strip_prefix("key_"))
+                .filter_map(|l| l.split_once(':'))
+                .map(|(k, v)| (k.to_string(), v.trim().to_string()))
+                .collect()
+        };
+        let new_defaults = parse(&defaults_text);
+        let originals = parse(&originals_text);
+        if let Ok(options) = fs::read_to_string(&options_path) {
+            let crlf = options.contains("\r\n");
+            let mut removed = 0;
+            let kept: Vec<&str> = options
+                .lines()
+                .filter(|line| {
+                    let Some((name, value)) = line.strip_prefix("key_").and_then(|l| l.split_once(':')) else { return true };
+                    match (originals.get(name), new_defaults.get(name)) {
+                        (Some(orig), Some(new)) if value.trim() == orig && value.trim() != new => {
+                            removed += 1;
+                            false
+                        }
+                        _ => true,
+                    }
+                })
+                .collect();
+            if removed > 0 {
+                let nl = if crlf { "\r\n" } else { "\n" };
+                if fs::write(&options_path, kept.join(nl) + nl).is_err() {
+                    self.log("단축키 정리를 하지 못했습니다. options.txt 를 쓸 수 없습니다.");
+                    return;
+                }
+                self.log(format!("단축키 {}개를 팩 배치로 정리했습니다. 직접 바꾼 키는 그대로 둡니다.", removed));
+            }
+        }
+        let _ = fs::write(&marker_path, version);
     }
 
     pub fn apply_shaders(&self) {

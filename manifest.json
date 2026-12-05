@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.1",
+ "packVersion": "1.1.2",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -16,12 +16,20 @@
   "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1"
  },
  "launcher": {
-  "version": "2.1.0",
-  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v2.1.0/cosmos.exe",
-  "sha256": "76cce87215c8962fcef61e924c1900de0057186a08e2ba9400fbdf6b5e0714a8"
+  "version": "2.1.1",
+  "url": "https://github.com/Mirinae-1220/cosmos-modpack/releases/download/v2.1.1/cosmos.exe",
+  "sha256": "ca995d75ed401aaef9a190f914642734752335c5c7024e45d83b6f3389a8d615"
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.2",
+   "date": "2026-12-05",
+   "changes": [
+    "fix: 기존 설치의 단축키 충돌 수정",
+    "fix: Iris 단축키 제거"
+   ]
+  },
   {
    "version": "1.1.1",
    "date": "2026-12-05",
@@ -71,7 +79,7 @@
    ]
   }
  ],
- "generated": "2026-12-05T08:14:46Z",
+ "generated": "2026-12-05T08:22:32Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2012,8 +2020,8 @@
   {
    "path": "config/defaultoptions/keybindings.txt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/config/defaultoptions/keybindings.txt",
-   "sha1": "eea58cf11d2ade2f8bd93190af2163eb6b45404e",
-   "size": 1515,
+   "sha1": "b3168c985e086a9eeac59e5817d40e53b6bd4508",
+   "size": 1577,
    "side": "client",
    "kind": "config"
   },
@@ -2038,6 +2046,14 @@
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/config/wover/client.json",
    "sha1": "cab2ff6f19c8e7c85175208d3096c0806eebf84a",
    "size": 310,
+   "side": "client",
+   "kind": "config"
+  },
+  {
+   "path": "cosmos/original-keys.txt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/cosmos/original-keys.txt",
+   "sha1": "4f56cdbdbf470fafe5db6cd2f9f1c8328538d8e1",
+   "size": 1467,
    "side": "client",
    "kind": "config"
   },
