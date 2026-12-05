@@ -119,7 +119,7 @@ public final class DeathTest {
     /** Death penalty reaches tools inside a backpack in the inventory and inside a backpack worn in the Curios back slot. */
     static String backpack(ServerLevel level) {
         StringBuilder sb = new StringBuilder();
-        FakePlayer fp = FakePlayerFactory.get(level, new GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000c0d4"), "cdbackpack"));
+        FakePlayer fp = connected(FakePlayerFactory.get(level, new GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000c0d4"), "cdbackpack")));
         fp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         fp.getInventory().clearContent();
         var bpItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse("sophisticatedbackpacks:backpack"));
@@ -197,7 +197,7 @@ public final class DeathTest {
         StringBuilder sb = new StringBuilder();
         net.puffish.skillsmod.api.SkillsAPI.streamCategories().forEach(c ->
                 sb.append(c.getId()).append(" skills=").append(c.streamSkills().count()).append("\n"));
-        FakePlayer fp = FakePlayerFactory.get(level, new GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000c0d3"), "cdskills"));
+        FakePlayer fp = connected(FakePlayerFactory.get(level, new GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000c0d3"), "cdskills")));
         fp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         var life = net.puffish.skillsmod.api.SkillsAPI.getCategory(ResourceLocation.parse("puffish_skills:life")).orElseThrow();
         var lifeXp = life.getExperience().orElseThrow();
@@ -280,7 +280,7 @@ public final class DeathTest {
         // posting the real login event makes other mods send packets to the fake player's missing connection
         var start = jg.getDeclaredMethod("start", net.minecraft.world.entity.Entity.class);
         start.setAccessible(true);
-        FakePlayer fp = FakePlayerFactory.get(level, new GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000c0d2"), "cdguard"));
+        FakePlayer fp = connected(FakePlayerFactory.get(level, new GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000c0d2"), "cdguard")));
         fp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         fp.setPos(0.5, 200, 0.5);
         start.invoke(null, fp);
@@ -329,9 +329,24 @@ public final class DeathTest {
         return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)), n);
     }
 
+    static FakePlayer connected(FakePlayer player) {
+        var connection = player.connection.getConnection();
+        if (connection.channel() == null) {
+            try {
+                // TrashSlot이 가짜 플레이어 부활 때도 채널을 확인하므로 시험용 채널을 붙입니다.
+                var channel = net.minecraft.network.Connection.class.getDeclaredField("channel");
+                channel.setAccessible(true);
+                channel.set(connection, new io.netty.channel.embedded.EmbeddedChannel());
+            } catch (ReflectiveOperationException error) {
+                throw new IllegalStateException(error);
+            }
+        }
+        return player;
+    }
+
     static String run(ServerLevel level) {
         StringBuilder sb = new StringBuilder();
-        FakePlayer p = FakePlayerFactory.get(level, new GameProfile(UUID.fromString("0000c05e-0000-0000-0000-00000000d1e5"), "cdtest"));
+        FakePlayer p = connected(FakePlayerFactory.get(level, new GameProfile(UUID.fromString("0000c05e-0000-0000-0000-00000000d1e5"), "cdtest")));
         Inventory inv = p.getInventory();
         inv.clearContent();
         ItemStack pick = new ItemStack(Items.DIAMOND_PICKAXE);           // 1561 -> +223
@@ -358,6 +373,9 @@ public final class DeathTest {
         BankReference ref = PlayerBankReference.of(p);
         IBankAccount acc = ref == null ? null : ref.get();
         if (acc != null) {
+            for (MoneyValue existing : java.util.List.copyOf(acc.getMoneyStorage().allValues())) {
+                acc.withdrawMoney(existing);
+            }
             acc.depositMoney(tenGold);
             sb.append("bank before=").append(acc.getMoneyStorage().getAllValueText().getString()).append("\n");
         } else {
@@ -377,10 +395,19 @@ public final class DeathTest {
         sb.append("wallet item after=").append(WalletHandler.get(p).getWallet()).append("\n");
         sb.append("offhand=").append(p.getItemBySlot(EquipmentSlot.OFFHAND)).append(" head=").append(p.getItemBySlot(EquipmentSlot.HEAD)).append("\n");
         sb.append("stone=").append(inv.getItem(2).getCount()).append("\n");
-        sb.append("xp level=").append(p.experienceLevel).append(" total=").append(p.totalExperience).append(" (want 0)\n");
+        int expectedLevel = 15;
+        int expectedTotal = expectedLevel * expectedLevel + 6 * expectedLevel;
+        if (p.experienceLevel != expectedLevel || p.totalExperience != expectedTotal || p.experienceProgress != 0.0F) {
+            throw new IllegalStateException("XP penalty mismatch: level=" + p.experienceLevel + " total=" + p.totalExperience);
+        }
+        sb.append("xp level=").append(p.experienceLevel).append(" total=").append(p.totalExperience).append(" (want 15 / 315)\n");
         sb.append("wallet after=").append(MoneyAPI.getApi().GetPlayersMoneyHandler(p).getStoredMoney().getString()).append(" (want 8 gold)\n");
         sb.append("inv coins after=").append(MoneyAPI.getApi().GetContainersMoneyHandler(inv, p).getStoredMoney().getString()).append(" (want 8 iron as change in main slots or dropped)\n");
         if (acc != null) {
+            var balances = acc.getMoneyStorage().allValues();
+            if (balances.size() != 1 || !balances.get(0).equals(tenGold.percentageOfValue(80))) {
+                throw new IllegalStateException("Bank penalty mismatch: " + acc.getMoneyStorage().getAllValueText().getString());
+            }
             sb.append("bank after=").append(acc.getMoneyStorage().getAllValueText().getString()).append(" (want 8 gold)\n");
             acc.withdrawMoney(acc.getMoneyStorage().allValues().get(0));
         }

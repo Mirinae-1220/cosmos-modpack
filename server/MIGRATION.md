@@ -36,7 +36,14 @@
 
 - NAS: `\\192.168.0.29\nas\cosmos-mc\` (집 PC에서는 Z:\cosmos-mc). NAS의 `cosmos-backup` 폴더는 Iris 봇 백업이니 섞지 않습니다.
 - minipc: `C:\cosmos-mc\`
-- 내용: `cosmos-server-YYYYMMDD-HHMM.tar`(서버 폴더 전체를 묶은 파일 하나, 오래된 백업과 로그 제외, Windows용 jdk 포함)와 `.sha256`, `extras\`(TrashSlot jar), `SERVER_PATH.txt`, 이 문서, IRIS_PROMPT.md.
+- 자동 외부 백업: minipc의 작업 스케줄러 `COSMOS Minecraft offsite backup`이 매일 06:10(한국 시각)에 실행됩니다. 사용자 계정 S4U 방식으로 로그인 없이 실행하고, 기존 SSH 키로 mainpc에 접속합니다.
+  - 실행 파일: `C:\cosmos-mc\ops\offsite-backup.ps1`, 연결 설정: 같은 폴더의 `offsite-backup.local.json`(Git 제외).
+  - 메인 PC 실행 사본: `C:\cosmos-server\backup-tools\server\snapshot.ps1`, `backup-tools\tools\rcon.py`. 저장소의 미커밋 파일에 의존하지 않습니다. 소스를 고치면 실행 사본도 함께 갱신하고 해시를 비교합니다.
+  - 결과: `C:\cosmos-mc\backup-status.json`의 `success`, `completedAt`, `archive`, `nas`를 확인합니다. 실패하면 작업 스케줄러 `LastTaskResult`가 0이 아닙니다.
+  - 메인 PC의 `C:\cosmos-backup-stage`에 스냅샷을 만들고 minipc로 복사해 SHA256을 대조한 뒤 최근 3개를 보관합니다. 성공 파일은 `.tar`, 전송 중 파일은 `.partial`입니다.
+  - NAS도 접근 가능할 때 복사합니다. SSH 세션의 NAS 인증은 대화형 로그인과 달라서 `nas=unavailable`일 수 있습니다. 이때 minipc 백업 성공과 NAS 복사 성공을 혼동하지 않습니다.
+  - 메인 PC가 꺼져 있으면 새 백업을 만들 수 없습니다. 예약 실패 후에는 기존에 성공한 백업을 사용합니다.
+- 내용: `cosmos-server-YYYYMMDD-HHMMSS.tar`(서버 폴더 전체를 묶은 파일 하나, 오래된 백업과 로그 제외, Windows용 jdk 포함)와 `.sha256`, `extras\`(TrashSlot jar), `SERVER_PATH.txt`, 이 문서, IRIS_PROMPT.md. 예전 백업은 분까지만 표기되어 있습니다.
 - 폴더째 복사하지 않고 tar 하나로 둡니다. ipTIME NAS가 SMB로 일부 폴더 목록을 잘못 보여 줘서, 폴더째 복사한 백업은 빠진 파일이 생겼습니다.
 - 풀기: `tar -xf cosmos-server-....tar -C <새 폴더>` (Windows 10 이상과 Ubuntu 모두 tar 내장). 풀기 전 `Get-FileHash` 또는 `sha256sum`으로 .sha256 값과 비교합니다.
 - 새로 뜨기(집 PC에서, 서버를 끄지 않음. save-off로 잠깐 저장을 멈춘 채 묶습니다):
@@ -53,7 +60,7 @@
 - SSH 키: minipc의 `~/.ssh/cosmos_contabo`(개인 키), `.pub`(공개 키). 공개 키는 `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBCj418YoK0pMBUEGUSxcUJpmMa9fzPpTtQnR8sP5Xzl cosmos-server`.
 - 주인이 VPS IP와 root 비밀번호로 한 번 키를 넣어야 합니다. 주인에게 아래 둘 중 하나를 부탁합니다.
   - Contabo 패널에서 이 공개 키를 넣고 OS 재설치(Ubuntu 24.04), 또는
-  - root 비밀번호를 Iris에게 직접 전달 → Iris가 `ssh-copy-id -i ~/.ssh/cosmos_contabo.pub root@<IP>` 실행.
+  - 주인이 직접 SSH로 접속하여 minipc의 `.pub` 공개 키를 VPS의 `~/.ssh/authorized_keys`에 등록합니다. root 비밀번호나 개인 키를 AI 채팅에 붙이지 않습니다.
 - 이후 접속: `ssh -i ~/.ssh/cosmos_contabo root@<IP>`
 
 ### 4-2. 설치
@@ -78,4 +85,4 @@
 
 ## 5. 정기 작업 (권장)
 - 매일 1회: 집 PC 서버가 켜져 있는지 확인(포트 25565 연결). 자동 시작 작업이 있으니 10분 넘게 꺼져 있으면 원인(logs, crash-reports, 남아 있는 NO_AUTOSTART)을 봅니다.
-- 주 1회: snapshot.ps1로 NAS 백업을 새로 뜨고, minipc에도 복사합니다.
+- 주 1회: minipc의 `backup-status.json`과 예약 작업 결과를 확인합니다. 자동 백업은 매일 실행됩니다. NAS가 계속 unavailable이면 사용자 세션에서 수동 복사하거나 별도 NAS 인증 구성을 승인받습니다.

@@ -1,7 +1,3 @@
-# Packs the running Windows server into one .tar file without stopping it, then copies it to each destination.
-# save-off and save-all flush first, pack, then save-on (always, even if packing fails).
-# One archive file instead of a folder tree: the ipTIME NAS lists some copied folders wrongly over SMB.
-# Usage: powershell -NoProfile -ExecutionPolicy Bypass -File snapshot.ps1 -Server <server dir> -Dest <dir>[,<dir>...] [-Keep 3]
 param(
     [Parameter(Mandatory)] [string]$Server,
     [Parameter(Mandatory)] [string[]]$Dest,
@@ -10,28 +6,74 @@ param(
     [string]$Rcon
 )
 $ErrorActionPreference = 'Stop'
+Import-Module (Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1')
+if ($Keep -lt 1) { throw 'Keep must be at least 1' }
+$Server = (Resolve-Path -LiteralPath $Server).Path
 if (-not $Rcon) { $Rcon = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) '..\tools\rcon.py' }
-$pw = (Get-Content "$Server\server.properties" | Where-Object { $_ -like 'rcon.password=*' }) -replace 'rcon.password=', ''
-$name = 'cosmos-server-' + (Get-Date -Format 'yyyyMMdd-HHmm') + '.tar'
-$tar = Join-Path $Stage $name
-$online = [bool](Get-NetTCPConnection -LocalPort 25565 -State Listen -ErrorAction SilentlyContinue)
-if ($online) { python -I $Rcon $pw 'save-off' 'save-all flush' | Out-Host; Start-Sleep -Seconds 5 }
+$properties = @{}
+Get-Content -LiteralPath (Join-Path $Server 'server.properties') -Encoding UTF8 | ForEach-Object {
+    if ($_ -match '^([^#!][^=]*)=(.*)$') { $properties[$Matches[1]] = $Matches[2] }
+}
+$port = if ($properties['server-port']) { [int]$properties['server-port'] } else { 25565 }
+$previousPassword = $env:RCON_PASSWORD
+$previousPort = $env:RCON_PORT
+$env:RCON_PASSWORD = $properties['rcon.password']
+$env:RCON_PORT = if ($properties['rcon.port']) { $properties['rcon.port'] } else { '25598' }
+
+function Invoke-SnapshotRcon([string]$Command) {
+    $result = @(& python -I $Rcon $Command 2>&1)
+    if ($LASTEXITCODE -ne 0) { throw "RCON failed: $Command" }
+    return ($result -join "`n")
+}
+
+$lock = $null
+$restoreSaving = $false
+$name = 'cosmos-server-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.tar'
+$tar = Join-Path $Stage (([Guid]::NewGuid().ToString('N')) + '.tar')
 try {
-    # old backups and logs are skipped; jdk is kept so the archive runs on another Windows PC as is
-    tar -cf $tar -C $Server --exclude=./simplebackups --exclude=./backups-manual --exclude=./logs --exclude=./crash-reports --exclude=session.lock .
-    if ($LASTEXITCODE -ne 0) { throw "tar failed ($LASTEXITCODE)" }
+    $lock = [IO.File]::Open((Join-Path $Server '.snapshot.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
+    $online = [bool](Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue)
+    try {
+        if ($online) {
+            $restoreSaving = $true
+            $response = Invoke-SnapshotRcon 'save-off'
+            if ($response -match 'already') {
+                # Nothing on this server turns saving off on purpose. "Already off" means an earlier snapshot was killed
+                # between save-off and save-on (an SSH disconnect ends the process without running finally).
+                # Leaving it off would stop world saving until the next restart, so back up and turn it back on.
+                'WARNING: automatic saving was already off (interrupted earlier backup); it is turned back on after this snapshot'
+            } elseif ($response -notmatch 'disabled') { throw 'The server did not confirm save-off' }
+            $response = Invoke-SnapshotRcon 'save-all flush'
+            if ($response -notmatch 'Saved the game') { throw 'The server did not confirm save-all flush' }
+        }
+        & tar -cf $tar -C $Server --exclude=./simplebackups --exclude=./backups-manual --exclude=./logs --exclude=./crash-reports --exclude=./.snapshot.lock --exclude=session.lock .
+        if ($LASTEXITCODE -ne 0) { throw "tar failed ($LASTEXITCODE)" }
+    } finally {
+        if ($restoreSaving) {
+            $response = Invoke-SnapshotRcon 'save-on'
+            if ($response -notmatch 'enabled|already') { throw 'The server did not confirm save-on' }
+        }
+    }
+    $hash = (Get-FileHash -LiteralPath $tar -Algorithm SHA256).Hash
+    foreach ($d in $Dest) {
+        New-Item -ItemType Directory -Force -Path $d | Out-Null
+        $target = Join-Path $d $name
+        $partial = "$target.partial"
+        Copy-Item -LiteralPath $tar -Destination $partial -Force
+        if ((Get-FileHash -LiteralPath $partial -Algorithm SHA256).Hash -ne $hash) { throw 'Backup destination hash mismatch' }
+        Move-Item -LiteralPath $partial -Destination $target -Force
+        Set-Content -LiteralPath "$target.sha256" -Value "$hash  $name" -Encoding ascii
+        Get-ChildItem -LiteralPath $d -Filter 'cosmos-server-*.tar' -File | Sort-Object Name -Descending | Select-Object -Skip $Keep |
+            ForEach-Object {
+                Remove-Item -LiteralPath $_.FullName -Force
+                Remove-Item -LiteralPath "$($_.FullName).sha256" -Force -ErrorAction SilentlyContinue
+            }
+        "copied to $d"
+    }
+    "$name $hash"
 } finally {
-    if ($online) { python -I $Rcon $pw 'save-on' | Out-Host }
+    $env:RCON_PASSWORD = $previousPassword
+    $env:RCON_PORT = $previousPort
+    if ($lock) { $lock.Dispose() }
+    if (Test-Path -LiteralPath $tar) { Remove-Item -LiteralPath $tar -Force }
 }
-$hash = (Get-FileHash $tar -Algorithm SHA256).Hash
-foreach ($d in $Dest) {
-    New-Item -ItemType Directory -Force $d | Out-Null
-    Copy-Item $tar $d -Force
-    if ((Get-FileHash (Join-Path $d $name) -Algorithm SHA256).Hash -ne $hash) { throw "hash mismatch at $d" }
-    Set-Content (Join-Path $d "$name.sha256") "$hash  $name" -Encoding ascii
-    Get-ChildItem $d -Filter 'cosmos-server-*.tar' | Sort-Object Name -Descending | Select-Object -Skip $Keep |
-        ForEach-Object { Remove-Item $_.FullName, "$($_.FullName).sha256" -Force -ErrorAction SilentlyContinue }
-    "copied to $d"
-}
-Remove-Item $tar -Force
-"$name $hash"

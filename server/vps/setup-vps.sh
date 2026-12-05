@@ -40,7 +40,7 @@ WorkingDirectory=/srv/cosmos
 ExecStart=/usr/bin/java -Xms4G -Xmx${HEAP} -Dneoforge.readTimeout=180 @libraries/net/neoforged/neoforge/21.1.268/unix_args.txt nogui
 Restart=on-failure
 RestartSec=30
-SuccessExitStatus=0 1 143
+SuccessExitStatus=0 143
 TimeoutStopSec=180
 LimitNOFILE=65535
 
