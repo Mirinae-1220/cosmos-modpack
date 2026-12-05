@@ -66,6 +66,11 @@ public final class CosmosDeath {
             return;
         }
         int worn = wearDown(player.getInventory());
+        try {
+            worn += Carried.wear(player);
+        } catch (Throwable t) {
+            LOG.error("Failed to wear down backpack or curios items of {}", player.getGameProfile().getName(), t);
+        }
 
         int levels = player.experienceLevel;
         player.experienceLevel = 0;
@@ -96,15 +101,35 @@ public final class CosmosDeath {
     static int wearDown(Inventory inv) {
         int count = 0;
         for (int i = 0; i < inv.getContainerSize(); i++) {
-            ItemStack stack = inv.getItem(i);
-            if (stack.isEmpty() || !stack.isDamageableItem()) {
-                continue;
+            if (wear(inv.getItem(i))) {
+                count++;
             }
-            int max = stack.getMaxDamage();
-            int loss = (max + DURABILITY_DIVISOR - 1) / DURABILITY_DIVISOR;
-            int target = Math.min(stack.getDamageValue() + loss, max - 1);
-            if (target > stack.getDamageValue()) {
-                stack.setDamageValue(target);
+        }
+        return count;
+    }
+
+    /** Takes 1/7 of max durability off one stack in place, never below 1 left. True if it changed. */
+    static boolean wear(ItemStack stack) {
+        if (stack.isEmpty() || !stack.isDamageableItem()) {
+            return false;
+        }
+        int max = stack.getMaxDamage();
+        int loss = (max + DURABILITY_DIVISOR - 1) / DURABILITY_DIVISOR;
+        int target = Math.min(stack.getDamageValue() + loss, max - 1);
+        if (target <= stack.getDamageValue()) {
+            return false;
+        }
+        stack.setDamageValue(target);
+        return true;
+    }
+
+    /** Same for a slot of a mod inventory: change a copy and put it back so the owner saves it. */
+    static int wear(net.neoforged.neoforge.items.IItemHandlerModifiable handler) {
+        int count = 0;
+        for (int i = 0; i < handler.getSlots(); i++) {
+            ItemStack copy = handler.getStackInSlot(i).copy();
+            if (wear(copy)) {
+                handler.setStackInSlot(i, copy);
                 count++;
             }
         }

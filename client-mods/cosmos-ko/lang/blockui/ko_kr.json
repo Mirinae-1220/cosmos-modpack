@@ -1,4 +1,10 @@
 {
+ "blockui.config.default.boolean": "[기본값: %s]",
+ "blockui.config.default.enum": "[기본값: %s, 선택지: %s]",
+ "blockui.config.default.number": "[기본값: %s, 최소: %s, 최대: %s]",
+ "blockui.config.default.string": "[기본값: %s]",
+ "blockui.container_gui.client_side_only": "보관함 내용은 혼자 하기(랜 없음)에서만 보입니다.",
+ "blockui.container_gui.empty": "보관함이 비어 있습니다.",
  "blockui.tooltip.item_additional_info": "%s을(를) 누르고 있으면 추가 정보를 표시합니다",
  "blockui.tooltip.properties": "블록 상태 속성:"
 }

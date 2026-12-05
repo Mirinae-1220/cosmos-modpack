@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.13",
+ "packVersion": "1.1.14",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,14 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.14",
+   "date": "2026-12-06",
+   "changes": [
+    "fix: 배낭과 장신구 칸 아이템 사망 패널티 누락 수정",
+    "feat: 능력치 이름과 툴팁 안내 한국어 번역 추가"
+   ]
+  },
   {
    "version": "1.1.13",
    "date": "2026-12-06",
@@ -91,17 +99,9 @@
    "changes": [
     "feat: 21개 장 276개 퀘스트의 새 퀘스트북 추가"
    ]
-  },
-  {
-   "version": "1.1.4",
-   "date": "2026-12-05",
-   "changes": [
-    "fix: FTB Ultimine 제거",
-    "fix: Create Deco 장식 코인 제작 제거"
-   ]
   }
  ],
- "generated": "2026-12-05T17:48:25Z",
+ "generated": "2026-12-05T17:58:06Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2274,8 +2274,8 @@
   {
    "path": "mods/cosmos-ko.jar",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/mods/cosmos-ko.jar",
-   "sha1": "e73fa68c64739344c060affb5edb0df619e8188a",
-   "size": 469604,
+   "sha1": "64300b5e132b5eca4a05c3d97a045b535c6625c9",
+   "size": 473068,
    "side": "client",
    "kind": "mod"
   },
@@ -2304,10 +2304,10 @@
    "kind": "config"
   },
   {
-   "path": "mods/cosmos-death-1.0.3.jar",
-   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.3.jar",
-   "sha1": "10bcf4ddcc2d1842bd0720c70d272a61e1369240",
-   "size": 11887,
+   "path": "mods/cosmos-death-1.0.4.jar",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.4.jar",
+   "sha1": "c7385292ecb0a6217dfcdd7e0168500b8dd72b3e",
+   "size": 15016,
    "side": "server",
    "kind": "mod"
   },

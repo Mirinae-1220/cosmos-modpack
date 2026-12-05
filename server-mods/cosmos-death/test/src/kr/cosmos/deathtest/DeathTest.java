@@ -77,6 +77,19 @@ public final class DeathTest {
                     return 1;
                 })));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(
+                Commands.literal("cdbackpack").requires(s -> s.hasPermission(2)).executes(ctx -> {
+                    String out;
+                    try {
+                        out = backpack(ctx.getSource().getServer().overworld());
+                    } catch (Throwable t) {
+                        out = "ERROR " + t;
+                        t.printStackTrace();
+                    }
+                    String o = out;
+                    ctx.getSource().sendSuccess(() -> Component.literal(o), false);
+                    return 1;
+                })));
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(
                 Commands.literal("cdskills").requires(s -> s.hasPermission(2)).executes(ctx -> {
                     String out;
                     try {
@@ -101,6 +114,47 @@ public final class DeathTest {
                     ctx.getSource().sendSuccess(() -> Component.literal(o), false);
                     return 1;
                 })));
+    }
+
+    /** Death penalty reaches tools inside a backpack in the inventory and inside a backpack worn in the Curios back slot. */
+    static String backpack(ServerLevel level) {
+        StringBuilder sb = new StringBuilder();
+        FakePlayer fp = FakePlayerFactory.get(level, new GameProfile(UUID.fromString("00000000-0000-0000-0000-00000000c0d4"), "cdbackpack"));
+        fp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        fp.getInventory().clearContent();
+        var bpItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse("sophisticatedbackpacks:backpack"));
+        ItemStack bp = new ItemStack(bpItem);
+        fp.getInventory().setItem(5, bp);
+        var h = net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackWrapper.fromStack(fp.getInventory().getItem(5)).getInventoryHandler();
+        h.setStackInSlot(0, new ItemStack(Items.DIAMOND_PICKAXE));
+        h.setStackInSlot(1, new ItemStack(Items.IRON_CHESTPLATE));
+        h.setStackInSlot(2, new ItemStack(Items.BREAD, 10));
+        String back = "not tried";
+        ItemStack bp2 = new ItemStack(bpItem);
+        var curios = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(fp);
+        if (curios.isPresent() && curios.get().getStacksHandler("back").isPresent()) {
+            curios.get().getStacksHandler("back").get().getStacks().setStackInSlot(0, bp2);
+            var h2 = net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackWrapper.fromStack(
+                    curios.get().getStacksHandler("back").get().getStacks().getStackInSlot(0)).getInventoryHandler();
+            h2.setStackInSlot(0, new ItemStack(Items.NETHERITE_SWORD));
+            back = "set";
+        } else {
+            back = "no curios back slot for fake player";
+        }
+        NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent(fp, false));
+        var after = net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackWrapper.fromStack(fp.getInventory().getItem(5)).getInventoryHandler();
+        sb.append("backpack in inventory: pick damage=").append(after.getStackInSlot(0).getDamageValue()).append(" (want 223)")
+                .append(" chest damage=").append(after.getStackInSlot(1).getDamageValue()).append(" (want 35)")
+                .append(" bread=").append(after.getStackInSlot(2).getCount()).append("\n");
+        if (back.equals("set")) {
+            var h2 = net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackWrapper.fromStack(
+                    curios.get().getStacksHandler("back").get().getStacks().getStackInSlot(0)).getInventoryHandler();
+            sb.append("backpack on back: sword damage=").append(h2.getStackInSlot(0).getDamageValue()).append(" (want 291)\n");
+        } else {
+            sb.append("back slot: ").append(back).append("\n");
+        }
+        fp.getInventory().clearContent();
+        return sb.toString();
     }
 
     /** Skill trees: categories load, crop harvest gives life experience, new nodes give their attributes. */

@@ -3,7 +3,7 @@ loaderVersion = "*"
 license = "All rights reserved"
 [[mods]]
 modId = "cosmosdeath"
-version = "1.0.3"
+version = "1.0.4"
 displayName = "Cosmos Death Penalty"
 displayTest = "IGNORE_SERVER_VERSION"
 description = '''
