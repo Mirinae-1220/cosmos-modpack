@@ -1,0 +1,749 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "country"
+	group: "4949B25ACA95C117"
+	icon: {
+		id: "vinery:fermentation_barrel"
+	}
+	id: "3A089E6043EF284B"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2449E90CA38D437F"]
+			id: "38A5A1CC6222EA2A"
+			rewards: [
+				{
+					id: "74A6080B166073A3"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 8
+					id: "61830528AB7E4C2F"
+					item: { count: 1, id: "farm_and_charm:flour" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "6F6485CD11404B74"
+					item: { count: 1, id: "farm_and_charm:stove" }
+					type: "item"
+				}
+				{
+					id: "56961BE0E6DC8D3F"
+					item: { count: 1, id: "farm_and_charm:mincer" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["38A5A1CC6222EA2A"]
+			id: "42A2E412BC1A35E0"
+			rewards: [
+				{
+					id: "09B700F1EA154E35"
+					type: "xp"
+					xp: 200
+				}
+				{
+					count: 2
+					id: "782D779BC923EF8E"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "6CAA89D765EA9BB7"
+					item: { count: 1, id: "farm_and_charm:yeast" }
+					type: "item"
+				}
+				{
+					id: "1AEF90804AF8F71B"
+					item: { count: 1, id: "farm_and_charm:dough" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["42A2E412BC1A35E0"]
+			id: "4677072A4B1F1AFE"
+			rewards: [
+				{
+					id: "0EE2CB3F073DCE9A"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+				{
+					id: "202DECB84CB38AE6"
+					table_id: 2257586682583408785L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "12BDE30ED63FD673"
+					item: { count: 1, id: "bakery:croissant" }
+					type: "item"
+				}
+				{
+					id: "3F5B9C0993DC5CF7"
+					item: { count: 1, id: "bakery:toast" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4677072A4B1F1AFE"]
+			id: "6A61C4B4B6F7BFD7"
+			rewards: [
+				{
+					id: "457746B979DD4B6E"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 8
+					id: "426DCA0D40772CD5"
+					item: { count: 1, id: "vinery:wine_bottle" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "19DEFDB8D4F91F92"
+					item: { count: 1, id: "meadow:rennet" }
+					type: "item"
+				}
+				{
+					id: "0107DEA4EB65B649"
+					item: { count: 1, id: "meadow:sheep_cheese_wheel" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6A61C4B4B6F7BFD7"]
+			id: "4AF54DE499959E4D"
+			rewards: [
+				{
+					id: "3C108F539490194F"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "1B548F55E6A8E6AB"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "0095F729DB4CF3EF"
+					item: { count: 1, id: "vinery:grapevine_pot" }
+					type: "item"
+				}
+				{
+					id: "1C9DD1535CA24694"
+					item: { count: 1, id: "vinery:red_grapejuice" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4AF54DE499959E4D"]
+			id: "6C63EBE0C4305208"
+			rewards: [
+				{
+					id: "553334E80DD2F99B"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 2
+					id: "4B81E540FB9E1E34"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 1"
+					elevate_perms: true
+					id: "7BDC2A6F6BC42E80"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "6878AD5F99D02BB8"
+					item: { count: 1, id: "vinery:fermentation_barrel" }
+					type: "item"
+				}
+				{
+					id: "3ADB7CC0531B5DBC"
+					item: { count: 1, id: "vinery:red_wine" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6C63EBE0C4305208"]
+			id: "7BF54DBFCEBD7912"
+			rewards: [
+				{
+					id: "2836D6396C9C7EE0"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					count: 4
+					id: "7F9E659B3710D575"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "1E6D7F937C8C0851"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "2F2981ED89413A3F"
+					item: { count: 1, id: "candlelight:bolognese" }
+					type: "item"
+				}
+				{
+					id: "65047EE69A0CF986"
+					item: { count: 1, id: "candlelight:lasagne" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7BF54DBFCEBD7912"]
+			id: "2F7085B35B0E5561"
+			rewards: [
+				{
+					id: "12AA39F049CFE5F0"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+				{
+					id: "30308E37E568D15C"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "07B2677C64ACA91A"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 2"
+					elevate_perms: true
+					id: "70AC318F960BD883"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "629FCF1331697F04"
+					item: { count: 1, id: "candlelight:plate" }
+					type: "item"
+				}
+				{
+					id: "0BD1217F2C795D54"
+					item: { count: 1, id: "candlelight:napkin" }
+					type: "item"
+				}
+				{
+					id: "3A0771DAA1B5037E"
+					item: { count: 1, id: "candlelight:wine_glass" }
+					type: "item"
+				}
+				{
+					id: "6B1F989464330257"
+					item: { count: 1, id: "bakery:strawberry_cake_slice" }
+					type: "item"
+				}
+				{
+					id: "6ED83018E3B3A15C"
+					observe_type: 0
+					timer: 60L
+					to_observe: "candlelight:table_set"
+					type: "observation"
+				}
+			]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["38A5A1CC6222EA2A"]
+			id: "63C5473F8C2AE9DF"
+			optional: true
+			rewards: [
+				{
+					id: "293C46D39A07F684"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "7645221BC0FFE06A"
+					table_id: 7575570809454798339L
+					type: "choice"
+				}
+			]
+			tasks: [
+				{
+					id: "7D3760999A2A1976"
+					item: { count: 1, id: "farm_and_charm:chicken_feed" }
+					type: "item"
+				}
+				{
+					id: "4ED1F416894FD595"
+					item: { count: 1, id: "farm_and_charm:horse_fodder" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["38A5A1CC6222EA2A"]
+			id: "7BB3D51586B8AB92"
+			optional: true
+			rewards: [
+				{
+					id: "43B4A83E22DBCE0D"
+					type: "xp"
+					xp: 200
+				}
+				{
+					count: 9
+					id: "318CCB6D5127EFE3"
+					item: { count: 1, id: "farm_and_charm:fertilizer" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "137CF8CF5AC09DC3"
+					item: { count: 1, id: "farm_and_charm:silo_wood" }
+					type: "item"
+				}
+				{
+					id: "7F635739BC34FAF8"
+					item: { count: 1, id: "farm_and_charm:fertilizer" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7BB3D51586B8AB92"]
+			id: "4B5D2E26E4D1ECEA"
+			optional: true
+			rewards: [
+				{
+					id: "40A2D36BFD084DC9"
+					type: "xp"
+					xp: 250
+				}
+				{
+					count: 3
+					id: "7B04600B34E0EC64"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "72D0A869EE58AC72"
+					item: { count: 1, id: "farm_and_charm:fertilized_soil" }
+					type: "item"
+				}
+				{
+					id: "19CF7FB1805A9DC3"
+					item: { count: 1, id: "farm_and_charm:compost" }
+					type: "item"
+				}
+				{
+					id: "335817A1973BECC8"
+					item: { count: 1, id: "farm_and_charm:pitchfork" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["42A2E412BC1A35E0"]
+			id: "61235984F6D7BDD3"
+			optional: true
+			rewards: [
+				{
+					id: "6CDA3E8D2DBE06F7"
+					type: "xp"
+					xp: 250
+				}
+				{
+					count: 3
+					id: "23FD57A1B202D7AA"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "6A9D22B98E2690D4"
+					item: { count: 1, id: "farm_and_charm:roaster" }
+					type: "item"
+				}
+				{
+					id: "0D91EBC51FDCD390"
+					item: { count: 1, id: "farm_and_charm:butter" }
+					type: "item"
+				}
+				{
+					id: "492472A584F3E724"
+					item: { count: 1, id: "farm_and_charm:bacon_with_eggs" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["4677072A4B1F1AFE"]
+			id: "7E03E8251BB6B2B0"
+			optional: true
+			rewards: [
+				{
+					id: "2C9AF28E0A57B50E"
+					type: "xp"
+					xp: 200
+				}
+				{
+					count: 4
+					id: "0DF9016287E318F6"
+					item: { count: 1, id: "bakery:jar" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "530FBBBF1DD42AE6"
+					item: { count: 1, id: "bakery:small_cooking_pot" }
+					type: "item"
+				}
+				{
+					id: "52CDE0A124CFC0D7"
+					item: { count: 1, id: "bakery:strawberry_jam" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7E03E8251BB6B2B0"]
+			id: "4222309B08F093CC"
+			optional: true
+			rewards: [
+				{
+					id: "0ED74DB8FCCF3387"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "6B4CD46C44C7C0DD"
+					table_id: 2257586682583408785L
+					type: "random"
+				}
+				{
+					id: "053F7740B70065BE"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "2B88EB42362A314D"
+					item: { count: 1, id: "bakery:strawberry_cake" }
+					type: "item"
+				}
+				{
+					advancement: "bakery:main/cut_strawberry_cake"
+					criterion: ""
+					id: "2A3D45A6BD32CDF5"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6A61C4B4B6F7BFD7"]
+			id: "3F467534F43CD40D"
+			optional: true
+			rewards: [
+				{
+					id: "5DE020C77CCEF27F"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					count: 2
+					id: "386125B83C3619FF"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "6CB60B3F6E24CCEF"
+					observe_type: 5
+					timer: 40L
+					to_observe: "meadow:wooly_cow"
+					type: "observation"
+				}
+				{
+					id: "2F6F813105EC32E8"
+					item: { count: 1, id: "meadow:buffalo_cheese_wheel" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6A61C4B4B6F7BFD7"]
+			id: "52500E13D0CE0802"
+			optional: true
+			rewards: [
+				{
+					id: "2076993E2EEF169D"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "08C815AB1DEFAF56"
+					table_id: 2257586682583408785L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "6DC580F5FBEDB37B"
+					item: { count: 1, id: "meadow:fondue_pot" }
+					type: "item"
+				}
+				{
+					id: "1169C50CB1B37337"
+					item: { count: 1, id: "meadow:cheese_stick" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6C63EBE0C4305208"]
+			id: "5B21230DAF6BF28D"
+			optional: true
+			rewards: [
+				{
+					id: "30FF8370304C6074"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 3
+					id: "6C8B1CD81CBB342C"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "572D61DC59433439"
+					item: { count: 1, id: "vinery:eiswein" }
+					type: "item"
+				}
+				{
+					id: "152DA08AC8E1B757"
+					item: { count: 1, id: "vinery:cherry_wine" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6C63EBE0C4305208"]
+			id: "364684789C29E30B"
+			optional: true
+			rewards: [
+				{
+					id: "5F7A6998277AF98E"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					id: "028E0353D730649A"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 1"
+					elevate_perms: true
+					id: "2A11943D107302E2"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "211C2102AB512B32"
+					item: { count: 1, id: "vinery:wine_box" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "7087227AA48AB2CB"
+					item: { count: 1, id: "vinery:red_wine" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7BF54DBFCEBD7912"]
+			id: "559D30C8A0AD1E2F"
+			optional: true
+			rewards: [
+				{
+					id: "7589FDF7C249602C"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "434D5A072B8530F0"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "beachparty:main/get_a_seashell"
+					criterion: ""
+					id: "5C714A2C63931D88"
+					type: "advancement"
+				}
+				{
+					id: "253452FB2DC252F4"
+					item: { count: 1, id: "beachparty:cooked_mussel_meat" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7BF54DBFCEBD7912"]
+			id: "0F2B723D8308AE5A"
+			optional: true
+			rewards: [
+				{
+					id: "092A1A90C998E948"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "13B73F9537541FA1"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "77F7CA46025901B8"
+					item: { count: 1, id: "herbalbrews:dried_black_tea" }
+					type: "item"
+				}
+				{
+					id: "76B2B0E11BD054F9"
+					item: { count: 1, id: "herbalbrews:dried_oolong_tea" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["0F2B723D8308AE5A"]
+			id: "1817BD2360FB559D"
+			optional: true
+			rewards: [
+				{
+					id: "5FB59E000F3A6F3D"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 3
+					id: "47E4C93A678313BA"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "38601F21F1EFDDC8"
+					item: { count: 1, id: "herbalbrews:jug" }
+					type: "item"
+				}
+				{
+					id: "76F7D0498D2890F1"
+					item: { count: 1, id: "herbalbrews:black_tea" }
+					type: "item"
+				}
+				{
+					id: "4CC422D098D379B9"
+					item: { count: 1, id: "herbalbrews:oolong_tea" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 3.0d
+		}
+	]
+}

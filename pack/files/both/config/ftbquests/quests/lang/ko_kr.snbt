@@ -114,7 +114,7 @@
 	quest.07FD97497DDEBF31.quest_desc: ["배럴에 우유와 갈색 버섯, 호박씨, 설탕을 넣고 따뜻하게 발효시키면 노란 치즈 원액이 됩니다. 벌집을 들고 배럴에서 받아 내면 숙성되지 않은 치즈 덩어리가 나오고, 바닥에 놓아 두고 기다리면 노란 치즈 덩어리로 익습니다.", "익은 치즈를 칼로 썰면 치즈 조각 4개가 나옵니다. 치즈 조각은 피자 같은 요리에 들어갑니다."]
 	quest.2F103982FC9C0A51.title: "차와 커피"
 	quest.2F103982FC9C0A51.quest_subtitle: "HerbalBrews"
-	quest.2F103982FC9C0A51.quest_desc: ["HerbalBrews의 차 주전자는 철 주괴와 막대기로 만들며, 스토브 같은 열원 위에 올려 물을 채워야 끓습니다. 주전자에 재료와 빈 유리병을 넣으면 차나 커피가 됩니다.", "녹차는 차 꽃에서 얻은 녹차 잎을 햇볕에 말려 만들고, 커피는 야생 커피에서 얻은 커피 콩으로 만듭니다. 음료마다 다른 버프가 붙으니 탐험 전에 한 잔씩 챙기세요."]
+	quest.2F103982FC9C0A51.quest_desc: ["HerbalBrews의 차 주전자는 철 주괴와 막대기로 만들며, Stove 위에 놓고 물을 채워도 열이 30까지만 오릅니다. 녹차는 열 40, 커피는 열 50이 필요하므로 &c블레이즈 가루&r(1개당 열 35)를 넣어야 끓고, 그다음 재료와 빈 유리병을 넣으면 차나 커피가 됩니다.", "녹차는 차 꽃에서 얻은 녹차 잎을 햇볕에 말려 만들고, 커피는 야생 커피에서 얻은 커피 콩으로 만듭니다. 음료마다 다른 버프가 붙으니 탐험 전에 한 잔씩 챙기세요."]
 	quest.73485557C3D28B6D.title: "농부의 시장"
 	quest.73485557C3D28B6D.quest_subtitle: "에메랄드로 씨앗을 삽니다"
 	quest.73485557C3D28B6D.quest_desc: ["Farming for Blockheads의 시장은 에메랄드를 내고 씨앗, 묘목, 뼛가루를 사는 블록입니다. 판자, 원목, 빨간색 양털로 만듭니다.", "야생에서 찾기 어려운 모드 작물 씨앗도 여기서 살 수 있으니, 계절에 맞는 씨앗을 골라 밭을 넓히세요."]
@@ -187,7 +187,7 @@
 	quest.36F84A8C21D604C3.quest_desc: ["낚시 일지의 절반을 채우고 물고기를 200마리 낚으세요. 일지의 빈칸을 보면 어느 지역에 가야 할지 감이 옵니다.", "따뜻한 바다와 차가운 바다, 강과 호수, 깊은 동굴의 물까지 돌아다녀야 하니 전송석과 나침반을 활용하세요. 네더의 용암 물고기는 용암안전 낚싯바늘 같은 장비가 있어야 잡힙니다."]
 	quest.682BAAD72BEE84A9.title: "전설 물고기"
 	quest.682BAAD72BEE84A9.quest_subtitle: "발전 과제 달성"
-	quest.682BAAD72BEE84A9.quest_desc: ["Tide에는 아주 귀한 전설의 물고기가 있습니다.", "전설 물고기로는 실러캔스, 미다스고기, 데빌스 홀 펍피쉬, 시조어, 별똥별가사리, 용어가 있으며, 저마다 까다로운 장소와 조건에서만 나타납니다.", "낚시 일지에서 전설 물고기의 정보를 확인하고 그 조건에 맞춰 꾸준히 찌를 던지세요. 행운을 올려 주는 낚싯대와 미끼가 도움이 됩니다.", "전설 물고기를 낚은 뒤에는 일지를 전부 채우는 발전 과제 '블루 아카이브'가 남아 있습니다."]
+	quest.682BAAD72BEE84A9.quest_desc: ["Tide에는 아주 귀한 전설의 물고기가 있습니다.", "이 서버에서 낚을 수 있는 전설 물고기는 실러캔스, 미다스고기, 데빌스 홀 펍피쉬, 별똥별가사리, 용어, 공허의 갑시자(Voidseeker) 여섯 종이며, 저마다 까다로운 장소와 조건에서만 나타납니다.", "낚시 일지에서 전설 물고기의 정보를 확인하고 그 조건에 맞춰 꾸준히 찌를 던지세요. 행운을 올려 주는 낚싯대와 미끼가 도움이 됩니다.", "여섯 종을 모두 모으는 목표는 도감 장의 마지막 퀘스트에 있습니다."]
 	quest.394D14CD73F6116D.title: "해적의 물고기"
 	quest.394D14CD73F6116D.quest_subtitle: "Fish of Thieves 세 종류"
 	quest.394D14CD73F6116D.quest_desc: ["Fish of Thieves의 물고기는 물속을 헤엄쳐 다니며 물 양동이로 떠 담을 수 있습니다. 물보라꼬리치는 바다, 연모시는 강과 숲속 물, 풀비늘이는 따뜻하거나 미지근한 바다와 무성한 동굴에 삽니다.", "같은 종이라도 무늬가 여러 가지입니다. 양동이째 집 수족관에 풀어 둘 수 있습니다."]
@@ -259,7 +259,7 @@
 	quest.1A397F959D4EE57E.title: "악기 연주"
 	quest.1A397F959D4EE57E.quest_subtitle: "Immersive Melodies 류트"
 	quest.1A397F959D4EE57E.quest_desc: ["&bImmersive Melodies&r의 악기는 들고 우클릭하면 연주할 곡을 고르는 창이 열립니다. 곡을 고르면 주변 사람들도 함께 듣습니다.", "목록에 없는 곡은 키보드로 직접 연주할 수도 있습니다. 류트는 판자, 실, 막대기로 만들고, 플루트 같은 다른 악기도 JEI에서 찾을 수 있습니다."]
-	chapter.297D0608B71C327F.title: "5. 집과 문화"
+	chapter.297D0608B71C327F.title: "6. 집과 문화"
 	chapter.297D0608B71C327F.chapter_subtitle: ["살림을 들이고, 가게를 열고, 사진을 찍는 장입니다.", "아래쪽 줄은 사진, 그림, 음악 같은 취미 활동입니다. 선택 사항입니다."]
 	quest.65A1C1AB546B947D.title: "보급 캠프"
 	quest.65A1C1AB546B947D.quest_subtitle: "육지에서 시작"
@@ -298,7 +298,7 @@
 	quest.47EAF3929A5AB024.title: "창고와 배달부"
 	quest.47EAF3929A5AB024.quest_subtitle: "창고, 배달업소"
 	quest.47EAF3929A5AB024.quest_desc: ["&e창고&r와 배달업소를 지으면 배달부가 창고 물건을 일꾼들에게 알아서 날라 줍니다.", "창고에 재료를 넣어 두면 건축가의 요청 상당수가 자동으로 해결됩니다.", "콜로니가 커질수록 이 두 건물의 레벨이 일의 속도를 좌우합니다."]
-	chapter.7A97183FC77A1975.title: "6. 콜로니"
+	chapter.7A97183FC77A1975.title: "7. 콜로니"
 	chapter.7A97183FC77A1975.chapter_subtitle: ["MineColonies로 나만의 마을을 세우고 시민들을 키웁니다.", "콜로니는 한 사람당 하나입니다."]
 	quest.51188D7E804754B5.title: "기술자의 첫 장비"
 	quest.51188D7E804754B5.quest_subtitle: "렌치와 엔지니어의 고글"
@@ -342,7 +342,7 @@
 	quest.453058C5161B2CE8.title: "설계도 대포"
 	quest.453058C5161B2CE8.quest_subtitle: "설계도 탁자와 설계도 대포"
 	quest.453058C5161B2CE8.quest_desc: ["설계도 탁자와 &e설계도 대포&r가 있으면 저장해 둔 건축물을 그대로 지을 수 있습니다. 설계도와 깃펜으로 건물을 범위 지정해 저장하고, 탁자에서 빈 설계도에 불러옵니다.", "대포 옆 상자에 재료와 화약을 넣으면 블록을 하나씩 쏘아 건물을 세웁니다.", "다른 사람의 건물을 복사하기 전에는 허락을 받으세요."]
-	chapter.6535C5500354A5A2.title: "7. 크리에이트 공방"
+	chapter.6535C5500354A5A2.title: "9. 크리에이트 공방"
 	chapter.6535C5500354A5A2.chapter_subtitle: ["톱니바퀴와 축으로 움직이는 기계를 만들고, 자동화 공방을 세웁니다.", "모르는 부품은 아이템 위에서 W를 길게 누르면 그림 설명(Ponder)이 나옵니다."]
 	quest.66FCE426AF06DDFD.title: "복엽기"
 	quest.66FCE426AF06DDFD.quest_subtitle: "Immersive Aircraft"
@@ -386,7 +386,25 @@
 	quest.41F7D5B3882FEB09.title: "핸드카"
 	quest.41F7D5B3882FEB09.quest_subtitle: "Steam 'n' Rails"
 	quest.41F7D5B3882FEB09.quest_desc: ["&bSteam 'n' Rails&r의 핸드카는 선로 위에 바로 올려 쓰는 작은 탈것입니다. 렌치로 다시 집어 들 수 있어 선로 공사용으로 편합니다.", "같은 모드의 굴뚝(석탄 연소기 굴뚝)은 기차에 달면 연기를 뿜어 증기기관차 분위기를 냅니다. 굴뚝 꾸미는 법은 '긴 열차' 퀘스트에서 다룹니다."]
-	chapter.345F3C93A92ED3B2.title: "8. 철길과 하늘길"
+	quest.7E72443FC6099EFC.title: "궤간 고르기"
+	quest.7E72443FC6099EFC.quest_subtitle: "협궤와 광궤"
+	quest.7E72443FC6099EFC.quest_desc: ["&bSteam 'n' Rails&r에는 표준 선로 말고도 폭이 좁은 협궤와 넓은 광궤 선로가 있으니, 좁은 안산암 기차 선로와 넓은 안산암 기차 선로를 하나씩 만들어 보세요.", "둘 다 순차 조립으로 만들며, 넓은 선로는 일반 기차 선로에 침목을 하나 더 붙입니다.", "궤간이 다른 선로에는 맞는 대차가 필요합니다. &e기차 케이스&r를 든 채 '대차 메뉴 열기' 키를 누르면 대차 모양을 고를 수 있고, 대차마다 맞는 궤간도 표시됩니다."]
+	quest.531B971F710BF908.title: "기차금속"
+	quest.531B971F710BF908.quest_subtitle: "기관차 외장재"
+	quest.531B971F710BF908.quest_desc: ["철 블록 1개를 석재 절단기에 넣으면 &e못 박은 기차금속&r 8개가 나오고, 다시 석재 절단기에 넣으면 자른 기차금속이나 기차금속 기둥 같은 다른 모양으로 바뀝니다.", "자른 기차금속 8개로 철, 구리, 황동 주괴를 둘러싸면 철로 감싼 기차금속, 구리로 감싼 기차금속, 황동으로 감싼 기차금속이 되고, 염료와 함께 조합하면 색을 입힐 수 있습니다.", "기차금속 보일러는 자른 기차금속, 양동이, 네더에서 구하는 블레이즈 막대가 들어가는 5×5 조합기 레시피라 조합기를 여러 대 이어 붙여야 합니다."]
+	quest.1299E23729A88351.title: "차장"
+	quest.1299E23729A88351.quest_subtitle: "모자를 씌운 안산암 케이스"
+	quest.1299E23729A88351.quest_desc: ["Steam 'n' Rails의 &e차장&r은 차장 모자를 들고 안산암 케이스를 우클릭하면 생겨나는 작은 승무원입니다.", "차장 모자는 양털에 톱질, 정밀 기계장치, 실을 차례로 거치는 순차 조립으로 만들고, 차장을 기차 좌석에 앉히면 다른 몹처럼 계획표를 받아 기차를 몹니다.", "보상인 차장 호루라기로 기차에 탄 차장을 우클릭해 두면, 나중에 선로나 정거장에서 호루라기를 써서 그 기차를 불러올 수 있습니다."]
+	quest.55208EEB52E6354A.title: "현장체험 학습"
+	quest.55208EEB52E6354A.quest_subtitle: "5000블록 장거리 노선"
+	quest.55208EEB52E6354A.quest_desc: ["양 끝에 정거장을 세우고 기차 계획표에 '정거장으로 이동'과 '딜레이'를 역마다 넣은 뒤 '영원히 반복'을 켜면 두 역을 오가는 노선이 됩니다.", "이렇게 만든 노선에서 탑승한 곳으로부터 직선거리 &e5000블록&r 이상 떨어진 곳에 내리면 완료되니, 스폰을 가로질러 양 끝을 2500블록씩 떨어뜨리면 한 번에 달성할 수 있습니다.", "&c처음 가는 먼 지역은 기차가 지나가며 새로 만들어지므로 서버가 잠시 느려질 수 있으니&r 접속자가 적을 때 시험 운행하세요."]
+	quest.187068CDB9A106DB.title: "선로 전환기"
+	quest.187068CDB9A106DB.quest_subtitle: "갈림길 조작"
+	quest.187068CDB9A106DB.quest_desc: ["&e안산암 선로 전환기&r는 레버, 안산암 케이스, 톱니바퀴로 만들며, 정거장처럼 선로를 먼저 우클릭한 뒤 갈림길 근처에 설치합니다.", "우클릭하면 오른쪽, 웅크린 채 우클릭하면 왼쪽으로 바뀌고, 레드스톤 신호로 방향을 정하거나 바닥에 신호를 주어 방향을 잠글 수 있습니다.", "보상인 완목 신호기는 기차 신호기 위 기둥에 달아 신호 상태를 멀리서도 보이게 해 줍니다."]
+	quest.45C5C1C9F6A269D2.title: "열차 연결"
+	quest.45C5C1C9F6A269D2.quest_subtitle: "기차 커플러"
+	quest.45C5C1C9F6A269D2.quest_desc: ["&e기차 커플러&r를 쓰면 기차를 해체하지 않고도 열차끼리 잇거나 떼어 놓을 수 있으며, 철 판, 레드스톤, 기차 케이스로 만들어 선로를 먼저 우클릭한 뒤 근처에 설치합니다.", "렌치로 연결, 분리, 둘 다 중 모드를 고르고 레드스톤 신호를 주면 작동합니다.", "대차 한가운데가 커플러 표시 위에 정확히 와야 하니 정거장으로 정렬을 맞추세요."]
+	chapter.345F3C93A92ED3B2.title: "10. 철길과 하늘길"
 	chapter.345F3C93A92ED3B2.chapter_subtitle: ["위 줄은 하늘, 아래 줄은 철길입니다. 기지와 기지 사이를 잇는 방법을 배웁니다.", "철길은 크리에이트 공방의 황동 단계를 마치면 열립니다."]
 	quest.6CBE68C2B1A24435.title: "첫 야영지"
 	quest.6CBE68C2B1A24435.quest_subtitle: "들판과 숲 가장자리의 야영지"
@@ -451,7 +469,7 @@
 	quest.715D64B78BB1E18D.title: "잊힌 폐허"
 	quest.715D64B78BB1E18D.quest_subtitle: "작은 폐허 구조물"
 	quest.715D64B78BB1E18D.quest_desc: ["&bStructory&r는 버려진 야영지, 예배당, 묘지, 화재 감시탑, 오래된 저택 같은 작은 폐허를 곳곳에 흩뿌립니다.", "아무 Structory 구조물에나 들어가면 완료됩니다."]
-	chapter.2CBAA3793AFB05A6.title: "9. 길 위의 모험"
+	chapter.2CBAA3793AFB05A6.title: "11. 길 위의 모험"
 	chapter.2CBAA3793AFB05A6.chapter_subtitle: ["지도의 빈칸을 직접 채우는 장입니다. 가까운 야영지에서 시작해 수 km 밖의 거대 유적까지 갑니다.", "구조물은 스폰 근처에 있을 수도, 한참 떨어져 있을 수도 있습니다. 드문 유적일수록 멀리 가야 할 가능성이 크니 탐험가의 나침반으로 방향부터 잡으세요."]
 	quest.524362BB50ED0A72.title: "관문 훈련"
 	quest.524362BB50ED0A72.quest_subtitle: "관문 진주 제작"
@@ -530,7 +548,7 @@
 	quest.490ACAA3691D5EFB.title: "대격변 정복"
 	quest.490ACAA3691D5EFB.quest_subtitle: "보스 8마리 처치"
 	quest.490ACAA3691D5EFB.quest_desc: ["이그니스, 네더라이트 괴물, 엔더 수호자, 하빈저, 레비아탄, 고대의 잔재, 말레딕투스, 스킬라를 모두 직접 처치하면 달성되는 발전 과제입니다.", "발전 과제는 개인별이라 파티로 싸웠어도 각자 마지막 일격을 넣어야 인정됩니다. 일부 보스 구조물은 아주 드물어 먼 원정이 필요합니다."]
-	chapter.6C6058B49962DB96.title: "10. 보스 사다리"
+	chapter.6C6058B49962DB96.title: "12. 보스 사다리"
 	chapter.6C6058B49962DB96.chapter_subtitle: ["단계 I(지하의 기사)에서 단계 IV(대격변의 심장부)까지, 한 칸씩 올라가는 보스 지도입니다.", "처치 기록과 발전 과제는 개인별입니다. 파티로 싸워도 각자 마지막 일격을 넣어야 완료됩니다."]
 	quest.1C0488563C2D2B3D.title: "괴물들의 책"
 	quest.1C0488563C2D2B3D.quest_subtitle: "베스티아리 제작"
@@ -559,7 +577,7 @@
 	quest.5FEFD7BCE88F92D6.title: "드래곤 스틸 무기"
 	quest.5FEFD7BCE88F92D6.quest_subtitle: "드래곤 스틸 검 또는 도끼"
 	quest.5FEFD7BCE88F92D6.quest_desc: ["드래곤 스틸 주괴 2개와 시들어버린 뼈(위더 스켈레톤이 떨어뜨리는 뼈) 1개로 드래곤 스틸 검을 만들 수 있으며, 도끼를 만들어도 인정됩니다.", "불, 얼음, 번개 어느 드래곤 스틸이든 상관없으며, 원소마다 성질이 다르니 툴팁을 비교해 보세요.", "같은 주괴로 갑옷과 드래곤 갑옷도 만들 수 있습니다."]
-	chapter.6DDE89F131531694.title: "11. 용의 시대"
+	chapter.6DDE89F131531694.title: "13. 용의 시대"
 	chapter.6DDE89F131531694.chapter_subtitle: ["불, 얼음, 번개의 용이 하늘을 나는 세계입니다.", "싸우기 전에 베스티아리를 읽고 용을 관찰하세요. 마지막 목표는 드래곤 스틸 무기입니다."]
 	quest.7805D6653448ADFB.title: "네더 입장"
 	quest.7805D6653448ADFB.quest_subtitle: "흑요석 차원문"
@@ -597,7 +615,7 @@
 	quest.05ABB9E1976DE1AE.title: "워든 갑옷"
 	quest.05ABB9E1976DE1AE.quest_subtitle: "네더라이트 갑옷 강화"
 	quest.05ABB9E1976DE1AE.quest_desc: ["네더라이트 갑옷 네 부위에 워든 강화 대장장이 형판과 강화된 메아리 조각을 더하면 &e워든 갑옷&r이 완성됩니다.", "같은 방식으로 네더라이트 검과 도구도 워든 장비로 강화할 수 있습니다."]
-	chapter.5F38C2EA8C9B99A8.title: "12. 네더와 지하"
+	chapter.5F38C2EA8C9B99A8.title: "15. 네더와 지하"
 	chapter.5F38C2EA8C9B99A8.chapter_subtitle: ["네더, 지하정원, 깊은 어둠, 이면세계를 다루는 장입니다."]
 	quest.6078FC5145F5D5BC.title: "황혼의 숲"
 	quest.6078FC5145F5D5BC.quest_subtitle: "다이아몬드로 여는 차원문"
@@ -635,7 +653,7 @@
 	quest.0108CEA80A1004AB.title: "숲의 끝"
 	quest.0108CEA80A1004AB.quest_subtitle: "마지막 고원"
 	quest.0108CEA80A1004AB.quest_desc: ["재의 램프로 가시덩굴을 태우며 길을 열고 &b마지막 고원&r에 발을 디디면 황혼의 숲 진행이 끝납니다.", "고원 위에는 마지막 고원 성이 서 있지만, 모드 제작진이 아직 완성하지 않은 곳이라 그 너머의 보스는 없습니다.", "모아 둔 보스 트로피로 집을 꾸미거나, 역제작대와 지팡이들로 다음 모험을 준비해 보세요."]
-	chapter.037533EF06EC9266.title: "13. 황혼의 숲"
+	chapter.037533EF06EC9266.title: "16. 황혼의 숲"
 	chapter.037533EF06EC9266.chapter_subtitle: ["보스를 순서대로 쓰러뜨려야 다음 지역이 열리는 차원입니다.", "나가에서 시작해 눈의 여왕을 거쳐 마지막 고원까지 진행합니다."]
 	quest.4BC3A153633B3621.title: "에테르"
 	quest.4BC3A153633B3621.quest_subtitle: "발광석 차원문"
@@ -667,7 +685,7 @@
 	quest.218294A66A9C157F.title: "폭풍의 눈"
 	quest.218294A66A9C157F.quest_subtitle: "황동 던전 보스"
 	quest.218294A66A9C157F.quest_desc: ["Deep Aether의 &b황동 던전&r(Brass Dungeon)에는 바람의 보스 폭풍의 눈이 기다립니다.", "거센 바람에 밀려 떨어지지 않도록 낭떠러지 근처에서는 싸우지 말고, 보스를 계속 두드리세요.", "처치하면 나오는 황동 열쇠로 보물 상자를 열 수 있습니다."]
-	chapter.115CA4399AD1EF0A.title: "14. 하늘 섬"
+	chapter.115CA4399AD1EF0A.title: "17. 하늘 섬"
 	chapter.115CA4399AD1EF0A.chapter_subtitle: ["발광석 차원문으로 가는 하늘 섬 차원 에테르입니다.", "청동, 은, 금 던전을 차례로 공략합니다."]
 	quest.63C9C4973346E3AA.title: "범블존"
 	quest.63C9C4973346E3AA.quest_subtitle: "벌집에 엔더 진주 던지기"
@@ -684,7 +702,7 @@
 	quest.6356EBEACD352E76.title: "벌의 정수"
 	quest.6356EBEACD352E76.quest_subtitle: "여왕벌의 퀘스트 완료"
 	quest.6356EBEACD352E76.quest_desc: ["여왕벌의 퀘스트는 벌 번식, 거미 사냥, 꽃가루덩이 맞히기, 여왕벌과 128번 거래하기, 그리고 &c벌 갑옷을 모두 입고 엔더 드래곤 처치하기&r까지 이어지는 긴 도전입니다.", "발전 과제 화면의 범블존 탭에서 남은 항목을 확인할 수 있습니다.", "모두 끝낸 뒤 여왕벌을 우클릭하면 최종 보상인 &e벌의 정수&r를 받는데, 이것을 먹어야 이 퀘스트가 완료됩니다."]
-	chapter.157783202455D60F.title: "15. 벌의 차원"
+	chapter.157783202455D60F.title: "18. 벌의 차원"
 	chapter.157783202455D60F.chapter_subtitle: ["벌집에 엔더 진주를 던지면 꿀로 가득 찬 차원이 열립니다.", "벌을 공격하지 말고 여왕벌의 퀘스트를 진행하세요."]
 	quest.6E57AA69D7553B25.title: "엔드"
 	quest.6E57AA69D7553B25.quest_subtitle: "엔드 차원문"
@@ -713,7 +731,7 @@
 	quest.789BF56DE595FE84.title: "겉날개"
 	quest.789BF56DE595FE84.quest_subtitle: "엔드 배의 겉날개"
 	quest.789BF56DE595FE84.quest_desc: ["바깥 섬의 엔드 도시 옆에 떠 있는 엔드 배에는 &e겉날개&r가 걸려 있습니다.", "셜커의 공격에 떠오르지 않도록 조심하며 배에 올라 겉날개를 챙기고, 폭죽으로 속도를 붙여 1km를 날아 보세요.", "나중에 영원석 주괴로 겉날개를 더 튼튼한 장갑 겉날개로 강화할 수도 있습니다."]
-	chapter.5CACD58D40A4DB48.title: "16. 엔드"
+	chapter.5CACD58D40A4DB48.title: "19. 엔드"
 	chapter.5CACD58D40A4DB48.chapter_subtitle: ["드래곤을 쓰러뜨리면 바깥 섬으로 가는 관문이 열립니다.", "BetterEnd의 바깥 섬과 엔드 금속으로 영원석 갑옷을 만듭니다."]
 	quest.79D7FC22A2C96FD7.title: "책 두 권"
 	quest.79D7FC22A2C96FD7.quest_subtitle: "책 2권"
@@ -781,7 +799,7 @@
 	quest.76B3BE273663E12B.quest_desc: ["&e대마법사의 마도서&r는 3단계 글리프를 여는 Ars Nouveau의 마지막 책입니다. 마법사의 마도서에 엔더 진주 3개, 에메랄드 2개, 불사의 토템, 네더의 별, 와일든 공물을 더해 제작대에서 만듭니다.", "불사의 토템은 소환사(삼림 대저택이나 습격)에게서, 네더의 별은 위더에게서 나옵니다. &c위더는 폭발로 주변을 부수니&r 친구들과 날을 잡아 외딴 곳에서 상대하세요.", "3단계 글리프에는 가장 강력한 효과와 보강이 모여 있으니 필기 작업대에서 하나씩 배워 나가세요."]
 	quest.2A6E309FC3BF3829.title: "마법 장 완료"
 	quest.2A6E309FC3BF3829.quest_desc: ["전설 잉크와 대마법사의 마도서, 두 목표 중 &e어느 한쪽&r만 완료해도 이 퀘스트가 자동으로 완료됩니다.", "남은 쪽 학파도 언제든 이어서 진행할 수 있습니다.", "다음 목표로 '18. 장비와 성장'의 높은 세계 티어와 보스가 있습니다."]
-	chapter.7680758EEC120880.title: "17. 마법"
+	chapter.7680758EEC120880.title: "20. 마법"
 	chapter.7680758EEC120880.chapter_subtitle: ["두 마법 학파, Iron's Spells와 Ars Nouveau를 따라가는 장입니다.", "위쪽 길은 두루마리와 주문서, 아래쪽 길은 글리프와 마나입니다. 어느 한쪽 길만 끝까지 가도 장을 마칠 수 있습니다."]
 	quest.41B2744AB1BD1580.title: "첫 접사 장비"
 	quest.41B2744AB1BD1580.quest_subtitle: "접사 장비 획득"
@@ -829,7 +847,7 @@
 	quest.5D87D336C955D2F2.title: "마법 부여 도서관"
 	quest.5D87D336C955D2F2.quest_subtitle: "마법 부여 도서관 블록"
 	quest.5D87D336C955D2F2.quest_desc: ["지옥책장을 마법 부여대에 올리고 수치를 맞추면 '주입' 선택지가 떠서 &e주입된 지옥책장&r을 만들 수 있습니다. 필요한 수치는 JEI에서 지옥책장을 U로 보면 나옵니다.", "주입된 책장 4개, 엔더 상자 4개, 마법 부여대로 만드는 마법 부여 도서관은 넣은 마법 부여된 책의 마법을 저장했다가 원하는 레벨만큼 꺼내 줍니다. 책을 한 블록에 정리해 둘 수 있습니다."]
-	chapter.6E087A3A8C3C5D0F.title: "18. 장비와 성장"
+	chapter.6E087A3A8C3C5D0F.title: "21. 장비와 성장"
 	chapter.6E087A3A8C3C5D0F.chapter_subtitle: ["접사 장비, 보석, 마법 부여, 유물, 스킬로 강해지는 장입니다.", "세계 티어를 올릴수록 몬스터도 전리품도 강해집니다."]
 	quest.02ABA179F110D429.title: "게시판 안내"
 	quest.02ABA179F110D429.quest_desc: ["이 장의 의뢰는 &a반복 퀘스트&r입니다. 보상을 받으면 정해진 시간(현실 시간 기준)이 지난 뒤 다시 할 수 있습니다.", "납품 의뢰는 물건을 &c실제로 가져갑니다&r. 남는 작물이나 광물을 코인으로 바꾸는 창구로 쓰세요.", "주괴와 보석은 코인 주조기에 넣으면 1개당 같은 종류의 코인 1개가 되니, 이곳에서는 주조기로 바꿀 수 없는 물건을 내는 것이 이득입니다. 번 코인은 친구들의 가게에서 물건을 사는 데 씁니다."]
@@ -854,7 +872,31 @@
 	quest.17D10E4D55335EAD.title: "보스 현상금"
 	quest.17D10E4D55335EAD.quest_subtitle: "보스 1마리"
 	quest.17D10E4D55335EAD.quest_desc: ["아무 보스나 하나 처치하세요. 보스 사다리 장과 각 차원 장의 보스가 모두 해당합니다.", "사흘에 한 번, 금 코인과 보물 상자를 드립니다. 마지막 일격을 넣은 사람만 인정되니 파티원끼리 번갈아 맡으세요."]
-	chapter.38367327E705F44F.title: "19. 현상금 게시판"
+	quest.009FB16A3533AF53.title: "논밭 납품"
+	quest.009FB16A3533AF53.quest_subtitle: "쌀 32개, 양배추 32개"
+	quest.009FB16A3533AF53.quest_desc: ["Farmer's Delight의 &e쌀&r 32개와 양배추 32개를 납품하면 철 코인 2개를 드립니다. 하루에 한 번 받을 수 있습니다.", "쌀은 물이 한 칸 고인 흙에 심고, 다 자라면 &e벼&r가 나옵니다. 벼를 식칼을 든 채 도마에 올려 썰거나 Create 맷돌에 갈면 쌀과 짚이 나옵니다. 양배추는 일반 밭에서 자라고, 처음 심을 씨앗은 물가나 해변의 야생 작물에서 얻습니다."]
+	quest.60F041BB2303E901.title: "가재 납품"
+	quest.60F041BB2303E901.quest_subtitle: "Crawfish 16개"
+	quest.60F041BB2303E901.quest_desc: ["강과 늪 바닥을 기어 다니는 가재를 잡아 &eCrawfish&r 16개를 납품하면 철 코인 2개를 드립니다. 하루에 한 번 받을 수 있습니다.", "가재 한 마리에서 1개가 나옵니다. &c불에 탄 채 죽으면 익힌 가재(Cooked Crawfish)가 나와 납품할 수 없으니&r 화염 무기는 잠시 내려놓으세요."]
+	quest.577A05371F9B81CF.title: "생선 납품"
+	quest.577A05371F9B81CF.quest_subtitle: "물보라꼬리치 16마리"
+	quest.577A05371F9B81CF.quest_desc: ["날 &e물보라꼬리치&r 16마리를 납품하면 철 코인 2개와 경험치를 드립니다. 하루에 한 번 받을 수 있습니다.", "가장 쉬운 방법은 바다에서 낚시를 하는 것으로, 물보라꼬리치는 바다 낚시에서 자주 걸리는 물고기입니다. 바다에서 4~8마리씩 떼 지어 헤엄치는 물보라꼬리치를 잡아도 날 물보라꼬리치가 나옵니다."]
+	quest.6266BDC99BA84A25.title: "와인 납품"
+	quest.6266BDC99BA84A25.quest_subtitle: "사과 와인 4병"
+	quest.6266BDC99BA84A25.quest_desc: ["&e사과 와인&r 4병을 납품하면 금 코인 1개를 드립니다. 숙성에 시간이 걸리는 물건이라 사흘에 한 번 받을 수 있습니다.", "사과 압착기로 짠 사과 주스를 에이징 배럴에 넣어 숙성시키면 사과 와인이 됩니다. 배럴을 여러 개 돌려 두면 납품할 몫과 집에서 마실 몫을 함께 마련할 수 있습니다."]
+	quest.6FFF930B12DD6765.title: "빈 언덕 소탕"
+	quest.6FFF930B12DD6765.quest_subtitle: "붉은모자 10마리"
+	quest.6FFF930B12DD6765.quest_desc: ["황혼의 숲에 사는 &c붉은모자&r 10마리를 처치하세요. 하루에 한 번 받을 수 있습니다.", "붉은모자는 숲 곳곳의 작은 빈 언덕, 중형 빈 언덕, 큰 빈 언덕 안에서 나옵니다. 언덕이 클수록 다른 몹도 많아지니 처음에는 작은 언덕부터 도세요."]
+	quest.168131FE123ABF96.title: "에테르 순찰"
+	quest.168131FE123ABF96.quest_subtitle: "Zephyr 3마리, Cockatrice 5마리"
+	quest.168131FE123ABF96.quest_desc: ["에테르의 하늘을 떠다니는 &cZephyr&r 3마리와 땅 위를 걷는 Cockatrice 5마리를 처치하세요. 하루에 한 번 받을 수 있습니다.", "Zephyr는 눈덩이를 쏘아 사람을 밀어내니 섬 가장자리에서는 싸우지 마세요. Cockatrice는 독침을 쏘는 큰 새라 활이나 쇠뇌로 상대하면 편합니다."]
+	quest.48218F31561B9D47.title: "나고일 사냥"
+	quest.48218F31561B9D47.quest_subtitle: "지하정원의 나고일 5마리"
+	quest.48218F31561B9D47.quest_desc: ["지하정원의 &c나고일&r 5마리를 처치하세요. 하루에 한 번 받을 수 있습니다.", "나고일은 지하정원 여러 지역에 나타나 멀리서 뛰어올라 덮치는 괴물입니다. 벽을 등지고 방패를 들고 있으면 기습을 받아 내기 쉽습니다. 언데드가 아니라서 '언데드 소탕' 의뢰에는 세지 않습니다."]
+	quest.06EDBD542B80F2BF.title: "이면세계 원정"
+	quest.06EDBD542B80F2BF.quest_subtitle: "셰터드 5마리"
+	quest.06EDBD542B80F2BF.quest_desc: ["이면세계의 &c셰터드&r 5마리를 처치하세요. 사흘에 한 번 금 코인 2개와 모험가 보급품을 드립니다.", "셰터드는 이면세계의 Echoing Forest와 Deeplands 생물군계에 나타납니다. 이면세계는 고대 도시의 차원문으로 가니 '네더와 지하' 장의 이면세계 퀘스트를 먼저 마치세요.", "마지막 일격을 넣은 사람만 처치 수가 오르니 파티로 갈 때는 번갈아 마무리하세요."]
+	chapter.38367327E705F44F.title: "22. 현상금 게시판"
 	chapter.38367327E705F44F.chapter_subtitle: ["매일 다시 받을 수 있는 의뢰입니다. 남는 물건을 코인으로 바꾸고 싶을 때 들르세요."]
 	quest.47933154063AE1BF.title: "플레이 20시간"
 	quest.47933154063AE1BF.quest_desc: ["이 서버에서 20시간을 보내면 완료됩니다.", "플레이 시간은 접속해 있는 동안 자동으로 쌓입니다."]
@@ -878,6 +920,257 @@
 	quest.24F8982BA226CEA5.quest_desc: ["마법과 장비 장을 마쳤습니다.", "이 퀘스트는 해당 장들의 마지막 퀘스트를 모두 마치면 자동으로 완료됩니다."]
 	quest.3C683CBF17DE6430.title: "모든 장 완주"
 	quest.3C683CBF17DE6430.quest_desc: ["모든 장의 마지막 퀘스트를 마쳤습니다.", "보상으로 받는 다이아몬드 코인은 이 서버에서 가장 큰 단위의 돈입니다."]
-	chapter.5CDA604E1A89401F.title: "20. 서버 연대기"
+	chapter.5CDA604E1A89401F.title: "23. 서버 연대기"
 	chapter.5CDA604E1A89401F.chapter_subtitle: ["플레이 시간 기록과 장별 완료 퀘스트 모음입니다. 각 장의 마지막 퀘스트를 마치면 해당 퀘스트가 완료됩니다."]
+	quest.4C79264B20A249A8.title: "나침반 사용법"
+	quest.4C79264B20A249A8.quest_subtitle: "자연의 나침반과 탐험가의 나침반"
+	quest.4C79264B20A249A8.quest_desc: ["이 장은 &bTerralith&r와 Biomes O' Plenty(BOP)의 생물군계, Tectonic의 산과 계곡, Galosphere와 Wetland Whimsy의 동굴과 유적을 찾아가는 여행입니다.", "자연의 나침반을 들고 우클릭해 생물군계를 골라 검색하면 바늘이 그쪽을 가리키고 좌표와 거리가 화면에 나옵니다. 구조물은 탐험가의 나침반으로 같은 방법으로 찾습니다.", "스폰 반경 약 1.5km 밖에서만 나오는 구조물도 있으니, 먼 길을 떠나기 전에 전송석을 세워 두세요."]
+	quest.2DA20EEA7D7FABB6.title: "자수정 협곡"
+	quest.2DA20EEA7D7FABB6.quest_subtitle: "자수정 협곡과 건조 고원"
+	quest.2DA20EEA7D7FABB6.quest_desc: ["Terralith의 자수정 협곡(Amethyst Canyon)은 하얀 방해석 절벽 사이로 난 협곡이고, 건조 고원(Arid Highlands)은 마른 덤불이 자라는 높고 메마른 땅입니다. 둘 다 따뜻한 지역에 생기며 스폰에서 그리 멀지 않습니다.", "&bTectonic&r이 지형의 높낮이를 키워 두어서 절벽 아래가 깊으니, 떨어질 것 같으면 패러세일을 펴세요."]
+	reward.63D1120E6549E3B7.title: "기술 포인트 +1 (탐험)"
+	quest.1E38A62A4A625965.title: "구름 위 봉우리"
+	quest.1E38A62A4A625965.quest_subtitle: "뾰족한 봉우리와 주홍색 산맥"
+	quest.1E38A62A4A625965.quest_desc: ["&bTectonic&r은 산을 더 높고 가파르게 만듭니다. 뾰족한 봉우리(Jagged Peaks)와 추운 지역에 생기는 Terralith의 주홍색 산맥(Scarlet Mountains)에 올라 보세요.", "내려올 때는 패러세일이 가장 빠르고, 모닥불 위에서 패러세일을 펴면 상승 기류를 타고 다시 올라갈 수 있습니다."]
+	quest.0359AB3392549009.title: "낯선 나무"
+	quest.0359AB3392549009.quest_subtitle: "BOP 묘목 세 가지"
+	quest.0359AB3392549009.quest_desc: ["&bBiomes O' Plenty&r의 나무는 각자의 생물군계에서만 자랍니다. 자라칸타 숲(Jacaranda Glade)의 자카란다나무, 삼나무 숲(Redwood Forest)의 삼나무, 단풍나무 숲(Maple Woods)이나 계절 숲(Seasonal Forest)의 빨간 단풍나무 잎을 부숴 묘목을 모으세요.", "묘목을 집 근처에 심어 두면 그 나무를 얻으러 다시 멀리 갈 필요가 없습니다."]
+	quest.3E04C9DE77C3DBCD.title: "습지의 폐허"
+	quest.3E04C9DE77C3DBCD.quest_subtitle: "Lemonstone 기둥이 서 있는 늪"
+	quest.3E04C9DE77C3DBCD.quest_desc: ["&bWetland Whimsy&r는 늪 생물군계에 Lemonstone으로 지은 아치, 기둥, 벽, 투기장 같은 폐허를 세웁니다. 이 서버에는 바닐라 늪이 없으니 BOP의 강어귀(Bayou), 수렁(Bog), 습지(Marsh), 습지대(Wetland)를 찾으세요.", "폐허의 Suspicious Mud는 솔로 털어야 내용물이 나오니, 보상으로 받는 솔을 쓰세요."]
+	reward.77DCAAC0612C78B1.title: "기술 포인트 +1 (탐험)"
+	quest.45DF655BA6EEDEF8.title: "크리스털 협곡"
+	quest.45DF655BA6EEDEF8.quest_subtitle: "스폰에서 직선으로 약 2km"
+	quest.45DF655BA6EEDEF8.quest_desc: ["&bGalosphere&r의 크리스털 협곡(Crystal Canyons)은 바다에서 먼 내륙의 산 아래 땅속에 생기는 동굴 생물군계로, 천장과 바닥이 수정으로 덮여 있습니다. 이 서버에서는 가장 가까운 곳이 스폰에서 직선으로 약 2km 떨어져 있습니다.", "수정 군집을 부수면 알루라이트 조각과 뤼미에르 조각이 나옵니다. Palladium Ore도 다른 곳보다 많이 나오니 곡괭이를 넉넉히 챙기세요."]
+	reward.6972DD3262113647.title: "기술 포인트 +2 (탐험)"
+	quest.3DE230128E17A8CC.title: "불과 얼음"
+	quest.3DE230128E17A8CC.quest_subtitle: "빙하 협곡과 화산"
+	quest.3DE230128E17A8CC.quest_desc: ["이 장의 마지막 원정입니다. 가장 추운 곳과 가장 뜨거운 곳, Terralith의 빙하 협곡(Glacial Chasm)과 BOP의 화산(Volcano)에 차례로 서 보세요.", "빙하 협곡은 추운 지역의 얼어붙은 땅으로, 스폰에서 직선으로 약 2.8km라 이 장에서 가장 먼 곳입니다. 그 안에는 Glacial Hut이라는 작은 구조물도 있습니다.", "화산에는 &c용암 호수와 용암 샘&r이 흩어져 있으니 화염 저항 물약과 물 양동이를 챙기세요.", "찾은 장소는 Xaero 지도 웨이포인트로 친구들과 공유하세요."]
+	quest.50F90C1350DBF0E9.title: "벚꽃과 달빛"
+	quest.50F90C1350DBF0E9.quest_subtitle: "벚나무 숲과 달빛 숲"
+	quest.50F90C1350DBF0E9.quest_desc: ["Terralith의 벚나무 숲(Sakura Grove)과 달빛 숲(Moonlight Grove)은 둘 다 습한 지역에 생기며, 벚나무 숲이 조금 더 따뜻한 곳에 있습니다. 둘 다 스폰에서 3~4km 떨어져 있어 조금 먼 길입니다.", "바닐라의 벚나무 숲도 이름이 같아서 자연의 나침반 목록에 '벚나무 숲'이 두 개 나오니 Terralith 쪽을 고르세요."]
+	quest.509C7F5932EC1FFC.title: "마법사의 탑"
+	quest.509C7F5932EC1FFC.quest_subtitle: "Terralith의 외딴 탑"
+	quest.509C7F5932EC1FFC.quest_desc: ["Terralith는 달빛 계곡, 라벤더 계곡, 자수정 협곡, 신기루 제도에 Mage Tower를 세웁니다. 이 서버에서는 스폰에서 직선으로 약 4km 떨어져 있습니다.", "탐험가의 나침반에서 terralith:mage_tower를 골라 방향을 잡으세요. 탑 안에 들어서면 완료되니, 상자가 보이면 열어 보세요."]
+	quest.2F0D50E447A0259F.title: "비취 절벽"
+	quest.2F0D50E447A0259F.quest_subtitle: "BOP의 산악 지형"
+	quest.2F0D50E447A0259F.quest_desc: ["BOP에도 산악 생물군계가 있습니다. 비취 절벽(Jade Cliffs)과 험준한 바위(Crag)를 찾아가세요.", "두 곳은 Terralith의 산과는 다른 지역에 생기니, 근처 산맥에서 보이지 않으면 자연의 나침반으로 찾으세요. 높은 곳에서는 패러세일을 손에 들고 다니세요."]
+	quest.703D70914DD5E432.title: "끓는 땅"
+	quest.703D70914DD5E432.quest_subtitle: "황금 돌과 화산 평원"
+	quest.703D70914DD5E432.quest_desc: ["땅속 열기가 올라오는 지형 두 곳입니다. Terralith의 황금 돌(Yellowstone)은 서늘한 지역에 생기고, BOP의 화산 평원(Volcanic Plains)에는 이끼긴 검은 모래와 용암 샘이 있습니다.", "화산 평원에서는 &c용암 샘&r 근처를 지날 때 발밑을 확인하세요. 이끼긴 검은 모래는 건축 재료로 몇 개 캐 와도 좋습니다."]
+	quest.644DA802CC3B8EB3.title: "우림"
+	quest.644DA802CC3B8EB3.quest_subtitle: "마호가니가 자라는 숲"
+	quest.644DA802CC3B8EB3.quest_desc: ["BOP의 우림(Rainforest)은 마호가니 나무와 고사리, 큰 흘림잎이 빽빽하게 자라는 숲입니다.", "마호가니 잎을 부숴 &e마호가니 묘목&r을 챙겨 오세요. 집 근처에 심어 두면 언제든 마호가니 목재를 얻을 수 있습니다."]
+	reward.0D802FF9C1D8786B.title: "기술 포인트 +1 (탐험)"
+	quest.70638CEE89F2000F.title: "원조 계곡"
+	quest.70638CEE89F2000F.quest_subtitle: "옛날 마인크래프트 풍경"
+	quest.70638CEE89F2000F.quest_desc: ["BOP의 원조 계곡(Origin Valley)은 아주 오래된 마인크래프트의 풀과 나무 모습을 옮겨 놓은 생물군계입니다. 이 서버에서는 스폰에서 직선으로 약 4km 떨어져 있습니다.", "원조나무 잎을 부수면 &e원조나무 묘목&r이 나옵니다."]
+	quest.2D01DE6F5FCB63E3.title: "빛나는 동굴"
+	quest.2D01DE6F5FCB63E3.quest_subtitle: "땅속의 버섯 숲"
+	quest.2D01DE6F5FCB63E3.quest_desc: ["BOP의 빛나는 작은 동굴(Glowing Grotto)은 땅속에 생기는 동굴 생물군계로, 빛을 내는 커다란 버섯과 글로우웜 비단이 매달려 있습니다.", "나침반이 가리키는 곳에서 땅을 파 내려가야 하니 횃불과 물 양동이를 챙기세요. &e빛나는 버섯&r 8개를 가져오면 완료됩니다."]
+	quest.1E891CF1B2284E5B.title: "늪 던전"
+	quest.1E891CF1B2284E5B.quest_subtitle: "늪 아래로 이어지는 통로"
+	quest.1E891CF1B2284E5B.quest_desc: ["Swamp Dungeon은 습지 폐허와 같은 늪에 생기며 땅속으로 이어집니다. 안에는 Filth와 Infected Spider가 나오고, Ancient Pot과 Ancient Brazier가 놓여 있습니다.", "&cAncient Brazier에 불을 붙이면 좀비, 스켈레톤류, Filth, Infected Spider 같은 몬스터 무리가 먼저 몰려나온&r 뒤에 아이템이 나옵니다. 혼자라면 장비를 갖추고, 가능하면 둘 이상 가세요."]
+	quest.4879E740C5F41A02.title: "늪의 단검"
+	quest.4879E740C5F41A02.quest_subtitle: "Filthy Bone과 Rusted Artifact"
+	quest.4879E740C5F41A02.quest_desc: ["&eDagger&r는 Filthy Bone과 Rusted Artifact로 만듭니다. Filthy Bone은 Filth가 떨어뜨리고, Rusted Artifact는 Suspicious Mud를 솔로 털면 가끔 나옵니다.", "Dagger는 공격을 받은 직후에 추가 피해를 주는 무기입니다. 레시피는 JEI에서 Dagger 위에 R을 눌러 확인하세요."]
+	quest.66F83B566A4C53EC.title: "잊힌 폐허"
+	quest.66F83B566A4C53EC.quest_subtitle: "Y 3 부근의 지하 유적"
+	quest.66F83B566A4C53EC.quest_desc: ["Galosphere의 Forgotten Ruins는 Y 3 부근 땅속에 묻힌 유적으로, 강, 숲, 산, 평원 등 여러 생물군계 아래에 생깁니다. 탐험가의 나침반으로 찾으세요.", "유적의 수상한 블록을 솔로 털면 도자기 조각이나 에메랄드, 드물게 다이아몬드가 나옵니다. 곡괭이로 캐면 내용물이 사라집니다."]
+	quest.254DA4D263E6F7A8.title: "지의류 동굴"
+	quest.254DA4D263E6F7A8.quest_subtitle: "아주 건조한 땅의 아래"
+	quest.254DA4D263E6F7A8.quest_desc: ["Galosphere의 Lichen Caves는 아주 건조한 지역(사막, 악지 등)의 땅속에 생기는 동굴입니다. 바닥에는 &eLichen Moss&r가 깔리고 Lichen Cordyceps가 자라며, Spectre라는 작은 비행 생물이 삽니다.", "자연의 나침반이 가리키는 곳에서 땅을 파 내려가 Lichen Moss 8개를 가져오면 완료됩니다."]
+	quest.6A94D6D5AA1932C8.title: "분홍 소금 동굴"
+	quest.6A94D6D5AA1932C8.quest_subtitle: "습한 땅 아래의 소금 동굴"
+	quest.6A94D6D5AA1932C8.quest_desc: ["Galosphere의 Pink Salt Caves는 습한 지역의 땅속에 생기는 동굴로, 분홍 소금 덩어리가 가득합니다. 이 서버에서는 스폰에서 직선으로 약 5km 떨어져 있어 먼 길입니다.", "땅속에서 솟아오르는 &cPreserved&r가 나오니 갑옷을 갖추고 가세요. Pink Salt Cluster를 부숴 Pink Salt Shard 8개를 모으면 완료되며, 조각은 썩은 살점과 함께 Salted Jerky를 만드는 데 씁니다."]
+	chapter.29B22A130ED2D9BE.title: "14. 넓은 세상"
+	chapter.29B22A130ED2D9BE.chapter_subtitle: ["이 팩의 지형 모드가 만든 생물군계와 지하 동굴, 습지 유적을 찾아다니는 장입니다.", "먼 곳이 많으니 자연의 나침반과 탐험가의 나침반으로 거리부터 확인하고 출발하세요."]
+	quest.705DF2AC5987B197.title: "식탁 차리기"
+	quest.705DF2AC5987B197.quest_subtitle: "식기와 스툴"
+	quest.705DF2AC5987B197.quest_desc: ["&bHandcrafted&r와 Another Furniture에는 탁자와 의자가 나무 종류별로 있으니 집에 맞는 것을 고르세요. 이 퀘스트는 어떤 나무로든 만들 수 있는 나무 접시, 나무 컵, 하얀색 스툴을 셉니다.", "접시와 컵은 가구 위에 올려 둘 수 있고, 스툴은 우클릭하면 앉을 수 있습니다."]
+	quest.3891D57B3F2AB164.title: "부엌"
+	quest.3891D57B3F2AB164.quest_subtitle: "오븐과 주방 후드"
+	quest.3891D57B3F2AB164.quest_desc: ["Handcrafted의 &e오븐&r은 훈연기처럼 음식을 익히는 부엌 블록이고, 주방 후드는 그 위에 다는 장식입니다.", "Macaw's 주방 수납장과 서랍은 모두 &e수납장 문&r이나 수납장 서랍을 재료로 쓰니, 먼저 2개를 만들어 두고 원하는 나무로 수납장을 짜세요."]
+	quest.16E1AB4FADAEE136.title: "거실"
+	quest.16E1AB4FADAEE136.quest_subtitle: "소파와 전등"
+	quest.16E1AB4FADAEE136.quest_desc: ["&bAnother Furniture&r의 소파는 아무 판자로 만들 수 있고, 나란히 놓으면 이어진 긴 소파가 됩니다. 우클릭하면 앉을 수 있습니다.", "Handcrafted 쿠션은 가구에 놓아 색을 바꾸는 데 쓰고, 화려한 침대의 재료로도 들어갑니다."]
+	quest.687633451AC994D5.title: "창문 달기"
+	quest.687633451AC994D5.quest_subtitle: "Macaw's Windows"
+	quest.687633451AC994D5.quest_desc: ["&bMacaw's Windows&r의 창문은 대부분 &e창문 틀&r(막대기와 유리)에 원목이나 돌을 더해 만듭니다. 창문 틀을 넉넉히 만들어 두고 집 벽에 맞는 창문을 고르세요.", "금속 커튼 봉에 커튼을 달면 창가가 완성됩니다. 다른 색 커튼과 블라인드는 JEI에서 찾아보세요."]
+	quest.43FC41FC35949CE0.title: "지붕 올리기"
+	quest.43FC41FC35949CE0.quest_subtitle: "Macaw's Roofs"
+	quest.43FC41FC35949CE0.quest_desc: ["&bMacaw's Roofs&r의 돌 지붕은 석재 절단기로 만듭니다. 조약돌 1개를 넣으면 경사면(Cobblestone Roof), 용마루(Top Roof), 지붕창(Attic Roof) 가운데 하나가 나옵니다.", "벽돌, 테라코타, 나무 지붕도 있으니 JEI 검색창에 roof를 입력해 보세요."]
+	quest.39F8E1DF5C66AB10.title: "불 밝히기"
+	quest.39F8E1DF5C66AB10.quest_subtitle: "Macaw's Lights"
+	quest.39F8E1DF5C66AB10.quest_desc: ["어두운 곳에는 몬스터가 생기니 집 안팎을 밝힙니다. &e철 샹들리에&r에는 벌집 조각이 들어가는데, 꿀이 가득 찬 벌집이나 벌통을 가위로 긁어 얻고 아래에 모닥불을 피워 두면 벌이 덜 화냅니다.", "가로등은 한 번에 3개가 나오니 남는 것은 마을 길에 쓰세요."]
+	quest.7F1B556673267908.title: "창고 들이기"
+	quest.7F1B556673267908.quest_subtitle: "Sophisticated Storage"
+	quest.7F1B556673267908.quest_desc: ["&bSophisticated Storage&r의 상자와 통은 판자에 레버를 더해 만들고, 일반 상자에 레버를 더해 바꿀 수도 있습니다. 나무 종류는 상관없습니다.", "상자를 철 주괴 8개로 둘러싸면 칸이 더 많은 &e철 상자&r가 됩니다. 상자 2개, 통 1개, 철 상자 1개를 갖추면 완료됩니다."]
+	quest.1295BC6D42208477.title: "창고 한곳에"
+	quest.1295BC6D42208477.quest_subtitle: "저장소 제어기"
+	quest.1295BC6D42208477.quest_desc: ["&e저장소 제어기&r를 Sophisticated 상자나 통에 맞닿게 놓으면, 서로 이어진 저장소 전체에 제어기 하나로 물건을 넣을 수 있고 호퍼나 파이프로 꺼낼 수도 있습니다.", "떨어진 곳의 저장소 묶음은 저장소 연결기를 붙인 뒤 저장소 도구로 제어기에 이으면 됩니다. 제어기에서 너무 먼 저장소는 연결되지 않습니다."]
+	quest.5EBA17E9565F7ED0.title: "집들이"
+	quest.5EBA17E9565F7ED0.quest_subtitle: "손재주 공방의 마지막 작업"
+	quest.5EBA17E9565F7ED0.quest_desc: ["집의 마지막 손질입니다. 천장에는 &e금 샹들리에&r, 벽에는 화려한 그림(그림과 금 주괴)을 걸고, 귀중품은 철 상자를 금 주괴로 둘러싸 만든 금 상자에 넣습니다.", "Supplementaries Squared의 금 명판(Gold Plaque)에는 표지판처럼 글을 새길 수 있으니 대문 옆에 집 이름을 적어 두세요.", "이 장의 곁가지(다리, 서랍, 비밀 창고 등)는 필수가 아니니 필요할 때 하나씩 해 보세요."]
+	quest.4CC66FCCF48F5FB6.title: "바닥재 깔기"
+	quest.4CC66FCCF48F5FB6.quest_subtitle: "Rechiseled 무늬 돌"
+	quest.4CC66FCCF48F5FB6.quest_desc: ["부엌 바닥을 &bRechiseled&r 끌로 깎은 무늬 돌로 깔아 봅니다. 돌을 Large Stone Tiles로 깎되, 끌 화면에서 Connected textures를 On으로 켜야 옆 블록과 무늬가 이어지는 블록이 나옵니다.", "완료 조건은 이어지는 무늬(툴팁에 Connecting 표시) 16개입니다."]
+	quest.00345E587D570A2A.title: "침구 장만"
+	quest.00345E587D570A2A.quest_subtitle: "쿠션과 천"
+	quest.00345E587D570A2A.quest_desc: ["Handcrafted의 화려한 침대는 보통 침대처럼 잠을 자고 리스폰 지점을 정할 수 있으며, 판자와 양털에 쿠션과 천을 더해 만듭니다.", "다른 색 쿠션이나 천을 들고 침대를 우클릭하면 베개와 이불 색이 바뀌니, 침대를 원하는 나무로 만든 뒤 침구로 색을 맞추세요."]
+	quest.59210C3CBF876DC7.title: "창가 꾸미기"
+	quest.59210C3CBF876DC7.quest_subtitle: "꽃 상자와 겉창"
+	quest.59210C3CBF876DC7.quest_desc: ["창문 아래에는 Supplementaries의 &e꽃 상자&r를 답니다. 아무 나무 반 블록과 흙으로 만들고, 꽃을 들고 우클릭하면 심을 수 있습니다.", "창문 양옆에는 철 다락문으로 만드는 Macaw's 철 겉창을 달아 보세요."]
+	quest.7EA112D97AFC5F5C.title: "목골 외벽"
+	quest.7EA112D97AFC5F5C.quest_subtitle: "Supplementaries 목재 틀과 바름"
+	quest.7EA112D97AFC5F5C.quest_desc: ["Supplementaries의 &e목재 틀&r을 벽에 설치하고 아무 블록이나 들고 우클릭하면 그 블록이 틀 안에 채워져, 나무 뼈대가 드러난 외벽이 됩니다.", "바름(점토 덩이와 밀)을 막대기와 합치면 나뭇가지와 바름 틀이 되고, Supplementaries Squared의 Wattle and Daub Stairs로 지붕 아래 삼각벽까지 같은 무늬로 이을 수 있습니다."]
+	quest.076836E377AA8CBE.title: "상자에 기능 달기"
+	quest.076836E377AA8CBE.quest_subtitle: "기능 틀과 업그레이드"
+	quest.076836E377AA8CBE.quest_desc: ["Sophisticated 상자와 통은 화면 옆 기능 칸에 업그레이드를 끼워 쓰며, 모든 기능은 &e기능 틀&r에서 시작합니다.", "1단계 쌓기 기능은 한 칸에 들어가는 양을 2배로 늘리고, 호퍼 기능은 위쪽 블록에서 물건을 끌어오거나 아래쪽으로 내보냅니다. 다른 기능은 기능 틀 위에서 U를 눌러 찾아보세요."]
+	quest.005F98229BA6D7D7.title: "비밀 창고"
+	quest.005F98229BA6D7D7.quest_subtitle: "FramedBlocks"
+	quest.005F98229BA6D7D7.quest_desc: ["&bFramedBlocks&r의 Framed Secret Storage는 다른 블록의 겉모습을 입힐 수 있는 수납함이고, Framed Door는 겉모습을 입힐 수 있는 문입니다. 벽과 같은 블록을 입히면 창고 입구가 드러나지 않습니다.", "Secret Storage는 Framed Chest 1개와 Framed Cube 4개로, Framed Door는 Framed Cube 6개로 3개가 나옵니다. Framing Saw를 쓰면 프레임 블록을 종류별로 골라 만들 수 있습니다."]
+	quest.4AD71D5529E2D878.title: "문 달기"
+	quest.4AD71D5529E2D878.quest_subtitle: "Macaw's Doors와 Trapdoors"
+	quest.4AD71D5529E2D878.quest_desc: ["&bMacaw's Doors&r에는 나무 문 말고도 철과 유리로 만드는 문이 있습니다. 유리 문과 강철 문은 가게나 작업장 입구에 잘 어울립니다.", "다락이나 지하실 입구에는 Macaw's Trapdoors의 Metal Glass Trapdoor를 쓰세요. 나무 문은 문 양식(Door Print)이 재료로 들어가는 것이 많으니 JEI에서 확인하세요."]
+	quest.7F79CE09DBE2E879.title: "마당 담장"
+	quest.7F79CE09DBE2E879.quest_subtitle: "Macaw's Fences"
+	quest.7F79CE09DBE2E879.quest_desc: ["&bMacaw's Fences&r로 마당 경계에 담장을 두릅니다. 석재 벽돌 창살 담장과 같은 무늬의 창살 담장 문을 쓰면 드나드는 곳만 열어 둘 수 있습니다.", "Curved Metal Fence 같은 금속 울타리는 석재 절단기에 철창을 넣어 만듭니다."]
+	quest.462E959D942A4BBF.title: "마을 길"
+	quest.462E959D942A4BBF.quest_subtitle: "Macaw's Paths"
+	quest.462E959D942A4BBF.quest_desc: ["집과 전송석, 친구 집 사이를 길로 이어 봅니다. &bMacaw's Paths&r의 길 블록은 대부분 석재 절단기로 만들며, 석재 벽돌 1개를 넣으면 Stone Flagstone Path가 4개 나옵니다.", "길 양옆에 가로등을 세워 두면 밤에도 길을 찾기 쉽습니다."]
+	quest.0DC694B5D2C560BE.title: "지붕 덮인 다리"
+	quest.0DC694B5D2C560BE.quest_subtitle: "Macaw's Bridges"
+	quest.0DC694B5D2C560BE.quest_desc: ["강을 건너는 길에는 &bMacaw's Bridges&r의 석재 벽돌 다리를 놓고, 아래에 돌 다리 지지대를 세워 받칩니다.", "다리 위에 지붕 블록을 얹으면 지붕 덮인 다리가 되고, 다리용 랜턴으로 밤길을 밝힐 수 있습니다."]
+	quest.665E417DDC87166C.title: "서랍 창고"
+	quest.665E417DDC87166C.quest_subtitle: "Storage Drawers"
+	quest.665E417DDC87166C.quest_desc: ["광물, 돌, 작물처럼 한 종류를 대량으로 모으는 물건은 &bStorage Drawers&r 서랍이 편합니다. 압축 서랍은 조각, 주괴, 블록처럼 서로 바뀌는 물건을 한 칸에서 다룹니다.", "&e서랍 제어기&r를 서랍 묶음에 붙이면 제어기에 넣은 물건이 맞는 서랍으로 들어가고, 저장 업그레이드를 끼우면 서랍 용량이 늘어납니다."]
+	chapter.5A1F65307A401565.title: "8. 손재주 공방"
+	chapter.5A1F65307A401565.chapter_subtitle: ["집 안팎을 가구, 지붕, 창문, 조명으로 꾸미고 창고를 정리하는 장입니다.", "나무 가구는 나무 종류마다 따로 있어서, 완료 조건은 어떤 나무로 지어도 상관없는 물건으로 정했습니다."]
+	quest.38A5A1CC6222EA2A.title: "시골 부엌"
+	quest.38A5A1CC6222EA2A.quest_subtitle: "Farm & Charm의 Stove와 Mincer"
+	quest.38A5A1CC6222EA2A.quest_desc: ["&bLet's Do&r 모드들의 빵과 요리는 대부분 Farm & Charm의 &eStove&r에서 굽습니다. Stove는 벽돌, 철 주괴, 모닥불로 만들며, 창을 열어 연료를 넣어야 불이 붙습니다.", "Mincer(철 주괴, 철 조각, 판자)에 밀을 넣고 우클릭으로 손잡이를 돌리면 Flour가 나옵니다. 보상으로 받는 Flour는 다음 퀘스트의 반죽에 씁니다."]
+	quest.42A2E412BC1A35E0.title: "반죽과 효모"
+	quest.42A2E412BC1A35E0.quest_subtitle: "빵은 효모부터"
+	quest.42A2E412BC1A35E0.quest_desc: ["Yeast는 Farmer's Delight의 조리용 냄비가 아니라 Farm & Charm의 &eCooking Pot&r(철 주괴와 나무 삽)에서만 만들어집니다. 이 냄비를 Stove나 모닥불 위에 놓고 설탕, 물병, 밀을 넣어 끓인 뒤 그릇에 담습니다.", "Crafting Bowl에 Flour, Yeast, 물병을 넣고 우클릭으로 저으면 Dough가 됩니다. Dough는 빵, 파스타, 파이 반죽의 공통 재료입니다."]
+	quest.4677072A4B1F1AFE.title: "갓 구운 빵"
+	quest.4677072A4B1F1AFE.quest_subtitle: "Bakery의 Stove 요리"
+	quest.4677072A4B1F1AFE.quest_desc: ["&bBakery&r의 빵은 Stove 창에 재료를 넣어 굽습니다. Croissant는 Sweet Dough, Yeast, 설탕으로, Toast는 Dough, 설탕, 우유로 만듭니다.", "Sweet Dough는 Crafting Bowl에 Flour, 설탕, 달걀, 물병을 넣어 젓습니다. 빵 종류가 많아 음식 다양성 점수를 올리기에도 좋습니다."]
+	quest.6A61C4B4B6F7BFD7.title: "양 치즈"
+	quest.6A61C4B4B6F7BFD7.quest_subtitle: "Meadow의 두 번째 치즈"
+	quest.6A61C4B4B6F7BFD7.quest_desc: ["치즈 압착기와 레닛 만드는 법은 2. 밭과 부엌의 '치즈 만들기'와 같고, 이번에는 우유만 바꿉니다. &e나무 양동이&r를 들고 양을 우클릭하면 양 우유가 담긴 나무 양동이를 얻고, 이것을 레닛과 함께 압착기에 넣으면 약 2분 뒤 양 치즈 덩어리가 됩니다.", "알파인 소금이 모자라면 석회암이나 방해석을 Meadow의 냄비(Cookpot)에서 물과 함께 끓여도 얻을 수 있습니다. 이 냄비는 Stove 위에서만 데워집니다."]
+	quest.4AF54DE499959E4D.title: "포도 밟기"
+	quest.4AF54DE499959E4D.quest_subtitle: "Vinery의 포도 덩굴 화분"
+	quest.4AF54DE499959E4D.quest_desc: ["야생 붉은 포도와 하얀 포도는 숲, 평원, 강가, 산에서 자라고, 씨앗(포도를 작업대에 올려 얻음)은 원목 2개로 만든 포도 덩굴 줄기에 심어 키웁니다. 타이가, 사바나, 정글의 지역 포도는 다른 주스가 되므로 이 퀘스트와 레드 와인에는 &c일반 붉은 포도&r만 쓰입니다.", "포도 덩굴 화분에 같은 종류 포도 6개를 넣고 그 위에서 12번 점프해 밟은 뒤, 와인 병으로 우클릭하면 포도 주스가 담깁니다. 철 이상의 갑옷을 입으면 조금 더 빨리 밟힙니다."]
+	reward.7BDC2A6F6BC42E80.title: "기술 포인트 +1 (생활)"
+	quest.6C63EBE0C4305208.title: "에이징 배럴"
+	quest.6C63EBE0C4305208.quest_subtitle: "주스를 와인으로"
+	quest.6C63EBE0C4305208.quest_desc: ["에이징 배럴은 통 1개와 막대기 2개로 만듭니다. 우클릭해 창을 열고 붉은 포도 주스, 설탕, 빈 와인 병을 넣으면 약 5분 뒤 레드 와인이 되며, 지역 포도 주스로는 레드 와인이 나오지 않습니다.", "배럴 하나에는 한 종류의 주스만 담을 수 있습니다. 와인은 만든 뒤 숙성될수록 효과가 길어지고 단계도 오르며, 게임 속 24일이 와인의 1년입니다."]
+	quest.7BF54DBFCEBD7912.title: "와인 소스 요리"
+	quest.7BF54DBFCEBD7912.quest_subtitle: "Candlelight의 Bolognese와 Lasagne"
+	quest.7BF54DBFCEBD7912.quest_desc: ["&bCandlelight&r의 요리에는 와인이 들어갑니다. Bolognese는 Roaster에 Tomato Soup, Minced Beef, Bacon, 양파, 당근, 레드 와인을 넣고 그릇을 받쳐 굽습니다.", "Lasagne는 Stove에서 Bolognese, Raw Pasta(Dough를 Mincer에 넣어 만듦), 치즈 조각(치즈 덩어리를 작업대에 올려 얻음)으로 굽습니다. 재료가 헷갈리면 JEI에서 R을 누르세요."]
+	reward.70AC318F960BD883.title: "기술 포인트 +2 (생활)"
+	quest.2F7085B35B0E5561.title: "시골 만찬"
+	quest.2F7085B35B0E5561.quest_subtitle: "전채, 메인, 디저트를 한 상에"
+	quest.2F7085B35B0E5561.quest_desc: ["식탁에 &ePlate&r를 놓으면 상차림(Table Set)이 되고, 전채(Cheese Stick, 익힌 홍합 고기), 메인(Lasagne), 디저트(케이크 조각, 치즈케이크 조각)를 차례로 올릴 수 있습니다.", "과제의 디저트인 딸기 케이크 조각은 옆의 '딸기 케이크' 퀘스트에서 만듭니다.", "Napkin(종이와 금 조각), Wine Glass(유리판), 잔에 담긴 음료를 곁들이고 근처에 양초나 램프를 두면 상차림 단계가 올라갑니다. &c냅킨과 잔은 상에 올리면 소모되니&r 여분을 챙기세요.", "상차림에서 먹은 요리는 Well Served 효과를 주어 한동안 배고픔이 크게 줄지 않습니다. 재료를 갖추고 차려 놓은 상차림을 3초 동안 바라보면 완료됩니다."]
+	quest.63C5473F8C2AE9DF.title: "가축 사료"
+	quest.63C5473F8C2AE9DF.quest_subtitle: "먹이에 따라 달라지는 효과"
+	quest.63C5473F8C2AE9DF.quest_desc: ["Farm & Charm의 Cutting Board 위에 재료를 차례로 올리고 빈손으로 우클릭하면 사료가 조립됩니다. Chicken Feed는 밀, 당근, 밀 씨앗으로, Horse Fodder는 밀, 사과, 당근으로 만듭니다.", "Chicken Feed를 닭에게 먹이면 한동안 달걀과 깃털을 더 자주 떨어뜨리고, Horse Fodder를 먹은 말은 5분 동안 더 빠르고 높이 뜁니다."]
+	quest.7BB3D51586B8AB92.title: "사일로"
+	quest.7BB3D51586B8AB92.quest_subtitle: "뼛가루를 비료로"
+	quest.7BB3D51586B8AB92.quest_desc: ["Wooden Silo는 판자 9개로 2개가 나옵니다. 뼛가루나 썩은 살점을 들고 사일로를 우클릭해 넣어 두면 시간이 지나 &eFertilizer&r로 마르고, 다 마르면 빈손 우클릭으로 해치를 열어 꺼냅니다.", "Fertilizer는 한 번에 주변 여러 작물에 비료 효과를 줍니다. 사일로 둘레를 구리 주괴로 감싸 만들면 Copper Silo가 됩니다."]
+	quest.4B5D2E26E4D1ECEA.title: "비옥한 흙"
+	quest.4B5D2E26E4D1ECEA.quest_subtitle: "Fertilizer 9개로 만드는 흙"
+	quest.4B5D2E26E4D1ECEA.quest_desc: ["Fertilizer 9개로 Fertilized Soil을 만들고, Fertilizer 4개를 Cutting Board에서 조립해 Compost를 만듭니다. Compost를 넣은 흙에 Pitchfork(막대기 2개와 철 조각)를 쓰면 Compost를 소모해 주변 작물이 더 빨리 자랍니다.", "흙이 가득 차면 괭이로 갈아 Fertilized Farmland로 바꿀 수 있고, 이 농지는 이따금 작물 성장을 앞당깁니다. 계절에 맞지 않는 작물을 키울 때 도움이 됩니다."]
+	quest.61235984F6D7BDD3.title: "아침 한 판"
+	quest.61235984F6D7BDD3.quest_subtitle: "Roaster와 Butter"
+	quest.61235984F6D7BDD3.quest_desc: ["Butter는 Crafting Bowl에 우유 양동이를 넣고 저어 만듭니다. Roaster(철 주괴와 철 조각)는 열원 위에서 여러 재료를 한 그릇에 굽는 기구입니다.", "Bacon with Eggs는 Roaster에 Bacon 2개, 달걀 2개, Butter를 넣고 그릇을 받쳐 만듭니다. Bacon은 Cutting Board에 칼을 올려 두고 익히지 않은 돼지고기를 썰어 얻으며, Roaster는 나중에 와인 소스 요리에도 씁니다."]
+	quest.7E03E8251BB6B2B0.title: "잼 냄비"
+	quest.7E03E8251BB6B2B0.quest_subtitle: "오래 끓이면 탑니다"
+	quest.7E03E8251BB6B2B0.quest_desc: ["Jam Pot(철 주괴 4개, 나무 반 블록)을 모닥불 위에 놓고 딸기 2개와 설탕을 넣은 뒤 우클릭으로 저어 끓입니다. 다 되면 Jar(유리판과 나무 반 블록)에 담아 꺼내세요.", "&c너무 오래 두면 잼이 탑니다&r. 딸기는 Farm & Charm의 야생 딸기에서 얻고, 잼은 케이크와 잼 바른 빵의 재료가 됩니다."]
+	quest.4222309B08F093CC.title: "딸기 케이크"
+	quest.4222309B08F093CC.quest_subtitle: "Caking Station에서 완성"
+	quest.4222309B08F093CC.quest_desc: ["Caking Station에 케이크용 반죽을 올리면 화면에 다음 할 일(반죽하기, Rolling Pin으로 밀기, 채우기)이 표시되고, 안내대로 손질한 뒤 Strawberry Jam을 바르면 Strawberry Cake가 됩니다. 어떤 반죽이 필요한지는 JEI에서 확인하세요.", "케이크를 바닥에 놓고 Bread Knife(철 주괴 2개와 판자)로 우클릭하면 조각이 나오며, 이 조각은 시골 만찬의 디저트가 됩니다."]
+	quest.3F467534F43CD40D.title: "산과 강가의 소"
+	quest.3F467534F43CD40D.quest_subtitle: "하이랜드 소와 물소"
+	quest.3F467534F43CD40D.quest_desc: ["털이 긴 &e하이랜드 소&r는 언덕과 산에 무리 지어 삽니다. 가위로 털을 깎을 수 있고 나무 양동이로 우유도 짤 수 있습니다.", "물소는 사바나와 강가에 삽니다. 나무 양동이로 물소 우유를 짜서 치즈 압착기에 레닛과 함께 넣으면 물소 치즈 덩어리가 됩니다."]
+	quest.52500E13D0CE0802.title: "퐁뒤"
+	quest.52500E13D0CE0802.quest_subtitle: "녹인 치즈에 빵을 찍어"
+	quest.52500E13D0CE0802.quest_desc: ["퐁뒤 냄비(철 주괴 5개, 막대기 2개)를 Stove 위에 놓고 치즈 덩어리나 치즈 조각을 넣어 녹입니다. 저으라는 안내가 뜨면 우클릭으로 젓고, 준비가 되면 빵을 들고 우클릭해 찍으세요.", "그렇게 만든 치즈 스틱은 시골 만찬의 전채가 됩니다."]
+	quest.5B21230DAF6BF28D.title: "지역 와인"
+	quest.5B21230DAF6BF28D.quest_subtitle: "포도 품종마다 다른 와인"
+	quest.5B21230DAF6BF28D.quest_desc: ["와인은 주스 종류와 추가 재료에 따라 효과가 다릅니다. &e아이스 와인&r은 하얀 타이가 포도 주스와 눈덩이로 만들며 방어력과 공격력을 올리는 대신 느려지고, 체리 와인은 붉은 포도 주스와 체리로 만들며 투명화 효과가 있습니다.", "체리는 평원과 목초지의 체리 나무에서 땁니다. 다른 와인의 재료는 에이징 배럴 위에서 U를 눌러 JEI로 확인하세요."]
+	reward.2A11943D107302E2.title: "기술 포인트 +1 (생활)"
+	quest.364684789C29E30B.title: "와인 저장고"
+	quest.364684789C29E30B.quest_subtitle: "어두운 곳에서 더 빨리"
+	quest.364684789C29E30B.quest_desc: ["와인은 어디에 두어도 숙성되지만, 와인 보관대나 와인 상자 같은 보관 블록에 넣고 하늘빛이 들지 않는 지하나 지붕 덮인 방에 두면 &a1.5배 빨리&r 숙성됩니다.", "숙성 6년(게임 속 144일)마다 효과 단계가 하나씩 오르고, 와인 설명에서 다음 단계까지 남은 날을 볼 수 있습니다. 와인 상자는 나무 반 블록 5개와 유리판으로 만듭니다. 레드 와인 4병을 모아 저장고를 채우세요."]
+	quest.559D30C8A0AD1E2F.title: "해변 조개"
+	quest.559D30C8A0AD1E2F.quest_subtitle: "모래 위의 조개껍데기"
+	quest.559D30C8A0AD1E2F.quest_desc: ["해변 모래 위의 조개껍데기를 주워 들고 우클릭으로 열면 대부분 날 홍합 고기가 나오고, 가끔 금 주괴나 에메랄드가 나옵니다.", "홍합 고기를 화로나 모닥불에 익히면 시골 만찬의 전채로 올릴 수 있습니다. 해변의 칵테일은 3. 미식 여행의 '해변의 칵테일'을 참고하세요."]
+	quest.0F2B723D8308AE5A.title: "홍차와 우롱차"
+	quest.0F2B723D8308AE5A.quest_subtitle: "말리고 또 말리는 찻잎"
+	quest.0F2B723D8308AE5A.quest_desc: ["이 퀘스트와 다음 퀘스트에는 &e녹차 잎이 약 100개&r 필요하니, 2. 밭과 부엌의 '차와 커피'를 참고해 차나무를 넉넉히 키우세요. 녹차 잎 9개로 만든 녹차 잎 블록을 놓아 두면 잠시 뒤 마르고, 부수면 말린 녹차 3개가 나옵니다.", "말린 녹차 9개로 만든 말린 녹차 잎 블록을 한 번 더 말리면 말린 홍차 2개가 나오고, 말린 녹차 4개와 말린 홍차 4개로 만든 혼합 차 잎 블록을 말리면 말린 우롱차 3개가 나옵니다."]
+	quest.1817BD2360FB559D.title: "차 한 주전자"
+	quest.1817BD2360FB559D.quest_subtitle: "효과를 한 번에"
+	quest.1817BD2360FB559D.quest_desc: ["홍차(말린 홍차, 설탕, 유리병)는 열 50, 우롱차(말린 우롱차, 유리병)는 열 40이 필요합니다. 차 주전자를 Stove 위에 놓고 물을 채워도 열은 30까지만 오르므로 &c블레이즈 가루&r(1개당 열 35)를 넣어야 끓습니다.", "저그(유리판 7개)에는 서로 다른 차를 세 가지까지 담을 수 있고, 저그로 마시면 담긴 차의 효과를 모두 받습니다. 홍차와 우롱차를 비롯한 차 효과 대부분은 근처의 다른 플레이어에게도 퍼집니다."]
+	chapter.3A089E6043EF284B.title: "5. 시골 장인"
+	chapter.3A089E6043EF284B.chapter_subtitle: ["Let's Do 모드의 빵, 치즈, 와인, 차, 해변 음료를 만드는 장입니다.", "각 공방에서 만든 재료를 모아 마지막에 코스 요리 한 상을 차립니다."]
+	quest.35799F04B45B365C.title: "민물 도감"
+	quest.35799F04B45B365C.quest_subtitle: "도감의 첫 장"
+	quest.35799F04B45B365C.quest_desc: ["이 장의 아이템 과제는 그 아이템을 한 번이라도 가지고 있으면 그 칸이 완료로 남으니, 몇 달에 걸쳐 천천히 채우면 됩니다.", "첫 장은 계절을 타지 않는 민물고기 네 종입니다. Y 40보다 높은 강이나 호수에서 &e검정크래피&r, 하얀크래피, 옐로우퍼치, 구피를 낚으세요. 옐로우퍼치는 한밤중에는 물지 않습니다."]
+	reward.7EF6F84F17FE5F15.title: "기술 포인트 +1 (생활)"
+	quest.7436C29078351BAB.title: "사계절 민물"
+	quest.7436C29078351BAB.quest_subtitle: "계절마다 바뀌는 강"
+	quest.7436C29078351BAB.quest_desc: ["Serene Seasons의 계절에 따라 강과 호수에서 잡히는 물고기가 바뀝니다. &e블루길&r은 봄부터 가을, 꼬치고기는 봄, 가을, 겨울, 무지개송어는 봄, 여름, 겨울에 잡힙니다.", "메기는 봄부터 가을 사이의 밤에만, 철갑상어는 가을과 겨울에만 드물게 뭅니다. 다 채우려면 한 해를 한 바퀴 돌아야 하니 낚시 일지에서 물고기마다 계절을 확인하세요."]
+	quest.64245F9701E8D178.title: "바다 도감"
+	quest.64245F9701E8D178.quest_subtitle: "바닷물 낚시"
+	quest.64245F9701E8D178.quest_desc: ["바다 물고기는 Y 40보다 높은 바닷물에서 잡힙니다. 멸치, 고등어, 다랑어, 적색퉁돔은 어느 바다에서나 흔하고, &e청새치&r는 드물게 뭅니다.", "스누크는 넓은 바다가 아니라 해변과 돌투성이 해안 바이옴의 물에서만 나옵니다. 배를 타고 나가 탁 트인 물에 찌를 던지면 보물이 걸리기도 합니다."]
+	reward.405B84F9F224E9E0.title: "기술 포인트 +1 (생활)"
+	quest.6B7BA9EA190F5F1D.title: "해적 물고기 열 종"
+	quest.6B7BA9EA190F5F1D.quest_subtitle: "Fish of Thieves 전부"
+	quest.6B7BA9EA190F5F1D.quest_desc: ["물가와 생물 장에서 세 종을 담았다면 이제 나머지 일곱 종입니다. &bFish of Thieves&r 물고기 열 종을 모두 물 양동이로 떠 담으면 발전 과제가 달성되며, 낚싯대로 낚은 물고기는 세지 않습니다.", "옛비늘이는 미지근한 바다와 바다 속 폐허, 무성한 동굴에, 난파아귀는 난파선 근처에, 전투길은 바다 신전과 약탈자 전초기지 근처에 모입니다. &e폭풍고기&r는 비와 함께 천둥이 치는 동안에만 바다에 나타나고, 악마고기는 Y 0 이하의 물에만 삽니다.", "남은 종은 발전 과제 화면(L 키)에서 확인하세요."]
+	quest.06982EEE40D5C75D.title: "동굴 도감"
+	quest.06982EEE40D5C75D.quest_subtitle: "Y 40 아래의 물"
+	quest.06982EEE40D5C75D.quest_desc: ["Y 40보다 낮은 물에서는 지상과 다른 물고기가 낚입니다. 동굴장어는 Y 40에서 -45 사이, 발광어는 Y 40에서 -50 사이, 철 테트라는 Y 50 아래, 청금석 샛비늘치는 Y 20 아래, &e그림자퉁돔&r은 Y 10 아래, 심연아귀는 Y -20 아래에서 잡힙니다.", "깊이 내려갈수록 몬스터가 많으니 물가를 밝히고 벽으로 막은 뒤 낚으세요. 보상인 용암안전 낚싯바늘이 다음 장의 준비물입니다."]
+	quest.2B54093C69F6F194.title: "용암 도감"
+	quest.2B54093C69F6F194.quest_subtitle: "불 저항 물약은 필수"
+	quest.2B54093C69F6F194.quest_desc: ["&e용암안전 낚싯바늘&r을 낚싯대 개조 테이블에서 달면 용암에 찌를 던질 수 있습니다. 용암고등어, 타버린 비단잉어, 잿농어, 흑요석 꼬치고기는 오버월드의 용암에서도 잡힙니다.", "진홍앨퉁이와 영혼비늘치는 네더의 용암에서만 드물게 뭅니다. &c불 저항 물약&r을 마시고, 발밑과 옆을 블록으로 막은 자리에서 낚으세요."]
+	quest.1D4917B80861B5E6.title: "공허 도감"
+	quest.1D4917B80861B5E6.quest_subtitle: "엔드 섬의 가장자리"
+	quest.1D4917B80861B5E6.quest_desc: ["보상으로 받은 &e깊은 곳의 낚싯바늘&r을 달면 엔드 섬 가장자리에서 아래쪽 공허로 낚시할 수 있습니다. 하나 더 만들려면 우는 흑요석 4개와 드래곤의 숨결을 쓰세요.", "진주비늘치, 창백한 곤봉고기, 호박석어는 흔하고 후렴대구, 눈깔망댕이, 제비꽃잉어는 조금 드뭅니다. 섬 끝에 블록으로 난간을 두르고, 엔더맨과 눈을 마주치지 않게 조심하세요."]
+	reward.1442E697BD28C391.title: "기술 포인트 +2 (생활)"
+	quest.1C32FAC69F4967CD.title: "달의 물고기"
+	quest.1C32FAC69F4967CD.quest_subtitle: "달의 위상마다 다른 손님"
+	quest.1C32FAC69F4967CD.quest_desc: ["바다에는 정해진 달의 위상에만 나타나는 아주 드문 물고기가 여섯 종 있습니다. 보상으로 받은 &e월력&r을 설치하면 오늘의 위상을 볼 수 있습니다.", "화성앵무조개는 하현망과 상현망, 우라니아의 물고기는 하현달, 명왕의 살인달팽이는 그믐달과 초승달, 해왕의 비단잉어는 삭, 토성갑오징어는 상현달인 날에 뭅니다. 태양의 인장은 보름달인 날의 낮에만 나오며, 달은 8일마다 한 바퀴 돌아옵니다."]
+	quest.05A3342DBB65719E.title: "도감 완성"
+	quest.05A3342DBB65719E.quest_subtitle: "전설의 물고기 여섯 종"
+	quest.05A3342DBB65719E.quest_desc: ["물고기 도감의 마지막 장은 이 서버에서 낚을 수 있는 Tide의 전설 물고기 여섯 종입니다.", "&e실러캔스&r는 비나 폭풍우가 오는 밤의 깊은 바다, 별똥별가사리는 보름달이 뜬 밤의 깊은 바다에서 뭅니다. 데빌스 홀 펍피쉬는 Y 20에서 30 사이의 지하 물에서 나옵니다.", "미다스고기는 Y 41 아래의 물에서 낚시 행운이 5 이상일 때만 나오니, 행운을 2 올려 주는 행운 미끼를 바다의 행운 III 낚싯대와 함께 쓰세요.", "용어와 공허의 갑시자(Voidseeker)는 엔드의 공허에서 낚이는데, 용어는 한 번 던질 때 나올 확률이 아주 낮으니 여기서도 행운 미끼를 쓰는 편이 좋습니다."]
+	quest.6032A9D0A06AB8F5.title: "작은 이웃들"
+	quest.6032A9D0A06AB8F5.quest_subtitle: "Critters and Companions"
+	quest.6032A9D0A06AB8F5.quest_desc: ["&bCritters and Companions&r의 동물 다섯 종을 찾아 각각 2초 동안 바라보세요. 렛서판다는 정글, 뱁새는 눈 덮인 지역, 페럿은 숲과 평원, 나뭇잎벌레는 정글과 숲, 토끼갯민숭달팽이는 바다 속에 삽니다.", "나뭇잎벌레와 토끼갯민숭달팽이는 몸집이 작아 가까이에서 찾아야 합니다."]
+	reward.696A43B500DFC03B.title: "기술 포인트 +1 (탐험)"
+	quest.76DEA7BD43A0C8A6.title: "친구와 적"
+	quest.76DEA7BD43A0C8A6.quest_subtitle: "Friends & Foes"
+	quest.76DEA7BD43A0C8A6.quest_desc: ["&bFriends & Foes&r가 추가한 몹 다섯 종을 관찰하세요. 꽃소는 꽃 숲, 벚나무 숲, 초원, 해바라기 평원에, 글레어는 무성한 동굴에, 펭귄은 돌투성이 해안과 눈 덮인 해변에 삽니다.", "마울러는 사막, 악지, 사바나에 살고, 라스칼은 폐광 안에서 숨바꼭질을 거는 몹입니다. 폐광은 &c동굴 거미&r가 많으니 횃불을 넉넉히 챙기세요."]
+	reward.05EA173AB0244798.title: "기술 포인트 +1 (탐험)"
+	quest.30EA87F8B84E09F8.title: "신화 속 생물"
+	quest.30EA87F8B84E09F8.quest_subtitle: "용 말고도 많습니다"
+	quest.30EA87F8B84E09F8.quest_desc: ["&bIce and Fire&r에는 용 말고도 신화 속 생물이 여럿 삽니다. 히포그리프는 높은 산과 언덕, 고원에, 코카트리스는 사바나에, 엠피데어는 정글에, 트롤은 숲과 산, 눈 덮인 지역의 어두운 곳에 나타납니다.", "&e씨 서펀트&r는 시간이 지나도 새로 태어나지 않고 바다 지형이 생성될 때만 함께 생기므로, 가까운 바다에서 보이지 않으면 더 먼 바다로 나가야 합니다. 트롤과 씨 서펀트는 힘이 세니 거리를 두고 관찰하세요."]
+	quest.6EA49B013D16FF08.title: "엠피데어 두개골"
+	quest.6EA49B013D16FF08.quest_subtitle: "약 2.5% 확률"
+	quest.6EA49B013D16FF08.quest_desc: ["엠피데어는 정글 하늘을 무리 지어 나는 날개 달린 뱀으로, 플레이어가 처치했을 때 약 2.5% 확률로 두개골을 떨어뜨립니다. 정글에서는 자주 다시 나타나니 꾸준히 사냥하면 언젠가 얻을 수 있습니다.", "&e약탈&r 마법이 붙은 무기로 잡으면 확률이 조금 오릅니다. 두개골은 설치해서 장식할 수 있습니다."]
+	quest.205C7B60034269E0.title: "화석 도감"
+	quest.205C7B60034269E0.quest_subtitle: "일곱 생물, 열네 조각"
+	quest.205C7B60034269E0.quest_desc: ["&bBetter Archeology&r 화석은 주민, 오실롯, 양, 닭, 크리퍼, 늑대, 가디언 일곱 생물마다 두개골과 몸통이 따로 있어 모두 14조각입니다. 화석 유적의 &e화석이 묻힌 흙&r을 솔질해 하나씩 얻습니다.", "유적마다 묻힌 생물이 정해져 있어 여러 지역을 돌아야 하고, 바다 밑에도 유적이 있습니다. 14조각을 모두 한 번씩 손에 넣으면 발전 과제가 달성됩니다."]
+	quest.0C90628326066E3A.title: "도자기 파편"
+	quest.0C90628326066E3A.quest_subtitle: "바다 속 폐허와 Forgotten Ruins"
+	quest.0C90628326066E3A.quest_desc: ["모드가 추가한 도자기 파편 여섯 종을 모으세요. &eFish of Thieves&r의 큰입, 크라켄, 메갈로돈, 폭풍고기 도자기 파편은 바다 속 폐허의 수상한 모래와 수상한 자갈을 솔질하면 나옵니다.", "Galosphere의 Thirst와 Wave 파편은 강, 산, 타이가 같은 지역에 생기는 Forgotten Ruins 유적의 수상한 블록에서 나옵니다. 모은 파편은 장식된 항아리를 만들 때 넣어 무늬를 새길 수 있습니다."]
+	quest.17D5CF8A4FF01FB7.title: "모험가의 음반"
+	quest.17D5CF8A4FF01FB7.quest_subtitle: "오버월드 구조물의 음반 세 장"
+	quest.17D5CF8A4FF01FB7.quest_desc: ["모드 음반은 저마다 정해진 곳에서만 나옵니다. Cleo의 Around the Corner는 폐광 상자, 왕의 자장가(King's Lullaby)는 Iron's Spells 카타콤의 항아리, Bertsz의 Horizon은 얼음 미로의 해적선과 해적 은신처 상자에서 나옵니다.", "아이템 이름은 모두 &e음반&r이라 JEI에서는 곡 이름 툴팁으로 구분합니다. 세 곳 모두 한 번에 나올 확률이 낮으니 여러 번 찾아가야 합니다."]
+	quest.644E02F65306799D.title: "차원의 음반"
+	quest.644E02F65306799D.quest_subtitle: "네 차원에서 한 장씩"
+	quest.644E02F65306799D.quest_desc: ["다른 차원의 구조물에도 음반이 숨어 있습니다. 황혼의 숲은 작은 빈 언덕의 상자(Findings), 지하정원은 Forgotten Vestige 유적의 Mysterious Pot을 깨면 나오는 잔존(Relict), 엔드는 바깥 섬 BetterEnd 구조물의 상자(Endseeker)에서 나옵니다.", "에테르의 Aether Tune은 청동 던전 상자에서도 나오지만, 아무 음반이나 에테르 제단에 넣어 마법을 부여하면 더 쉽게 만들 수 있습니다. 지하정원의 Mysterious Pot은 블록이 아니라 개체라서 때려서 깨야 내용물이 나옵니다."]
+	chapter.62998E4A991DE204.title: "24. 도감"
+	chapter.62998E4A991DE204.chapter_subtitle: ["몇 달에 걸쳐 채우는 수집 목표입니다. 가운데 줄의 물고기 도감이 본편이고, 그 바로 위아래의 물고기 곁가지와 맨 위 생물 관찰, 맨 아래 수집품은 원할 때 하는 곁가지입니다."]
 }

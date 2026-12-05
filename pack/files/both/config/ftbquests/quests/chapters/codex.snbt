@@ -1,0 +1,943 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "codex"
+	group: "7EB5DF5428E239F7"
+	icon: {
+		id: "minecraft:item_frame"
+	}
+	id: "62998E4A991DE204"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			icon: {
+				id: "tide:black_crappie"
+			}
+			id: "35799F04B45B365C"
+			rewards: [
+				{
+					id: "04E9103D86F66333"
+					type: "xp"
+					xp: 200
+				}
+				{
+					count: 3
+					id: "2C60376A42440721"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+				{
+					id: "2A7BE4A24D0D2997"
+					table_id: 6143847348146376380L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "56DAA257E4C3EC03"
+					item: { count: 1, id: "tide:black_crappie" }
+					type: "item"
+				}
+				{
+					id: "42C5653857F5AED2"
+					item: { count: 1, id: "tide:white_crappie" }
+					type: "item"
+				}
+				{
+					id: "0222CFFD7C45689D"
+					item: { count: 1, id: "tide:yellow_perch" }
+					type: "item"
+				}
+				{
+					id: "55D7E5AB14089DD1"
+					item: { count: 1, id: "tide:guppy" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["35799F04B45B365C"]
+			icon: {
+				id: "tide:sturgeon"
+			}
+			id: "7436C29078351BAB"
+			optional: true
+			rewards: [
+				{
+					id: "55C937F9B109521D"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "003D819B9543886B"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 1"
+					elevate_perms: true
+					id: "7EF6F84F17FE5F15"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "6C90561BEF2BE292"
+					item: { count: 1, id: "tide:bluegill" }
+					type: "item"
+				}
+				{
+					id: "65EC312207E30022"
+					item: { count: 1, id: "tide:pike" }
+					type: "item"
+				}
+				{
+					id: "327536BCA4CC75B2"
+					item: { count: 1, id: "tide:rainbow_trout" }
+					type: "item"
+				}
+				{
+					id: "0A82948B290AE59B"
+					item: { count: 1, id: "tide:catfish" }
+					type: "item"
+				}
+				{
+					id: "247AB476B4018515"
+					item: { count: 1, id: "tide:sturgeon" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["35799F04B45B365C"]
+			icon: {
+				id: "tide:swordfish"
+			}
+			id: "64245F9701E8D178"
+			rewards: [
+				{
+					id: "402301A75D9F6B39"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					count: 2
+					id: "21F9E04741D6859A"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "19108BF3D77B3853"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "51F86654CFCF7485"
+					item: { count: 1, id: "tide:anchovy" }
+					type: "item"
+				}
+				{
+					id: "396E5A5995622948"
+					item: { count: 1, id: "tide:mackerel" }
+					type: "item"
+				}
+				{
+					id: "4A3A3B9B2074C3F6"
+					item: { count: 1, id: "tide:tuna" }
+					type: "item"
+				}
+				{
+					id: "1E6570E180021F08"
+					item: { count: 1, id: "tide:red_snapper" }
+					type: "item"
+				}
+				{
+					id: "0A17EF88CD110677"
+					item: { count: 1, id: "tide:swordfish" }
+					type: "item"
+				}
+				{
+					id: "61B11A9BB2354029"
+					item: { count: 1, id: "tide:snook" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["64245F9701E8D178"]
+			icon: {
+				id: "fishofthieves:wrecker_bucket"
+			}
+			id: "6B7BA9EA190F5F1D"
+			optional: true
+			rewards: [
+				{
+					id: "03237B5F5633E686"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 3
+					id: "32148631AA7E113D"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 1"
+					elevate_perms: true
+					id: "405B84F9F224E9E0"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					advancement: "fishofthieves:fish_collectors"
+					criterion: ""
+					id: "0CA9AF75483FFE99"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["64245F9701E8D178"]
+			icon: {
+				id: "tide:abyss_angler"
+			}
+			id: "06982EEE40D5C75D"
+			rewards: [
+				{
+					id: "22C77C38E60B5C59"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					count: 4
+					id: "722FF572BEAB7C15"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "0D7ED9FEC7D8DA1C"
+					item: { count: 1, id: "tide:lavaproof_hook" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "288D1211BE2F81D6"
+					item: { count: 1, id: "tide:cave_eel" }
+					type: "item"
+				}
+				{
+					id: "4CADE1DB0D366486"
+					item: { count: 1, id: "tide:glowfish" }
+					type: "item"
+				}
+				{
+					id: "68FC1DCFF4EF9662"
+					item: { count: 1, id: "tide:iron_tetra" }
+					type: "item"
+				}
+				{
+					id: "0A75D0990E0BB7A1"
+					item: { count: 1, id: "tide:lapis_lanternfish" }
+					type: "item"
+				}
+				{
+					id: "71B36795665A5581"
+					item: { count: 1, id: "tide:shadow_snapper" }
+					type: "item"
+				}
+				{
+					id: "56DF11B5E63A94D2"
+					item: { count: 1, id: "tide:abyss_angler" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["06982EEE40D5C75D"]
+			icon: {
+				id: "tide:magma_mackerel"
+			}
+			id: "2B54093C69F6F194"
+			rewards: [
+				{
+					id: "07305AA86790200B"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 6
+					id: "2ADB831014EAFD19"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "1477150EC0709854"
+					item: { count: 1, id: "tide:void_hook" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "17A7247F95EE3FB0"
+					item: { count: 1, id: "tide:magma_mackerel" }
+					type: "item"
+				}
+				{
+					id: "78CBFB7E7B0DAC8C"
+					item: { count: 1, id: "tide:ember_koi" }
+					type: "item"
+				}
+				{
+					id: "50F491266E66F98D"
+					item: { count: 1, id: "tide:ash_perch" }
+					type: "item"
+				}
+				{
+					id: "791116A7A3BF1074"
+					item: { count: 1, id: "tide:obsidian_pike" }
+					type: "item"
+				}
+				{
+					id: "0B4A6B889CE3C971"
+					item: { count: 1, id: "tide:crimson_fangjaw" }
+					type: "item"
+				}
+				{
+					id: "1209304CDEEA3599"
+					item: { count: 1, id: "tide:soulscale" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2B54093C69F6F194"]
+			icon: {
+				id: "tide:endergazer"
+			}
+			id: "1D4917B80861B5E6"
+			rewards: [
+				{
+					id: "52437547B0F96273"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					id: "319939D78D063305"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "1FA3D6FA1A146738"
+					item: { count: 1, id: "tide:lunar_calendar" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "056F47FAF6CD463C"
+					item: { count: 1, id: "tide:enderfin" }
+					type: "item"
+				}
+				{
+					id: "4D1718AB441F7DF4"
+					item: { count: 1, id: "tide:pale_clubfish" }
+					type: "item"
+				}
+				{
+					id: "403D22543DF59357"
+					item: { count: 1, id: "tide:amber_rockfish" }
+					type: "item"
+				}
+				{
+					id: "25EFE937994B0CD0"
+					item: { count: 1, id: "tide:chorus_cod" }
+					type: "item"
+				}
+				{
+					id: "08B748A8B096D81E"
+					item: { count: 1, id: "tide:endergazer" }
+					type: "item"
+				}
+				{
+					id: "2EC5564B6CA19EC5"
+					item: { count: 1, id: "tide:violet_carp" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1D4917B80861B5E6"]
+			icon: {
+				id: "tide:neptune_koi"
+			}
+			id: "1C32FAC69F4967CD"
+			rewards: [
+				{
+					id: "51F482B2441D6C22"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					count: 2
+					id: "2D97A6DC40AC1CE6"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 2"
+					elevate_perms: true
+					id: "1442E697BD28C391"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "41DD85A71238110C"
+					item: { count: 1, id: "tide:marstilus" }
+					type: "item"
+				}
+				{
+					id: "23F28C0B11D8376A"
+					item: { count: 1, id: "tide:uranias_pisces" }
+					type: "item"
+				}
+				{
+					id: "21978A29EA35394B"
+					item: { count: 1, id: "tide:pluto_snail" }
+					type: "item"
+				}
+				{
+					id: "1B5995612A076833"
+					item: { count: 1, id: "tide:neptune_koi" }
+					type: "item"
+				}
+				{
+					id: "117F3D59EC42F64B"
+					item: { count: 1, id: "tide:saturn_cuttlefish" }
+					type: "item"
+				}
+				{
+					id: "69977E4C1D48CBE3"
+					item: { count: 1, id: "tide:sun_emblem" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1C32FAC69F4967CD"]
+			icon: {
+				id: "tide:coelacanth"
+			}
+			id: "05A3342DBB65719E"
+			rewards: [
+				{
+					id: "748130AAA95133E4"
+					type: "xp_levels"
+					xp_levels: 50
+				}
+				{
+					id: "4EB4E21457DA46B8"
+					item: { count: 1, id: "lightmanscurrency:coin_diamond" }
+					type: "item"
+				}
+				{
+					id: "6CA4D1A4586AD1EF"
+					table_id: 6414931794413002083L
+					type: "choice"
+				}
+				{
+					id: "464288EA36586289"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "455B076F78175FB0"
+					item: { count: 1, id: "tide:coelacanth" }
+					type: "item"
+				}
+				{
+					id: "3D71021C44319615"
+					item: { count: 1, id: "tide:shooting_starfish" }
+					type: "item"
+				}
+				{
+					id: "7FDF945E4B08C32B"
+					item: { count: 1, id: "tide:devils_hole_pupfish" }
+					type: "item"
+				}
+				{
+					id: "6510C5D8AF90BFCF"
+					item: { count: 1, id: "tide:midas_fish" }
+					type: "item"
+				}
+				{
+					id: "4821471449A5CB87"
+					item: { count: 1, id: "tide:dragon_fish" }
+					type: "item"
+				}
+				{
+					id: "4EBC08C808735FDA"
+					item: { count: 1, id: "tide:voidseeker" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["35799F04B45B365C"]
+			icon: {
+				id: "crittersandcompanions:red_panda_spawn_egg"
+			}
+			id: "6032A9D0A06AB8F5"
+			optional: true
+			rewards: [
+				{
+					id: "3FC9F1269C6E5EA9"
+					type: "xp"
+					xp: 250
+				}
+				{
+					count: 4
+					id: "06FEF6BA3662128A"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "422A86CC22E35C09"
+					observe_type: 5
+					timer: 40L
+					to_observe: "crittersandcompanions:red_panda"
+					type: "observation"
+				}
+				{
+					id: "61A1B21CB5CA9EE4"
+					observe_type: 5
+					timer: 40L
+					to_observe: "crittersandcompanions:shima_enaga"
+					type: "observation"
+				}
+				{
+					id: "69DB66D2CAF4AF86"
+					observe_type: 5
+					timer: 40L
+					to_observe: "crittersandcompanions:ferret"
+					type: "observation"
+				}
+				{
+					id: "7AE40D9407D5CE32"
+					observe_type: 5
+					timer: 40L
+					to_observe: "crittersandcompanions:leaf_insect"
+					type: "observation"
+				}
+				{
+					id: "377E8043C09E6E38"
+					observe_type: 5
+					timer: 40L
+					to_observe: "crittersandcompanions:sea_bunny"
+					type: "observation"
+				}
+			]
+			x: 0.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6032A9D0A06AB8F5"]
+			icon: {
+				id: "friendsandfoes:moobloom_spawn_egg"
+			}
+			id: "76DEA7BD43A0C8A6"
+			optional: true
+			rewards: [
+				{
+					id: "430B8C648B98EFF0"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "04398163FAF3168A"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 1"
+					elevate_perms: true
+					id: "696A43B500DFC03B"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "125D587F895FFF87"
+					observe_type: 5
+					timer: 40L
+					to_observe: "friendsandfoes:moobloom"
+					type: "observation"
+				}
+				{
+					id: "03CC3D95E45314FF"
+					observe_type: 5
+					timer: 40L
+					to_observe: "friendsandfoes:glare"
+					type: "observation"
+				}
+				{
+					id: "75F0B6115E4B2D33"
+					observe_type: 5
+					timer: 40L
+					to_observe: "friendsandfoes:penguin"
+					type: "observation"
+				}
+				{
+					id: "2B7DA230DFEB964A"
+					observe_type: 5
+					timer: 40L
+					to_observe: "friendsandfoes:mauler"
+					type: "observation"
+				}
+				{
+					id: "5E906140D0AD1951"
+					observe_type: 5
+					timer: 40L
+					to_observe: "friendsandfoes:rascal"
+					type: "observation"
+				}
+			]
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["76DEA7BD43A0C8A6"]
+			icon: {
+				id: "iceandfire:hippogryph_skull"
+			}
+			id: "30EA87F8B84E09F8"
+			optional: true
+			rewards: [
+				{
+					id: "436DD5C7B7954390"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 4
+					id: "11A8C5314DC328F8"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 1"
+					elevate_perms: true
+					id: "05EA173AB0244798"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "0C05359D59213E7F"
+					observe_type: 5
+					timer: 60L
+					to_observe: "iceandfire:hippogryph"
+					type: "observation"
+				}
+				{
+					id: "409DD9595BD53CE9"
+					observe_type: 5
+					timer: 60L
+					to_observe: "iceandfire:cockatrice"
+					type: "observation"
+				}
+				{
+					id: "1EEA12ADB6A8DB38"
+					observe_type: 5
+					timer: 60L
+					to_observe: "iceandfire:amphithere"
+					type: "observation"
+				}
+				{
+					id: "395B601825D44152"
+					observe_type: 5
+					timer: 60L
+					to_observe: "iceandfire:troll"
+					type: "observation"
+				}
+				{
+					id: "759FB2D25BA77D62"
+					observe_type: 5
+					timer: 60L
+					to_observe: "iceandfire:sea_serpent"
+					type: "observation"
+				}
+			]
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["30EA87F8B84E09F8"]
+			icon: {
+				id: "iceandfire:amphithere_skull"
+			}
+			id: "6EA49B013D16FF08"
+			optional: true
+			rewards: [
+				{
+					id: "5C2200D5B069AA1D"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 5
+					id: "2FC7AF244EA4DB14"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "150835DFE2C74D9B"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "2BE5C339AEA08473"
+					item: { count: 1, id: "iceandfire:amphithere_skull" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["35799F04B45B365C"]
+			icon: {
+				id: "betterarcheology:creeper_fossil_head"
+			}
+			id: "205C7B60034269E0"
+			optional: true
+			rewards: [
+				{
+					id: "34545E0DA32B0087"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 3
+					id: "407C3E858D0A81AA"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "244B953AD2FAE392"
+					item: { count: 1, id: "betterarcheology:diamond_brush" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "betterarcheology:all_fossils_found"
+					criterion: ""
+					id: "1F85210D9639C776"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["205C7B60034269E0"]
+			icon: {
+				id: "fishofthieves:kraken_pottery_sherd"
+			}
+			id: "0C90628326066E3A"
+			optional: true
+			rewards: [
+				{
+					id: "687D64ADF936CB5F"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					count: 4
+					id: "2337362257BD46A7"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "55AF82E4E8EF958D"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "0E3CF6D37C53147A"
+					item: { count: 1, id: "fishofthieves:great_mouth_pottery_sherd" }
+					type: "item"
+				}
+				{
+					id: "17470D09A61A6332"
+					item: { count: 1, id: "fishofthieves:kraken_pottery_sherd" }
+					type: "item"
+				}
+				{
+					id: "21613B6E9E98579C"
+					item: { count: 1, id: "fishofthieves:megalodon_pottery_sherd" }
+					type: "item"
+				}
+				{
+					id: "2A653D5A3DD878E9"
+					item: { count: 1, id: "fishofthieves:stormfish_pottery_sherd" }
+					type: "item"
+				}
+				{
+					id: "2F191947D4C06983"
+					item: { count: 1, id: "galosphere:thirst_pottery_sherd" }
+					type: "item"
+				}
+				{
+					id: "61FC99DEA15F5288"
+					item: { count: 1, id: "galosphere:wave_pottery_sherd" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0C90628326066E3A"]
+			icon: {
+				id: "aquamirae:music_disc_horizon"
+			}
+			id: "17D5CF8A4FF01FB7"
+			optional: true
+			rewards: [
+				{
+					id: "1078EF1B7917B77D"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 3
+					id: "04C989289A320F5C"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					count: 2
+					id: "137EE8126C881033"
+					item: { count: 1, id: "etched:blank_music_disc" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "549C16DAB1633656"
+					item: { count: 1, id: "friendsandfoes:music_disc_around_the_corner" }
+					type: "item"
+				}
+				{
+					id: "359A58EA9653C73C"
+					item: { count: 1, id: "irons_spellbooks:music_disc_dead_king_lullaby" }
+					type: "item"
+				}
+				{
+					id: "3DE9F2AC2827E435"
+					item: { count: 1, id: "aquamirae:music_disc_horizon" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["17D5CF8A4FF01FB7"]
+			icon: {
+				id: "twilightforest:music_disc_findings"
+			}
+			id: "644E02F65306799D"
+			optional: true
+			rewards: [
+				{
+					id: "216C81980A99333D"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					id: "7CEE8F378E45C5F8"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "08F5AB634880D456"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "59A5EFB9D312AD7E"
+					item: { count: 1, id: "twilightforest:music_disc_findings" }
+					type: "item"
+				}
+				{
+					id: "4DC3CA1C89319118"
+					item: { count: 1, id: "aether:music_disc_aether_tune" }
+					type: "item"
+				}
+				{
+					id: "38BC8EFDB742A9F7"
+					item: { count: 1, id: "undergarden:music_disc_relict" }
+					type: "item"
+				}
+				{
+					id: "5B218A8F6F2A8ADC"
+					item: { count: 1, id: "betterend:music_disc_endseeker" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+	]
+}

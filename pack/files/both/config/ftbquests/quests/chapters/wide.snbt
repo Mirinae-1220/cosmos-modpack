@@ -1,0 +1,639 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "wide"
+	group: "2F10CBFC615A4223"
+	icon: {
+		id: "naturescompass:naturescompass"
+	}
+	id: "29B22A130ED2D9BE"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5A096DACE6BC9462"]
+			id: "4C79264B20A249A8"
+			rewards: [
+				{
+					id: "7FE0A24E81D7968E"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "748BDDFFB09D0AA8"
+					item: { count: 1, id: "waystones:warp_scroll" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "455FEA9117A8A8B9"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4C79264B20A249A8"]
+			id: "2DA20EEA7D7FABB6"
+			rewards: [
+				{
+					id: "0028A7858E7838F4"
+					type: "xp"
+					xp: 250
+				}
+				{
+					count: 3
+					id: "47FE21713FE8F606"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					biome: "terralith:amethyst_canyon"
+					id: "426DCBECBC08C461"
+					type: "biome"
+				}
+				{
+					biome: "terralith:arid_highlands"
+					id: "162F3A566E1A0096"
+					type: "biome"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2DA20EEA7D7FABB6"]
+			id: "1E38A62A4A625965"
+			rewards: [
+				{
+					id: "4803D017EC974A52"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "1AF5B7B249224A9A"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 1"
+					elevate_perms: true
+					id: "63D1120E6549E3B7"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					biome: "minecraft:jagged_peaks"
+					id: "4581B7D56DC477D0"
+					type: "biome"
+				}
+				{
+					biome: "terralith:scarlet_mountains"
+					id: "1CAC0ACABA8739E1"
+					type: "biome"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1E38A62A4A625965"]
+			id: "0359AB3392549009"
+			rewards: [
+				{
+					id: "4CE91AE7B66CA555"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					count: 2
+					id: "51FA470124B11440"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "48DFDE8794459CF9"
+					item: { count: 1, id: "biomesoplenty:jacaranda_sapling" }
+					type: "item"
+				}
+				{
+					id: "617D4B915070A379"
+					item: { count: 1, id: "biomesoplenty:redwood_sapling" }
+					type: "item"
+				}
+				{
+					id: "11B400C8710C2857"
+					item: { count: 1, id: "biomesoplenty:red_maple_sapling" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0359AB3392549009"]
+			id: "3E04C9DE77C3DBCD"
+			rewards: [
+				{
+					id: "32C988CBF2F2A96F"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					id: "026E7BE268AE9E53"
+					item: { count: 1, id: "minecraft:brush" }
+					type: "item"
+				}
+				{
+					id: "2393EEF3F1C966AD"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "wetland_whimsy:wetland_ruins"
+					criterion: ""
+					id: "6C1F181DB5588ED2"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3E04C9DE77C3DBCD"]
+			id: "45DF655BA6EEDEF8"
+			rewards: [
+				{
+					id: "65A463DFC6089B61"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					count: 4
+					id: "2B03EA05A0873686"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 1"
+					elevate_perms: true
+					id: "77DCAAC0612C78B1"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					biome: "galosphere:crystal_canyons"
+					id: "073C262FFD8B6455"
+					type: "biome"
+				}
+				{
+					count: 8L
+					id: "1AC92F3F0199B38A"
+					item: { count: 1, id: "galosphere:allurite_shard" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "483A265D97F457B9"
+					item: { count: 1, id: "galosphere:lumiere_shard" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["45DF655BA6EEDEF8"]
+			icon: {
+				id: "naturescompass:naturescompass"
+			}
+			id: "3DE230128E17A8CC"
+			rewards: [
+				{
+					id: "522AC2AEEE2BF7E7"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					id: "55E2AB11535E79B1"
+					table_id: 6414931794413002083L
+					type: "choice"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 2"
+					elevate_perms: true
+					id: "6972DD3262113647"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					biome: "terralith:glacial_chasm"
+					id: "1D11FFC20FCFED98"
+					type: "biome"
+				}
+				{
+					biome: "biomesoplenty:volcano"
+					id: "030D350ACD3ED8E5"
+					type: "biome"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2DA20EEA7D7FABB6"]
+			id: "50F90C1350DBF0E9"
+			optional: true
+			rewards: [
+				{
+					id: "0407C096FDF52996"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "56C45D89D0D4295C"
+					table_id: 7575570809454798339L
+					type: "choice"
+				}
+			]
+			tasks: [
+				{
+					biome: "terralith:sakura_grove"
+					id: "6C7BA8CB4C9A503B"
+					type: "biome"
+				}
+				{
+					biome: "terralith:moonlight_grove"
+					id: "3A4129FD6B791DDF"
+					type: "biome"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2DA20EEA7D7FABB6"]
+			id: "509C7F5932EC1FFC"
+			optional: true
+			rewards: [
+				{
+					id: "3AB6F9630D3AFA31"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "5EFEDC2EF4769E7E"
+					table_id: 59452767506378557L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "6EDF8D6FFC98ACE7"
+					structure: "terralith:mage_tower"
+					type: "structure"
+				}
+			]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1E38A62A4A625965"]
+			id: "2F0D50E447A0259F"
+			optional: true
+			rewards: [
+				{
+					id: "47C9FA52E6273B89"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "33BD95324D8D1038"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					biome: "biomesoplenty:jade_cliffs"
+					id: "1BF661302BB8CCB8"
+					type: "biome"
+				}
+				{
+					biome: "biomesoplenty:crag"
+					id: "65A1BB4E38058768"
+					type: "biome"
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1E38A62A4A625965"]
+			id: "703D70914DD5E432"
+			optional: true
+			rewards: [
+				{
+					id: "6921A8205366315A"
+					type: "xp"
+					xp: 300
+				}
+				{
+					count: 4
+					id: "1400E3AC31AEA460"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					biome: "terralith:yellowstone"
+					id: "7D363437B096F8BA"
+					type: "biome"
+				}
+				{
+					biome: "biomesoplenty:volcanic_plains"
+					id: "15E2D492B5D7B4C0"
+					type: "biome"
+				}
+			]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["0359AB3392549009"]
+			id: "644DA802CC3B8EB3"
+			optional: true
+			rewards: [
+				{
+					id: "3FE672546568461E"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "64060BFE610A7EE1"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					biome: "biomesoplenty:rainforest"
+					id: "04699E19E02E42BA"
+					type: "biome"
+				}
+				{
+					id: "119328962DBB390B"
+					item: { count: 1, id: "biomesoplenty:mahogany_sapling" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["644DA802CC3B8EB3"]
+			id: "70638CEE89F2000F"
+			optional: true
+			rewards: [
+				{
+					id: "498CB8B2B2F002BB"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 2
+					id: "50761CEA05B94B7A"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 1"
+					elevate_perms: true
+					id: "0D802FF9C1D8786B"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					biome: "biomesoplenty:origin_valley"
+					id: "51E015CF510B8A6B"
+					type: "biome"
+				}
+				{
+					id: "698083F563F73264"
+					item: { count: 1, id: "biomesoplenty:origin_sapling" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0359AB3392549009"]
+			id: "2D01DE6F5FCB63E3"
+			optional: true
+			rewards: [
+				{
+					id: "159474D7546B0060"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "7585E4E9F4AF56B7"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					biome: "biomesoplenty:glowing_grotto"
+					id: "3418D2114B07A4AA"
+					type: "biome"
+				}
+				{
+					count: 8L
+					id: "73BC9A85204DAF66"
+					item: { count: 1, id: "biomesoplenty:glowshroom" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["3E04C9DE77C3DBCD"]
+			id: "1E891CF1B2284E5B"
+			optional: true
+			rewards: [
+				{
+					id: "3CF6D5415EA205D1"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					id: "1F41C8B7AA2AF7FB"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "12ADA233F575E33C"
+					structure: "wetland_whimsy:swamp_dungeon"
+					type: "structure"
+				}
+				{
+					entity: "wetland_whimsy:filth"
+					id: "7A13512E6D01F363"
+					type: "kill"
+					value: 3L
+				}
+			]
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["1E891CF1B2284E5B"]
+			id: "4879E740C5F41A02"
+			optional: true
+			rewards: [
+				{
+					id: "4644B411C1F7EFD5"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 2
+					id: "4C498FD61CB947A2"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "0736A311CBC948F4"
+					item: { count: 1, id: "wetland_whimsy:dagger" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["45DF655BA6EEDEF8"]
+			id: "66F83B566A4C53EC"
+			optional: true
+			rewards: [
+				{
+					id: "35B0E6EC45A5E49D"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					id: "39E29A99E7A275B3"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "133ACE02107999E2"
+					structure: "galosphere:forgotten_ruins"
+					type: "structure"
+				}
+			]
+			x: 10.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["66F83B566A4C53EC"]
+			id: "254DA4D263E6F7A8"
+			optional: true
+			rewards: [
+				{
+					id: "6DDBC2C05778F728"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 3
+					id: "0C9C34DFD381B5D1"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					biome: "galosphere:lichen_caves"
+					id: "2F0CB24B038F7838"
+					type: "biome"
+				}
+				{
+					count: 8L
+					id: "051BFAC162DEC05A"
+					item: { count: 1, id: "galosphere:lichen_moss" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["45DF655BA6EEDEF8"]
+			id: "6A94D6D5AA1932C8"
+			optional: true
+			rewards: [
+				{
+					id: "21152A99C72C7F23"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 3
+					id: "4D73CEF6E7B0F043"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					biome: "galosphere:pink_salt_caves"
+					id: "7C68DC367E1DE866"
+					type: "biome"
+				}
+				{
+					count: 8L
+					id: "4DAD2287353F2973"
+					item: { count: 1, id: "galosphere:pink_salt_shard" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 1.5d
+		}
+	]
+}

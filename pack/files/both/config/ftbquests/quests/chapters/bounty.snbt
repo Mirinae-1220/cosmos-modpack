@@ -219,5 +219,230 @@
 			x: 4.0d
 			y: 1.5d
 		}
+		{
+			can_repeat: true
+			id: "009FB16A3533AF53"
+			repeat_cooldown: 86400L
+			rewards: [
+				{
+					count: 2
+					id: "379B00DCED1A3A23"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 32L
+					id: "5D214575B7F90708"
+					item: { count: 1, id: "farmersdelight:rice" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 32L
+					id: "216E4F0517144138"
+					item: { count: 1, id: "farmersdelight:cabbage" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			can_repeat: true
+			id: "60F041BB2303E901"
+			repeat_cooldown: 86400L
+			rewards: [
+				{
+					count: 2
+					id: "4F0C282FC6BDC191"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "25628FF6B3DBCA3F"
+					item: { count: 1, id: "wetland_whimsy:crawfish" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -0.5d
+		}
+		{
+			can_repeat: true
+			id: "577A05371F9B81CF"
+			repeat_cooldown: 86400L
+			rewards: [
+				{
+					count: 2
+					id: "75A4828F30AEFA9A"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+				{
+					id: "5B1CE4A1723620C7"
+					type: "xp"
+					xp: 50
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "13BED0ECC1E9ECEC"
+					item: { count: 1, id: "fishofthieves:splashtail" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			can_repeat: true
+			id: "6266BDC99BA84A25"
+			repeat_cooldown: 259200L
+			rewards: [
+				{
+					id: "289F4E6B8E927BDA"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 4L
+					id: "37989D31878CE0E8"
+					item: { count: 1, id: "vinery:apple_wine" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			can_repeat: true
+			id: "6FFF930B12DD6765"
+			repeat_cooldown: 86400L
+			rewards: [
+				{
+					count: 4
+					id: "0031CC85599A60C7"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+				{
+					id: "5302ADBCCAADE85F"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					entity: "twilightforest:redcap"
+					id: "0F90536563DF4AE0"
+					type: "kill"
+					value: 10L
+				}
+			]
+			x: 8.0d
+			y: -1.5d
+		}
+		{
+			can_repeat: true
+			id: "168131FE123ABF96"
+			repeat_cooldown: 86400L
+			rewards: [
+				{
+					count: 5
+					id: "71ECA96F9A2B17A1"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+				{
+					id: "37F3FE788FC859B8"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					entity: "aether:zephyr"
+					id: "3BB451DDD2DC877A"
+					type: "kill"
+					value: 3L
+				}
+				{
+					entity: "aether:cockatrice"
+					id: "1DA59CA79602DB9A"
+					type: "kill"
+					value: 5L
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			id: "48218F31561B9D47"
+			repeat_cooldown: 86400L
+			rewards: [
+				{
+					count: 4
+					id: "7EA69E9048ED29B5"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+				{
+					id: "763F3995C1F4F1FB"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					entity: "undergarden:nargoyle"
+					id: "215573FE82FFFC4C"
+					type: "kill"
+					value: 5L
+				}
+			]
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			id: "06EDBD542B80F2BF"
+			repeat_cooldown: 259200L
+			rewards: [
+				{
+					count: 2
+					id: "3CC2410036D5BF3A"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "7E9D25C4F25033C8"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					entity: "deeperdarker:shattered"
+					id: "75A8F356ACF13A30"
+					type: "kill"
+					value: 5L
+				}
+			]
+			x: 8.0d
+			y: 3.0d
+		}
 	]
 }

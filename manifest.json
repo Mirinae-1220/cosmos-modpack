@@ -26,7 +26,8 @@
    "version": "1.1.16",
    "date": "2026-12-06",
    "changes": [
-    "feat: TrashSlot 추가"
+    "feat: TrashSlot 추가",
+    "feat: 퀘스트 4장 추가와 철도, 현상금 퀘스트 보강"
    ]
   },
   {
@@ -100,7 +101,7 @@
    ]
   }
  ],
- "generated": "2026-12-05T18:09:33Z",
+ "generated": "2026-12-05T18:48:09Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -1977,8 +1978,8 @@
   {
    "path": "config/ftbquests/quests/chapters/bounty.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/bounty.snbt",
-   "sha1": "bd3320ad9d2c65f706a801eb2131077cb3a401db",
-   "size": 4042,
+   "sha1": "4d0a84c9247dcada4938cc3ee9092fe233ad8eee",
+   "size": 8087,
    "side": "both",
    "kind": "config"
   },
@@ -1993,8 +1994,16 @@
   {
    "path": "config/ftbquests/quests/chapters/chronicle.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/chronicle.snbt",
-   "sha1": "1a95bcbc7dcde3c15420cf6552d0fa485f3a9785",
-   "size": 7125,
+   "sha1": "986c7f8935c2bb83fdf48f28f4a162070b3f86a0",
+   "size": 7185,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/codex.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/codex.snbt",
+   "sha1": "c9d47215f6952f49f0ba0b365ff76eab192bac3a",
+   "size": 19203,
    "side": "both",
    "kind": "config"
   },
@@ -2003,6 +2012,22 @@
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/colony.snbt",
    "sha1": "be2b95b18ad7b98821a78f44f4bc63a43be51324",
    "size": 7451,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/country.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/country.snbt",
+   "sha1": "4ec0cab926ebcd228717e28214a05e8ab0236af2",
+   "size": 14512,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/crafts.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/crafts.snbt",
+   "sha1": "2b019a7a9803b70cdb26382cb7edbd6095a6eebd",
+   "size": 15357,
    "side": "both",
    "kind": "config"
   },
@@ -2089,8 +2114,8 @@
   {
    "path": "config/ftbquests/quests/chapters/rails.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/rails.snbt",
-   "sha1": "fada439c02b57a173a3fa564e4ac00029795cb68",
-   "size": 7804,
+   "sha1": "bb0bd7583c02a73ad4aa736bdc9c79b22b2555af",
+   "size": 11169,
    "side": "both",
    "kind": "config"
   },
@@ -2119,18 +2144,26 @@
    "kind": "config"
   },
   {
+   "path": "config/ftbquests/quests/chapters/wide.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/wide.snbt",
+   "sha1": "250cbf062a3bed56c38681d45a10766858ba8ea0",
+   "size": 12066,
+   "side": "both",
+   "kind": "config"
+  },
+  {
    "path": "config/ftbquests/quests/lang/en_us.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/en_us.snbt",
-   "sha1": "57ea29e863ca332dc1a13d5127dbd9b1fa4b5143",
-   "size": 166960,
+   "sha1": "edea82d591796f3e09cceb3d16f3ff4638a47da4",
+   "size": 222294,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/lang/ko_kr.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/ko_kr.snbt",
-   "sha1": "57ea29e863ca332dc1a13d5127dbd9b1fa4b5143",
-   "size": 166960,
+   "sha1": "edea82d591796f3e09cceb3d16f3ff4638a47da4",
+   "size": 222294,
    "side": "both",
    "kind": "config"
   },

@@ -1,0 +1,779 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "crafts"
+	group: "18B160D2E9BD60E4"
+	icon: {
+		id: "another_furniture:white_sofa"
+	}
+	id: "5A1F65307A401565"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			id: "705DF2AC5987B197"
+			rewards: [
+				{
+					id: "6197C7353EB338F4"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "78EACE388DE5811D"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "16C2CABBDF5F86DB"
+					item: { count: 1, id: "handcrafted:wood_plate" }
+					type: "item"
+				}
+				{
+					id: "2BBD4A228CE1945B"
+					item: { count: 1, id: "handcrafted:wood_cup" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "2A80A3F870F0F288"
+					item: { count: 1, id: "another_furniture:white_stool" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["705DF2AC5987B197"]
+			id: "3891D57B3F2AB164"
+			rewards: [
+				{
+					id: "472EB9BAE862D109"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 8
+					id: "4931A0719F5F11CE"
+					item: { count: 1, id: "minecraft:white_wool" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "648702BE9B293FFA"
+					item: { count: 1, id: "handcrafted:oven" }
+					type: "item"
+				}
+				{
+					id: "4AE66E16E2BEC949"
+					item: { count: 1, id: "handcrafted:kitchen_hood" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "5D26A3099C7536D0"
+					item: { count: 1, id: "mcwfurnitures:cabinet_door" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3891D57B3F2AB164"]
+			id: "16E1AB4FADAEE136"
+			rewards: [
+				{
+					id: "774D93680805C338"
+					type: "xp"
+					xp: 200
+				}
+				{
+					count: 16
+					id: "6E5C93C365758DA3"
+					item: { count: 1, id: "minecraft:glass" }
+					type: "item"
+				}
+				{
+					count: 2
+					id: "3330C97C71741918"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "39A55976009327D9"
+					item: { count: 1, id: "another_furniture:white_sofa" }
+					type: "item"
+				}
+				{
+					id: "4120FEB11511CEE0"
+					item: { count: 1, id: "another_furniture:white_lamp" }
+					type: "item"
+				}
+				{
+					id: "4C62F18E25FA86E0"
+					item: { count: 1, id: "handcrafted:white_cushion" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["16E1AB4FADAEE136"]
+			id: "687633451AC994D5"
+			rewards: [
+				{
+					id: "798EAE8B47F4ED44"
+					type: "xp"
+					xp: 200
+				}
+				{
+					count: 3
+					id: "14B674E101C0EAEE"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "1539B70446EE8330"
+					item: { count: 1, id: "mcwwindows:window_base" }
+					type: "item"
+				}
+				{
+					id: "677E0C9557B98E5E"
+					item: { count: 1, id: "mcwwindows:metal_curtain_rod" }
+					type: "item"
+				}
+				{
+					id: "4BE4DCEA4CD7F58A"
+					item: { count: 1, id: "mcwwindows:white_curtain" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["687633451AC994D5"]
+			id: "43FC41FC35949CE0"
+			rewards: [
+				{
+					id: "16D268CE8157FC1F"
+					type: "xp"
+					xp: 250
+				}
+				{
+					id: "5B66D1C83AD2152F"
+					table_id: 5583560018688245743L
+					type: "choice"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "37F1B9839467C84F"
+					item: { count: 1, id: "mcwroofs:cobblestone_roof" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "40A54A40DE940C07"
+					item: { count: 1, id: "mcwroofs:cobblestone_top_roof" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "781E1F07C0268D67"
+					item: { count: 1, id: "mcwroofs:cobblestone_attic_roof" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["43FC41FC35949CE0"]
+			id: "39F8E1DF5C66AB10"
+			rewards: [
+				{
+					id: "6F5888E4B90DCA3B"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+				{
+					count: 4
+					id: "36E398F1E1794FD2"
+					item: { count: 1, id: "minecraft:lever" }
+					type: "item"
+				}
+				{
+					count: 3
+					id: "1B55064A3FB02D28"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "0E314425B1B6277A"
+					item: { count: 1, id: "mcwlights:iron_chandelier" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "72CF25C5E27F897A"
+					item: { count: 1, id: "mcwlights:wall_lantern" }
+					type: "item"
+				}
+				{
+					id: "1294D8052950000D"
+					item: { count: 1, id: "mcwlights:classic_street_lamp" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["39F8E1DF5C66AB10"]
+			id: "7F1B556673267908"
+			rewards: [
+				{
+					id: "1B654A444D7CF6C3"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 2
+					id: "2DD566A3781D1E6A"
+					item: { count: 1, id: "minecraft:comparator" }
+					type: "item"
+				}
+				{
+					id: "38CA9CCD43603271"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "5B8190544BD0F23E"
+					item: { count: 1, id: "sophisticatedstorage:chest" }
+					type: "item"
+				}
+				{
+					id: "11FEC65BA7A9441B"
+					item: { count: 1, id: "sophisticatedstorage:barrel" }
+					type: "item"
+				}
+				{
+					id: "4D9C62872A53670B"
+					item: { count: 1, id: "sophisticatedstorage:iron_chest" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7F1B556673267908"]
+			id: "1295BC6D42208477"
+			rewards: [
+				{
+					id: "208B9ADE0B5D53B3"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 2
+					id: "37246A1DF3D077B5"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "5D1DC156B6FB72F8"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "1C09220A0F26C6B3"
+					item: { count: 1, id: "sophisticatedstorage:controller" }
+					type: "item"
+				}
+				{
+					id: "1CE031F288B9C9DD"
+					item: { count: 1, id: "sophisticatedstorage:storage_link" }
+					type: "item"
+				}
+				{
+					id: "50236334455D1035"
+					item: { count: 1, id: "sophisticatedstorage:storage_tool" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1295BC6D42208477"]
+			id: "5EBA17E9565F7ED0"
+			rewards: [
+				{
+					id: "471136139C94704F"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+				{
+					id: "13A1E6FEDBB10705"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "45A9B315057CBCDE"
+					table_id: 5583560018688245743L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "7BA75106EADA2B4D"
+					item: { count: 1, id: "mcwlights:golden_chandelier" }
+					type: "item"
+				}
+				{
+					id: "3DC9D16B71EAA08C"
+					item: { count: 1, id: "handcrafted:fancy_painting" }
+					type: "item"
+				}
+				{
+					id: "66E776B87E9BB054"
+					item: { count: 1, id: "sophisticatedstorage:gold_chest" }
+					type: "item"
+				}
+				{
+					id: "687283CE8058ADC8"
+					item: { count: 1, id: "suppsquared:gold_plaque" }
+					type: "item"
+				}
+			]
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3891D57B3F2AB164"]
+			icon: {
+				id: "rechiseled:stone_big_tiles_slab_connecting"
+			}
+			id: "4CC66FCCF48F5FB6"
+			optional: true
+			rewards: [
+				{
+					id: "48BE42F86941F7F0"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "0BDEEE9085D8CA68"
+					table_id: 5583560018688245743L
+					type: "choice"
+				}
+			]
+			tasks: [
+				{
+					count: 16L
+					id: "4D1B6D2093B13B51"
+					item: { count: 1, id: "rechiseled:stone_big_tiles_connecting" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["16E1AB4FADAEE136"]
+			id: "00345E587D570A2A"
+			optional: true
+			rewards: [
+				{
+					id: "6DF8894120FB8BD6"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "061D7D071A2F6EDD"
+					table_id: 4131368766230751913L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "69B1AC4B4DECF2E1"
+					item: { count: 1, id: "handcrafted:white_cushion" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "1904EE65E106ECEC"
+					item: { count: 1, id: "handcrafted:white_sheet" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["687633451AC994D5"]
+			id: "59210C3CBF876DC7"
+			optional: true
+			rewards: [
+				{
+					id: "0045B49C91AFB009"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 2
+					id: "19A5E5AC857DEC84"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 2L
+					id: "0D56A4362E3291F3"
+					item: { count: 1, id: "supplementaries:flower_box" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "7A44A3A6868B85BB"
+					item: { count: 1, id: "mcwwindows:iron_shutter" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["43FC41FC35949CE0"]
+			id: "7EA112D97AFC5F5C"
+			optional: true
+			rewards: [
+				{
+					id: "71E4B2C23127496A"
+					type: "xp"
+					xp: 200
+				}
+				{
+					count: 16
+					id: "20E348C6A118BBB5"
+					item: { count: 1, id: "minecraft:clay_ball" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "1EBCC1A0A716A75A"
+					item: { count: 1, id: "supplementaries:timber_frame" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "4FA7F92AD9761BF7"
+					item: { count: 1, id: "supplementaries:daub_frame" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3CAD3F70A6553C70"
+					item: { count: 1, id: "suppsquared:daub_frame_stairs" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7F1B556673267908"]
+			id: "076836E377AA8CBE"
+			optional: true
+			rewards: [
+				{
+					id: "3E8521C1FF0E956F"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "28AF78755A853E29"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "62BAE7C2AB1A26AA"
+					item: { count: 1, id: "sophisticatedstorage:stack_upgrade_tier_1" }
+					type: "item"
+				}
+				{
+					id: "7B1EF05CDDE931C5"
+					item: { count: 1, id: "sophisticatedstorage:hopper_upgrade" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1295BC6D42208477"]
+			id: "005F98229BA6D7D7"
+			optional: true
+			rewards: [
+				{
+					id: "110F1387C99EFD92"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "1B585D4BDB0666D5"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "797D89E35C19FA49"
+					item: { count: 1, id: "framedblocks:framed_secret_storage" }
+					type: "item"
+				}
+				{
+					id: "6B31F0552E89FFED"
+					item: { count: 1, id: "framedblocks:framed_door" }
+					type: "item"
+				}
+				{
+					id: "384DA510D1E6D0A5"
+					item: { count: 1, id: "framedblocks:framing_saw" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["687633451AC994D5"]
+			id: "4AD71D5529E2D878"
+			optional: true
+			rewards: [
+				{
+					id: "5C215918C86E1E4A"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 2
+					id: "41022E285EE0F562"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "559BB973157D0B5E"
+					item: { count: 1, id: "mcwdoors:store_door" }
+					type: "item"
+				}
+				{
+					id: "2C3DDD7555CF0B48"
+					item: { count: 1, id: "mcwdoors:metal_door" }
+					type: "item"
+				}
+				{
+					id: "14F2DDB12AAA31E0"
+					item: { count: 1, id: "mcwtrpdoors:metal_trapdoor" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4AD71D5529E2D878"]
+			id: "7F79CE09DBE2E879"
+			optional: true
+			rewards: [
+				{
+					id: "4BAF5352A2E0D490"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "408217DB256610E0"
+					table_id: 4131368766230751913L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					count: 6L
+					id: "2306568092DA5B8E"
+					item: { count: 1, id: "mcwfences:railing_stone_brick_wall" }
+					type: "item"
+				}
+				{
+					id: "46144084107D1D52"
+					item: { count: 1, id: "mcwfences:stone_brick_railing_gate" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "3E055CE49ED17DA0"
+					item: { count: 1, id: "mcwfences:curved_metal_fence" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["39F8E1DF5C66AB10"]
+			id: "462E959D942A4BBF"
+			optional: true
+			rewards: [
+				{
+					id: "5BD815B00FB4B8D3"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "719EA22CE09C5F22"
+					table_id: 5583560018688245743L
+					type: "choice"
+				}
+			]
+			tasks: [
+				{
+					count: 32L
+					id: "76DBEB6764F95782"
+					item: { count: 1, id: "mcwpaths:stone_flagstone_path" }
+					type: "item"
+				}
+				{
+					count: 3L
+					id: "4E103C3EF111D7AE"
+					item: { count: 1, id: "mcwlights:classic_street_lamp" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["462E959D942A4BBF"]
+			id: "0DC694B5D2C560BE"
+			optional: true
+			rewards: [
+				{
+					id: "2192A0603458AB8C"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 2
+					id: "7A4055993CE8A850"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "4161A8BCD9EAD799"
+					item: { count: 1, id: "mcwbridges:stone_brick_bridge" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "149C6B0B571AB9E2"
+					item: { count: 1, id: "mcwbridges:stone_bridge_pier" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "506085F9B9C37B90"
+					item: { count: 1, id: "mcwbridges:bridge_lantern" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "36ACEA8FCCA8CCB1"
+					item: { count: 1, id: "mcwroofs:cobblestone_roof" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["7F1B556673267908"]
+			id: "665E417DDC87166C"
+			optional: true
+			rewards: [
+				{
+					id: "2A07725EBC28B770"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 2
+					id: "6DABE3CF908AB916"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "29B3A1032AE12E74"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "3B9BECD35F9DD80B"
+					item: { count: 1, id: "storagedrawers:controller" }
+					type: "item"
+				}
+				{
+					id: "4012AEDB3EB27C6E"
+					item: { count: 1, id: "storagedrawers:compacting_drawers_3" }
+					type: "item"
+				}
+				{
+					id: "28D914D81A348A44"
+					item: { count: 1, id: "storagedrawers:obsidian_storage_upgrade" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 1.5d
+		}
+	]
+}

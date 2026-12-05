@@ -420,5 +420,181 @@
 			x: 2.0d
 			y: 3.5d
 		}
+		{
+			dependencies: ["07B590D708CFCDB4"]
+			id: "7E72443FC6099EFC"
+			optional: true
+			rewards: [
+				{
+					id: "225084D0A451A0A5"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "41F14A339AF1BD0B"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "45DB076338978FBE"
+					item: { count: 1, id: "railways:track_create_andesite_narrow" }
+					type: "item"
+				}
+				{
+					id: "3B4E28090AD4FDD2"
+					item: { count: 1, id: "railways:track_create_andesite_wide" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["41F7D5B3882FEB09"]
+			id: "531B971F710BF908"
+			optional: true
+			rewards: [
+				{
+					id: "59E205811ED70031"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "768619BCB9B91DB4"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 32L
+					id: "67A6A4E48AD58E82"
+					item: { count: 1, id: "railways:riveted_locometal" }
+					type: "item"
+				}
+				{
+					id: "6BC18060BAA6599D"
+					item: { count: 1, id: "railways:locometal_boiler" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1647ED7723CD9D8F"]
+			id: "1299E23729A88351"
+			optional: true
+			rewards: [
+				{
+					id: "7F50DC771FF4CF5B"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					id: "79149545F5177E0C"
+					item: { count: 1, id: "railways:conductor_whistle" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4E7B519D720DA70B"
+					interaction_type: "entity_type"
+					to_interact: "railways:conductor"
+					type: "interaction"
+				}
+			]
+			x: 4.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["1299E23729A88351"]
+			id: "55208EEB52E6354A"
+			optional: true
+			rewards: [
+				{
+					id: "0BDB58313B1C6E7A"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					id: "0C317D6C97C627F4"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "0BF487DF2A0BF539"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "create:long_travel"
+					criterion: ""
+					id: "1EEA4CC461AB75A0"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["1336F28CA9CB311A"]
+			id: "187068CDB9A106DB"
+			optional: true
+			rewards: [
+				{
+					id: "69D2F22C6F3AD6B3"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 4
+					id: "3AE09C7F8EC953E9"
+					item: { count: 1, id: "railways:semaphore" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4ABF97E78067744A"
+					item: { count: 1, id: "railways:track_switch_andesite" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["6F8D0D627C63484B"]
+			id: "45C5C1C9F6A269D2"
+			optional: true
+			rewards: [
+				{
+					id: "4DA501FFF450FA52"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 3
+					id: "7EFD6D744C406D5D"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "532EFE581220E1B8"
+					item: { count: 1, id: "railways:track_coupler" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 3.5d
+		}
 	]
 }
