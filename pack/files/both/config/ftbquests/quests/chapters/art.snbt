@@ -200,7 +200,7 @@
 				}
 			]
 			x: 4.0d
-			y: 2.5d
+			y: 1.75d
 		}
 		{
 			dependencies: ["0033095C0CEECF83"]

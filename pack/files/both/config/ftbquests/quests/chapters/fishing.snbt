@@ -28,7 +28,7 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
+			x: -1.0d
 			y: 0.0d
 		}
 		{
@@ -182,8 +182,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 3.0d
+			x: 1.0d
+			y: 5.25d
 		}
 		{
 			dependencies: ["732EB69507C8D506"]
@@ -246,7 +246,7 @@
 				}
 			]
 			x: 6.0d
-			y: 3.0d
+			y: 3.75d
 		}
 		{
 			dependencies: ["74744CC1891051A7"]
@@ -267,7 +267,7 @@
 				}
 			]
 			x: 8.0d
-			y: 3.0d
+			y: 2.25d
 		}
 		{
 			dependencies: ["000463494C04BAA7", "7CD2AC04462E97D9"]
@@ -336,7 +336,7 @@
 				}
 			]
 			x: 6.0d
-			y: 5.0d
+			y: 6.5d
 		}
 		{
 			dependencies: ["0AB69B8DCB4C242A"]
@@ -357,7 +357,7 @@
 				}
 			]
 			x: 8.0d
-			y: 5.0d
+			y: 5.75d
 		}
 		{
 			dependencies: ["732EB69507C8D506"]

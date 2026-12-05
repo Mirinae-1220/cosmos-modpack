@@ -33,7 +33,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["395EAAA28A611304"]
+			dependencies: ["08C8AB54C9C16E87"]
 			id: "789519A86E620953"
 			rewards: [
 				{
@@ -53,10 +53,10 @@
 				}
 			]
 			x: 2.0d
-			y: 0.0d
+			y: -2.25d
 		}
 		{
-			dependencies: ["789519A86E620953"]
+			dependencies: ["395EAAA28A611304"]
 			id: "4BFAF46C59B878D2"
 			rewards: [
 				{
@@ -102,11 +102,12 @@
 				}
 			]
 			x: 6.0d
-			y: 0.0d
+			y: -3.75d
 		}
 		{
 			dependencies: ["3D468B8DD17070D9"]
 			id: "061ECC2CFAEFEDD4"
+			optional: true
 			rewards: [
 				{
 					id: "26055E79C79E04F3"
@@ -128,7 +129,7 @@
 				}
 			]
 			x: 8.0d
-			y: 0.0d
+			y: -2.25d
 		}
 		{
 			dependencies: ["395EAAA28A611304"]
@@ -149,8 +150,8 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 2.0d
+			x: 1.0d
+			y: 5.75d
 		}
 		{
 			dependencies: ["395EAAA28A611304"]
@@ -172,10 +173,10 @@
 				}
 			]
 			x: 2.0d
-			y: 2.0d
+			y: 2.75d
 		}
 		{
-			dependencies: ["789519A86E620953"]
+			dependencies: ["395EAAA28A611304"]
 			id: "08C8AB54C9C16E87"
 			rewards: [
 				{
@@ -242,7 +243,7 @@
 				}
 			]
 			x: 6.0d
-			y: 2.0d
+			y: -1.0d
 		}
 		{
 			dependencies: ["395EAAA28A611304"]
@@ -307,7 +308,7 @@
 				}
 			]
 			x: 2.0d
-			y: 4.0d
+			y: 7.0d
 		}
 		{
 			dependencies: ["395EAAA28A611304"]
@@ -377,10 +378,10 @@
 				}
 			]
 			x: 8.0d
-			y: 4.0d
+			y: 6.25d
 		}
 		{
-			dependencies: ["4BFAF46C59B878D2", "061ECC2CFAEFEDD4", "7B023CAFF28235BB", "2FDE9853E79A2961", "08C8AB54C9C16E87", "3B067D6C18203767", "39A7BA565996EA43", "69A73781DA654C17", "423C44886E373DE5", "242F93A77E8440BF", "17FF1D391E01EF31", "0D5135CF1927DD94"]
+			dependencies: ["4BFAF46C59B878D2", "3D468B8DD17070D9", "7B023CAFF28235BB", "2FDE9853E79A2961", "789519A86E620953", "3B067D6C18203767", "39A7BA565996EA43", "69A73781DA654C17", "423C44886E373DE5", "242F93A77E8440BF", "17FF1D391E01EF31", "0D5135CF1927DD94"]
 			id: "4C43FE377BC531DE"
 			rewards: [
 				{

@@ -56,7 +56,7 @@
 					type: "item"
 				}
 			]
-			x: 2.0d
+			x: 3.0d
 			y: 0.0d
 		}
 		{
@@ -220,7 +220,7 @@
 				}
 			]
 			x: 12.0d
-			y: 0.0d
+			y: -0.75d
 		}
 		{
 			dependencies: ["3CDAD8A616ACFEBB"]
@@ -295,7 +295,7 @@
 				}
 			]
 			x: 8.0d
-			y: 2.0d
+			y: 1.25d
 		}
 		{
 			dependencies: ["51BF939B58D2B278"]
@@ -469,7 +469,7 @@
 				}
 			]
 			x: 6.0d
-			y: 4.5d
+			y: 5.25d
 		}
 		{
 			dependencies: ["57E478356AE7D26D"]
@@ -490,7 +490,7 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
+			x: 9.0d
 			y: 4.5d
 		}
 		{
@@ -512,7 +512,7 @@
 				}
 			]
 			x: 10.0d
-			y: 4.5d
+			y: 8.25d
 		}
 		{
 			dependencies: ["57E478356AE7D26D"]
@@ -603,7 +603,7 @@
 				}
 			]
 			x: 4.0d
-			y: 7.0d
+			y: 9.25d
 		}
 		{
 			dependencies: ["5980F78FE99CE9F5"]
@@ -678,7 +678,7 @@
 				}
 			]
 			x: 10.0d
-			y: 7.0d
+			y: 10.0d
 		}
 		{
 			dependencies: ["5D44DA916F0A60A2", "1C8131E085B5F569"]

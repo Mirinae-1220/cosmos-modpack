@@ -293,7 +293,6 @@
 			y: -4.0d
 		}
 		{
-			dependencies: ["4BC3A153633B3621"]
 			id: "51AA2CB9BAD6AD5D"
 			rewards: [
 				{
@@ -385,7 +384,6 @@
 			y: 4.5d
 		}
 		{
-			dependencies: ["63C9C4973346E3AA"]
 			id: "14049E6D9EBFE2DE"
 			rewards: [
 				{
@@ -454,7 +452,6 @@
 			y: -5.0d
 		}
 		{
-			dependencies: ["05BA69B02532EB8D"]
 			id: "6B33C49484CFB32D"
 			rewards: [
 				{

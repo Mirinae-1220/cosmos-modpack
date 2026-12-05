@@ -28,7 +28,7 @@
 				}
 			]
 			x: 0.0d
-			y: 0.0d
+			y: 0.75d
 		}
 		{
 			dependencies: ["35B55B59CA83834F"]
@@ -265,7 +265,7 @@
 				}
 			]
 			x: 12.0d
-			y: 0.0d
+			y: -2.25d
 		}
 		{
 			dependencies: ["39E4125FE781F646"]
@@ -286,7 +286,7 @@
 				}
 			]
 			x: 4.0d
-			y: 3.0d
+			y: 5.25d
 		}
 		{
 			dependencies: ["3ADE123F2BBEC8E9"]
@@ -415,7 +415,7 @@
 				}
 			]
 			x: 6.0d
-			y: -3.5d
+			y: -6.5d
 		}
 		{
 			dependencies: ["58DEF28E8F534B71"]

@@ -241,7 +241,7 @@
 				}
 			]
 			x: 0.0d
-			y: 4.0d
+			y: 5.5d
 		}
 		{
 			dependencies: ["4AEB2DB9DAD13300"]
@@ -376,7 +376,7 @@
 				}
 			]
 			x: 2.0d
-			y: 6.5d
+			y: 5.75d
 		}
 		{
 			dependencies: ["1F963D3A6E2E543E"]
@@ -487,8 +487,8 @@
 					type: "biome"
 				}
 			]
-			x: 0.0d
-			y: 9.0d
+			x: 1.0d
+			y: 12.75d
 		}
 		{
 			dependencies: ["34F889BEB93F9624"]
@@ -530,7 +530,7 @@
 				}
 			]
 			x: 4.0d
-			y: 9.0d
+			y: 9.75d
 		}
 		{
 			dependencies: ["34F889BEB93F9624"]
@@ -596,7 +596,6 @@
 			y: 11.0d
 		}
 		{
-			dependencies: ["45E4D1268A074468"]
 			id: "4CD7770F0B5EBFCA"
 			rewards: [
 				{
@@ -613,17 +612,16 @@
 					type: "biome"
 				}
 			]
-			x: 2.0d
-			y: 11.0d
+			x: 4.0d
+			y: 11.75d
 		}
 		{
-			dependencies: ["45E4D1268A074468"]
 			id: "70DEE3D45D927688"
 			rewards: [
 				{
-					id: "023CF807A0021937"
+					id: "55EBA84DD32BF723"
 					type: "xp_levels"
-					xp_levels: 5
+					xp_levels: 8
 				}
 			]
 			size: 1.0d
@@ -634,7 +632,7 @@
 					type: "biome"
 				}
 			]
-			x: 4.0d
+			x: 6.0d
 			y: 11.0d
 		}
 		{
@@ -662,11 +660,10 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
+			x: 2.0d
 			y: 11.0d
 		}
 		{
-			dependencies: ["5B2264EC29441231"]
 			id: "5323407967DEB000"
 			rewards: [
 				{
