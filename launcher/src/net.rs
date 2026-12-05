@@ -128,7 +128,7 @@ pub fn download(url: &str, dest: &Path, expect: &str, algo: Algo, on_bytes: &dyn
                 Algo::Sha256 => hex::encode(h2.finalize()),
             };
             if !expect.is_empty() && hex != expect.to_lowercase() {
-                return Err("파일 검증에 실패했습니다(해시 불일치).".into());
+                return Err("받은 파일이 손상되었습니다. 다시 시도해 주십시오.".into());
             }
             if dest.exists() {
                 fs::remove_file(dest).map_err(|e| e.to_string())?;

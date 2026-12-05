@@ -317,8 +317,8 @@ impl Core {
         }
         self.deferred_sync.store(false, Ordering::SeqCst);
 
-        self.ensure_prism(obj(&m, "prism").ok_or("팩 정보에 prism 항목이 없습니다.")?)?;
-        self.ensure_java(obj(&m, "java").ok_or("팩 정보에 java 항목이 없습니다.")?)?;
+        self.ensure_prism(obj(&m, "prism").ok_or("팩 정보가 잘못되었습니다. 서버 관리자에게 알려 주십시오.")?)?;
+        self.ensure_java(obj(&m, "java").ok_or("팩 정보가 잘못되었습니다. 서버 관리자에게 알려 주십시오.")?)?;
         let want = m.get("memoryMB").and_then(|x| x.as_u64()).unwrap_or(8192);
         self.state.lock().unwrap().last_want_mem = want;
         let mem = self.pick_memory(want);
@@ -403,7 +403,7 @@ impl Core {
                         } else {
                             self.log(format!("런처 업데이트({}) 파일이 사라졌습니다. 백신(Windows 보안)이 지웠을 수 있습니다. 보호 기록을 확인하거나 새 cosmos.exe를 직접 받아 주십시오.", want_s));
                         }
-                        self.status_err("런처를 새 버전으로 바꾸지 못했습니다. '기록'을 확인해 주십시오.");
+                        self.status_err("런처를 새 버전으로 바꾸지 못했습니다. '로그'를 확인해 주십시오.");
                         return Ok(false);
                     }
                 }
@@ -488,7 +488,7 @@ impl Core {
         let _ = fs::remove_dir_all(&dir);
         fs::rename(&tmp_dir, &dir).map_err(|e| e.to_string())?;
         let _ = fs::remove_file(&zip);
-        let found = util::find_file(&dir, "javaw.exe").ok_or("Java 설치 파일에서 javaw.exe를 찾지 못했습니다.")?;
+        let found = util::find_file(&dir, "javaw.exe").ok_or("Java 설치 파일이 잘못되었습니다. 다시 시도해 주십시오.")?;
         self.state.lock().unwrap().javaw = Some(found);
         self.log("Java를 설치했습니다.");
         Ok(())
@@ -611,13 +611,13 @@ impl Core {
             size: u64,
         }
         let mut files = Vec::new();
-        for d in m.get("files").and_then(|f| f.as_array()).ok_or("팩 정보에 files 항목이 없습니다.")? {
+        for d in m.get("files").and_then(|f| f.as_array()).ok_or("팩 정보가 잘못되었습니다. 서버 관리자에게 알려 주십시오.")? {
             if s(d, "side") == "server" {
                 continue;
             }
             let path = s(d, "path");
             if path.contains("..") || Path::new(&path).is_absolute() {
-                return Err(format!("잘못된 파일 경로: {}", path));
+                return Err(format!("팩 정보가 잘못되었습니다. 서버 관리자에게 알려 주십시오. ({})", path));
             }
             files.push(F {
                 path,
@@ -890,7 +890,7 @@ impl Core {
         let vs: Value = serde_json::from_str(&net::get_text(&url)?).map_err(|e| e.to_string())?;
         let v = vs.as_array().and_then(|a| a.first()).ok_or("맞는 셰이더 버전을 찾지 못했습니다.")?;
         let files = v.get("files").and_then(|f| f.as_array()).ok_or("맞는 셰이더 버전을 찾지 못했습니다.")?;
-        let file = files.iter().find(|f| f.get("primary").and_then(|p| p.as_bool()).unwrap_or(false)).or(files.first()).ok_or("셰이더 파일 정보가 없습니다.")?;
+        let file = files.iter().find(|f| f.get("primary").and_then(|p| p.as_bool()).unwrap_or(false)).or(files.first()).ok_or("셰이더 정보가 없습니다. 서버 관리자에게 알려 주십시오.")?;
         let name = Path::new(&s(file, "filename")).file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
         let sha1 = file.get("hashes").map(|h| s(h, "sha1")).unwrap_or_default();
         net::download(&s(file, "url"), &self.shader_dir().join(&name), &sha1, Algo::Sha1, &|_| {})?;
