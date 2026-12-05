@@ -1,0 +1,18 @@
+modLoader = "javafml"
+loaderVersion = "*"
+license = "All rights reserved"
+[[mods]]
+modId = "cosmosko"
+version = "1.0.0"
+displayName = "Cosmos 한국어 보충"
+displayTest = "IGNORE_ALL_VERSION"
+description = '''
+Fills in missing Korean (ko_kr) item, block, entity names and descriptions for the cosmos pack.
+Only adds keys the mods themselves do not translate.
+'''
+[[dependencies.cosmosko]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "CLIENT"

@@ -1,0 +1,19 @@
+{
+ "corn_delight.advancement.classic_corndog.desc": "핫도그에 케첩을 뿌렸습니다. 맛있겠네요.",
+ "corn_delight.advancement.corn.desc": "처음으로 옥수수를 얻었습니다",
+ "corn_delight.advancement.corn_knowledge.desc": "옥수수의 기쁨의 모든 음식을 얻었습니다. 축하합니다!",
+ "corn_delight.advancement.cornbread.desc": "옥수수 빵을 얻었습니다",
+ "corn_delight.advancement.corndog.desc": "핫도그를 얻었습니다",
+ "corn_delight.advancement.macarthur.desc": "맥아더의 옥수수 파이프를 장착했습니다",
+ "corn_delight.advancement.nachos.desc": "나초를 얻었습니다",
+ "corn_delight.advancement.popcorn.desc": "팝콘을 얻었습니다",
+ "corn_delight.advancement.popcorn_party.desc": "팝콘 파티를 열어 보세요!",
+ "corn_delight.advancement.root.desc": "옥수수 알갱이를 얻었습니다",
+ "corn_delight.advancement.stuffing_chef.desc": "옥수수 빵 스터핑과 속을 채운 호박을 얻었습니다",
+ "corn_delight.advancement.taco.desc": "타코를 얻었습니다",
+ "corn_delight.advancement.tortilla.desc": "또띠아를 얻었습니다",
+ "item.corn_delight.cob_pipe": "옥수수 파이프",
+ "item.corn_delight.corn_popsicle": "옥수수 아이스바",
+ "item.corn_delight.corncob": "옥수숫대",
+ "itemGroup.corn_delight": "옥수수의 기쁨"
+}

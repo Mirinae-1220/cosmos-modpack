@@ -1,0 +1,8 @@
+{
+ "block.mcwlights.covered_garden_light": "덮개 달린 정원등",
+ "block.mcwlights.round_garden_light": "둥근 정원등",
+ "block.mcwlights.striped_garden_light": "줄무늬 정원등",
+ "block.mcwlights.thin_garden_light": "가는 정원등",
+ "block.mcwlights.tower_garden_light": "탑형 정원등",
+ "itemGroup.mcwlights": "매커우의 조명과 램프"
+}

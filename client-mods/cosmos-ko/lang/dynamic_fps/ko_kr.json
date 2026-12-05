@@ -1,0 +1,8 @@
+{
+ "config.dynamic_fps.battery_critical_level_tooltip": "배터리 잔량이 어느 수준 이하일 때 위험으로 볼지 정합니다.",
+ "config.dynamic_fps.battery_indicator_debug_tooltip": "디버그 오버레이가 열려 있는 동안 배터리 표시기를 보일지 정합니다.",
+ "config.dynamic_fps.idle_condition_none_tooltip": "너무 오래 비활성 상태이면 항상 유휴 상태를 활성화합니다.",
+ "config.dynamic_fps.idle_condition_on_battery_tooltip": "너무 오래 비활성 상태이고 배터리로 작동 중이면 유휴 상태를 활성화합니다.",
+ "config.dynamic_fps.idle_condition_vanilla_tooltip": "Dynamic FPS 유휴 기능을 끄고 바닐라 설정을 대신 사용합니다.",
+ "config.dynamic_fps.ignore_initial_click_tooltip": "포커스가 없는 게임 창을 클릭할 때 실수로 들어간 입력을 무시합니다."
+}

@@ -1,0 +1,18 @@
+{
+ "canvas.help.canvasHolder.desc": "캔버스를 집어 옮기십시오. 팔레트도 같은 방식으로 옮길 수 있습니다.",
+ "canvas.help.colorPicker.desc": "도구를 선택하고 캔버스에서 색을 집어 사용자 지정 색 슬롯으로 끌어다 놓으십시오.",
+ "canvas.help.colorRemover.desc": "물을 집어 사용자 지정 색 슬롯으로 끌어다 놓으면 해당 슬롯이 지워집니다.",
+ "entity.xercapaint.canvas": "질긴 천",
+ "entity.xercapaint.easel": "이젤",
+ "item.xercapaint.item_canvas": "질긴 천",
+ "item.xercapaint.item_canvas_glass": "유리 캔버스",
+ "item.xercapaint.item_canvas_glass_large": "큰 유리 캔버스",
+ "item.xercapaint.item_canvas_glass_long": "가로로 긴 유리 캔버스",
+ "item.xercapaint.item_canvas_glass_tall": "세로로 긴 유리 캔버스",
+ "item.xercapaint.item_canvas_large": "큰 캔버스",
+ "item.xercapaint.item_canvas_long": "가로로 긴 캔버스",
+ "item.xercapaint.item_canvas_tall": "세로로 긴 캔버스",
+ "item.xercapaint.item_easel": "이젤",
+ "item.xercapaint.item_palette": "팔레트",
+ "itemGroup.xercapaint.paint_tab": "물감"
+}

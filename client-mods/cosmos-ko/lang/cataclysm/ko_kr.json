@@ -1,0 +1,12 @@
+{
+ "ability.cataclysm.amethyst_cluster.desc": "주변으로 자수정 클러스터를 발사하여 개체에게 피해를 줍니다.",
+ "block.cataclysm.obsidian_fence": "흑요석 울타리",
+ "block.cataclysm.purpur_tile_pillar": "퍼퍼 타일 기둥",
+ "effect.cataclysm.dragon_wound": "용의 상처",
+ "effect.cataclysm.lightning_hex": "번개의 저주",
+ "effect.cataclysm.over_gravity": "과중력",
+ "entity.cataclysm.old_netherite_monstrosity": "낡은 네더라이트 괴물",
+ "entity.cataclysm.onyx": "오닉스",
+ "item.cataclysm.onyx_spawn_egg": "오닉스 생성 알",
+ "item.cataclysm.shift_desc": "[SHIFT]를 눌러 자세히 보기"
+}

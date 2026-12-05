@@ -1,0 +1,6 @@
+{
+ "effect.brewinandchewin.intoxication.description": "플레이어가 음식으로 포화도를 얻을 수 없게 합니다.",
+ "effect.brewinandchewin.raging.description": "개체에게 근접 피해를 줄 때 공격 속도가 5% 증가합니다. 최대 4번까지 중첩됩니다.",
+ "effect.brewinandchewin.sweet_heart.description": "기존 포화도 기반 회복에 더해, 허기 수준에 관계없이 추가로 포화도 기반 회복을 할 수 있습니다.",
+ "effect.brewinandchewin.tipsy.description": "화면이 흔들리는 효과를 줍니다. 레벨 III 이상에서는 마우스가 끌리는 느낌이 납니다. 레벨 IV 이상에서는 내가 보낸 채팅, 내 화면에 보이는 다른 플레이어의 채팅, 표지판이 뒤섞입니다. 피해를 지연시킬 수 있으며, 주황색 취기 하트로 표시됩니다."
+}

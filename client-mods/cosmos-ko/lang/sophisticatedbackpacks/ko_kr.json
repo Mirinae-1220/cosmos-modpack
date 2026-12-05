@@ -1,0 +1,19 @@
+{
+ "commands.sophisticatedbackpacks.template.list.delete.tooltip": "클릭하여 템플릿 삭제: %s",
+ "commands.sophisticatedbackpacks.template.list.export.tooltip": "클릭하여 템플릿 '%s'을(를) 데이터 팩으로 내보내기",
+ "commands.sophisticatedbackpacks.template.list.give.tooltip": "클릭하여 템플릿이 적용된 배낭을 받기: %s",
+ "item.sophisticatedbackpacks.advanced_mob_catcher_upgrade": "고급 몬스터 포획 업그레이드",
+ "item.sophisticatedbackpacks.advanced_mob_catcher_upgrade.tooltip": "웅크리고 우클릭하여 온순한 몬스터와 적대적 몬스터를 배낭 보관 칸에 포획합니다",
+ "item.sophisticatedbackpacks.mob_catcher_upgrade": "몬스터 포획 업그레이드",
+ "item.sophisticatedbackpacks.mob_catcher_upgrade.tooltip": "웅크리고 우클릭하여 온순한 몬스터를 배낭 보관 칸에 포획합니다",
+ "item.sophisticatedbackpacks.stack_upgrade_starter_tier_to_tier_1_conversion": "스택 업그레이드 변환: 입문 단계에서 1단계로",
+ "item.sophisticatedbackpacks.stack_upgrade_starter_tier_to_tier_2_conversion": "스택 업그레이드 변환: 입문 단계에서 2단계로",
+ "item.sophisticatedbackpacks.stack_upgrade_starter_tier_to_tier_3_conversion": "스택 업그레이드 변환: 입문 단계에서 3단계로",
+ "item.sophisticatedbackpacks.stack_upgrade_starter_tier_to_tier_4_conversion": "스택 업그레이드 변환: 입문 단계에서 4단계로",
+ "item.sophisticatedbackpacks.stack_upgrade_tier_1_to_tier_2_conversion": "스택 업그레이드 변환: 1단계에서 2단계로",
+ "item.sophisticatedbackpacks.stack_upgrade_tier_1_to_tier_3_conversion": "스택 업그레이드 변환: 1단계에서 3단계로",
+ "item.sophisticatedbackpacks.stack_upgrade_tier_1_to_tier_4_conversion": "스택 업그레이드 변환: 1단계에서 4단계로",
+ "item.sophisticatedbackpacks.stack_upgrade_tier_2_to_tier_3_conversion": "스택 업그레이드 변환: 2단계에서 3단계로",
+ "item.sophisticatedbackpacks.stack_upgrade_tier_2_to_tier_4_conversion": "스택 업그레이드 변환: 2단계에서 4단계로",
+ "item.sophisticatedbackpacks.stack_upgrade_tier_3_to_tier_4_conversion": "스택 업그레이드 변환: 3단계에서 4단계로"
+}

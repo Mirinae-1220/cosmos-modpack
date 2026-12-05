@@ -1,0 +1,6 @@
+{
+ "config.jamlib.matches_regex_tooltip": "값이 다음 정규식과 일치해야 합니다: %s",
+ "config.jamlib.requires_restart_tooltip": "이 변경 사항을 적용하려면 재시작이 필요합니다",
+ "config.jamlib.reset_tooltip": "기본값으로 초기화",
+ "config.jamlib.within_range_tooltip": "값은 %d 이상 %d 이하여야 합니다"
+}

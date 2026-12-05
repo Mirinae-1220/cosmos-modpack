@@ -1,0 +1,18 @@
+{
+ "block.endersdelight.amberveil_mushroom": "앰버베일",
+ "block.endersdelight.chorusflame_bush": "후렴불꽃",
+ "block.endersdelight.ethereal_saffron_bush": "영묘한 사프란",
+ "block.endersdelight.stuffed_shulker": "속 채운 셜커",
+ "block.endersdelight.voidpepper_bush": "공허 고추",
+ "effect.endersdelight.phasing.description": "엔더맨을 흉내 냅니다. 물에 닿으면 피해를 입고, 어떤 피해든 받으면 근처 어딘가로 순간이동합니다.",
+ "item.endersdelight.amberveil_stew": "앰버베일 스튜",
+ "item.endersdelight.amberveiled_curry": "앰버베일 커리",
+ "item.endersdelight.chicken_curry": "치킨 커리",
+ "item.endersdelight.sight_fragments": "시야 파편",
+ "item.endersdelight.steak_fries": "감자튀김을 곁들인 스테이크",
+ "item.endersdelight.veil_of_flames_risotto": "불꽃 장막 리조또",
+ "itemGroup.endersdelight": "엔더의 기쁨",
+ "tooltip.endersdelight.enderman_sight": "식칼로 엔더맨을 처치하면 얻습니다",
+ "tooltip.endersdelight.mite_crust": "식칼로 엔더마이트를 처치하면 얻습니다",
+ "tooltip.endersdelight.shulker_mollusk": "식칼로 셜커를 처치하면 얻습니다"
+}

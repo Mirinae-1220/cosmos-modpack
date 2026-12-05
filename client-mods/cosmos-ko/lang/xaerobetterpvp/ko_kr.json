@@ -1,0 +1,6 @@
+{
+ "gui.xaero_entity_tooltip_settings": "아이템 툴팁 설정",
+ "gui.xaero_item_tooltip": "아이템 툴팁",
+ "gui.xaero_item_tooltip_min_lines": "최소 줄 수",
+ "gui.xaero_item_tooltip_time": "표시 시간"
+}

@@ -1,0 +1,15 @@
+{
+ "command.pingwheel.channel.get.description": "현재 채널을 확인합니다",
+ "command.pingwheel.channel.set.description": "채널을 설정합니다. 기본 채널은 \"\"를 사용하세요",
+ "command.pingwheel.config.description": "설정 화면을 엽니다",
+ "command.pingwheel.default_channel.get.description": "현재 기본 채널 모드를 확인합니다",
+ "command.pingwheel.default_channel.set.description": "기본 채널 모드를 설정합니다",
+ "command.pingwheel.player_tracking.get.description": "플레이어 추적이 현재 활성화되어 있는지 확인합니다",
+ "command.pingwheel.player_tracking.set.description": "플레이어 추적을 켜거나 끕니다",
+ "command.pingwheel.rate_limit.get.description": "핑 사용 횟수의 현재 제한을 확인합니다",
+ "command.pingwheel.rate_limit.set.description": "핑 사용 횟수의 제한을 설정합니다",
+ "command.pingwheel.regen_time.get.description": "핑 사용 횟수가 재생되는 현재 시간을 확인합니다",
+ "command.pingwheel.regen_time.set.description": "핑 사용 횟수가 재생되는 시간을 설정합니다",
+ "settings.pingwheel.channel.tooltip": "같은 채널에 있는 플레이어와만 핑을 주고받습니다",
+ "settings.pingwheel.player_info_mode.hold.tooltip": "\"%s\" (%s) 키를 누르고 있으면 플레이어 정보가 표시됩니다"
+}

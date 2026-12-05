@@ -4,3 +4,4 @@ __pycache__/
 server-mods/*/out/
 server-mods/*/test/out/
 server-mods/*/test/*.jar
+client-mods/*/out/

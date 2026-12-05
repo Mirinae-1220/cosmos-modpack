@@ -1,0 +1,18 @@
+{
+ "gui.solonion.food_book.benefits.active_tooltip": "음식 다양성이 이 기준보다 높으므로 이 혜택이 활성화되어 있습니다.",
+ "gui.solonion.food_book.benefits.inactive_tooltip": "음식 다양성이 이 기준보다 높아지면 이 혜택이 활성화됩니다.",
+ "gui.solonion.food_book.food_queue_tooltip": "음식 다양성에 기여하는, 과거에 먹은 모든 음식의 목록입니다.",
+ "gui.solonion.inventory.tooltip": "SOL 어니언 통계\n다양성: %s",
+ "gui.solonion.tooltip.disabled": "이 음식은 음식 다양성에 기여하지 않습니다.",
+ "gui.solonion.tooltip.diversity": "다양성",
+ "gui.solonion.tooltip.last_eaten": "마지막으로 먹은 때: %d끼 전",
+ "gui.solonion.tooltip.last_eaten_singular": "마지막으로 먹은 때: %d끼 전",
+ "item.solonion.container.golden_lunchbox": "황금 도시락통",
+ "item.solonion.container.lunchbag": "도시락 가방",
+ "item.solonion.container.lunchbox": "도시락통",
+ "item.solonion.container.open": "%s + %s로 열기",
+ "item.solonion.food_book": "음식 도감",
+ "item.solonion.golden_lunchbox": "황금 도시락통",
+ "item.solonion.lunchbag": "도시락 가방",
+ "item.solonion.lunchbox": "도시락통"
+}

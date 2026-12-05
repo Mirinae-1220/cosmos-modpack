@@ -1,0 +1,12 @@
+{
+ "appleskin.configuration.maxHudOverlayFlashAlpha.tooltip": "깜빡이는 아이콘이 가장 잘 보일 때의 알파 값입니다 (1.0 = 완전 불투명, 0.0 = 완전 투명)",
+ "appleskin.configuration.showFoodExhaustionHudUnderlay.tooltip": "true이면 허기 막대 뒤에 음식 소모도를 진행 막대로 표시합니다",
+ "appleskin.configuration.showFoodHealthHudOverlay.tooltip": "true이면 체력 막대에 음식으로 회복되는 예상 체력을 표시합니다",
+ "appleskin.configuration.showFoodStatsInDebugOverlay.tooltip": "true이면 디버그 화면에 허기, 포화도, 소모도 수치를 표시합니다",
+ "appleskin.configuration.showFoodValuesHudOverlay.tooltip": "true이면 현재 들고 있는 음식으로 회복되는 허기(showSaturationHudOverlay가 true이면 포화도 포함)를 표시합니다",
+ "appleskin.configuration.showFoodValuesHudOverlayWhenOffhand.tooltip": "true이면 보조 손에 든 음식에도 허기/포화도/체력 오버레이를 활성화합니다",
+ "appleskin.configuration.showFoodValuesInTooltip.tooltip": "true이면 SHIFT를 누르고 있는 동안 음식 툴팁에 허기와 포화도 수치를 표시합니다",
+ "appleskin.configuration.showFoodValuesInTooltipAlways.tooltip": "true이면 SHIFT 없이도 음식 툴팁에 허기와 포화도 수치를 자동으로 표시합니다",
+ "appleskin.configuration.showSaturationHudOverlay.tooltip": "true이면 허기 막대 위에 현재 포화도를 겹쳐 표시합니다",
+ "appleskin.configuration.showVanillaAnimationsOverlay.tooltip": "true이면 체력/허기 오버레이가 마인크래프트의 아이콘 애니메이션에 맞춰 흔들립니다"
+}

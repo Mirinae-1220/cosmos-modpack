@@ -1,0 +1,6 @@
+{
+ "cloth_config.voicechat.config.ptt_deactivation_delay.description": "푸시 투 토크를 사용할 때 마이크가 비활성화되기까지 걸리는 시간입니다.\n1은 20밀리초, 2는 40ms, 3은 60ms 같은 식입니다.",
+ "cloth_config.voicechat.config.show_hud_icons.description": "HUD의 음성 채팅 아이콘을 표시할지 여부",
+ "cloth_config.voicechat.config.show_nametag_icons.description": "플레이어 이름 옆의 음성 채팅 아이콘을 표시할지 여부",
+ "message.voicechat.onboarding.voice.description": "마이크 테스트를 켜고 말할 때 자신의 목소리가 들리는지 확인하세요. 들리지 않으면 수동 음성 활성화를 사용하고 음성 활성화 임계값을 조정하세요."
+}

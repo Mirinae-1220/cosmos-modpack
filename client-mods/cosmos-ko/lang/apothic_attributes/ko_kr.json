@@ -1,0 +1,7 @@
+{
+ "apothic_attributes:cooldown_reduction.desc": "발동형 능력과 효과의 재사용 대기시간을 줄입니다. 재사용 대기시간은 ⌛ 기호를 사용합니다.",
+ "attribute.name.generic.gravity.desc": "지면 방향 가속도입니다(블록/s²).",
+ "attribute.name.generic.step_height.desc": "점프하지 않고 올라설 수 있는 블록 높이입니다.",
+ "attribute.name.player.block_interaction_range.desc": "블록과 상호작용할 수 있는 거리입니다(블록 단위).",
+ "attribute.name.player.entity_interaction_range.desc": "엔티티와 상호작용할 수 있는 거리입니다(블록 단위)."
+}

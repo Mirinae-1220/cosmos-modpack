@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.5",
+ "packVersion": "1.1.6",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,14 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.6",
+   "date": "2026-12-05",
+   "changes": [
+    "feat: 모드 아이템 이름과 설명 한국어 번역 추가",
+    "fix: 퀘스트 속 아이템 이름을 한국어 이름으로 수정"
+   ]
+  },
   {
    "version": "1.1.5",
    "date": "2026-12-05",
@@ -102,7 +110,7 @@
    ]
   }
  ],
- "generated": "2026-12-05T10:01:12Z",
+ "generated": "2026-12-05T10:13:28Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2107,16 +2115,16 @@
   {
    "path": "config/ftbquests/quests/lang/en_us.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/en_us.snbt",
-   "sha1": "fec73e2e39230205b63f84a53a8e5c9cfedc61a8",
-   "size": 176319,
+   "sha1": "4c99f07c8e73d9ebff1f9b13487182b281bd4f81",
+   "size": 176462,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/lang/ko_kr.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/ko_kr.snbt",
-   "sha1": "fec73e2e39230205b63f84a53a8e5c9cfedc61a8",
-   "size": 176319,
+   "sha1": "4c99f07c8e73d9ebff1f9b13487182b281bd4f81",
+   "size": 176462,
    "side": "both",
    "kind": "config"
   },
@@ -2253,6 +2261,14 @@
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/cosmos/original-keys.txt",
    "sha1": "89bfd9059f5bda8ddccf5b6b32a083690c956af1",
    "size": 1423,
+   "side": "client",
+   "kind": "config"
+  },
+  {
+   "path": "mods/cosmos-ko.jar",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/mods/cosmos-ko.jar",
+   "sha1": "e234917a0485940714cd45ab1c56deb0c9cee65a",
+   "size": 261497,
    "side": "client",
    "kind": "config"
   },

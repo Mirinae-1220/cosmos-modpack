@@ -1,0 +1,6 @@
+{
+ "config.jupiter.general.configButtonReplacement.tooltip": "모드 메뉴의 설정 열기 버튼을 Jupiter로 연결할지 여부입니다",
+ "config.jupiter.general.loadClothConfigs.tooltip": "Cloth Config API의 설정 파일을 불러옵니다",
+ "config.jupiter.general.loadForgeConfigs.tooltip": "(Neo)Forge 및 Forge Config API Port의 설정 파일을 불러옵니다",
+ "config.jupiter.general.redirectAutoConfigScreen.tooltip": "Auto Config 화면을 Jupiter 설정 화면으로 대체합니다."
+}

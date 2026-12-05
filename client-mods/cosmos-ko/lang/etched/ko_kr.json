@@ -1,0 +1,21 @@
+{
+ "block.etched.album_jukebox": "앨범 주크박스",
+ "block.etched.etching_table": "각인대",
+ "block.etched.radio": "라디오",
+ "entity.etched.jukebox_minecart": "주크박스가 실린 광산 수레",
+ "entity.minecraft.villager.bard": "음유시인",
+ "entity.minecraft.villager.etched.bard": "음유시인",
+ "item.etched.album_cover": "앨범 커버",
+ "item.etched.blank_music_disc": "빈 음반",
+ "item.etched.boombox": "붐박스",
+ "item.etched.boombox.pause": "%s + %s: 일시정지",
+ "item.etched.boombox.paused": "일시정지됨",
+ "item.etched.boombox.records": "음반:",
+ "item.etched.complex_music_label": "복합 음악 라벨",
+ "item.etched.etched_music_disc": "각인된 음반",
+ "item.etched.etched_music_disc.album": "(앨범)",
+ "item.etched.jukebox_minecart": "주크박스가 실린 광산 수레",
+ "item.etched.music_label": "음악 라벨",
+ "item.etched.portal_radio": "포털 라디오",
+ "sound_source.etched.info": "%s - %s"
+}

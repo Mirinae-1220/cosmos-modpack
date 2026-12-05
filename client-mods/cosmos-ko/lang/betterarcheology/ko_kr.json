@@ -1,0 +1,9 @@
+{
+ "advancements.netherite_brush.description": "때로 위대함으로 가는 길은 의심스러운 선택으로 포장되어 있지만, 먼지로 포장되는 일은 결코 없습니다.",
+ "entity.betterarcheology.bombentity": "녹슨 폭탄",
+ "entity.minecraft.villager.betterarcheology.archeologist": "고고학자",
+ "item.betterarcheology.identified_artifact_info": "무작위 확률 1/식별된 유물의 수",
+ "item.betterarcheology.music_disc_swings": "음반",
+ "item.betterarcheology.music_disc_swings_desc": "Axolotl - 스윙스",
+ "item.betterarcheology.netherite_brush": "네더라이트 솔"
+}

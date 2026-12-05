@@ -1,0 +1,6 @@
+{
+ "create.gui.stock_keeper.jei_sync.none.description": "재고 관리자와 레시피 뷰어의 검색은 서로 독립적으로 유지됩니다",
+ "create.gui.stock_keeper.jei_sync.sync_both.description": "재고 관리자와 레시피 뷰어의 검색이 동기화됩니다",
+ "create.gui.stock_keeper.jei_sync.sync_from_jei.description": "레시피 뷰어에서 검색하면 재고 관리자에도 똑같이 반영됩니다",
+ "create.gui.stock_keeper.jei_sync.sync_from_stock_keeper.description": "재고 관리자에서 검색하면 레시피 뷰어에도 똑같이 반영됩니다"
+}

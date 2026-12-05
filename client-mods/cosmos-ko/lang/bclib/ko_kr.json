@@ -1,0 +1,9 @@
+{
+ "bclib.updates.description": "설치된 모드 중 일부가 오래되었습니다. 저희는 콘텐츠를 꾸준히 개선하고 확장하며 중요한 버그 수정도 제공하고 있습니다.\n아래 링크를 통해 모드를 업데이트해 주십시오.",
+ "bclib.welcome.description": "... 그리고 저희 모드를 내려받아 플레이해 주셔서 **진심으로 감사드립니다**. 저희만큼 즐거우셨으면 좋겠습니다.\n\n시작하기 전에 몇 가지 설정이 필요하니, 다음의 지루한 부분을 계속 읽어 주십시오.",
+ "tooltip.bclib.place_on": "설치 가능한 곳: %s",
+ "tooltip.bclib.place_underwater": "물속에서 설치 가능",
+ "tooltip.bclib.place_underwater_depth": "최소 깊이: %d",
+ "tooltip.bclib.place_underwater_on": "물속에서 설치 가능한 곳: %s",
+ "tooltip.bclib.pottable_on": "화분에 심을 수 있는 곳: %s"
+}

@@ -1,0 +1,10 @@
+{
+ "advancements.mutantmonsters.burn_zombie_burn.description": "쓰러진 돌연변이 좀비에게 부싯돌과 부시로 불을 붙이세요",
+ "advancements.mutantmonsters.root.description": "맞서 싸워야 할 돌연변이 생물과 야수들. 승리할 것인가, 쓰러질 것인가?",
+ "effect.mutantmonsters.chemical_x": "화학 물질 X",
+ "entity.mutantmonsters.endersoul_clone": "엔더소울 분신",
+ "item.minecraft.lingering_potion.effect.chemical_x": "잔류형 화학 물질 X 물약",
+ "item.minecraft.potion.effect.chemical_x": "화학 물질 X 물약",
+ "item.minecraft.splash_potion.effect.chemical_x": "투척용 화학 물질 X 물약",
+ "item.minecraft.tipped_arrow.effect.chemical_x": "화학 물질 X 화살"
+}

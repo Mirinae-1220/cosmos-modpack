@@ -1,0 +1,18 @@
+{
+ "item.kiwi.first_item.tip": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.\n\nUt enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.\n\nExcepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+ "item.kiwi.first_item.tip.shift": "§2Curabitur pretium tincidunt lacus. Nulla gravida orci a odio.\n\nNullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.\n\nInteger in mauris eu nibh euismod gravida.",
+ "kiwi.config.cosmeticScreenKeybind.desc": "가능한 치장 아이템이 있으면 K를 누르고 있어 키위 치장 화면을 엽니다",
+ "kiwi.config.debug.NBTTooltip.desc": "Shift를 누르고 있는 동안 고급 툴팁(F3+H)에 아이템 NBT를 표시합니다",
+ "kiwi.config.debug.tagsPerPage.desc": "고급 툴팁에서 페이지당 표시할 태그 수",
+ "kiwi.config.debug.tagsTooltip": "태그 툴팁",
+ "kiwi.config.debug.tagsTooltip.desc": "고급 툴팁(F3+H)에 아이템 태그를 표시합니다",
+ "kiwi.config.debug.tagsTooltipAppendKeybindHint": "태그 툴팁 키 설정 안내 추가",
+ "kiwi.config.globalTooltip": "전역 툴팁",
+ "kiwi.config.globalTooltip.desc": "아이템 툴팁을 전역적으로 추가하는 기능을 활성화합니다",
+ "kiwi.config.noMicrosoftTelemetry.desc": "마이크로소프트 모장이 추가한 데이터 수집을 비활성화합니다",
+ "kiwi.config.qol.hideDataComponentsTooltip": "데이터 컴포넌트 툴팁 숨기기",
+ "kiwi.config.qol.suppressExperimentalSettingsWarning.desc": "월드 접속 시 실험적 설정 경고 화면을 건너뜁니다",
+ "modmenu.descriptionTranslation.kiwi": "마인크래프트 모딩 라이브러리",
+ "tip.kiwi.debug_tooltip": "==========\n키위와 Snownee의 다른 모드를 사용해 주셔서 감사합니다!\n디버그 태그 툴팁이 활성화되어 있습니다. 비활성화하려면 %s을(를) 누르십시오.\nAlt 키를 누르면 태그 목록을 볼 수 있습니다. 태그가 표시된 동안 Alt / Ctrl+Alt를 눌러 페이지를 이동합니다.\n==========",
+ "tip.kiwi.debug_tooltip.success": "디버그 툴팁이 비활성화되었습니다. 설정에서 다시 활성화할 수 있습니다."
+}

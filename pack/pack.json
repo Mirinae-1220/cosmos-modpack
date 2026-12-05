@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.5",
+ "packVersion": "1.1.6",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -29,6 +29,14 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.6",
+   "date": "2026-12-05",
+   "changes": [
+    "feat: 모드 아이템 이름과 설명 한국어 번역 추가",
+    "fix: 퀘스트 속 아이템 이름을 한국어 이름으로 수정"
+   ]
+  },
   {
    "version": "1.1.5",
    "date": "2026-12-05",
