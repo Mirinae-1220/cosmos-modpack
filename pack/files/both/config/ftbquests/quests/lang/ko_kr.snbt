@@ -147,4 +147,523 @@
 	quest.6DB89F2F2016F0BA.quest_desc: ["지옥 책장으로 마법부여대를 강화하면 더 높은 레벨의 마법부여를 할 수 있습니다."]
 	quest.606CED3BDDF93141.title: "새로운 무기"
 	quest.606CED3BDDF93141.quest_desc: ["&bSimply Swords&r와 &bBetter Combat&r 덕분에 무기마다 공격 동작과 콤보가 다릅니다.", "롱소드, 카타나, 대도끼 등 마음에 드는 무기를 찾아 보세요."]
+	quest.249EF2756FEA390B.title: "나만의 기술"
+	quest.249EF2756FEA390B.quest_desc: ["이 서버에는 &bPufferfish's Skills&r 기술 나무가 있습니다.", "캐기, 싸우기, 농사 같은 활동을 하면 경험이 쌓이고, 포인트로 원하는 능력을 찍을 수 있습니다.", "기술 화면을 여는 키는 설정 → 조작 → 키 설정의 &bSkills&r 항목에서 확인하세요."]
+	quest.05262A13DF8AF41C.title: "하늘을 활공하다"
+	quest.05262A13DF8AF41C.quest_desc: ["&b패러세일&r을 손에 들고 높은 곳에서 뛰어내리면 펼쳐져 천천히 날아갑니다.", "패러세일로 나는 동안 화면의 &e스태미나&r가 줄어듭니다. 바닥나면 땅에서 잠시 쉬어야 합니다. 달리기와 수영은 스태미나를 쓰지 않습니다.", "&6팁&r: 모닥불 위에서는 올라가는 바람을 타고 더 높이 오를 수 있습니다."]
+	quest.24A67703D035A919.title: "극복의 증표"
+	quest.24A67703D035A919.quest_desc: ["&b극복의 증표&r는 구조물 상자나 강한 몬스터에게서 얻습니다.", "세계 곳곳의 작은 사당에 있는 &e여신상&r에서 증표 4개를 &c생명의 그릇&r(최대 체력)이나 &a스태미나의 그릇&r으로 바꿀 수 있습니다."]
+	quest.57EE6E19129486B3.title: "여기 봐!"
+	quest.57EE6E19129486B3.quest_desc: ["&bPing Wheel&r로 바라보는 곳에 표시를 찍어 친구에게 알려 줄 수 있습니다.", "말로 설명하기 어려운 위치를 알려 줄 때 편합니다.", "핑 키는 설정 → 조작 → 키 설정의 &bPing Wheel&r 항목에서 확인하세요."]
+	quest.3B8EC6E6503CB243.title: "골고루 먹기"
+	quest.3B8EC6E6503CB243.quest_desc: ["이 서버에서는 최근에 먹은 음식이 &b다양할수록&r 좋은 효과(최대 체력 등)가 생깁니다.", "같은 음식만 계속 먹으면 다양성 점수가 떨어집니다. '세계의 요리' 장을 참고해 골고루 드세요.", "&b도시락 가방&r에 음식을 넣어 두면 점수에 가장 좋은 음식을 알아서 골라 먹습니다.", "지금 점수와 효과는 &b음식 책&r(Food Book)에서 확인할 수 있습니다.", "&c죽으면 먹은 음식 기록이 초기화되니 주의하세요.&r"]
+	quest.3DDB1A5EB528D6AE.title: "거래소"
+	quest.3DDB1A5EB528D6AE.quest_desc: ["&b거래소&r를 놓으면 주변 주민들의 거래를 한 화면에서 모아 볼 수 있습니다.", "주민을 하나하나 찾아다니지 않아도 됩니다."]
+	quest.46D12F4C09047982.title: "잊힌 폐허"
+	quest.46D12F4C09047982.quest_desc: ["&bStructory&r가 추가한 작은 폐허, 오두막, 묘지 같은 구조물을 찾아보세요.", "평범한 숲에도 이야기가 숨어 있습니다."]
+	quest.07B6BAA5FAE3E146.title: "새로운 저택"
+	quest.07B6BAA5FAE3E146.quest_desc: ["&bRepurposed Structures&r는 지역마다 모습이 다른 저택, 광산, 전초기지를 추가합니다.", "어느 지역이든 저택을 하나 찾아보세요. 안에는 강한 몬스터가 있습니다!"]
+	quest.780869170BCB7F50.title: "지역 광산"
+	quest.780869170BCB7F50.quest_desc: ["사막, 정글, 얼음 지역 등 그 땅에 어울리는 모습의 폐광을 찾아보세요."]
+	quest.052473D2C634271C.title: "다른 바다의 신전"
+	quest.052473D2C634271C.quest_desc: ["얼음, 정글, 사막, 네더에도 해저 신전처럼 생긴 거대한 신전이 있습니다."]
+	quest.2F0E59722FA03BF4.title: "고고학자의 솔"
+	quest.2F0E59722FA03BF4.quest_desc: ["&b철 솔&r은 일반 솔보다 빨리 털어 냅니다.", "수상한 모래와 흙을 털면 유물, 도자기 조각, 화석이 나옵니다."]
+	quest.6106FD2A9BC709FE.title: "미확인 유물"
+	quest.6106FD2A9BC709FE.quest_desc: ["발굴하다 보면 &e미확인 유물&r이 나옵니다.", "&b고고학 테이블&r에서 감정하면 특별한 효과가 있는 유물이 됩니다."]
+	quest.6278AD4688E79CF0.title: "화석 수집"
+	quest.6278AD4688E79CF0.quest_desc: ["오래된 지층에서 동물의 &e화석 조각&r을 찾을 수 있습니다.", "머리와 몸통을 모아 맞추면 장식이 되고, 가까이 있으면 효과도 있습니다.", "&e늑대 화석&r을 완성해 보세요."]
+	quest.35519EB248B254C7.title: "지하정원"
+	quest.35519EB248B254C7.quest_desc: ["&b석재 벽돌&r로 네더 차원문과 같은 모양의 틀을 만들고 &e카탈리스트&r로 우클릭하면 &b지하정원&r으로 가는 문이 열립니다.", "어둡고 거대한 버섯 숲이 펼쳐진 곳입니다. 횃불을 넉넉히 챙기세요.", "자세한 내용은 '깊은 세계' 장에 있습니다."]
+	quest.4D25204721D6C806.title: "강철잎"
+	quest.4D25204721D6C806.quest_desc: ["황혼의 숲에서는 보스를 순서대로 쓰러뜨려야 다음 지역이 열립니다.", "강철잎은 황혼의 숲에서 얻는 첫 금속 재료입니다."]
+	quest.15F8710235F5AE64.title: "아이언우드"
+	quest.15F8710235F5AE64.quest_desc: ["뿌리와 철로 만드는 아이언우드입니다."]
+	quest.6D19104FD9D9C6AD.title: "기사금속"
+	quest.6D19104FD9D9C6AD.quest_desc: ["고블린 기사들이 떨어뜨리는 갑옷 조각으로 만드는 단단한 금속입니다."]
+	quest.3134BABCC4111B28.title: "파이어리 주괴"
+	quest.3134BABCC4111B28.quest_desc: ["히드라의 피로 만드는 뜨거운 금속입니다."]
+	quest.076891AE0ED3F971.title: "트로피 받침대"
+	quest.076891AE0ED3F971.quest_desc: ["보스를 쓰러뜨리면 트로피를 얻습니다.", "&e어두운 숲&r 폐허에 있는 받침대에 트로피를 올려 보세요."]
+	quest.3DB5F455A9415823.title: "역제작대"
+	quest.3DB5F455A9415823.quest_desc: ["제작한 물건을 다시 재료로 되돌리는 신기한 작업대입니다."]
+	quest.51AA2CB9BAD6AD5D.title: "자나이트"
+	quest.51AA2CB9BAD6AD5D.quest_desc: ["에테르의 기본 보석 &b자나이트&r입니다. 닳을수록 더 빨라지는 도구를 만듭니다."]
+	quest.4F433A4344A01505.title: "제단"
+	quest.4F433A4344A01505.quest_desc: ["&e제단&r에서 앰브로시움을 써서 물건에 마법을 불어넣습니다."]
+	quest.5FC531D553A1E555.title: "그라비타이트"
+	quest.5FC531D553A1E555.quest_desc: ["떠오르는 금속 &d그라비타이트&r입니다. 제단에서 마법을 불어넣어 쓰세요."]
+	quest.1C8FD531595ED7DF.title: "모아 키우기"
+	quest.1C8FD531595ED7DF.quest_desc: ["&e부화기&r에 모아 알을 넣으면 탈 수 있는 모아가 태어납니다."]
+	quest.14049E6D9EBFE2DE.title: "꿀 수정"
+	quest.14049E6D9EBFE2DE.quest_desc: ["벌들의 세계에서 &e꿀 수정 조각&r을 모아 보세요. 방패와 대포를 만들 수 있습니다."]
+	quest.43385A1FBB90D987.title: "벌침 창"
+	quest.43385A1FBB90D987.quest_desc: ["벌침으로 만든 창입니다. 던질 수도 있습니다."]
+	quest.596D33BA14C96460.title: "벌의 정수"
+	quest.596D33BA14C96460.quest_desc: ["여왕벌의 부탁을 모두 들어주면 &6벌의 정수&r를 받을 수 있습니다. 먹으면 벌들의 친구가 됩니다."]
+	quest.6B33C49484CFB32D.title: "영혼 가루"
+	quest.6B33C49484CFB32D.quest_desc: ["반대편(Otherside)의 스컬크 생물에게서 영혼 가루와 수정을 얻습니다."]
+	quest.7972784159C90309.title: "공명석"
+	quest.7972784159C90309.quest_desc: ["반대편에서 나는 &b공명석&r으로 소리 없이 움직이는 장비를 만듭니다."]
+	quest.3479743E630A60F4.title: "깊은 곳의 심장"
+	quest.3479743E630A60F4.quest_desc: ["워든의 힘이 담긴 &5깊은 곳의 심장&r입니다."]
+	quest.75A54653EA793FBC.title: "스컬크 겉날개"
+	quest.75A54653EA793FBC.quest_desc: ["반대편 깊은 곳에서만 얻을 수 있는 특별한 겉날개입니다."]
+	quest.019B89C11A55A99B.title: "돌연변이 좀비"
+	quest.019B89C11A55A99B.quest_desc: ["가끔 평범한 몬스터 대신 거대한 &c돌연변이&r가 나타납니다.", "돌연변이 좀비는 땅을 내리쳐 주변을 날려 버리고, 쓰러져도 다시 일어납니다. 불로 마무리하세요."]
+	quest.1C4E4BAB307A94D2.title: "돌연변이 크리퍼"
+	quest.1C4E4BAB307A94D2.quest_desc: ["돌연변이 크리퍼는 몸을 날려 덮치고 큰 폭발을 일으킵니다. 거리를 두세요!"]
+	quest.2CCB44DCE6A6ADA1.title: "돌연변이 스켈레톤"
+	quest.2CCB44DCE6A6ADA1.quest_desc: ["돌연변이 스켈레톤은 화살을 여러 발 쏩니다. 쓰러뜨리면 뼈 갑옷 조각을 얻을 수 있습니다."]
+	quest.67C4A86DFB0E27FC.title: "돌연변이 엔더맨"
+	quest.67C4A86DFB0E27FC.quest_desc: ["돌연변이 엔더맨은 블록을 던지고 순간이동합니다. 쓰러뜨리면 &5엔더소울 손&r을 얻을 수 있습니다."]
+	quest.30193ABFA6662850.title: "환술사"
+	quest.30193ABFA6662850.quest_desc: ["외딴 오두막에 숨어 사는 &d환술사&r는 분신을 만들어 헷갈리게 합니다.", "진짜를 찾아 쓰러뜨리세요."]
+	quest.3B78DBB924E78446.title: "와일드파이어"
+	quest.3B78DBB924E78446.quest_desc: ["네더 깊은 곳의 &c성채(Citadel)&r를 지키는 블레이즈들의 우두머리입니다. 방패를 두르고 불덩이를 쏟아붓습니다."]
+	quest.060F96CE43D0B6F2.title: "드래곤 뼈"
+	quest.060F96CE43D0B6F2.quest_desc: ["&bIce and Fire&r의 드래곤은 동굴이나 둥지에서 잠들어 있습니다.", "드래곤을 쓰러뜨리면 뼈, 비늘, 피, 그리고 운이 좋으면 알을 얻습니다."]
+	quest.301DD589E7BF29AD.title: "드래곤 비늘"
+	quest.301DD589E7BF29AD.quest_desc: ["드래곤 비늘은 드래곤 색깔마다 다릅니다. 같은 색 비늘로 불이나 얼음에 강한 갑옷을 만듭니다.", "아무 색이든 비늘 갑옷 한 벌을 맞췄다면 체크하세요."]
+	quest.1CD9029EE469EC39.title: "드래곤의 피"
+	quest.1CD9029EE469EC39.quest_desc: ["드래곤의 피로 뼈 무기에 불이나 얼음의 힘을 입힐 수 있습니다. 이 퀘스트에는 &c파이어 드래곤의 피&r가 필요합니다."]
+	quest.625DD09459E17209.title: "드래곤 알"
+	quest.625DD09459E17209.quest_desc: ["드래곤 알을 알맞은 환경에 두면 새끼 드래곤이 태어납니다. 알을 얻었다면 체크하고, 직접 키워 타고 날아 보세요!"]
+	quest.2AB55191EA35E100.title: "드래곤 스틸"
+	quest.2AB55191EA35E100.quest_desc: ["&c화염의 드래곤 용광로&r에서 만드는 최고급 금속입니다. 파이어 드래곤 스틸 주괴 4개를 모으세요."]
+	quest.5B1B8DB74044E2C1.title: "위더라이트"
+	quest.5B1B8DB74044E2C1.quest_desc: ["&bL_Ender's Cataclysm&r의 보스들은 특별한 금속을 떨어뜨립니다."]
+	quest.6B3D5A14A72404B6.title: "고대의 금속"
+	quest.6B3D5A14A72404B6.quest_desc: ["사막의 고대 유적에서 얻는 금속입니다."]
+	quest.1F4C0C33D90B1401.title: "커스뮴"
+	quest.1F4C0C33D90B1401.quest_desc: ["저주받은 피라미드 깊은 곳에서 얻는 금속입니다."]
+	quest.084FEF22C5E26114.title: "첫 관문"
+	quest.084FEF22C5E26114.quest_desc: ["&bGateways to Eternity&r의 &e관문 진주&r를 만들어 쓰면 몬스터가 몇 차례에 걸쳐 몰려오는 관문이 열립니다.", "모든 웨이브를 막아 내면 보상이 쏟아집니다. 관문 진주 만드는 법은 JEI에서 확인하세요.", "관문 하나를 끝까지 막아 냈다면 체크하세요."]
+	quest.4D47794E3BF8BB73.title: "끝없는 관문"
+	quest.4D47794E3BF8BB73.quest_desc: ["끝없이 몰려오는 블레이즈 관문입니다. 친구들과 함께 몇 웨이브까지 버티는지 겨뤄 보세요.", "10웨이브 이상 버텼다면 체크하세요."]
+	quest.249B27EB311DD56B.title: "룬석"
+	quest.249B27EB311DD56B.quest_desc: ["빈 룬석에 각 마법 계열의 힘을 담으면 룬이 됩니다. 주문서와 장비의 재료입니다."]
+	quest.0BD9C1C59E8AD09C.title: "두루마리 대장간"
+	quest.0BD9C1C59E8AD09C.quest_desc: ["두루마리 대장간에서 잉크와 종이로 &e주문 두루마리&r를 직접 만듭니다. &e각인 테이블&r에서 주문서에 옮겨 담으세요."]
+	quest.49BD0EE0BF18FB17.title: "철제 책"
+	quest.49BD0EE0BF18FB17.quest_desc: ["주문을 더 많이 담을 수 있는 주문서입니다."]
+	quest.344DDF13A6CBCBE7.title: "마법이 부여된 주문서"
+	quest.344DDF13A6CBCBE7.quest_desc: ["다이아몬드로 만든 고급 주문서입니다."]
+	quest.57F42777C1A28652.title: "고대의 서"
+	quest.57F42777C1A28652.quest_desc: ["전설로만 전해지는 주문서입니다. 강력한 적이 지키는 곳에서 찾아보세요."]
+	quest.67778EE7CE274466.title: "강화 구슬"
+	quest.67778EE7CE274466.quest_desc: ["빈 강화 구슬에 계열의 힘을 담아 &e신비한 모루&r에서 장비에 더하면 그 계열 주문이 강해집니다."]
+	quest.0BFFFB179B4D1EBD.title: "미스릴"
+	quest.0BFFFB179B4D1EBD.quest_desc: ["깊은 곳에서 나는 &b미스릴&r은 최고급 마법 장비의 재료입니다."]
+	quest.58FDD07696893E53.title: "보석 세공"
+	quest.58FDD07696893E53.quest_desc: ["&bApotheosis&r의 보석은 &e보석 세공 작업대&r에서 더 높은 등급으로 올릴 수 있습니다."]
+	quest.78153926D5BCE386.title: "재단조"
+	quest.78153926D5BCE386.quest_desc: ["&e재단조 작업대&r에서 장비의 특수 능력(접사)을 다시 굴릴 수 있습니다."]
+	quest.19C795CC82D44BFE.title: "소켓의 인장"
+	quest.19C795CC82D44BFE.quest_desc: ["소켓의 인장으로 장비에 보석 칸을 늘릴 수 있습니다."]
+	quest.62440B90854FA9BF.title: "마법 부여 도서관"
+	quest.62440B90854FA9BF.quest_desc: ["마법 부여 책을 넣어 두면 점수로 모아 두었다가 원하는 단계로 꺼낼 수 있습니다."]
+	quest.79478962E72191BA.title: "주입된 지옥책장"
+	quest.79478962E72191BA.quest_desc: ["주입된 지옥책장은 더 높은 마법 부여 수치를 줍니다."]
+	quest.0A95B0C701182120.title: "씨앗 시장"
+	quest.0A95B0C701182120.quest_desc: ["&bFarming for Blockheads&r의 &e시장&r에서는 에메랄드로 여러 작물의 씨앗과 묘목, 동물을 살 수 있습니다.", "멀리 있는 지역의 작물을 구하기 어려울 때 이용하세요."]
+	quest.55729562C9F4AA3A.title: "술통 장만"
+	quest.55729562C9F4AA3A.quest_desc: ["&b배럴&r에 재료와 물을 넣고 기다리면 음료, 치즈, 절임 음식이 만들어집니다.", "주변이 따뜻한지 차가운지에 따라 만들 수 있는 것이 달라집니다. 화로나 얼음을 옆에 두어 보세요.", "&6팁&r: JEI에서 배럴을 누르면 만들 수 있는 것을 모두 볼 수 있습니다."]
+	quest.1DDFA060CE244D43.title: "막걸리 한 잔"
+	quest.1DDFA060CE244D43.quest_desc: ["쌀로 빚는 &e막걸리&r를 만들어 보세요. 술은 마시면 잠깐 효과가 생기지만 너무 많이 마시면 취합니다."]
+	quest.469398D267FF5B1C.title: "김치 담그기"
+	quest.469398D267FF5B1C.quest_desc: ["배추와 양념을 배럴에서 발효시켜 &c김치&r를 만들어 보세요."]
+	quest.1AD3AECC8478B31A.title: "치즈 숙성"
+	quest.1AD3AECC8478B31A.quest_desc: ["배럴에서 만든 &e숙성되지 않은 치즈 덩어리&r를 바닥에 놓아 두면 시간이 지나 숙성됩니다.", "익은 치즈는 칼로 썰어 먹을 수 있습니다."]
+	quest.73B8ECF56F879368.title: "피자 파티"
+	quest.73B8ECF56F879368.quest_desc: ["치즈가 있으면 &6피자&r를 구울 수 있습니다. 바닥에 놓고 친구들과 나눠 드세요."]
+	quest.2930A22E19E041C6.title: "옥수수밭"
+	quest.2930A22E19E041C6.quest_desc: ["야생 옥수수에서 &e옥수수 알갱이&r를 얻어 심어 보세요. 키가 두 칸까지 자랍니다."]
+	quest.3A0BE1D29793B656.title: "팝콘"
+	quest.3A0BE1D29793B656.quest_desc: ["영화를 볼 때 팝콘이 빠질 수 없습니다."]
+	quest.4DE114112F7FC9B7.title: "타코"
+	quest.4DE114112F7FC9B7.quest_desc: ["또띠아를 만들어 고기와 채소를 올리면 &6타코&r가 됩니다."]
+	quest.7CDB8D54AA8CC220.title: "이국의 채소"
+	quest.7CDB8D54AA8CC220.quest_desc: ["&bCultural Delights&r는 오이, 가지, 아보카도 같은 새 작물을 추가합니다.", "야생 작물은 각 지역에서 찾을 수 있고, 아보카도는 정글 나무에서 열립니다."]
+	quest.15A18982B4EB17F0.title: "김밥 말기"
+	quest.15A18982B4EB17F0.quest_desc: ["밥과 재료를 말아 &e김밥&r을 만들어 보세요. 바닥에 놓고 썰어 먹습니다."]
+	quest.1B0DB3EFC9EA62F6.title: "아보카도 토스트"
+	quest.1B0DB3EFC9EA62F6.quest_desc: ["정글에서 아보카도를 구해 토스트에 올려 보세요."]
+	quest.711774F039BB7025.title: "매운 커리"
+	quest.711774F039BB7025.quest_desc: ["향신료를 듬뿍 넣은 &c매운 커리&r입니다."]
+	quest.2600696E4FE97269.title: "차 한 잔의 여유"
+	quest.2600696E4FE97269.quest_desc: ["&bHerbalBrews&r의 &e차 주전자&r로 여러 가지 차를 끓일 수 있습니다.", "찻잎은 말리거나 발효시키는 방법에 따라 녹차, 우롱차, 홍차가 됩니다."]
+	quest.4B8B75D29C859BD0.title: "녹차"
+	quest.4B8B75D29C859BD0.quest_desc: ["녹차를 끓여 보세요. 차를 마시면 좋은 효과가 생깁니다."]
+	quest.336ECD38D02386C5.title: "커피"
+	quest.336ECD38D02386C5.quest_desc: ["야생 커피를 찾아 원두를 모아 &6커피&r를 내려 보세요."]
+	quest.212BB6CB9748B22F.title: "네더 부엌"
+	quest.212BB6CB9748B22F.quest_desc: ["&bMy Nether's Delight&r는 호글린, 스트라이더 같은 네더 재료로 요리를 만듭니다.", "&c네더 화덕&r은 네더의 불로 요리합니다."]
+	quest.51B4ADC9BEF37480.title: "매운 호글린 스튜"
+	quest.51B4ADC9BEF37480.quest_desc: ["총알 고추를 넣은 아주 매운 스튜입니다."]
+	quest.5EDA197F1124B0A3.title: "엔드 부엌"
+	quest.5EDA197F1124B0A3.quest_desc: ["&bEnder's Delight&r는 셜커, 엔더마이트, &e후렴과&r로 요리합니다. 맛은... 장담 못 합니다."]
+	quest.38E7DEA42040979E.title: "셜커 요리"
+	quest.38E7DEA42040979E.quest_desc: ["셜커 속살을 채워 넣은 &d속 채운 셜커&r를 만들어 보세요."]
+	quest.4223A275A15758A4.title: "바다의 맛"
+	quest.4223A275A15758A4.quest_desc: ["&bOcean's Delight&r는 오징어, 가디언, 복어로 요리를 만듭니다. &e복어 롤&r(Fugu Roll)을 만들어 보세요."]
+	quest.053276C39AD7B162.title: "치즈 공방"
+	quest.053276C39AD7B162.quest_desc: ["&bLet's Do Meadow&r의 &e치즈 압착기&r로 소, 양, 염소, 물소의 젖에서 다양한 치즈를 만들 수 있습니다."]
+	quest.27AAD74BF2B12A3A.title: "치즈 한 덩이"
+	quest.27AAD74BF2B12A3A.quest_desc: ["치즈 압착기로 치즈 덩어리를 만들어 보세요."]
+	quest.4ABB5043885E4BDA.title: "퐁뒤"
+	quest.4ABB5043885E4BDA.quest_desc: ["녹인 치즈에 빵을 찍어 먹는 &e퐁뒤 냄비&r입니다."]
+	quest.02DBAC6DFCB6B2AD.title: "해변 파티"
+	quest.02DBAC6DFCB6B2AD.quest_desc: ["&bLet's Do Beachparty&r의 &b미니 냉장고&r에서 시원한 칵테일을 만들 수 있습니다."]
+	quest.405EFB95C880D43B.title: "미식가"
+	quest.405EFB95C880D43B.quest_desc: ["여러 나라와 여러 세계의 요리를 맛본 당신은 진정한 미식가입니다.", "&6황금 도시락&r에는 음식을 더 많이 넣을 수 있습니다."]
+	chapter.4E5C6161BE2A5C19.title: "8. 세계의 요리"
+	quest.0FB4F264A931B46C.title: "보급 캠프"
+	quest.0FB4F264A931B46C.quest_desc: ["&bMineColonies&r로 주민들이 일하는 나만의 마을을 키울 수 있습니다.", "&e보급 캠프&r(평평한 땅) 또는 &e보급선&r(물 위)을 설치하면 콜로니를 시작할 물건이 든 상자가 생깁니다.", "보급 캠프는 풀이나 꽃, 구멍이 없는 16×17칸 이상의 평평한 땅이 필요합니다. &c한 사람당 한 번만 놓을 수 있으니 자리를 잘 고르세요.&r", "&c콜로니는 다른 콜로니와 8청크 이상 떨어져야 하고, 한 사람당 하나만 만들 수 있습니다.&r"]
+	quest.74A2D974640222AC.title: "마을회관"
+	quest.74A2D974640222AC.quest_desc: ["&b건축 도구&r로 마을회관의 위치와 양식을 골라 설치하면 콜로니가 생깁니다. 마을회관을 우클릭하면 콜로니 관리 화면이 열립니다.", "처음에는 주민 몇 명이 찾아옵니다. 집과 일자리를 마련해 주세요."]
+	quest.21EEF1B7BD015B88.title: "건축사무소"
+	quest.21EEF1B7BD015B88.quest_desc: ["모든 건물은 &e건축가&r가 짓습니다. &b건축 도구&r로 건물 위치를 정하고, 건물 블록을 우클릭해 짓기를 요청하세요.", "필요한 재료는 건축가가 요청합니다. 클립보드로 요청 목록을 확인할 수 있습니다."]
+	quest.23ACFBAA1EBE1FCD.title: "거주지"
+	quest.23ACFBAA1EBE1FCD.quest_desc: ["주민이 살 집입니다. 집이 있어야 주민 수가 늘어납니다."]
+	quest.27CFAB01107EFD67.title: "식당"
+	quest.27CFAB01107EFD67.quest_desc: ["요리사가 주민들의 식사를 만들어 줍니다. 배고픈 주민은 일을 잘하지 못합니다."]
+	quest.381D303C9D266351.title: "벌목장"
+	quest.381D303C9D266351.quest_desc: ["나무꾼이 나무를 베고 다시 심습니다. 원하는 나무 종류를 고를 수 있습니다."]
+	quest.113F7C9BF1788668.title: "광산"
+	quest.113F7C9BF1788668.quest_desc: ["광부가 수직 갱도를 파고 내려가며 돌과 광석을 캡니다."]
+	quest.4D57C848A045FD81.title: "농장"
+	quest.4D57C848A045FD81.quest_desc: ["농부가 밭을 갈고 작물을 키웁니다. 밭 블록으로 심을 곳을 정해 주세요."]
+	quest.316FACBC520D8F01.title: "낚시터"
+	quest.316FACBC520D8F01.quest_desc: ["어부가 물가에서 물고기를 낚습니다. 식당 재료로 좋습니다."]
+	quest.33460E6483553293.title: "제재소"
+	quest.33460E6483553293.quest_desc: ["목수가 나무 제품을 만들어 건축가를 돕습니다."]
+	quest.377331F03BA696B6.title: "창고와 배달"
+	quest.377331F03BA696B6.quest_desc: ["&e창고&r가 있으면 일꾼들이 만든 물건을 모아 두고, &e배달부&r가 필요한 곳으로 날라 줍니다.", "콜로니가 커지면 꼭 필요합니다."]
+	quest.49101FE35A560331.title: "경비 탑"
+	quest.49101FE35A560331.quest_desc: ["콜로니가 커지면 &c야만인과 해적의 습격&r이 옵니다. 게임 속 밤 기준으로 대략 10~14일에 한 번꼴입니다.", "&c습격자는 블록과 문을 부술 수 있습니다.&r 경비 탑의 경비병이 주변을 지키니 미리 세워 두세요."]
+	quest.18B71170EEE7D933.title: "군사 기지"
+	quest.18B71170EEE7D933.quest_desc: ["군사 기지와 탑으로 많은 병사를 둘 수 있습니다. 큰 습격에 대비하세요."]
+	quest.4B440B40BB497384.title: "대장간"
+	quest.4B440B40BB497384.quest_desc: ["대장장이가 도구와 갑옷을 만들어 일꾼과 경비병에게 줍니다."]
+	quest.13334B9E570FD97C.title: "제련소"
+	quest.13334B9E570FD97C.quest_desc: ["제련공이 광석을 녹여 주괴로 만듭니다."]
+	quest.3D34C4A1AD740428.title: "석재 조각장"
+	quest.3D34C4A1AD740428.quest_desc: ["석공이 돌 블록을 다듬어 건축 자재를 만듭니다."]
+	quest.4D91F68C722ED8F6.title: "학교"
+	quest.4D91F68C722ED8F6.quest_desc: ["아이 주민이 학교에서 배우면 능력치가 오릅니다."]
+	quest.2BC89FE0888EDFF3.title: "도서관"
+	quest.2BC89FE0888EDFF3.quest_desc: ["주민들이 도서관에서 공부해 능력치를 올립니다."]
+	quest.3EF7E8CA954CAC74.title: "대학교"
+	quest.3EF7E8CA954CAC74.quest_desc: ["대학교에서 &e연구&r를 하면 새 건물, 더 좋은 장비, 콜로니 효과가 열립니다.", "마을회관의 연구 탭에서 확인하세요."]
+	quest.01AAA9AA87FC8575.title: "병원"
+	quest.01AAA9AA87FC8575.quest_desc: ["아픈 주민을 치료합니다. 병이 퍼지면 일손이 크게 줄어듭니다."]
+	quest.3300F3FEEABF1340.title: "여관"
+	quest.3300F3FEEABF1340.quest_desc: ["여관에는 손님이 찾아옵니다. 손님이 원하는 물건을 주면 콜로니 주민으로 받아들일 수 있습니다."]
+	quest.27C9A0CCD4117FEC.title: "양봉장"
+	quest.27C9A0CCD4117FEC.quest_desc: ["양봉가가 벌을 돌보며 꿀과 벌집을 모읍니다."]
+	quest.1D2D753D6782276C.title: "번영하는 콜로니"
+	quest.1D2D753D6782276C.quest_desc: ["마을회관을 &65단계&r까지 올리고 주민이 25명 이상인 콜로니를 만들면 완료로 체크하세요.", "혼자보다 친구와 함께 키우면 훨씬 빠릅니다."]
+	chapter.1C63453C1A9E795C.title: "9. 콜로니"
+	quest.7A48D27E4DF042E7.title: "엔지니어의 첫걸음"
+	quest.7A48D27E4DF042E7.quest_desc: ["&bCreate&r는 회전하는 힘으로 기계를 움직이는 모드입니다.", "&e렌치&r로 블록을 돌리거나 회수하고, &e엔지니어의 고글&r로 기계의 속도와 부하를 볼 수 있습니다.", "&6팁&r: 아이템 위에서 &bW&r 키를 길게 누르면 그림으로 된 사용법(Ponder)이 열립니다."]
+	quest.119E8A9136003031.title: "안산암 케이스"
+	quest.119E8A9136003031.quest_desc: ["안산암 합금으로 케이스를 만들어 축과 톱니바퀴를 감쌀 수 있습니다. 여러 기계의 재료가 됩니다."]
+	quest.56BEF738A85E24F0.title: "바람의 힘"
+	quest.56BEF738A85E24F0.quest_desc: ["&e풍차 베어링&r에 날개 틀을 붙이면 바람으로 힘을 만듭니다. 날개가 많을수록 힘이 셉니다."]
+	quest.41176E6F81883365.title: "맷돌"
+	quest.41176E6F81883365.quest_desc: ["맷돌로 곡식을 가루로 내거나 광석을 부술 수 있습니다."]
+	quest.4264ED1768EE1436.title: "분쇄 휠"
+	quest.4264ED1768EE1436.quest_desc: ["분쇄 휠 두 개를 마주 보게 돌리면 광석을 부숴 더 많은 결과물을 얻습니다."]
+	quest.28F5B92041992DE8.title: "선풍기"
+	quest.28F5B92041992DE8.quest_desc: ["선풍기 바람을 물에 통과시키면 &b세척&r, 불에 통과시키면 &6훈제&r, 용암에 통과시키면 &c제련&r이 됩니다.", "많은 아이템을 한꺼번에 처리할 수 있습니다."]
+	quest.3B3B61A39D304FB7.title: "믹서와 버너"
+	quest.3B3B61A39D304FB7.quest_desc: ["믹서는 &e대야&r 안의 재료를 섞습니다. &e블레이즈 버너&r로 열을 가하면 더 많은 것을 만들 수 있습니다.", "블레이즈 버너는 &e빈 블레이즈 버너&r로 블레이즈를 잡아서 만듭니다."]
+	quest.51BF939B58D2B278.title: "황동"
+	quest.51BF939B58D2B278.quest_desc: ["구리와 아연을 가열하며 섞으면 &6황동&r이 됩니다. 고급 기계의 기본 재료입니다."]
+	quest.3CDAD8A616ACFEBB.title: "정밀 기계장치"
+	quest.3CDAD8A616ACFEBB.quest_desc: ["여러 단계를 거쳐 조립하는 &e정밀 기계장치&r입니다. JEI에서 조립 순서를 확인하세요."]
+	quest.098773DEE953E2F9.title: "기계 팔"
+	quest.098773DEE953E2F9.quest_desc: ["기계 팔은 정해 둔 곳에서 아이템을 집어 다른 곳에 놓습니다. 자동화의 핵심입니다."]
+	quest.3695430413561276.title: "조합기"
+	quest.3695430413561276.quest_desc: ["조합기를 여러 개 붙여 큰 레시피를 자동으로 만듭니다."]
+	quest.7C27F7CCDCC985FC.title: "주입기와 탱크"
+	quest.7C27F7CCDCC985FC.quest_desc: ["펌프와 &e유체 파이프&r로 유체를 옮기고, 주입기로 아이템에 유체를 채웁니다."]
+	quest.6EEB97A6D112545B.title: "기계 손"
+	quest.6EEB97A6D112545B.quest_desc: ["기계 손은 플레이어처럼 아이템을 쓰거나 블록을 놓습니다."]
+	quest.05EF5AA132DF184E.title: "증기 엔진"
+	quest.05EF5AA132DF184E.quest_desc: ["유체 탱크를 보일러로 만들고 블레이즈 버너로 데우면 &c증기 엔진&r이 큰 힘을 냅니다."]
+	quest.2EBF9491891CE05B.title: "아이템 금고"
+	quest.2EBF9491891CE05B.quest_desc: ["아이템 금고는 크게 이어 붙일 수 있는 거대한 저장소입니다."]
+	quest.0D29DEAFC61B8234.title: "설계도 대포"
+	quest.0D29DEAFC61B8234.quest_desc: ["설계도로 건물을 저장하고 &e설계도 대포&r로 그대로 지을 수 있습니다. 재료만 넣어 주면 됩니다."]
+	quest.1D21B7865C3D1B2C.title: "기차 선로"
+	quest.1D21B7865C3D1B2C.quest_desc: ["&e기차 선로&r를 깔아 멀리 떨어진 곳을 이어 보세요. 곡선과 경사도 만들 수 있습니다."]
+	quest.2B025ACAE0A757B7.title: "기차역"
+	quest.2B025ACAE0A757B7.quest_desc: ["선로 위에 &e기차 정거장&r을 놓고 &e기차 케이스&r로 차체를 만듭니다."]
+	quest.57E478356AE7D26D.title: "첫 기차"
+	quest.57E478356AE7D26D.quest_desc: ["&e기차 조종기&r를 붙이고 정거장에서 조립하면 기차가 완성됩니다.", "&e기차 계획표&r를 넣으면 정해진 역을 자동으로 오갑니다."]
+	quest.3BDECE6332913DEA.title: "기차 신호기"
+	quest.3BDECE6332913DEA.quest_desc: ["여러 기차가 한 선로를 쓸 때 &e신호기&r로 구간을 나누면 부딪히지 않습니다."]
+	quest.4D7E0F0FBCA80CC6.title: "완목 신호기"
+	quest.4D7E0F0FBCA80CC6.quest_desc: ["&bSteam 'n' Rails&r는 좁은 선로, 넓은 선로, 다양한 기차 부품을 추가합니다.", "옛날 철도 느낌의 &e완목 신호기&r를 달아 보세요."]
+	quest.7F8BEF5FCF4D0D29.title: "핸드카"
+	quest.7F8BEF5FCF4D0D29.quest_desc: ["손으로 움직이는 작은 선로 차량입니다. 짧은 거리를 오갈 때 편합니다."]
+	quest.01154F9AEE99C85B.title: "멋진 굴뚝"
+	quest.01154F9AEE99C85B.quest_desc: ["굴뚝을 달면 기차에서 연기가 피어오릅니다. 멋은 중요합니다."]
+	quest.5980F78FE99CE9F5.title: "물리 조립기"
+	quest.5980F78FE99CE9F5.quest_desc: ["&bCreate Aeronautics&r로 하늘을 나는 배와 탈것을 만들 수 있습니다.", "&e물리 조립기&r로 블록 구조물을 실제 물리로 움직이는 탈것으로 바꿉니다.", "&e강력 접착제&r나 &e꿀 접착제&r로 묶을 블록을 고른 뒤 조립하세요."]
+	quest.6C6D097A2FEAF342.title: "프로펠러"
+	quest.6C6D097A2FEAF342.quest_desc: ["프로펠러 베어링에 프로펠러를 달아 앞으로 나아가는 힘을 만듭니다."]
+	quest.7EBD4388EA73B660.title: "열기구"
+	quest.7EBD4388EA73B660.quest_desc: ["기낭 블록으로 풍선을 감싸고, 그 아래 &e열기구 버너&r에 레드스톤 신호를 주면 뜨거운 공기가 차서 떠오릅니다.", "높이 올라갈수록 뜨는 힘이 약해집니다."]
+	quest.1C8131E085B5F569.title: "부양석"
+	quest.1C8131E085B5F569.quest_desc: ["&d부양석&r을 충분히 붙이면 탈것이 공중에 떠 있습니다. &e부양석 혼합물&r을 열로 굳혀 만듭니다."]
+	quest.5D44DA916F0A60A2.title: "조종석"
+	quest.5D44DA916F0A60A2.quest_desc: ["타륜과 스로틀 레버로 방향과 속도를 조종합니다."]
+	quest.6D910296C501D1D6.title: "첫 비행선"
+	quest.6D910296C501D1D6.quest_desc: ["직접 만든 비행선으로 하늘을 날아 보세요! 날았다면 체크하세요.", "&c비행선은 서버에 부담이 큽니다. 너무 크게 만들지 말고, 다 쓰면 분해해 주세요.&r"]
+	quest.5255AFEA018A31AB.title: "공장장의 간식"
+	quest.5255AFEA018A31AB.quest_desc: ["크리에이트로 만들 수 있는 간식도 있습니다. 일하다 쉬면서 &6건축가의 차&r와 &6초콜릿 바&r를 만들어 쉬어 가세요."]
+	chapter.6F24E85B217B369B.title: "10. 크리에이트 공학"
+	quest.35B55B59CA83834F.title: "견습생의 마도서"
+	quest.35B55B59CA83834F.quest_desc: ["&bArs Nouveau&r는 &e문양&r을 조합해 나만의 주문을 만드는 마법 모드입니다.", "마도서를 들고 주문 제작 화면을 열어 '형태 + 효과 + 보강' 순서로 문양을 늘어놓으세요.", "&b낡은 공책&r에 자세한 안내가 있습니다."]
+	quest.1919A87D5495BB45.title: "필기 작업대"
+	quest.1919A87D5495BB45.quest_desc: ["필기 작업대에서 재료를 바쳐 새 문양을 배웁니다."]
+	quest.2BA609783277BFDB.title: "마나 열매"
+	quest.2BA609783277BFDB.quest_desc: ["보랏빛 &d아크우드 숲&r에서 마나 열매와 아크우드 나무를 찾을 수 있습니다."]
+	quest.267DD16AF4DF50B3.title: "마나 단지"
+	quest.267DD16AF4DF50B3.quest_desc: ["마나(Source)는 &e마나 단지&r에 모아 둡니다. 마나링크가 만든 마나가 근처 단지로 들어갑니다."]
+	quest.760B6EF536BA705F.title: "마나링크"
+	quest.760B6EF536BA705F.quest_desc: ["마나링크는 주변에서 일어나는 일로 마나를 만듭니다.", "&6화산성&r은 불에 타는 것, &a농작물&r은 작물이 자라는 것, &c생명&r은 동물이 태어나는 것에서 마나를 만듭니다."]
+	quest.39E4125FE781F646.title: "마나 보석"
+	quest.39E4125FE781F646.quest_desc: ["&e주입 챔버&r에 자수정을 넣으면 근처 단지의 마나를 써서 &d마나 보석&r이 됩니다. 거의 모든 마법 재료에 쓰입니다."]
+	quest.7FF2D0D07F89D2D7.title: "마법 부여 장치"
+	quest.7FF2D0D07F89D2D7.quest_desc: ["&e아케인 코어&r 위에 마법 부여 장치를 놓고 주변에 받침대를 두면 고급 마법 물건을 만듭니다."]
+	quest.11C93658A6559843.title: "네 가지 원소"
+	quest.11C93658A6559843.quest_desc: ["불, 물, 대지, 대기 &e에센스&r는 원소 문양과 장비의 재료입니다."]
+	quest.5BDC888E86A3F759.title: "마법사의 마도서"
+	quest.5BDC888E86A3F759.quest_desc: ["더 많은 문양을 넣을 수 있는 마도서입니다."]
+	quest.4859EB6FFE9F8C05.title: "대마법사"
+	quest.4859EB6FFE9F8C05.quest_desc: ["가장 강력한 마도서입니다. 이제 당신은 대마법사입니다!"]
+	quest.3ADE123F2BBEC8E9.title: "별다람쥐"
+	quest.3ADE123F2BBEC8E9.quest_desc: ["&e별다람쥐&r는 아이템을 이 상자에서 저 상자로 날라 주는 귀여운 일꾼입니다.", "부적을 쓰면 별다람쥐가 나옵니다. 도미니언 완드로 어디서 가져와 어디에 놓을지 정해 주세요."]
+	quest.1FD01BCBEC598537.title: "윌스프링"
+	quest.1FD01BCBEC598537.quest_desc: ["&a윌스프링&r은 주변 식물을 빨리 자라게 하고, 그 대가로 마나를 만듭니다."]
+	quest.24959863896B2364.title: "드리그미"
+	quest.24959863896B2364.quest_desc: ["&e드리그미&r는 주변 몬스터를 죽이지 않고 전리품만 모아 옵니다. 드리그미 헨지와 함께 쓰세요."]
+	quest.38A09485E1982C1D.title: "윅시"
+	quest.38A09485E1982C1D.quest_desc: ["&d윅시&r는 가마솥에서 물약이나 아이템을 자동으로 만들어 줍니다."]
+	quest.574D187D01DB86C8.title: "자수정 골렘"
+	quest.574D187D01DB86C8.quest_desc: ["&d자수정 골렘&r은 싹트는 자수정을 돌보고 자수정 조각을 모아 줍니다."]
+	quest.58DEF28E8F534B71.title: "와일든 헌터"
+	quest.58DEF28E8F534B71.quest_desc: ["숲속 굴에 사는 &c와일든&r은 마법 재료를 떨어뜨립니다. 헌터는 &e와일든 뿔&r을 줍니다."]
+	quest.7070BDF31854A407.title: "와일든 스토커"
+	quest.7070BDF31854A407.quest_desc: ["날아다니는 스토커는 &e와일든 날개&r를 줍니다."]
+	quest.54E18E320A55DF99.title: "와일든 디펜더"
+	quest.54E18E320A55DF99.quest_desc: ["가시로 몸을 지키는 디펜더는 &e와일든 가시&r를 줍니다."]
+	quest.498A2AF7B57794EE.title: "의식용 화로"
+	quest.498A2AF7B57794EE.quest_desc: ["의식용 화로에 의식 돌을 넣고 발동하면 여러 가지 의식을 할 수 있습니다. 해를 띄우거나 밤으로 바꿀 수도 있습니다."]
+	quest.52DD6063DB8ECC76.title: "와일든 키메라"
+	quest.52DD6063DB8ECC76.quest_desc: ["&d와일든 소환&r 의식에 세 가지 와일든 재료를 바치면 &c와일든 키메라&r가 나타납니다.", "쓰러뜨리면 대마법사의 마도서 재료를 얻습니다.", "&c키메라를 부르면 화로 주변 지형이 부서집니다. 집에서 멀리 떨어진 곳에서 하세요.&r"]
+	quest.6C717CFA0146EAED.title: "마법 저장고"
+	quest.6C717CFA0146EAED.quest_desc: ["저장고와 카탈로그로 아이템을 한곳에서 꺼내 쓸 수 있습니다."]
+	quest.5FB7A7605D1ACCA7.title: "할인의 반지"
+	quest.5FB7A7605D1ACCA7.quest_desc: ["주문의 마나 소모를 줄여 주는 반지입니다."]
+	quest.12F0B95A0FB3CFF1.title: "공중 부양의 허리띠"
+	quest.12F0B95A0FB3CFF1.quest_desc: ["허리띠를 차면 공중에 떠 있을 수 있습니다."]
+	chapter.24193734C650E853.title: "11. 아르스 누보"
+	quest.7B210B63FF8154A7.title: "카탈리스트"
+	quest.7B210B63FF8154A7.quest_desc: ["&b지하정원&r으로 가려면 &e카탈리스트&r가 필요합니다.", "석재 벽돌로 네더 차원문과 같은 모양의 틀을 만들고 카탈리스트로 우클릭하세요."]
+	quest.63B879A74066759A.title: "지하정원 입성"
+	quest.63B879A74066759A.quest_desc: ["버섯 숲과 깊은 바다가 펼쳐진 어두운 세계입니다. 이곳의 생물들은 낯선 사람을 반기지 않습니다."]
+	quest.7FA62BAF62BB183A.title: "크로그룸"
+	quest.7FA62BAF62BB183A.quest_desc: ["지하정원의 첫 금속입니다. 단단한 도구와 방패를 만들 수 있습니다."]
+	quest.5CEB014C97DB1042.title: "지하의 식량"
+	quest.5CEB014C97DB1042.quest_desc: ["지하콩과 우울호박은 지하정원에서 기를 수 있는 식량입니다."]
+	quest.10D1AFC00BF1027F.title: "서리철"
+	quest.10D1AFC00BF1027F.quest_desc: ["얼어붙은 지역에서 나는 금속입니다. 서리철 무기는 맞은 적을 느리게 합니다."]
+	quest.602A8F0DDB48D9C6.title: "우테리움"
+	quest.602A8F0DDB48D9C6.quest_desc: ["붉게 빛나는 우테리움 수정입니다. 썩은 괴물들에게 특히 강한 무기를 만듭니다."]
+	quest.0D33D502D4017B0C.title: "레갈륨"
+	quest.0D33D502D4017B0C.quest_desc: ["희귀한 레갈륨 수정입니다. 강한 장비의 재료입니다."]
+	quest.051D3C0A39BF3ED8.title: "잊혀진 수호자"
+	quest.051D3C0A39BF3ED8.quest_desc: ["지하 묘지 깊은 곳의 &c잊혀진 수호자&r를 쓰러뜨리세요."]
+	quest.049FFE008FB61612.title: "잊혀진 주괴"
+	quest.049FFE008FB61612.quest_desc: ["수호자가 지키던 &e잊혀진 주괴&r입니다. 지하정원 최고의 장비를 만듭니다."]
+	quest.4AEB2DB9DAD13300.title: "빛나는 숲"
+	quest.4AEB2DB9DAD13300.quest_desc: ["에테르의 하늘 섬에는 &bDeep Aether&r가 더한 새 지역이 있습니다.", "푸르게 빛나는 &e에어글로우 숲&r을 찾아보세요."]
+	quest.63C0FF18E8F48918.title: "황금빛 고원"
+	quest.63C0FF18E8F48918.quest_desc: ["황금빛 풀과 꽃이 가득한 지역입니다."]
+	quest.15623A9526FC8F77.title: "하늘옥"
+	quest.15623A9526FC8F77.quest_desc: ["에테르의 새 보석 &a하늘옥&r으로 도구와 갑옷을 만들 수 있습니다."]
+	quest.0A7CF5234FC61AFB.title: "황동 던전"
+	quest.0A7CF5234FC61AFB.quest_desc: ["에테르 어딘가에 숨겨진 &6황동 던전&r을 찾아보세요. 바람을 다루는 수호자가 기다립니다."]
+	quest.1D8EFB6922AB7807.title: "층운석"
+	quest.1D8EFB6922AB7807.quest_desc: ["희귀한 &b층운석&r 주괴입니다. 에테르 최고급 장비의 재료입니다."]
+	quest.1F963D3A6E2E543E.title: "엔드 돌 용광로"
+	quest.1F963D3A6E2E543E.quest_desc: ["&bBetterEnd&r는 엔드를 여러 지역과 광물, 식물로 가득 채웁니다.", "&e엔드 돌 용광로&r로 엔드 금속을 녹입니다."]
+	quest.1FD6316DFCBCCB94.title: "종말석"
+	quest.1FD6316DFCBCCB94.quest_desc: ["종말석 주괴로 도구와 갑옷을 만들 수 있습니다."]
+	quest.08A824C5EBC70C66.title: "해루석"
+	quest.08A824C5EBC70C66.quest_desc: ["엔드에서 나는 또 다른 금속입니다."]
+	quest.5376FB369BA83DCC.title: "주입 의식"
+	quest.5376FB369BA83DCC.quest_desc: ["&e주입 받침대&r 주위에 받침대를 두고 재료를 올리면 특별한 물건을 만듭니다."]
+	quest.1FB9FF7567986854.title: "영원석"
+	quest.1FB9FF7567986854.quest_desc: ["엔드 최고의 금속 &d영원석&r입니다."]
+	quest.27C758BB0B138CB1.title: "영원한 수정"
+	quest.27C758BB0B138CB1.quest_desc: ["영원한 수정은 엔드 곳곳의 &5영원한 차원문&r을 다시 켜는 열쇠입니다."]
+	quest.34F889BEB93F9624.title: "거대 호수"
+	quest.34F889BEB93F9624.quest_desc: ["엔드에도 맑은 물이 있습니다. &b거대 호수&r 지역을 찾아보세요."]
+	quest.1E11BFE90E96539A.title: "수정 산맥"
+	quest.1E11BFE90E96539A.quest_desc: ["오로라 수정이 솟은 산맥입니다."]
+	quest.3AD3835345DE465D.title: "그늘 숲"
+	quest.3AD3835345DE465D.quest_desc: ["어두운 그늘 숲에는 &c그늘 배회자&r가 숨어 있습니다."]
+	quest.78C9CA0CFE481714.title: "우산나무 정글"
+	quest.78C9CA0CFE481714.quest_desc: ["거대한 우산나무가 우거진 정글입니다."]
+	quest.57B2BD1F437C8657.title: "용의 무덤"
+	quest.57B2BD1F437C8657.quest_desc: ["옛 용들의 뼈가 잠든 곳입니다."]
+	quest.45E4D1268A074468.title: "수정 협곡"
+	quest.45E4D1268A074468.quest_desc: ["&bGalosphere&r는 지하에 새 동굴을 추가합니다. 반짝이는 &d수정 협곡&r을 찾아보세요."]
+	quest.4CD7770F0B5EBFCA.title: "이끼 동굴"
+	quest.4CD7770F0B5EBFCA.quest_desc: ["이끼와 버섯이 자라는 동굴입니다."]
+	quest.70DEE3D45D927688.title: "분홍 소금 동굴"
+	quest.70DEE3D45D927688.quest_desc: ["분홍 소금 결정이 자라는 동굴입니다."]
+	quest.5B2264EC29441231.title: "알루라이트와 뤼미에르"
+	quest.5B2264EC29441231.quest_desc: ["수정 협곡에서 나는 &d알루라이트&r와 &e뤼미에르&r 조각입니다. 빛나는 장식 블록과 도구를 만듭니다."]
+	quest.5323407967DEB000.title: "팔라듐"
+	quest.5323407967DEB000.quest_desc: ["희귀한 팔라듐으로 특별한 도구를 만듭니다."]
+	chapter.22AFAEA312195490.title: "12. 깊은 세계"
+	quest.270EEFB9B5C4374C.title: "비단잉어"
+	quest.270EEFB9B5C4374C.quest_desc: ["&bCritters and Companions&r는 작고 귀여운 생물들을 추가합니다.", "연못에 사는 비단잉어를 양동이로 떠 보세요."]
+	quest.72B9DF6CAC48A4B8.title: "덤보문어"
+	quest.72B9DF6CAC48A4B8.quest_desc: ["깊은 바다에 사는 덤보문어입니다."]
+	quest.71D437E1CBE87C08.title: "바다토끼"
+	quest.71D437E1CBE87C08.quest_desc: ["따뜻한 바다의 바다토끼(토끼갯민숭달팽이)입니다."]
+	quest.741658BCC143FFDB.title: "진주"
+	quest.741658BCC143FFDB.quest_desc: ["조개에서 가끔 진주가 나옵니다."]
+	quest.71D4EA4F2A4653C3.title: "진주 목걸이"
+	quest.71D4EA4F2A4653C3.quest_desc: ["모은 진주로 목걸이를 만들어 보세요. 차고 있으면 헤엄이 빨라지고, 드라운드와 가디언이 나를 늦게 알아챕니다."]
+	quest.51EA75EF00EAF8BF.title: "실크"
+	quest.51EA75EF00EAF8BF.quest_desc: ["누에고치에서 &e실크&r(Silk)를 얻을 수 있습니다."]
+	quest.5E2E1543F608F535.title: "갈고리"
+	quest.5E2E1543F608F535.quest_desc: ["갈고리를 던져 걸린 곳으로 끌려 올라갈 수 있습니다."]
+	quest.08BD49E5E2A4B965.title: "가재"
+	quest.08BD49E5E2A4B965.quest_desc: ["&bWetland Whimsy&r의 습지에는 가재가 삽니다."]
+	quest.7302BCA47DA27F46.title: "검보"
+	quest.7302BCA47DA27F46.quest_desc: ["가재를 넣은 걸쭉한 &6검보&r를 끓여 보세요."]
+	quest.604E6FA25EBA7A5D.title: "게 집게"
+	quest.604E6FA25EBA7A5D.quest_desc: ["해변의 게에게서 집게발을 얻으면 더 먼 블록까지 손이 닿습니다."]
+	quest.63E725547DA3B5BA.title: "펭귄 깃털"
+	quest.63E725547DA3B5BA.quest_desc: ["추운 곳에 사는 펭귄의 깃털입니다."]
+	quest.3EBABEF254ACD806.title: "사슴뿔"
+	quest.3EBABEF254ACD806.quest_desc: ["숲의 사슴은 가끔 뿔을 떨어뜨립니다."]
+	quest.59EE99E43F2AB8A2.title: "곤충 채집"
+	quest.59EE99E43F2AB8A2.quest_desc: ["채집망으로 나비, 반딧불이 같은 작은 곤충을 잡을 수 있습니다."]
+	quest.0E47618DEAE73713.title: "생물학자"
+	quest.0E47618DEAE73713.quest_desc: ["여러 생물을 만나 본 당신은 이 세계의 생물학자입니다."]
+	chapter.448895C0D86F764F.title: "13. 생물 도감"
+	quest.732EB69507C8D506.title: "낚시 일지"
+	quest.732EB69507C8D506.quest_desc: ["&bTide&r는 지역, 날씨, 시간마다 다른 물고기를 낚을 수 있게 해 줍니다.", "&e낚시 일지&r에 지금까지 잡은 물고기와 잡을 수 있는 곳이 기록됩니다."]
+	quest.62B5225B4A341318.title: "낚싯대 개조"
+	quest.62B5225B4A341318.quest_desc: ["&e낚싯대 개조 테이블&r에서 낚싯바늘, 낚싯줄, 낚시찌를 바꿔 달 수 있습니다."]
+	quest.3C3D99ABBC748615.title: "철 낚싯대"
+	quest.3C3D99ABBC748615.quest_desc: ["더 좋은 낚싯대는 큰 물고기와 씨름할 때 유리합니다."]
+	quest.563EC053DEDECDB3.title: "다이아몬드 낚싯대"
+	quest.563EC053DEDECDB3.quest_desc: ["깊은 바다와 동굴의 대어를 노려 보세요."]
+	quest.41E7B715B287B90A.title: "네더라이트 낚싯대"
+	quest.41E7B715B287B90A.quest_desc: ["최고의 낚싯대입니다."]
+	quest.00AA250171A36B58.title: "행운의 미끼"
+	quest.00AA250171A36B58.quest_desc: ["미끼를 쓰면 더 빨리, 더 좋은 물고기가 물립니다."]
+	quest.3AA73C1102D60781.title: "월척 자랑"
+	quest.3AA73C1102D60781.quest_desc: ["잡은 물고기를 &e표본 액자&r에 걸어 자랑하세요."]
+	quest.5D504FC44E350B77.title: "고등어"
+	quest.5D504FC44E350B77.quest_desc: ["바다에서 흔히 잡히는 고등어입니다."]
+	quest.4ED0E72D604D61A2.title: "잉어"
+	quest.4ED0E72D604D61A2.quest_desc: ["강과 호수의 잉어입니다."]
+	quest.74744CC1891051A7.title: "메기"
+	quest.74744CC1891051A7.quest_desc: ["늪과 강 바닥에 사는 메기입니다."]
+	quest.000463494C04BAA7.title: "다랑어"
+	quest.000463494C04BAA7.quest_desc: ["깊은 바다의 큰 물고기입니다."]
+	quest.7CD2AC04462E97D9.title: "철갑상어"
+	quest.7CD2AC04462E97D9.quest_desc: ["크고 힘센 철갑상어입니다."]
+	quest.0FDAF9552195378A.title: "살아 있는 화석"
+	quest.0FDAF9552195378A.quest_desc: ["아주 깊은 바다에서 드물게 잡히는 &d실러캔스&r입니다."]
+	quest.3EDAEDC9900CE7B9.title: "용암 낚시"
+	quest.3EDAEDC9900CE7B9.quest_desc: ["용암에 녹지 않는 낚싯바늘이 있으면 &c용암에서도&r 낚시를 할 수 있습니다."]
+	quest.0AB69B8DCB4C242A.title: "용암고등어"
+	quest.0AB69B8DCB4C242A.quest_desc: ["네더의 용암에서 사는 물고기입니다."]
+	quest.6A10F8E77BECF195.title: "진주비늘치"
+	quest.6A10F8E77BECF195.quest_desc: ["엔드의 물에서도 물고기가 잡힙니다."]
+	quest.7C7641D878F7938F.title: "물보라꼬리치"
+	quest.7C7641D878F7938F.quest_desc: ["&bFish of Thieves&r의 물고기들은 색깔이 여러 가지입니다. 드물게 커다란 &6트로피&r 물고기도 잡힙니다."]
+	quest.6797CEC3084085E9.title: "악마고기"
+	quest.6797CEC3084085E9.quest_desc: ["무섭게 생긴 악마고기입니다. 어디서 잡히는지는 낚시 일지를 참고하세요."]
+	quest.44D60B9CD3BE8CD4.title: "강태공"
+	quest.44D60B9CD3BE8CD4.quest_desc: ["바다, 강, 용암, 엔드까지 낚아 본 당신은 진정한 강태공입니다."]
+	chapter.62A1FCFB8F912CD0.title: "14. 낚시"
+	quest.1FD8A0B90F141C31.title: "팔레트"
+	quest.1FD8A0B90F141C31.quest_desc: ["&bJoy of Painting&r으로 직접 그림을 그릴 수 있습니다.", "팔레트에 염료를 넣으면 쓸 수 있는 색이 늘어나고, 색을 섞어 새 색도 만듭니다."]
+	quest.1B1E2C5EDBE0462F.title: "이젤"
+	quest.1B1E2C5EDBE0462F.quest_desc: ["이젤에 캔버스를 올리고 팔레트를 들고 우클릭하면 그리기 화면이 열립니다."]
+	quest.4C2CAB00AD51F139.title: "캔버스"
+	quest.4C2CAB00AD51F139.quest_desc: ["캔버스는 크기별로 여러 가지가 있습니다. 다 그린 그림에 &e서명&r하면 더 이상 고칠 수 없으니 신중하세요."]
+	quest.388F695CEA599584.title: "대작"
+	quest.388F695CEA599584.quest_desc: ["큰 캔버스에 도전해 보세요."]
+	quest.5C62AD58F9AD6F7B.title: "우리 서버 미술관"
+	quest.5C62AD58F9AD6F7B.quest_desc: ["친구들이 그린 그림을 모아 미술관을 만들어 보세요. 만들었다면 체크하세요."]
+	quest.60E432C52B8FFA05.title: "음반 새김"
+	quest.60E432C52B8FFA05.quest_desc: ["&bEtched&r의 &e에칭 작업대&r로 빈 음반에 음악 주소를 새겨 나만의 음반을 만들 수 있습니다."]
+	quest.0033095C0CEECF83.title: "빈 음반"
+	quest.0033095C0CEECF83.quest_desc: ["빈 음반 2장과 라벨을 준비하세요."]
+	quest.79857B016C5C49E6.title: "붐박스"
+	quest.79857B016C5C49E6.quest_desc: ["음반을 넣고 들고 다니며 음악을 틀 수 있습니다."]
+	quest.4F1D5C5FD9D1ED48.title: "라디오"
+	quest.4F1D5C5FD9D1ED48.quest_desc: ["라디오에 음악 주소를 넣으면 방송처럼 틀 수 있습니다."]
+	quest.6905E06B3A4F39ED.title: "앨범 주크박스"
+	quest.6905E06B3A4F39ED.quest_desc: ["여러 장의 음반을 이어서 트는 주크박스입니다. 우리 서버 노래방을 만들어 보세요."]
+	quest.2A1E737B3ABA550D.title: "첫 악기"
+	quest.2A1E737B3ABA550D.quest_desc: ["&bImmersive Melodies&r로 류트, 플루트, 피아노 같은 악기를 직접 연주할 수 있습니다.", "악기를 들고 우클릭하면 연주할 곡을 고를 수 있고, 주변 사람도 함께 듣습니다."]
+	quest.4F338D1DD4DAFFAA.title: "우리 서버 밴드"
+	quest.4F338D1DD4DAFFAA.quest_desc: ["친구들과 서로 다른 악기를 들고 함께 연주해 보세요. 합주했다면 체크하세요."]
+	quest.13DA780D90D9F3DA.title: "틀 블록"
+	quest.13DA780D90D9F3DA.quest_desc: ["&bFramedBlocks&r에서 다른 블록을 들고 틀 블록을 우클릭하면 그 블록의 재질로 겉모습이 바뀝니다.", "경사, 기둥, 계단처럼 원래 없는 모양을 원하는 재질로 만들 수 있습니다."]
+	quest.684CB0CD3271411F.title: "틀 망치"
+	quest.684CB0CD3271411F.quest_desc: ["틀 망치로 틀 블록의 재질을 벗겨 낼 수 있습니다."]
+	quest.67AA636175DE8575.title: "설계도 복사"
+	quest.67AA636175DE8575.quest_desc: ["틀 설계도로 꾸민 틀 블록을 그대로 복사해 놓을 수 있습니다."]
+	chapter.2D094FDCF707F706.title: "15. 예술과 음악"
+	quest.395EAAA28A611304.title: "다이아몬드 부자"
+	quest.395EAAA28A611304.quest_desc: ["오랫동안 모아야 하는 목표들입니다. 천천히 하나씩 이뤄 보세요."]
+	quest.789519A86E620953.title: "네더라이트"
+	quest.789519A86E620953.quest_desc: ["네더라이트 주괴 8개를 모으세요."]
+	quest.4BFAF46C59B878D2.title: "신호기"
+	quest.4BFAF46C59B878D2.quest_desc: ["신호기를 켜면 주변에 좋은 효과가 생깁니다. 피라미드를 쌓아 올려 보세요."]
+	quest.3D468B8DD17070D9.title: "겉날개"
+	quest.3D468B8DD17070D9.quest_desc: ["엔드 함선에서 겉날개를 찾아보세요."]
+	quest.061ECC2CFAEFEDD4.title: "드래곤 알"
+	quest.061ECC2CFAEFEDD4.quest_desc: ["엔더 드래곤을 쓰러뜨리면 나오는 단 하나뿐인 알입니다. 서버의 자랑이 될 것입니다."]
+	quest.7B023CAFF28235BB.title: "셜커 상자"
+	quest.7B023CAFF28235BB.quest_desc: ["셜커 상자 4개를 모아 짐 정리를 끝내 보세요."]
+	quest.2FDE9853E79A2961.title: "불사의 토템"
+	quest.2FDE9853E79A2961.quest_desc: ["불사의 토템 3개를 모아 두면 든든합니다."]
+	quest.08C8AB54C9C16E87.title: "고대 잔해"
+	quest.08C8AB54C9C16E87.quest_desc: ["네더 깊은 곳의 고대 잔해 32개를 모으세요."]
+	quest.3B067D6C18203767.title: "음반 수집가"
+	quest.3B067D6C18203767.quest_desc: ["여러 곳에 흩어진 음반을 모아 보세요."]
+	quest.39A7BA565996EA43.title: "마법이 부여된 황금 사과"
+	quest.39A7BA565996EA43.quest_desc: ["상자에서만 찾을 수 있는 귀한 사과입니다."]
+	quest.69A73781DA654C17.title: "위더 해골"
+	quest.69A73781DA654C17.quest_desc: ["위더 스켈레톤 해골 3개를 모으세요."]
+	quest.423C44886E373DE5.title: "삼지창"
+	quest.423C44886E373DE5.quest_desc: ["드라운드가 드물게 떨어뜨리는 삼지창입니다."]
+	quest.242F93A77E8440BF.title: "전달체"
+	quest.242F93A77E8440BF.quest_desc: ["바다의 심장으로 전달체를 만들어 물속 기지를 지어 보세요."]
+	quest.17FF1D391E01EF31.title: "메아리 조각"
+	quest.17FF1D391E01EF31.quest_desc: ["고대 도시에서 메아리 조각 16개를 모으세요."]
+	quest.0D5135CF1927DD94.title: "스니퍼 알"
+	quest.0D5135CF1927DD94.quest_desc: ["따뜻한 바다 유적에서 스니퍼 알을 찾아보세요."]
+	quest.4C43FE377BC531DE.title: "1년의 기록"
+	quest.4C43FE377BC531DE.quest_desc: ["이 장의 목표를 모두 이뤘다면, 여기까지 함께한 모두에게 박수를!", "서버 1주년 기념 사진을 찍어 남겨 보세요."]
+	chapter.0BED9FBF90F67A6E.title: "16. 1년 목표"
 }

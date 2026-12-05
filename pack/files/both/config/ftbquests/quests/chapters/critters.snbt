@@ -1,0 +1,313 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "critters"
+	icon: {
+		id: "crittersandcompanions:koi_fish"
+	}
+	id: "448895C0D86F764F"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			id: "270EEFB9B5C4374C"
+			rewards: [
+				{
+					id: "0355E2E8B7C82CA5"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "539DA9A51AD02423"
+					item: { count: 1, id: "crittersandcompanions:koi_fish_bucket" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["270EEFB9B5C4374C"]
+			id: "72B9DF6CAC48A4B8"
+			rewards: [
+				{
+					id: "511E2F9BDA847641"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "507F31D1A5C4325A"
+					item: { count: 1, id: "crittersandcompanions:dumbo_octopus_bucket" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["270EEFB9B5C4374C"]
+			id: "71D437E1CBE87C08"
+			rewards: [
+				{
+					id: "3707AFCE1485D507"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "3678C798A1E2064F"
+					item: { count: 1, id: "crittersandcompanions:sea_bunny_bucket" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["72B9DF6CAC48A4B8", "71D437E1CBE87C08"]
+			id: "741658BCC143FFDB"
+			rewards: [
+				{
+					id: "34625865F79FC7FC"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 4L
+					id: "53FB4858C9FE573E"
+					item: { count: 1, id: "crittersandcompanions:pearl" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["741658BCC143FFDB"]
+			id: "71D4EA4F2A4653C3"
+			rewards: [
+				{
+					id: "08AC7ED9D98FAB96"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "3E7B344BDAA6D837"
+					item: { count: 1, id: "crittersandcompanions:pearl_necklace_1" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			id: "51EA75EF00EAF8BF"
+			rewards: [
+				{
+					id: "1735AD2978245E0B"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 4L
+					id: "0D8A2CCFECF428DC"
+					item: { count: 1, id: "crittersandcompanions:silk" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["51EA75EF00EAF8BF"]
+			id: "5E2E1543F608F535"
+			rewards: [
+				{
+					id: "274C7DFFF7C8B4D1"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "10DC753FE422459A"
+					item: { count: 1, id: "crittersandcompanions:grappling_hook" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			id: "08BD49E5E2A4B965"
+			rewards: [
+				{
+					id: "0E6F1125EECDFA99"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 4L
+					id: "27765BEADA47A659"
+					item: { count: 1, id: "wetland_whimsy:crawfish" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["08BD49E5E2A4B965"]
+			id: "7302BCA47DA27F46"
+			rewards: [
+				{
+					id: "47B8E0AFC7088107"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "6A840759A7EAFE7F"
+					item: { count: 1, id: "wetland_whimsy:gumbo" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 4.5d
+		}
+		{
+			id: "604E6FA25EBA7A5D"
+			rewards: [
+				{
+					id: "59A91B612638E8AA"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "041A24D290AFBFEE"
+					item: { count: 1, id: "friendsandfoes:crab_claw" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 4.5d
+		}
+		{
+			id: "63E725547DA3B5BA"
+			optional: true
+			rewards: [
+				{
+					id: "029A0FAC2E7225C2"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 2L
+					id: "2C0207431BF529ED"
+					item: { count: 1, id: "friendsandfoes:penguin_feather" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			id: "3EBABEF254ACD806"
+			rewards: [
+				{
+					id: "1585F48C196F5D97"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "10E872BF48940522"
+					item: { count: 1, id: "naturalist:antler" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["3EBABEF254ACD806"]
+			id: "59EE99E43F2AB8A2"
+			rewards: [
+				{
+					id: "2AB2B18DE60C9B55"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "240C0EF37E598A5D"
+					item: { count: 1, id: "naturalist:capture_net" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["71D4EA4F2A4653C3", "5E2E1543F608F535", "7302BCA47DA27F46", "604E6FA25EBA7A5D", "59EE99E43F2AB8A2"]
+			id: "0E47618DEAE73713"
+			rewards: [
+				{
+					count: 4
+					id: "5E16D8DD8BAA6CAB"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "3507FCA52C62CE51"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "53849ED77C78E5FD"
+					type: "checkmark"
+				}
+			]
+			x: 8.0d
+			y: 2.5d
+		}
+	]
+}

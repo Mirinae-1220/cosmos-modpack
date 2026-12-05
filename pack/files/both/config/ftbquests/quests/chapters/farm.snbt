@@ -248,5 +248,27 @@
 			x: 4.0d
 			y: 2.0d
 		}
+		{
+			dependencies: ["2E73D1B7F524C50C"]
+			id: "0A95B0C701182120"
+			rewards: [
+				{
+					count: 8
+					id: "25847707A37D61EA"
+					item: { count: 1, id: "minecraft:emerald" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "28E96676A0FA4EB4"
+					item: { count: 1, id: "farmingforblockheads:market" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 3.0d
+		}
 	]
 }

@@ -136,5 +136,419 @@
 			x: 4.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["7805D6653448ADFB"]
+			id: "35519EB248B254C7"
+			rewards: [
+				{
+					id: "25B6A0B84774CDE9"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					dimension: "undergarden:undergarden"
+					id: "23C44D62FF167FF3"
+					type: "dimension"
+				}
+			]
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["6078FC5145F5D5BC"]
+			id: "4D25204721D6C806"
+			rewards: [
+				{
+					id: "2151D1BE19EF0E42"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 8L
+					id: "5D0EE37495457054"
+					item: { count: 1, id: "twilightforest:steeleaf_ingot" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["4D25204721D6C806"]
+			id: "15F8710235F5AE64"
+			rewards: [
+				{
+					id: "435776013191EC07"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 8L
+					id: "607B79E19AEC4A46"
+					item: { count: 1, id: "twilightforest:ironwood_ingot" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["15F8710235F5AE64"]
+			id: "6D19104FD9D9C6AD"
+			rewards: [
+				{
+					id: "0CECD5453E0D7C47"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 8L
+					id: "7FCEEA8EC929833F"
+					item: { count: 1, id: "twilightforest:knightmetal_ingot" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6D19104FD9D9C6AD"]
+			id: "3134BABCC4111B28"
+			rewards: [
+				{
+					id: "15F3C51152B58E4F"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 4L
+					id: "3FE35FCD223B4D1C"
+					item: { count: 1, id: "twilightforest:fiery_ingot" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["4D25204721D6C806"]
+			icon: {
+				id: "twilightforest:trophy_pedestal"
+			}
+			id: "076891AE0ED3F971"
+			rewards: [
+				{
+					id: "0272540391359282"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					advancement: "twilightforest:progress_trophy_pedestal"
+					criterion: ""
+					id: "23A8C91DF5353CE5"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["076891AE0ED3F971"]
+			id: "3DB5F455A9415823"
+			optional: true
+			rewards: [
+				{
+					id: "24B3927FFC4A58AF"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "38E5A6945B67AA42"
+					item: { count: 1, id: "twilightforest:uncrafting_table" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["4BC3A153633B3621"]
+			id: "51AA2CB9BAD6AD5D"
+			rewards: [
+				{
+					id: "0EAFF38C7B68F884"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 8L
+					id: "1CC1E32D33773504"
+					item: { count: 1, id: "aether:zanite_gemstone" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["51AA2CB9BAD6AD5D"]
+			id: "4F433A4344A01505"
+			rewards: [
+				{
+					id: "3E693082C6FB9D60"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "2F054E5532665D56"
+					item: { count: 1, id: "aether:altar" }
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "28F898F9CBEB792F"
+					item: { count: 1, id: "aether:ambrosium_shard" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["4F433A4344A01505"]
+			id: "5FC531D553A1E555"
+			rewards: [
+				{
+					id: "4D68EA40A38569C8"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 4L
+					id: "5600598A3011B15A"
+					item: { count: 1, id: "aether:enchanted_gravitite" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["4F433A4344A01505"]
+			id: "1C8FD531595ED7DF"
+			rewards: [
+				{
+					id: "3CDB298C06C952F1"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "3CD78A6CF5E55D2E"
+					item: { count: 1, id: "aether:incubator" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["63C9C4973346E3AA"]
+			id: "14049E6D9EBFE2DE"
+			rewards: [
+				{
+					id: "38DF7F1C4DA9802E"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 16L
+					id: "29606E98AB70B8E2"
+					item: { count: 1, id: "the_bumblezone:honey_crystal_shards" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["14049E6D9EBFE2DE"]
+			id: "43385A1FBB90D987"
+			rewards: [
+				{
+					id: "22D0641A19C96217"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "462943EC9B250A10"
+					item: { count: 1, id: "the_bumblezone:stinger_spear" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["43385A1FBB90D987"]
+			id: "596D33BA14C96460"
+			rewards: [
+				{
+					id: "01A7E907FF30EC91"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "5AB48AD39C5D17AC"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "5F8D1596B9A8668F"
+					item: { count: 1, id: "the_bumblezone:essence_of_the_bees" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -5.0d
+		}
+		{
+			dependencies: ["05BA69B02532EB8D"]
+			id: "6B33C49484CFB32D"
+			rewards: [
+				{
+					id: "6DF0FCC8A36D1B99"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 8L
+					id: "11BB7CF8FAA95DFF"
+					item: { count: 1, id: "deeperdarker:soul_dust" }
+					type: "item"
+				}
+				{
+					id: "0E453D63255D243B"
+					item: { count: 1, id: "deeperdarker:soul_crystal" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["6B33C49484CFB32D"]
+			id: "7972784159C90309"
+			rewards: [
+				{
+					id: "1611DF3A9B909ED4"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 8L
+					id: "1F20AC65053EDA07"
+					item: { count: 1, id: "deeperdarker:resonarium" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["7972784159C90309"]
+			id: "3479743E630A60F4"
+			rewards: [
+				{
+					id: "3E1D34BAEB82CE9A"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "4008287C0F777282"
+					item: { count: 1, id: "deeperdarker:heart_of_the_deep" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["3479743E630A60F4"]
+			id: "75A54653EA793FBC"
+			rewards: [
+				{
+					count: 2
+					id: "10518237B34B7C13"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "6F1260ADB6F22EC0"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "27A0B1F855B08B04"
+					item: { count: 1, id: "deeperdarker:soul_elytra" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 6.0d
+		}
 	]
 }

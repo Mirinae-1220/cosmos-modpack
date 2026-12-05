@@ -207,5 +207,131 @@
 			x: 2.0d
 			y: 1.5d
 		}
+		{
+			dependencies: ["3CE743E801ABDDF1"]
+			id: "249EF2756FEA390B"
+			rewards: [
+				{
+					id: "525315DCBC929EF8"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "42BD3DEC274261AC"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["3CE743E801ABDDF1"]
+			id: "05262A13DF8AF41C"
+			rewards: [
+				{
+					id: "36A4186B826511A0"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "4A71D9AD9B97D9DD"
+					item: { count: 1, id: "paraglider:paraglider" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["05262A13DF8AF41C"]
+			id: "24A67703D035A919"
+			rewards: [
+				{
+					id: "2A83E0A02745BA82"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "66C0C4153D0DFD3F"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["3CE743E801ABDDF1"]
+			id: "57EE6E19129486B3"
+			rewards: [
+				{
+					id: "3267CC84CE1B4F9F"
+					item: { count: 1, id: "minecraft:spyglass" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "0EEC6B91B984A111"
+					type: "checkmark"
+				}
+			]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3CE743E801ABDDF1"]
+			id: "3B8EC6E6503CB243"
+			rewards: [
+				{
+					count: 2
+					id: "26CCE43A113EC7F9"
+					item: { count: 1, id: "farmersdelight:mixed_salad" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "1F9A19CFE42F2D0C"
+					item: { count: 1, id: "solonion:lunchbag" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["281A06CE3A8BDC26"]
+			id: "3DDB1A5EB528D6AE"
+			rewards: [
+				{
+					count: 8
+					id: "25C58C1D9E7BD7D6"
+					item: { count: 1, id: "minecraft:emerald" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "28E554BA9D497DD4"
+					item: { count: 1, id: "tradingpost:trading_post" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
 	]
 }

@@ -179,5 +179,271 @@
 			x: 6.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["1632B067CB2071A6"]
+			id: "249B27EB311DD56B"
+			rewards: [
+				{
+					id: "3651D5A1CF4D572B"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 4L
+					id: "641993FA97E332C2"
+					item: { count: 1, id: "irons_spellbooks:blank_rune" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["1632B067CB2071A6"]
+			id: "0BD9C1C59E8AD09C"
+			rewards: [
+				{
+					count: 16
+					id: "2F7EA57BC07AF4D2"
+					item: { count: 1, id: "minecraft:paper" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "21046AF9A602A5C2"
+					item: { count: 1, id: "irons_spellbooks:scroll_forge" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["249B27EB311DD56B"]
+			id: "49BD0EE0BF18FB17"
+			rewards: [
+				{
+					id: "2CAC4DD631A4EA0A"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "5C6D411B9993B1A1"
+					item: { count: 1, id: "irons_spellbooks:iron_spell_book" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["49BD0EE0BF18FB17"]
+			id: "344DDF13A6CBCBE7"
+			rewards: [
+				{
+					id: "63FCAB8707F4A80C"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "5ADFB035EA3C40F0"
+					item: { count: 1, id: "irons_spellbooks:diamond_spell_book" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["344DDF13A6CBCBE7"]
+			id: "57F42777C1A28652"
+			rewards: [
+				{
+					count: 2
+					id: "268EC1AE72C2B410"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "03688D3712A5A751"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "693B4FF3728F87A9"
+					item: { count: 1, id: "irons_spellbooks:netherite_spell_book" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["249B27EB311DD56B"]
+			id: "67778EE7CE274466"
+			rewards: [
+				{
+					id: "163CBF173DE61A23"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "569CB55ED0249E05"
+					item: { count: 1, id: "irons_spellbooks:upgrade_orb" }
+					type: "item"
+				}
+				{
+					id: "2394DEB127E94996"
+					item: { count: 1, id: "irons_spellbooks:arcane_anvil" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["67778EE7CE274466"]
+			id: "0BFFFB179B4D1EBD"
+			rewards: [
+				{
+					id: "1F00C45779A47D59"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 4L
+					id: "647ED6AB3093845D"
+					item: { count: 1, id: "irons_spellbooks:mithril_ingot" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["0A65780BBF50A0F6"]
+			id: "58FDD07696893E53"
+			rewards: [
+				{
+					id: "37F577D672F8ECD3"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "3EFA106AA2744319"
+					item: { count: 1, id: "apotheosis:gem_cutting_table" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0A368AE80032571C"]
+			id: "78153926D5BCE386"
+			rewards: [
+				{
+					id: "2EC205E292C856BB"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "4F1C9F464732A54C"
+					item: { count: 1, id: "apotheosis:reforging_table" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["58FDD07696893E53"]
+			id: "19C795CC82D44BFE"
+			rewards: [
+				{
+					id: "5B581CC62291134D"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "2B7B86B4DAAAB8D1"
+					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["6DB89F2F2016F0BA"]
+			id: "62440B90854FA9BF"
+			rewards: [
+				{
+					id: "51AE08FCEF99B6C6"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "2FCA9AD5C8B5A2E7"
+					item: { count: 1, id: "apothic_enchanting:library" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["62440B90854FA9BF"]
+			id: "79478962E72191BA"
+			rewards: [
+				{
+					id: "7A431002ED5FB50F"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "3996817F4F0E16A2"
+					item: { count: 1, id: "apothic_enchanting:infused_hellshelf" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 3.0d
+		}
 	]
 }

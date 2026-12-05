@@ -1,13 +1,16 @@
 {
  "name": "cosmos",
- "packVersion": "1.0.1",
+ "packVersion": "1.1.0",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
  "server": "stellaris.kro.kr",
  "rawBase": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main",
  "forceSide": {
-  "lithostitched": "both"
+  "lithostitched": "both",
+  "repurposed-structures-farmers-delight-compat": "server",
+  "repurposed-structures-friends-and-foes-compat": "server",
+  "biolith": "both"
  },
  "prism": {
   "version": "12.0.0",
@@ -26,6 +29,29 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.0",
+   "date": "2026-12-05",
+   "changes": [
+    "추가: Joy of Painting (직접 그림 그리기)",
+    "추가: MineColonies (주민이 일하는 마을 키우기)",
+    "추가: Ars Nouveau (주문을 직접 만드는 마법)",
+    "추가: Steam 'n' Rails (Create 기차 확장)",
+    "추가: Pufferfish's Skills (기술 나무)",
+    "추가: Paragliders (패러세일, 스태미나)",
+    "추가: Spice of Life Onion (골고루 먹으면 체력 증가)",
+    "추가: Gateways to Eternity (몬스터 관문)",
+    "추가: The Undergarden, Deep Aether, BetterEnd, Galosphere (새 차원과 지역)",
+    "추가: 요리 (Brewin' And Chewin', Cultural Delights, Corn Delight, My Nether's Delight, Ender's Delight, Meadow, Beachparty, HerbalBrews, Farming for Blockheads)",
+    "추가: 구조물 (Repurposed Structures, Moog's 구조물 3종, Structory, Better Archeology)",
+    "추가: 생물 (Critters and Companions, Variants and Ventures, Mutant Monsters, Wetland Whimsy, Creeper Overhaul)",
+    "추가: 건축과 음악 (FramedBlocks, Supplementaries Squared, Etched, Immersive Melodies, Double Doors)",
+    "추가: 편의 (Ping Wheel, Chat Heads, Trading Post, RightClickHarvest, Pick Up Notifier, Better Advancements, Villager Names, Watut, NetherPortalFix, Leaves Be Gone, Smarter Farmers, Just Enough Breeding)",
+    "추가: 분위기 (AmbientSounds, Particle Rain, Falling Leaves, Snow! Real Magic!)",
+    "추가: 성능 (Noisium, Structure Layout Optimizer, Alternate Current, Neruina, Dynamic FPS, Packet Fixer)",
+    "추가: 퀘스트 255개 (총 16장 325개)"
+   ]
+  },
   {
    "version": "1.0.1",
    "date": "2026-12-05",
