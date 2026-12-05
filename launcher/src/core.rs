@@ -27,6 +27,8 @@ pub struct Settings {
     pub auto_join: bool,
     #[serde(default)]
     pub shaders: bool,
+    #[serde(default = "yes")]
+    pub keep_open: bool,
 }
 
 fn default_window() -> String {
@@ -38,7 +40,7 @@ fn yes() -> bool {
 
 impl Default for Settings {
     fn default() -> Self {
-        Settings { memory_gb: 0, window: "default".into(), auto_join: true, shaders: false }
+        Settings { memory_gb: 0, window: "default".into(), auto_join: true, shaders: false, keep_open: true }
     }
 }
 

@@ -76,6 +76,7 @@ struct SettingsDraft {
     mem: usize,
     win: usize,
     auto_join: bool,
+    keep_open: bool,
     shaders: bool,
     max_gb: u64,
 }
@@ -671,8 +672,14 @@ impl App {
                     core.status("게임 시작됨");
                     core.progress(-1.0);
                     std::thread::sleep(Duration::from_millis(1500));
+                    let keep_open = core.settings.lock().unwrap().keep_open;
                     let mut s = st.lock().unwrap();
-                    s.request_close = true;
+                    if keep_open {
+                        s.game_running = true;
+                        s.busy = false;
+                    } else {
+                        s.request_close = true;
+                    }
                     return;
                 }
                 LaunchResult::Timeout => core.status_err("게임 창이 아직 보이지 않습니다. 조금 더 기다리시거나 '로그'를 확인해 주십시오."),
@@ -708,7 +715,7 @@ impl App {
         let max_gb = 4u64.max(16u64.min((self.core.ram_mb / 1024).saturating_sub(2)));
         let mem = if st.memory_gb >= 4 && st.memory_gb <= max_gb { (st.memory_gb - 3) as usize } else { 0 };
         let win = WIN_KEYS.iter().position(|k| *k == st.window).unwrap_or(0);
-        self.settings = Some(SettingsDraft { mem, win, auto_join: st.auto_join, shaders: st.shaders, max_gb });
+        self.settings = Some(SettingsDraft { mem, win, auto_join: st.auto_join, shaders: st.shaders, keep_open: st.keep_open, max_gb });
     }
 
     fn save_settings(&mut self, repair: bool) {
@@ -729,6 +736,7 @@ impl App {
             s.memory_gb = if d.mem == 0 { 0 } else { d.mem as u64 + 3 };
             s.window = WIN_KEYS[d.win].to_string();
             s.auto_join = d.auto_join;
+            s.keep_open = d.keep_open;
             changed_shader = s.shaders != d.shaders;
             s.shaders = d.shaders;
             let _ = s.save(&self.core.home);
@@ -1090,7 +1098,7 @@ impl App {
     fn draw_settings(&mut self, ctx: &egui::Context) {
         let dim = ctx.layer_painter(LayerId::new(Order::Middle, Id::new("dim")));
         dim.rect_filled(Rect::from_min_size(Pos2::ZERO, vec2(W, H)), 0.0, Color32::from_rgba_unmultiplied(4, 6, 16, 170));
-        let rect = Rect::from_min_size(pos2(200.0, 18.0), vec2(480.0, 446.0));
+        let rect = Rect::from_min_size(pos2(200.0, 10.0), vec2(480.0, 462.0));
         let mut save = false;
         let mut cancel = false;
         let mut repair = false;
@@ -1116,10 +1124,11 @@ impl App {
                 p.text(pos2(cx, y0 + 74.0), Align2::LEFT_CENTER, "게임 창 크기", f(14.0), pal().muted);
                 let wv = WIN_NAMES[d.win].to_string();
                 stepper(ui, "win", Rect::from_min_max(pos2(sx, y0 + 52.0), pos2(content.max.x, y0 + 96.0)), &wv, &mut d.win, WIN_NAMES.len());
-                star_toggle(ui, "autojoin", Rect::from_min_max(pos2(cx - 2.0, y0 + 116.0), pos2(content.max.x, y0 + 160.0)), "실행 시 서버 바로 접속", &mut d.auto_join, server_set);
-                star_toggle(ui, "shaders", Rect::from_min_max(pos2(cx - 2.0, y0 + 160.0), pos2(content.max.x, y0 + 204.0)), "셰이더 (Complementary Reimagined)", &mut d.shaders, true);
-                p.text(pos2(cx + 28.0, y0 + 200.0), Align2::LEFT_TOP, "사양이 높습니다. 게임 안에서 K 키로 켜고 끌 수 있습니다.", f(12.5), pal().muted);
-                let y = rect.max.y - 140.0;
+                star_toggle(ui, "autojoin", Rect::from_min_max(pos2(cx - 2.0, y0 + 112.0), pos2(content.max.x, y0 + 152.0)), "실행 시 서버 바로 접속", &mut d.auto_join, server_set);
+                star_toggle(ui, "shaders", Rect::from_min_max(pos2(cx - 2.0, y0 + 152.0), pos2(content.max.x, y0 + 192.0)), "셰이더 (Complementary Reimagined)", &mut d.shaders, true);
+                p.text(pos2(cx + 28.0, y0 + 188.0), Align2::LEFT_TOP, "사양이 높습니다. 게임 안에서 K 키로 켜고 끌 수 있습니다.", f(12.5), pal().muted);
+                star_toggle(ui, "keepopen", Rect::from_min_max(pos2(cx - 2.0, y0 + 212.0), pos2(content.max.x, y0 + 252.0)), "게임 실행 후 런처 열어 두기", &mut d.keep_open, true);
+                let y = rect.max.y - 130.0;
                 p.line_segment([pos2(content.min.x, rect.max.y - 82.0), pos2(content.max.x, rect.max.y - 82.0)], Stroke::new(1.0, alpha(pal().ink, 0.12)));
                 let mut x = cx - 8.0;
                 let (c1, r1) = star_action(ui, "acc", pos2(x, y), "계정 관리", true, true);
