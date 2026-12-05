@@ -1159,7 +1159,7 @@ impl App {
                 stepper(ui, "win", Rect::from_min_max(pos2(sx, y0 + 52.0), pos2(content.max.x, y0 + 96.0)), &wv, &mut d.win, WIN_NAMES.len());
                 star_toggle(ui, "autojoin", Rect::from_min_max(pos2(cx - 2.0, y0 + 112.0), pos2(content.max.x, y0 + 152.0)), "실행 시 서버 바로 접속", &mut d.auto_join, server_set);
                 star_toggle(ui, "shaders", Rect::from_min_max(pos2(cx - 2.0, y0 + 152.0), pos2(content.max.x, y0 + 192.0)), "셰이더 (Complementary Reimagined)", &mut d.shaders, true);
-                p.text(pos2(cx + 28.0, y0 + 188.0), Align2::LEFT_TOP, "사양이 높습니다. 게임 안에서 K 키로 켜고 끌 수 있습니다.", f(12.5), pal().muted);
+                p.text(pos2(cx + 28.0, y0 + 188.0), Align2::LEFT_TOP, "사양이 높습니다. 게임 안의 비디오 설정에서도 바꿀 수 있습니다.", f(12.5), pal().muted);
                 star_toggle(ui, "keepopen", Rect::from_min_max(pos2(cx - 2.0, y0 + 212.0), pos2(content.max.x, y0 + 252.0)), "게임 실행 후 런처 열어 두기", &mut d.keep_open, true);
                 let y = rect.max.y - 130.0;
                 p.line_segment([pos2(content.min.x, rect.max.y - 82.0), pos2(content.max.x, rect.max.y - 82.0)], Stroke::new(1.0, alpha(pal().ink, 0.12)));
