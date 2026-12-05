@@ -1,0 +1,548 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "gateways"
+	group: "3DEC3FE5D52BD450"
+	icon: {
+		id: "gateways:gate_pearl"
+	}
+	id: "4E085F2DDBE4777C"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["524362BB50ED0A72"]
+			id: "3A9B59E1F3772228"
+			rewards: [
+				{
+					id: "671E037F8D566059"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 8
+					id: "070350E3A498D6A4"
+					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "2173F9166A739E89"
+					stat: "gateways:gates_defeated"
+					type: "stat"
+					value: 1
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3A9B59E1F3772228"]
+			id: "464C179E263DCC7E"
+			rewards: [
+				{
+					id: "46D057B01336B20E"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					id: "32829772BAD10343"
+					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+					type: "item"
+				}
+				{
+					id: "62C1788265C00678"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "101B1AA12102A0D9"
+					stat: "gateways:gates_defeated"
+					type: "stat"
+					value: 10
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["464C179E263DCC7E"]
+			id: "583A4002A76C7C5B"
+			rewards: [
+				{
+					id: "1A851F0B8FC77D31"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					id: "79A419B7E12722F2"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:combat 1"
+					elevate_perms: true
+					id: "007D4CA4DF3C5506"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					advancement: "apotheosis:gateways/frontier"
+					criterion: ""
+					id: "003AC27976202D67"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["583A4002A76C7C5B"]
+			id: "10F549F6E899126D"
+			rewards: [
+				{
+					id: "4D5AC362C94D4D5D"
+					type: "xp_levels"
+					xp_levels: 18
+				}
+				{
+					id: "54B66374B71D3C7F"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+				{
+					count: 2
+					id: "241AFFD3DBD9315C"
+					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "apotheosis:gateways/ascent"
+					criterion: ""
+					id: "4F34966377368351"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["10F549F6E899126D"]
+			id: "0AA82F5DB7CE3B77"
+			rewards: [
+				{
+					id: "1CA1864679A7C68E"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					id: "1D7624130992958B"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					count: 2
+					id: "67028F7016B7FBBF"
+					item: { count: 1, id: "apotheosis:sigil_of_enhancement" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "apotheosis:gateways/summit"
+					criterion: ""
+					id: "458489CA83F2CE37"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0AA82F5DB7CE3B77"]
+			id: "60A204B7D7A9A178"
+			rewards: [
+				{
+					id: "64EF14EE633E2F67"
+					type: "xp_levels"
+					xp_levels: 50
+				}
+				{
+					id: "66B4958FFBE2BE62"
+					table_id: 6414931794413002083L
+					type: "choice"
+				}
+				{
+					id: "59D3FB2DAFD0BCEC"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					id: "4D3BECABB1BC557F"
+					item: { count: 1, id: "handcrafted:evoker_trophy" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					advancement: "apotheosis:gateways/pinnacle"
+					criterion: ""
+					id: "2E534E0E73D73BC2"
+					type: "advancement"
+				}
+			]
+			x: 10.0d
+			y: 0.75d
+		}
+		{
+			can_repeat: true
+			dependencies: ["464C179E263DCC7E"]
+			id: "1800972B84D49C56"
+			optional: true
+			repeat_cooldown: 259200L
+			rewards: [
+				{
+					id: "3D565FC5B5D53EC6"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 12
+					id: "253D801D2B8E9A45"
+					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
+				{
+					id: "4DDEBDB5A91FBB2A"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:zombies"
+					id: "5D78EE686BDF0771"
+					type: "kill"
+					value: 24L
+				}
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:skeletons"
+					id: "125AB816EDF15A0D"
+					type: "kill"
+					value: 14L
+				}
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:arthropod"
+					id: "3FBECF0533702364"
+					type: "kill"
+					value: 5L
+				}
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:raiders"
+					id: "4E01B6FEDD77517C"
+					type: "kill"
+					value: 3L
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: ["464C179E263DCC7E"]
+			id: "160A8DBD5B15A6D9"
+			optional: true
+			repeat_cooldown: 432000L
+			rewards: [
+				{
+					id: "469528A128405FA8"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					id: "220B74B1AB24B0F6"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+				{
+					id: "44398471054B7E1F"
+					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:skeletons"
+					id: "27C1E735F60B9AF1"
+					type: "kill"
+					value: 18L
+				}
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:zombies"
+					id: "3C28D5EE54E45E3F"
+					type: "kill"
+					value: 18L
+				}
+				{
+					consume_items: true
+					count: 12L
+					id: "4D7EB308DBA1E858"
+					item: { count: 1, id: "minecraft:blaze_rod" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: ["160A8DBD5B15A6D9"]
+			id: "5E538F03D0D5AA5B"
+			optional: true
+			repeat_cooldown: 604800L
+			rewards: [
+				{
+					id: "5A8C9D92536AF7E6"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					id: "2A3874CDEA7030C5"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+				{
+					count: 16
+					id: "0CCE1FE315F8AB42"
+					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 48L
+					id: "0E03E31C24B41081"
+					item: { count: 1, id: "minecraft:blaze_rod" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["60A204B7D7A9A178"]
+			id: "0846569B7BB94950"
+			optional: true
+			rewards: [
+				{
+					id: "127EF774981C5426"
+					type: "xp_levels"
+					xp_levels: 50
+				}
+				{
+					id: "43D804F367C6DD03"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					id: "1157C39356BE0079"
+					item: { count: 1, id: "minecraft:nether_star" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "apotheosis:gateways/sigil_of_supremacy"
+					criterion: ""
+					id: "36531C0B6871B67D"
+					type: "advancement"
+				}
+			]
+			x: 10.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["464C179E263DCC7E"]
+			id: "40523FB466E256C0"
+			optional: true
+			rewards: [
+				{
+					id: "31EF807A7C3C25E5"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					id: "3AD46F61718912C2"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+				{
+					id: "6AAE60759957F103"
+					item: { count: 1, id: "handcrafted:blaze_trophy" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4CF1EF4946448F42"
+					stat: "gateways:gates_defeated"
+					type: "stat"
+					value: 30
+				}
+			]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["40523FB466E256C0"]
+			id: "33F7DA26D6A8F895"
+			optional: true
+			rewards: [
+				{
+					id: "626497026D15256A"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+				{
+					id: "0D4B4868F119875D"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					count: 2
+					id: "05E712952CCB16CC"
+					item: { count: 1, id: "apotheosis:sigil_of_enhancement" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "2338844A29B177F1"
+					stat: "gateways:gates_defeated"
+					type: "stat"
+					value: 100
+				}
+			]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["10F549F6E899126D"]
+			id: "719AF1A77AE483A1"
+			optional: true
+			repeat_cooldown: 432000L
+			rewards: [
+				{
+					id: "3761724EAD134F4B"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					id: "634C0AEE80FF0E6C"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+				{
+					id: "632C60A0E0C5D833"
+					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:skeletons"
+					id: "043A56EC93440B78"
+					type: "kill"
+					value: 9L
+				}
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:zombies"
+					id: "21BBF83E0A604012"
+					type: "kill"
+					value: 3L
+				}
+				{
+					consume_items: true
+					count: 8L
+					id: "569469E754C46758"
+					item: { count: 1, id: "apotheosis:luminous_crystal_shard" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: ["0AA82F5DB7CE3B77"]
+			id: "18541D57492D5338"
+			optional: true
+			repeat_cooldown: 604800L
+			rewards: [
+				{
+					id: "408E33D2B3F0A551"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					id: "08F282F7F39C9809"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					count: 2
+					id: "49062EE287BF1321"
+					item: { count: 1, id: "apotheosis:sigil_of_rebirth" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:skeletons"
+					id: "293128720B18863F"
+					type: "kill"
+					value: 4L
+				}
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:zombies"
+					id: "0307E09E3D51E18E"
+					type: "kill"
+					value: 3L
+				}
+				{
+					consume_items: true
+					count: 16L
+					id: "02CEC81E6CF13124"
+					item: { count: 1, id: "apotheosis:arcane_sands" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 1.5d
+		}
+	]
+}

@@ -1,0 +1,77 @@
+## old chapter 'boss': 6. 보스 사냥
+LIVE 248E44975BC6B789 | 쇠갑옷의 기사 | tasks kill:mowziesmobs:ferrous_wroughtnaut | rewards xp_levels:10
+LIVE 05B0D29ACB4F12EC | 서리 송곳니 | tasks kill:mowziesmobs:frostmaw | rewards xp_levels:10
+LIVE 5BFB4DF7D3986398 | 태양의 무녀 | tasks kill:mowziesmobs:umvuthi | rewards xp_levels:10
+LIVE 5D6B823AE034CEF1 | 코넬리아 선장 | tasks kill:aquamirae:captain_cornelia | rewards xp_levels:15
+LIVE 1EABAB1FC94F48B7 | 불의 용 | tasks kill:iceandfire:fire_dragon | rewards xp_levels:20
+LIVE 2159018097339EB2 | 죽은 왕 | tasks kill:irons_spellbooks:dead_king | rewards item:irons_spellbooks:arcane_essence*16
+LIVE 0498CAA496CC55D9 | 나가 | tasks kill:twilightforest:naga | rewards item:twilightforest:naga_scale*4
+LIVE 1BF7F84E5934042F | 리치 | tasks kill:twilightforest:lich | rewards xp_levels:15
+LIVE 09E95F12C6FD93B4 | 히드라 | tasks kill:twilightforest:hydra | rewards item:twilightforest:fiery_blood*2
+LIVE 10175C226E034FF4 | 우르 가스트 | tasks kill:twilightforest:ur_ghast | rewards xp_levels:20
+LIVE 7020EF095F9F3F68 | 눈의 여왕 | tasks kill:twilightforest:snow_queen | rewards xp_levels:25
+LIVE 7899B3577C1431B8 | 슬라이더 | tasks kill:aether:slider | rewards xp_levels:10
+LIVE 15E95D83F038D8C9 | 발키리 여왕 | tasks kill:aether:valkyrie_queen | rewards xp_levels:15
+LIVE 3CEC103F54F73999 | 태양의 정령 | tasks kill:aether:sun_spirit | rewards xp_levels:25
+LIVE 702CC17D3DCA01E2 | 이그니스 | tasks kill:cataclysm:ignis | rewards item:cataclysm:ignitium_ingot
+LIVE 73FE2DF92203DF4D | 네더라이트 괴수 | tasks kill:cataclysm:netherite_monstrosity | rewards xp_levels:25
+LIVE 763E44ADE726C020 | 엔더 수호자 | tasks kill:cataclysm:ender_guardian | rewards xp_levels:25
+LIVE 2820DF606BE86D6B | 워든 | tasks kill:minecraft:warden | rewards xp_levels:20
+LIVE 060B636608AA2CDF | 위더 | tasks kill:minecraft:wither | rewards item:minecraft:beacon
+LIVE 3E62AB0DFA5BE0F0 | 엔더 드래곤 | tasks kill:minecraft:ender_dragon | rewards xp_levels:50
+## old chapter 'dims': 5. 다른 세계로
+LIVE 7805D6653448ADFB | 네더 | tasks dimension:minecraft:the_nether | rewards xp_levels:5
+LIVE 6078FC5145F5D5BC | 황혼의 숲 | tasks dimension:twilightforest:twilight_forest | rewards item:twilightforest:magic_map
+LIVE 4BC3A153633B3621 | 에테르 | tasks dimension:aether:the_aether | rewards item:aether:golden_parachute
+LIVE 05BA69B02532EB8D | 반대편 | tasks dimension:deeperdarker:otherside | rewards xp_levels:10
+LIVE 63C9C4973346E3AA | 벌들의 세계 | tasks dimension:the_bumblezone:the_bumblezone | rewards item:the_bumblezone:bee_bread*4
+LIVE 6E57AA69D7553B25 | 엔드 | tasks dimension:minecraft:the_end | rewards xp_levels:15
+## old chapter 'explore': 4. 탐험
+LIVE 6CBE68C2B1A24435 | 야영지 발견 | tasks structure:explorify:campsite | rewards item:minecraft:cooked_beef*8
+LIVE 7440825C5F21CD2B | 요새 마을 | tasks structure:terralith:fortified_village | rewards xp_levels:5
+LIVE 6E9C7787E5CE17DB | 해적선 | tasks structure:aquamirae:pirate_ship | rewards item:minecraft:gold_ingot*4
+LIVE 40F009FA164D3FE6 | 더 나은 던전 | tasks structure:betterdungeons:skeleton_dungeon | rewards xp_levels:8
+LIVE 58BC778832BB49B0 | 산적의 탑 | tasks structure:dungeons_arise:bandit_towers | rewards item:minecraft:emerald*8
+LIVE 17E06D52D37205B4 | 지하 묘지 | tasks structure:irons_spellbooks:catacombs | rewards item:irons_spellbooks:arcane_essence*8
+LIVE 0DF24E5DCED3397C | 기어 다니는 묘 | tasks structure:nova_structures:creeping_crypt | rewards xp_levels:10
+LIVE 7CCE3FC2E74363D4 | 엔더의 요새 | tasks structure:betterstrongholds:stronghold | rewards item:minecraft:ender_eye*4
+## old chapter 'farm': 2. 농사와 요리
+LIVE 2E73D1B7F524C50C | 도마 | tasks item:farmersdelight:cutting_board | rewards item:farmersdelight:onion*4
+LIVE 1A8717AACE959A97 | 새로운 작물 | tasks item:farmersdelight:cabbage*4 item:farmersdelight:tomato*4 item:farmersdelight:onion*4 item:farmersdelight:rice*4 | rewards item:minecraft:bone_meal*16
+LIVE 2449E90CA38D437F | 요리 냄비 | tasks item:farmersdelight:cooking_pot | rewards xp_levels:3
+LIVE 0C0B709813640297 | 든든한 스튜 | tasks item:farmersdelight:beef_stew | rewards item:farmersdelight:apple_pie
+LIVE 33E5C0E749C51AF5 | 계절을 읽는 달력 | tasks item:sereneseasons:calendar | rewards item:minecraft:bone_meal*16
+LIVE 210E8763D4803CC3 | 포도주 양조장 | tasks item:vinery:apple_press | rewards xp_levels:5
+LIVE 22C75104FB9137DA | 동네 빵집 | tasks item:bakery:baker_station | rewards item:bakery:baguette*4
+LIVE 3BE2152B1B502AF8 | 농장 살림 | tasks item:farm_and_charm:water_sprinkler item:farm_and_charm:scarecrow | rewards xp_levels:8
+LIVE 4B617B3E1B19EF8A | 꿈의 부엌 | tasks item:cookingforblockheads:white_cooking_table | rewards xp_levels:10
+LIVE 784916F5AA554946 | 낚시 한 판 | tasks item:minecraft:fishing_rod | rewards item:tide:bait*8
+## old chapter 'home': 3. 집과 마을
+LIVE 655F2B15472B570F | 살림살이 장만 | tasks item:supplementaries:sack item:supplementaries:jar | rewards xp_levels:3
+LIVE 6FDD3CD7526A7D1E | 가구 들이기 | tasks checkmark | rewards item:minecraft:oak_planks*32
+LIVE 7BEECF572EB6205D | 블록 다듬기 | tasks checkmark | rewards item:minecraft:stone_bricks*32
+LIVE 04397E1E400A26FF | 우리 서버의 돈 | tasks item:lightmanscurrency:coinmint | rewards item:lightmanscurrency:coin_iron*10
+LIVE 3332A1F8DA9525C7 | 나만의 가게 | tasks item:lightmanscurrency:vending_machine | rewards item:lightmanscurrency:coin_gold*3
+LIVE 0696BDC9C0B4F9DF | 추억 남기기 | tasks item:exposure:camera | rewards item:exposure:black_and_white_film*2
+LIVE 66FCE426AF06DDFD | 하늘을 나는 꿈 | tasks item:immersive_aircraft:biplane | rewards xp_levels:10
+LIVE 5442388E1490274E | 톱니바퀴 맛보기 | tasks item:create:andesite_alloy*8 item:create:water_wheel | rewards item:create:cogwheel*8
+LIVE 59EA5C164D7D2B1F | 자동 압착기 | tasks item:create:mechanical_press item:create:basin | rewards xp_levels:8
+## old chapter 'magic': 7. 마법과 무기
+LIVE 21AC209B17991962 | 비전의 정수 | tasks item:irons_spellbooks:arcane_essence*4 | rewards xp_levels:3
+LIVE 0F1AC7AFE80E0734 | 첫 번째 주문서 | tasks item:irons_spellbooks:copper_spell_book | rewards xp_levels:5
+LIVE 1632B067CB2071A6 | 새김대 | tasks item:irons_spellbooks:inscription_table | rewards xp_levels:5
+LIVE 050FC505F0F471BA | 연금술 가마솥 | tasks item:irons_spellbooks:alchemist_cauldron | rewards xp_levels:5
+LIVE 0A65780BBF50A0F6 | 보석 세공 | tasks item:apotheosis:gem | rewards xp_levels:5
+LIVE 0A368AE80032571C | 분해와 재련 | tasks item:apotheosis:salvaging_table | rewards xp_levels:5
+LIVE 6DB89F2F2016F0BA | 더 강한 마법부여 | tasks item:apothic_enchanting:hellshelf*4 | rewards xp_levels:10
+LIVE 606CED3BDDF93141 | 새로운 무기 | tasks item:simplyswords:iron_longsword | rewards xp_levels:5
+## old chapter 'start': 1. 시작하기
+LIVE 3CE743E801ABDDF1 | 어서 오세요! | tasks checkmark | rewards xp_levels:2
+LIVE 5B2BCEFF44A67E16 | 내 땅 지키기 | tasks checkmark | rewards item:minecraft:bread*8
+LIVE 397DF8E1F4DA0A32 | 작업대 | tasks item:minecraft:crafting_table | rewards item:minecraft:torch*16
+LIVE 281A06CE3A8BDC26 | 철의 시대 | tasks item:minecraft:iron_ingot*8 | rewards item:minecraft:iron_ingot*4
+LIVE 30DA68FFEDF344DF | 가방이 필요해 | tasks item:sophisticatedbackpacks:backpack | rewards item:minecraft:leather*8
+LIVE 4DB0B0068E6A09CB | 어디서든 잠들기 | tasks item:comforts:sleeping_bag_white | rewards item:minecraft:white_wool*4
+LIVE 0AC1EE38FBEBDBE1 | 웨이스톤 | tasks item:waystones:waystone | rewards item:waystones:warp_scroll*3
+LIVE 5A096DACE6BC9462 | 길잡이 나침반 | tasks item:naturescompass:naturescompass item:explorerscompass:explorerscompass | rewards xp_levels:5
+LIVE 0B2982DEF644F560 | 죽어도 괜찮아요 | tasks checkmark | rewards item:minecraft:golden_apple

@@ -1,0 +1,125 @@
+# -*- coding: utf-8 -*-
+"""Book G: adventure group - 12. 넓은 세상 (world generation: Terralith, BOP, Tectonic, Galosphere, Wetland Whimsy)
+Distances in texts come from /locate on the live seed (straight line from the origin)."""
+from dsl import Q, chapter
+
+IRON = "lightmanscurrency:coin_iron"
+GOLD = "lightmanscurrency:coin_gold"
+
+wide = chapter(
+    "wide", "12. 넓은 세상", "adventure", "naturescompass:naturescompass",
+    ["이 팩의 지형 모드가 만든 생물군계와 지하 동굴, 습지 유적을 찾아다니는 장입니다.",
+     "먼 곳이 많으니 자연의 나침반과 탐험가의 나침반으로 거리부터 확인하고 출발하세요."],
+    [
+        # ---- spine ----
+        Q("guide", 0, 0, "나침반 사용법", "자연의 나침반과 탐험가의 나침반",
+          ["이 장은 &bTerralith&r와 Biomes O' Plenty(BOP)의 생물군계, Tectonic의 산과 계곡, Galosphere와 Wetland Whimsy의 동굴과 유적을 찾아가는 여행입니다.",
+           "자연의 나침반을 들고 우클릭해 생물군계를 골라 검색하면 바늘이 그쪽을 가리키고 좌표와 거리가 화면에 나옵니다. 구조물은 탐험가의 나침반으로 같은 방법으로 찾습니다.",
+           "스폰 반경 약 1.5km 밖에서만 나오는 구조물도 있으니, 먼 길을 떠나기 전에 전송석을 세워 두세요."],
+          ["check"], ["xpp:50", "item:waystones:warp_scroll*1"], ["start:s_compass"],
+          shape="hexagon", size=1.5),
+        Q("valley", 2, 0, "자수정 협곡", "자수정 협곡과 건조 고원",
+          ["Terralith의 자수정 협곡(Amethyst Canyon)은 하얀 방해석 절벽 사이로 난 협곡이고, 건조 고원(Arid Highlands)은 마른 덤불이 자라는 높고 메마른 땅입니다. 둘 다 따뜻한 지역에 생기며 스폰에서 그리 멀지 않습니다.",
+           "&bTectonic&r이 지형의 높낮이를 키워 두어서 절벽 아래가 깊으니, 떨어질 것 같으면 패러세일을 펴세요."],
+          ["biome:terralith:amethyst_canyon", "biome:terralith:arid_highlands"],
+          ["xpp:250", f"item:{IRON}*3"], ["guide"]),
+        Q("peaks", 4, 0, "구름 위 봉우리", "뾰족한 봉우리와 주홍색 산맥",
+          ["&bTectonic&r은 산을 더 높고 가파르게 만듭니다. 뾰족한 봉우리(Jagged Peaks)와 추운 지역에 생기는 Terralith의 주홍색 산맥(Scarlet Mountains)에 올라 보세요.",
+           "내려올 때는 패러세일이 가장 빠르고, 모닥불 위에서 패러세일을 펴면 상승 기류를 타고 다시 올라갈 수 있습니다."],
+          ["biome:minecraft:jagged_peaks", "biome:terralith:scarlet_mountains"],
+          ["xp:5", f"item:{GOLD}*1", "skill:exploration*1"], ["valley"]),
+        Q("trees", 6, 0, "낯선 나무", "BOP 묘목 세 가지",
+          ["&bBiomes O' Plenty&r의 나무는 각자의 생물군계에서만 자랍니다. 자라칸타 숲(Jacaranda Glade)의 자카란다나무, 삼나무 숲(Redwood Forest)의 삼나무, 단풍나무 숲(Maple Woods)이나 계절 숲(Seasonal Forest)의 빨간 단풍나무 잎을 부숴 묘목을 모으세요.",
+           "묘목을 집 근처에 심어 두면 그 나무를 얻으러 다시 멀리 갈 필요가 없습니다."],
+          ["item:biomesoplenty:jacaranda_sapling", "item:biomesoplenty:redwood_sapling",
+           "item:biomesoplenty:red_maple_sapling"],
+          ["xp:6", f"item:{GOLD}*2"], ["peaks"]),
+        Q("wetland", 8, 0, "습지의 폐허", "Lemonstone 기둥이 서 있는 늪",
+          ["&bWetland Whimsy&r는 늪 생물군계에 Lemonstone으로 지은 아치, 기둥, 벽, 투기장 같은 폐허를 세웁니다. 이 서버에는 바닐라 늪이 없으니 BOP의 강어귀(Bayou), 수렁(Bog), 습지(Marsh), 습지대(Wetland)를 찾으세요.",
+           "폐허의 Suspicious Mud는 솔로 털어야 내용물이 나오니, 보상으로 받는 솔을 쓰세요."],
+          ["adv:wetland_whimsy:wetland_ruins"],
+          ["xp:6", "item:minecraft:brush*1", f"item:{GOLD}*1"], ["trees"]),
+        Q("crystal", 10, 0, "크리스털 협곡", "스폰에서 직선으로 약 2km",
+          ["&bGalosphere&r의 크리스털 협곡(Crystal Canyons)은 바다에서 먼 내륙의 산 아래 땅속에 생기는 동굴 생물군계로, 천장과 바닥이 수정으로 덮여 있습니다. 이 서버에서는 가장 가까운 곳이 스폰에서 직선으로 약 2km 떨어져 있습니다.",
+           "수정 군집을 부수면 알루라이트 조각과 뤼미에르 조각이 나옵니다. Palladium Ore도 다른 곳보다 많이 나오니 곡괭이를 넉넉히 챙기세요."],
+          ["biome:galosphere:crystal_canyons", "item:galosphere:allurite_shard*8",
+           "item:galosphere:lumiere_shard*8"],
+          ["xp:12", f"item:{GOLD}*4", "skill:exploration*1"], ["wetland"]),
+        Q("finale", 12, 0, "불과 얼음", "빙하 협곡과 화산",
+          ["이 장의 마지막 원정입니다. 가장 추운 곳과 가장 뜨거운 곳, Terralith의 빙하 협곡(Glacial Chasm)과 BOP의 화산(Volcano)에 차례로 서 보세요.",
+           "빙하 협곡은 추운 지역의 얼어붙은 땅으로, 스폰에서 직선으로 약 2.8km라 이 장에서 가장 먼 곳입니다. 그 안에는 Glacial Hut이라는 작은 구조물도 있습니다.",
+           "화산에는 &c용암 호수와 용암 샘&r이 흩어져 있으니 화염 저항 물약과 물 양동이를 챙기세요.",
+           "찾은 장소는 Xaero 지도 웨이포인트로 친구들과 공유하세요."],
+          ["biome:terralith:glacial_chasm", "biome:biomesoplenty:volcano"],
+          ["xp:40", "choice:gear_choice", "skill:exploration*2"], ["crystal"],
+          shape="gear", size=2.0, icon="naturescompass:naturescompass"),
+
+        # ---- Terralith side ----
+        Q("bloom", 2, -1.5, "벚꽃과 달빛", "벚나무 숲과 달빛 숲",
+          ["Terralith의 벚나무 숲(Sakura Grove)과 달빛 숲(Moonlight Grove)은 둘 다 습한 지역에 생기며, 벚나무 숲이 조금 더 따뜻한 곳에 있습니다. 둘 다 스폰에서 3~4km 떨어져 있어 조금 먼 길입니다.",
+           "바닐라의 벚나무 숲도 이름이 같아서 자연의 나침반 목록에 '벚나무 숲'이 두 개 나오니 Terralith 쪽을 고르세요."],
+          ["biome:terralith:sakura_grove", "biome:terralith:moonlight_grove"],
+          ["xpp:200", "choice:farm_choice"], ["valley"], optional=True),
+        Q("mage", 2, 1.5, "마법사의 탑", "Terralith의 외딴 탑",
+          ["Terralith는 달빛 계곡, 라벤더 계곡, 자수정 협곡, 신기루 제도에 Mage Tower를 세웁니다. 이 서버에서는 스폰에서 직선으로 약 4km 떨어져 있습니다.",
+           "탐험가의 나침반에서 terralith:mage_tower를 골라 방향을 잡으세요. 탑 안에 들어서면 완료되니, 상자가 보이면 열어 보세요."],
+          ["struct:terralith:mage_tower"], ["xp:5", "table:magic_box"], ["valley"], optional=True),
+
+        # ---- mountains side ----
+        Q("cliffs", 4, -1.5, "비취 절벽", "BOP의 산악 지형",
+          ["BOP에도 산악 생물군계가 있습니다. 비취 절벽(Jade Cliffs)과 험준한 바위(Crag)를 찾아가세요.",
+           "두 곳은 Terralith의 산과는 다른 지역에 생기니, 근처 산맥에서 보이지 않으면 자연의 나침반으로 찾으세요. 높은 곳에서는 패러세일을 손에 들고 다니세요."],
+          ["biome:biomesoplenty:jade_cliffs", "biome:biomesoplenty:crag"],
+          ["xp:5", f"item:{GOLD}*1"], ["peaks"], optional=True),
+        Q("geyser", 4, 1.5, "끓는 땅", "황금 돌과 화산 평원",
+          ["땅속 열기가 올라오는 지형 두 곳입니다. Terralith의 황금 돌(Yellowstone)은 서늘한 지역에 생기고, BOP의 화산 평원(Volcanic Plains)에는 이끼긴 검은 모래와 용암 샘이 있습니다.",
+           "화산 평원에서는 &c용암 샘&r 근처를 지날 때 발밑을 확인하세요. 이끼긴 검은 모래는 건축 재료로 몇 개 캐 와도 좋습니다."],
+          ["biome:terralith:yellowstone", "biome:biomesoplenty:volcanic_plains"],
+          ["xpp:300", f"item:{IRON}*4"], ["peaks"], optional=True),
+
+        # ---- BOP side ----
+        Q("rainforest", 6, -1.5, "우림", "마호가니가 자라는 숲",
+          ["BOP의 우림(Rainforest)은 마호가니 나무와 고사리, 큰 흘림잎이 빽빽하게 자라는 숲입니다.",
+           "마호가니 잎을 부숴 &e마호가니 묘목&r을 챙겨 오세요. 집 근처에 심어 두면 언제든 마호가니 목재를 얻을 수 있습니다."],
+          ["biome:biomesoplenty:rainforest", "item:biomesoplenty:mahogany_sapling"],
+          ["xp:5", f"item:{GOLD}*1"], ["trees"], optional=True),
+        Q("origin", 6, -3, "원조 계곡", "옛날 마인크래프트 풍경",
+          ["BOP의 원조 계곡(Origin Valley)은 아주 오래된 마인크래프트의 풀과 나무 모습을 옮겨 놓은 생물군계입니다. 이 서버에서는 스폰에서 직선으로 약 4km 떨어져 있습니다.",
+           "원조나무 잎을 부수면 &e원조나무 묘목&r이 나옵니다."],
+          ["biome:biomesoplenty:origin_valley", "item:biomesoplenty:origin_sapling"],
+          ["xp:8", f"item:{GOLD}*2", "skill:exploration*1"], ["rainforest"], optional=True),
+        Q("grotto", 6, 1.5, "빛나는 동굴", "땅속의 버섯 숲",
+          ["BOP의 빛나는 작은 동굴(Glowing Grotto)은 땅속에 생기는 동굴 생물군계로, 빛을 내는 커다란 버섯과 글로우웜 비단이 매달려 있습니다.",
+           "나침반이 가리키는 곳에서 땅을 파 내려가야 하니 횃불과 물 양동이를 챙기세요. &e빛나는 버섯&r 8개를 가져오면 완료됩니다."],
+          ["biome:biomesoplenty:glowing_grotto", "item:biomesoplenty:glowshroom*8"],
+          ["xp:5", "table:crate_2"], ["trees"], optional=True),
+
+        # ---- Wetland Whimsy side ----
+        Q("dungeon", 8, 1.5, "늪 던전", "늪 아래로 이어지는 통로",
+          ["Swamp Dungeon은 습지 폐허와 같은 늪에 생기며 땅속으로 이어집니다. 안에는 Filth와 Infected Spider가 나오고, Ancient Pot과 Ancient Brazier가 놓여 있습니다.",
+           "&cAncient Brazier에 불을 붙이면 좀비, 스켈레톤류, Filth, Infected Spider 같은 몬스터 무리가 먼저 몰려나온&r 뒤에 아이템이 나옵니다. 혼자라면 장비를 갖추고, 가능하면 둘 이상 가세요."],
+          ["struct:wetland_whimsy:swamp_dungeon", "kill:wetland_whimsy:filth*3"],
+          ["xp:6", "table:crate_2"], ["wetland"], optional=True),
+        Q("dagger", 8, 3, "늪의 단검", "Filthy Bone과 Rusted Artifact",
+          ["&eDagger&r는 Filthy Bone과 Rusted Artifact로 만듭니다. Filthy Bone은 Filth가 떨어뜨리고, Rusted Artifact는 Suspicious Mud를 솔로 털면 가끔 나옵니다.",
+           "Dagger는 공격을 받은 직후에 추가 피해를 주는 무기입니다. 레시피는 JEI에서 Dagger 위에 R을 눌러 확인하세요."],
+          ["item:wetland_whimsy:dagger"], ["xp:5", f"item:{GOLD}*2"], ["dungeon"], optional=True),
+
+        # ---- Galosphere side ----
+        Q("ruins", 10, -1.5, "잊힌 폐허", "Y 3 부근의 지하 유적",
+          ["Galosphere의 Forgotten Ruins는 Y 3 부근 땅속에 묻힌 유적으로, 강, 숲, 산, 평원 등 여러 생물군계 아래에 생깁니다. 탐험가의 나침반으로 찾으세요.",
+           "유적의 수상한 블록을 솔로 털면 도자기 조각이나 에메랄드, 드물게 다이아몬드가 나옵니다. 곡괭이로 캐면 내용물이 사라집니다."],
+          ["struct:galosphere:forgotten_ruins"], ["xp:6", "table:crate_2"], ["crystal"], optional=True),
+        Q("lichen", 10, -3, "지의류 동굴", "아주 건조한 땅의 아래",
+          ["Galosphere의 Lichen Caves는 아주 건조한 지역(사막, 악지 등)의 땅속에 생기는 동굴입니다. 바닥에는 &eLichen Moss&r가 깔리고 Lichen Cordyceps가 자라며, Spectre라는 작은 비행 생물이 삽니다.",
+           "자연의 나침반이 가리키는 곳에서 땅을 파 내려가 Lichen Moss 8개를 가져오면 완료됩니다."],
+          ["biome:galosphere:lichen_caves", "item:galosphere:lichen_moss*8"],
+          ["xp:10", f"item:{GOLD}*3"], ["ruins"], optional=True),
+        Q("salt", 10, 1.5, "분홍 소금 동굴", "습한 땅 아래의 소금 동굴",
+          ["Galosphere의 Pink Salt Caves는 습한 지역의 땅속에 생기는 동굴로, 분홍 소금 덩어리가 가득합니다. 이 서버에서는 스폰에서 직선으로 약 5km 떨어져 있어 먼 길입니다.",
+           "땅속에서 솟아오르는 &cPreserved&r가 나오니 갑옷을 갖추고 가세요. Pink Salt Cluster를 부숴 Pink Salt Shard 8개를 모으면 완료되며, 조각은 썩은 살점과 함께 Salted Jerky를 만드는 데 씁니다."],
+          ["biome:galosphere:pink_salt_caves", "item:galosphere:pink_salt_shard*8"],
+          ["xp:10", f"item:{GOLD}*3"], ["crystal"], optional=True),
+    ])
+
+CHAPTERS = [wide]

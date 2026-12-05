@@ -523,9 +523,9 @@
 				{
 					entity: "minecraft:zombie"
 					entityTypeTag: "c:bosses"
-					id: "28AC52ABFE43DB1E"
+					id: "66B2474C62D186A5"
 					type: "kill"
-					value: 10L
+					value: 3L
 				}
 			]
 			x: 18.0d

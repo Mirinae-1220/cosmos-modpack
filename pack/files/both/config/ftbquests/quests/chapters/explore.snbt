@@ -135,8 +135,8 @@
 			]
 			tasks: [
 				{
-					id: "71D40A20573A9DDE"
-					structure: "nova_structures:creeping_crypt"
+					id: "7F5EDA0F3C4E523E"
+					structure: "iceandfire:graveyard"
 					type: "structure"
 				}
 			]

@@ -149,6 +149,12 @@
 					type: "xp"
 					xp: 200
 				}
+				{
+					count: 4
+					id: "66608BC4101C560C"
+					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -196,8 +202,8 @@
 			repeat_cooldown: 259200L
 			rewards: [
 				{
-					count: 2
-					id: "318716AD867573A5"
+					count: 3
+					id: "2224B7AB345E7127"
 					item: { count: 1, id: "lightmanscurrency:coin_gold" }
 					type: "item"
 				}
@@ -432,6 +438,12 @@
 					table_id: 5138115053183790512L
 					type: "random"
 				}
+				{
+					count: 8
+					id: "00B9B88630E37635"
+					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
 			]
 			tasks: [
 				{
@@ -443,6 +455,183 @@
 			]
 			x: 8.0d
 			y: 3.0d
+		}
+		{
+			can_repeat: true
+			id: "5685014AE1DC3591"
+			repeat_cooldown: 604800L
+			rewards: [
+				{
+					count: 4
+					id: "7E20054A619490F9"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "76EA62F7E0192506"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 512L
+					id: "5001597E8FCBB9DF"
+					item: { count: 1, id: "create:andesite_alloy" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: -1.5d
+		}
+		{
+			can_repeat: true
+			id: "048DEC9F0E3EED23"
+			repeat_cooldown: 604800L
+			rewards: [
+				{
+					count: 3
+					id: "7190D039650421AB"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "7C5C638555B5847E"
+					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 64L
+					id: "5BF474491D7E0249"
+					item: { count: 1, id: "farmersdelight:fried_rice" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			id: "1A95FD44EA04F44D"
+			repeat_cooldown: 604800L
+			rewards: [
+				{
+					count: 3
+					id: "27A3F68CCB9DB913"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "04E2002A6D6E06F5"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 1024L
+					id: "782F4CD8712D26DE"
+					item: { count: 1, id: "corn_delight:corn" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			id: "64325068554D2080"
+			repeat_cooldown: 604800L
+			rewards: [
+				{
+					id: "546537B9B4F8DDB7"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "0DB3FCA5EB081E21"
+					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "iceandfire:fire_dragon"
+					id: "462D2AA16C7415FE"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 12.0d
+			y: -1.5d
+		}
+		{
+			can_repeat: true
+			id: "2D84CDAFFB899C9B"
+			repeat_cooldown: 604800L
+			rewards: [
+				{
+					count: 5
+					id: "584BF9DFBC933481"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "3B754764AB89B46B"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					entity: "mowziesmobs:frostmaw"
+					id: "5C827F90D265D827"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			id: "659E1EA6C2E6CDDE"
+			repeat_cooldown: 604800L
+			rewards: [
+				{
+					count: 4
+					id: "16E50B7FCB2846F1"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					count: 16
+					id: "2F080D703D5E52C0"
+					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "mutantmonsters:mutant_zombie"
+					id: "3B6B94F04690ECA3"
+					type: "kill"
+					value: 1L
+				}
+				{
+					entity: "mutantmonsters:mutant_skeleton"
+					id: "1E71F15C2384E80E"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 12.0d
+			y: 1.5d
 		}
 	]
 }

@@ -103,6 +103,73 @@
 			y: -3.0d
 		}
 		{
+			dependencies: ["7531DF39F3D7993D"]
+			id: "261988375156B992"
+			optional: true
+			rewards: [
+				{
+					id: "3F1930737D254A24"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+				{
+					count: 2
+					id: "71E8F6EDC63E3625"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "591937792776683B"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "3268DDAA7114F9D7"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 36000000
+				}
+			]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["261988375156B992"]
+			id: "6BC8401564F9717A"
+			optional: true
+			rewards: [
+				{
+					id: "1343712ECFFDC01B"
+					type: "xp_levels"
+					xp_levels: 50
+				}
+				{
+					id: "2752053E22C4055A"
+					item: { count: 1, id: "lightmanscurrency:coin_diamond" }
+					type: "item"
+				}
+				{
+					id: "38AACEA8BAF334A8"
+					table_id: 6414931794413002083L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "555B6DA7D8BCFDC2"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 72000000
+				}
+			]
+			x: 8.0d
+			y: -3.0d
+		}
+		{
 			dependencies: ["0A8590A9E350D3ED"]
 			id: "0AF1D166FC3C8332"
 			rewards: [
@@ -236,7 +303,7 @@
 				}
 			]
 			x: 6.0d
-			y: -2.25d
+			y: -1.5d
 		}
 		{
 			dependencies: ["18AB6DBFABB072BF", "30DB4227FF8926B1", "5FEFD7BCE88F92D6", "3DE230128E17A8CC"]
@@ -304,10 +371,10 @@
 				}
 			]
 			x: 2.0d
-			y: 3.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["2A6E309FC3BF3829", "2E47F42018BD9544"]
+			dependencies: ["2A6E309FC3BF3829", "2E47F42018BD9544", "60A204B7D7A9A178"]
 			id: "24F8982BA226CEA5"
 			rewards: [
 				{
@@ -338,7 +405,7 @@
 				}
 			]
 			x: 4.0d
-			y: 1.5d
+			y: 2.25d
 		}
 		{
 			dependencies: ["0AF1D166FC3C8332", "3A7D9CBB7EE77065", "79F8DCB9FA437E2D", "321600C391B8ABE1", "1336D282B8D1C138", "3DC2F67707D01981", "24F8982BA226CEA5"]
@@ -372,6 +439,272 @@
 			]
 			x: 9.0d
 			y: 0.75d
+		}
+		{
+			id: "7AFAEC550AF155E4"
+			optional: true
+			rewards: [
+				{
+					id: "0F7975ED295E8224"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					id: "3AEFE41BDCF3319B"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "5AFB2AA6B4ABBC3F"
+					table_id: 6143847348146376380L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "2044226690562166"
+					stat: "minecraft:fish_caught"
+					type: "stat"
+					value: 1000
+				}
+			]
+			x: 0.0d
+			y: 3.5d
+		}
+		{
+			id: "7B96FB8CD41F9713"
+			optional: true
+			rewards: [
+				{
+					id: "58ECF7C6501D1F04"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					id: "7D014D9F0506973B"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 2"
+					elevate_perms: true
+					id: "57E94D07F7B1F725"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "6E9973C32B08297A"
+					stat: "minecraft:aviate_one_cm"
+					type: "stat"
+					value: 10000000
+				}
+			]
+			x: 2.0d
+			y: 3.5d
+		}
+		{
+			id: "145CBE233954F9DF"
+			optional: true
+			rewards: [
+				{
+					id: "0BB229163F705731"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					id: "67FE3B5C0E59373B"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 2"
+					elevate_perms: true
+					id: "26B776AA15A4AF9B"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "7C22C5D5DBE4CD1E"
+					stat: "minecraft:boat_one_cm"
+					type: "stat"
+					value: 10000000
+				}
+			]
+			x: 4.0d
+			y: 3.5d
+		}
+		{
+			id: "31E9963B0158D970"
+			optional: true
+			rewards: [
+				{
+					id: "5D03C767B3143C41"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					id: "0E4B89B5AAEE22F7"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 2"
+					elevate_perms: true
+					id: "2D0BDB254AF02C2F"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "7548544880B032D1"
+					stat: "minecraft:animals_bred"
+					type: "stat"
+					value: 500
+				}
+			]
+			x: 6.0d
+			y: 3.5d
+		}
+		{
+			id: "1461F954AF134EBA"
+			optional: true
+			rewards: [
+				{
+					id: "26DF69DA0F4F9876"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+				{
+					count: 2
+					id: "2FE4D5C159ED7F73"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:combat 2"
+					elevate_perms: true
+					id: "7D4FF73319F3809D"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "6BBB37CE0B2BC985"
+					stat: "minecraft:mob_kills"
+					type: "stat"
+					value: 5000
+				}
+			]
+			x: 8.0d
+			y: 3.5d
+		}
+		{
+			id: "40E166E8249E0585"
+			optional: true
+			rewards: [
+				{
+					id: "7C9464A9FE45DB59"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					id: "257E4DFDE970086C"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "63974DBF3CEAB576"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "72E28459DF1A3DB0"
+					stat: "lootr:looted_stat"
+					type: "stat"
+					value: 250
+				}
+			]
+			x: 10.0d
+			y: 3.5d
+		}
+		{
+			id: "41EEAE4774718E97"
+			optional: true
+			rewards: [
+				{
+					id: "7B1A6BF3F54BB095"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					id: "71059C1437078FB7"
+					item: { count: 1, id: "lightmanscurrency:coin_diamond" }
+					type: "item"
+				}
+				{
+					id: "64D7104E770F5ED4"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "40C0E921270F4D8A"
+					item: { count: 1, id: "twilightforest:naga_trophy" }
+					type: "item"
+				}
+				{
+					id: "00AFDF1B35A1A257"
+					item: { count: 1, id: "twilightforest:lich_trophy" }
+					type: "item"
+				}
+				{
+					id: "400745E76AF4799D"
+					item: { count: 1, id: "twilightforest:minoshroom_trophy" }
+					type: "item"
+				}
+				{
+					id: "6D9186F7F2304FD9"
+					item: { count: 1, id: "twilightforest:hydra_trophy" }
+					type: "item"
+				}
+				{
+					id: "4E95308885626148"
+					item: { count: 1, id: "twilightforest:knight_phantom_trophy" }
+					type: "item"
+				}
+				{
+					id: "5AC38924FCCF7951"
+					item: { count: 1, id: "twilightforest:ur_ghast_trophy" }
+					type: "item"
+				}
+				{
+					id: "3E668CA0C127D6C0"
+					item: { count: 1, id: "twilightforest:alpha_yeti_trophy" }
+					type: "item"
+				}
+				{
+					id: "67324B6FD5CA1199"
+					item: { count: 1, id: "twilightforest:snow_queen_trophy" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 3.5d
 		}
 	]
 }

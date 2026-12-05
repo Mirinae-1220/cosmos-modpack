@@ -1,0 +1,140 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "dims"
+	icon: {
+		id: "minecraft:obsidian"
+	}
+	id: "659177D6BD8A2CE4"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			id: "7805D6653448ADFB"
+			rewards: [
+				{
+					id: "2EDFD49FEE21CCF5"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					dimension: "minecraft:the_nether"
+					id: "5FA0C3570527B691"
+					type: "dimension"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7805D6653448ADFB"]
+			id: "6078FC5145F5D5BC"
+			rewards: [
+				{
+					id: "3C5366FB951B10F4"
+					item: { count: 1, id: "twilightforest:magic_map" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					dimension: "twilightforest:twilight_forest"
+					id: "4FD6719747A0CC84"
+					type: "dimension"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7805D6653448ADFB"]
+			id: "4BC3A153633B3621"
+			rewards: [
+				{
+					id: "071071EB0929F1A3"
+					item: { count: 1, id: "aether:golden_parachute" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					dimension: "aether:the_aether"
+					id: "4FB9BB174B49E100"
+					type: "dimension"
+				}
+			]
+			x: 2.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["7805D6653448ADFB"]
+			id: "05BA69B02532EB8D"
+			rewards: [
+				{
+					id: "09EED4D13B8CA9EE"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					dimension: "deeperdarker:otherside"
+					id: "5529F6B0EEC6AFA6"
+					type: "dimension"
+				}
+			]
+			x: 2.0d
+			y: 0.5d
+		}
+		{
+			dependencies: ["7805D6653448ADFB"]
+			id: "63C9C4973346E3AA"
+			rewards: [
+				{
+					count: 4
+					id: "5A7C76B8A2D70BD5"
+					item: { count: 1, id: "the_bumblezone:bee_bread" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					dimension: "the_bumblezone:the_bumblezone"
+					id: "2F3FBD9526322A6B"
+					type: "dimension"
+				}
+			]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6078FC5145F5D5BC", "4BC3A153633B3621", "05BA69B02532EB8D", "63C9C4973346E3AA"]
+			id: "6E57AA69D7553B25"
+			rewards: [
+				{
+					id: "21D0791070C0B6E6"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					dimension: "minecraft:the_end"
+					id: "23B8BDE6F3C3F4DD"
+					type: "dimension"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+}

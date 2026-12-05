@@ -1,0 +1,222 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "home"
+	icon: {
+		id: "minecraft:oak_door"
+	}
+	id: "297D0608B71C327F"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			id: "655F2B15472B570F"
+			rewards: [
+				{
+					id: "00E4AB4F4FCA07F9"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "281D647BC33C9EDD"
+					item: { count: 1, id: "supplementaries:sack" }
+					type: "item"
+				}
+				{
+					id: "076B878A6255CBCD"
+					item: { count: 1, id: "supplementaries:jar" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["655F2B15472B570F"]
+			id: "6FDD3CD7526A7D1E"
+			rewards: [
+				{
+					count: 32
+					id: "0D335009167FF570"
+					item: { count: 1, id: "minecraft:oak_planks" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "6003B05BBF6EFC05"
+					type: "checkmark"
+				}
+			]
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["655F2B15472B570F"]
+			id: "7BEECF572EB6205D"
+			rewards: [
+				{
+					count: 32
+					id: "1C73982E27F20808"
+					item: { count: 1, id: "minecraft:stone_bricks" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "3B6AA365E922DD60"
+					type: "checkmark"
+				}
+			]
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["6FDD3CD7526A7D1E", "7BEECF572EB6205D"]
+			id: "04397E1E400A26FF"
+			rewards: [
+				{
+					count: 10
+					id: "0B3B1749016B505B"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "728886FF57118C10"
+					item: { count: 1, id: "lightmanscurrency:coinmint" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["04397E1E400A26FF"]
+			id: "3332A1F8DA9525C7"
+			rewards: [
+				{
+					count: 3
+					id: "4CE13281243557B3"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "32750A7D53BC78E3"
+					item: { count: 1, id: "lightmanscurrency:vending_machine" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6FDD3CD7526A7D1E"]
+			id: "0696BDC9C0B4F9DF"
+			rewards: [
+				{
+					count: 2
+					id: "149CE44CED41CBB5"
+					item: { count: 1, id: "exposure:black_and_white_film" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "17E42E7876F10D67"
+					item: { count: 1, id: "exposure:camera" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0696BDC9C0B4F9DF"]
+			id: "66FCE426AF06DDFD"
+			rewards: [
+				{
+					id: "1B51024DFA863FA3"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "087B873869C89AE9"
+					item: { count: 1, id: "immersive_aircraft:biplane" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["6FDD3CD7526A7D1E"]
+			id: "5442388E1490274E"
+			rewards: [
+				{
+					count: 8
+					id: "2594EE588772FB9E"
+					item: { count: 1, id: "create:cogwheel" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					count: 8L
+					id: "3931CC7669E7D40A"
+					item: { count: 1, id: "create:andesite_alloy" }
+					type: "item"
+				}
+				{
+					id: "1AEB69A310724F32"
+					item: { count: 1, id: "create:water_wheel" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5442388E1490274E"]
+			id: "59EA5C164D7D2B1F"
+			rewards: [
+				{
+					id: "0191EBE1BDD9D171"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					id: "29E37B8933169041"
+					item: { count: 1, id: "create:mechanical_press" }
+					type: "item"
+				}
+				{
+					id: "703D25B66EDF19A3"
+					item: { count: 1, id: "create:basin" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+	]
+}

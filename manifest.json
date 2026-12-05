@@ -27,7 +27,11 @@
    "date": "2026-12-06",
    "changes": [
     "feat: TrashSlot 추가",
-    "feat: 퀘스트 4장 추가와 철도, 현상금 퀘스트 보강"
+    "feat: 퀘스트 4장 추가와 철도, 현상금 퀘스트 보강",
+    "feat: 관문 도전과 서버 공동 프로젝트 장 추가",
+    "fix: 퀘스트 안내 오류와 완료 불가 퀘스트 수정",
+    "fix: 사망 시 경험치 손실을 절반으로 조정",
+    "fix: 코인 주조를 구리만 가능하게 수정"
    ]
   },
   {
@@ -101,7 +105,7 @@
    ]
   }
  ],
- "generated": "2026-12-05T18:48:09Z",
+ "generated": "2026-12-05T19:43:06Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -1970,16 +1974,16 @@
   {
    "path": "config/ftbquests/quests/chapters/boss.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/boss.snbt",
-   "sha1": "900d434b7c57cb842b61582ce938409bd44ca1af",
-   "size": 15316,
+   "sha1": "e92cb607c5392ea357a69616467a1ed44c2707d4",
+   "size": 15315,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/chapters/bounty.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/bounty.snbt",
-   "sha1": "4d0a84c9247dcada4938cc3ee9092fe233ad8eee",
-   "size": 8087,
+   "sha1": "534a3ef427e508e5194e2709cb00691edd55826c",
+   "size": 11707,
    "side": "both",
    "kind": "config"
   },
@@ -1994,8 +1998,8 @@
   {
    "path": "config/ftbquests/quests/chapters/chronicle.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/chronicle.snbt",
-   "sha1": "986c7f8935c2bb83fdf48f28f4a162070b3f86a0",
-   "size": 7185,
+   "sha1": "93b855103908ad934d6de3bdac5729c3e4649bbb",
+   "size": 13660,
    "side": "both",
    "kind": "config"
   },
@@ -2058,8 +2062,8 @@
   {
    "path": "config/ftbquests/quests/chapters/explore.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/explore.snbt",
-   "sha1": "cbb058d4e1f631a2575291d9f7d63cbe9499779b",
-   "size": 11884,
+   "sha1": "62ec50035b3b456f2ea5729fba5cdac3f519e0d0",
+   "size": 11874,
    "side": "both",
    "kind": "config"
   },
@@ -2068,6 +2072,14 @@
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/farm.snbt",
    "sha1": "31abd339fb82e61a4457099745a515fbe0a2d49e",
    "size": 8557,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/gateways.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/gateways.snbt",
+   "sha1": "09161e458e4a7d962704b3fa78af313e533d2cd7",
+   "size": 10536,
    "side": "both",
    "kind": "config"
   },
@@ -2112,6 +2124,14 @@
    "kind": "config"
   },
   {
+   "path": "config/ftbquests/quests/chapters/projects.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/projects.snbt",
+   "sha1": "c378244fe0f7f4617f08bd41bb6d2d94b2affb25",
+   "size": 10953,
+   "side": "both",
+   "kind": "config"
+  },
+  {
    "path": "config/ftbquests/quests/chapters/rails.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/rails.snbt",
    "sha1": "bb0bd7583c02a73ad4aa736bdc9c79b22b2555af",
@@ -2130,8 +2150,8 @@
   {
    "path": "config/ftbquests/quests/chapters/twilight.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/twilight.snbt",
-   "sha1": "6cd34b6670c108aba095f6021897d00fdda8fa6a",
-   "size": 6868,
+   "sha1": "3cc510eaf34b265f7febb6b8619f2b9503a5e8f0",
+   "size": 6870,
    "side": "both",
    "kind": "config"
   },
@@ -2154,16 +2174,16 @@
   {
    "path": "config/ftbquests/quests/lang/en_us.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/en_us.snbt",
-   "sha1": "edea82d591796f3e09cceb3d16f3ff4638a47da4",
-   "size": 222294,
+   "sha1": "21e711e1cc239aa35ebd1920b85fd8345d20a413",
+   "size": 251417,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/lang/ko_kr.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/ko_kr.snbt",
-   "sha1": "edea82d591796f3e09cceb3d16f3ff4638a47da4",
-   "size": 222294,
+   "sha1": "21e711e1cc239aa35ebd1920b85fd8345d20a413",
+   "size": 251417,
    "side": "both",
    "kind": "config"
   },
@@ -2328,6 +2348,14 @@
    "kind": "config"
   },
   {
+   "path": "config/lightmanscurrency-common.txt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/config/lightmanscurrency-common.txt",
+   "sha1": "b3cc64e8995fd99f815c6c3ce33c597b5ec8bff9",
+   "size": 16953,
+   "side": "server",
+   "kind": "config"
+  },
+  {
    "path": "config/simplebackups-common.toml",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/config/simplebackups-common.toml",
    "sha1": "10c51e7132f801d72e20a14f256371eb90910ed3",
@@ -2344,10 +2372,10 @@
    "kind": "config"
   },
   {
-   "path": "mods/cosmos-death-1.0.5.jar",
-   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.5.jar",
-   "sha1": "a787d8f7bc3729bce971cb21a78006ba3852c838",
-   "size": 17772,
+   "path": "mods/cosmos-death-1.0.6.jar",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.6.jar",
+   "sha1": "59882544c5bf7a7fc0b8c9387f595bacdc5a0f49",
+   "size": 17954,
    "side": "server",
    "kind": "mod"
   },

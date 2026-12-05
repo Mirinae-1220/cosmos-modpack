@@ -55,10 +55,10 @@
 			]
 			tasks: [
 				{
-					entity: "twilightforest:naga"
-					id: "3470B1F38099677B"
-					type: "kill"
-					value: 1L
+					advancement: "twilightforest:progress_naga"
+					criterion: ""
+					id: "064B2B328E3D8FBC"
+					type: "advancement"
 				}
 			]
 			x: 2.0d
@@ -82,10 +82,10 @@
 			]
 			tasks: [
 				{
-					entity: "twilightforest:lich"
-					id: "58E0DA6968B8EFE1"
-					type: "kill"
-					value: 1L
+					advancement: "twilightforest:progress_lich"
+					criterion: ""
+					id: "44BFAD10B5785DDE"
+					type: "advancement"
 				}
 			]
 			x: 4.0d
@@ -114,15 +114,9 @@
 					type: "structure"
 				}
 				{
-					entity: "twilightforest:minoshroom"
-					id: "0EE793FF8C0E3C5E"
-					type: "kill"
-					value: 1L
-				}
-				{
 					advancement: "twilightforest:progress_labyrinth"
 					criterion: ""
-					id: "6C6C5E69CF930CC6"
+					id: "1BE81757FA1DF4AC"
 					type: "advancement"
 				}
 			]
@@ -148,10 +142,10 @@
 			]
 			tasks: [
 				{
-					entity: "twilightforest:hydra"
-					id: "60AF1B3BFFA1E410"
-					type: "kill"
-					value: 1L
+					advancement: "twilightforest:progress_hydra"
+					criterion: ""
+					id: "35EDA9ABD47E3857"
+					type: "advancement"
 				}
 			]
 			x: 8.0d
@@ -233,10 +227,10 @@
 			]
 			tasks: [
 				{
-					entity: "twilightforest:ur_ghast"
-					id: "3E92E23796CCC049"
-					type: "kill"
-					value: 1L
+					advancement: "twilightforest:progress_ur_ghast"
+					criterion: ""
+					id: "5FA37F8819FA5F3C"
+					type: "advancement"
 				}
 			]
 			x: 10.0d
@@ -292,10 +286,10 @@
 			]
 			tasks: [
 				{
-					entity: "twilightforest:snow_queen"
-					id: "639476858D4F846D"
-					type: "kill"
-					value: 1L
+					advancement: "twilightforest:progress_glacier"
+					criterion: ""
+					id: "62C745D465812F70"
+					type: "advancement"
 				}
 			]
 			x: 8.0d

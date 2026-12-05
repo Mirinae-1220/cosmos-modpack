@@ -20,7 +20,7 @@ import org.slf4j.Logger;
 /**
  * Inventory is kept on death, but the player pays for it:
  * every damageable item (inventory, armor, offhand) loses 1/7 of its max durability, never below 1 left,
- * all experience is lost, and a share of coins (wallet, loose coins, personal bank account) is destroyed.
+ * half of the experience levels are lost, and a share of coins (wallet, loose coins, personal bank account) is destroyed.
  */
 @Mod(CosmosDeath.MODID)
 public final class CosmosDeath {
@@ -28,6 +28,7 @@ public final class CosmosDeath {
     static final Logger LOG = LogUtils.getLogger();
     static final int DURABILITY_DIVISOR = 7;
     static final int COIN_PERCENT = 20;
+    static final int XP_LOSS_PERCENT = 50;
 
     public CosmosDeath(IEventBus modBus) {
         // Applied on respawn, not on LivingDeathEvent: by then the death is final (no other mod can cancel it),
@@ -78,11 +79,13 @@ public final class CosmosDeath {
             LOG.error("Failed to wear down backpack or curios items of {}", player.getGameProfile().getName(), t);
         }
 
-        int levels = player.experienceLevel;
-        player.experienceLevel = 0;
+        // Half of the levels (rounded up) and the partial bar are lost.
+        int before = player.experienceLevel;
+        int keep = before * (100 - XP_LOSS_PERCENT) / 100;
+        int levels = before - keep;
         player.experienceProgress = 0.0F;
-        player.totalExperience = 0;
-        player.setExperienceLevels(0); // also resyncs the XP bar
+        player.totalExperience = totalForLevel(keep);
+        player.setExperienceLevels(keep); // also resyncs the XP bar
 
         Component coins = null;
         if (ModList.get().isLoaded("lightmanscurrency")) {
@@ -101,6 +104,17 @@ public final class CosmosDeath {
         player.sendSystemMessage(msg);
         LOG.info("Death penalty for {}: {} items worn, {} levels lost, coins {}", player.getGameProfile().getName(), worn, levels,
                 coins == null ? "none" : coins.getString());
+    }
+
+    /** Experience points needed to reach a level from zero (vanilla formula). */
+    static int totalForLevel(int level) {
+        if (level <= 16) {
+            return level * level + 6 * level;
+        }
+        if (level <= 31) {
+            return (int) (2.5 * level * level - 40.5 * level + 360);
+        }
+        return (int) (4.5 * level * level - 162.5 * level + 2220);
     }
 
     /** Main inventory, armor and offhand all live in Inventory's 41 slots. */

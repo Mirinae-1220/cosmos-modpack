@@ -1,0 +1,457 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "boss"
+	icon: {
+		id: "minecraft:wither_skeleton_skull"
+	}
+	id: "6C6058B49962DB96"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			id: "248E44975BC6B789"
+			rewards: [
+				{
+					id: "1056A58DE252A663"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					entity: "mowziesmobs:ferrous_wroughtnaut"
+					id: "1BCEB13B57CBFD1F"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["248E44975BC6B789"]
+			id: "05B0D29ACB4F12EC"
+			rewards: [
+				{
+					id: "2E7C93AE1539F180"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "mowziesmobs:frostmaw"
+					id: "19D7D3C16DD44131"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["248E44975BC6B789"]
+			id: "5BFB4DF7D3986398"
+			rewards: [
+				{
+					id: "4619436D023D8BA1"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "mowziesmobs:umvuthi"
+					id: "251BAE8B9941C012"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["248E44975BC6B789"]
+			id: "5D6B823AE034CEF1"
+			rewards: [
+				{
+					id: "31A766E5273949EA"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "aquamirae:captain_cornelia"
+					id: "09C60150064E828D"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["248E44975BC6B789"]
+			id: "1EABAB1FC94F48B7"
+			rewards: [
+				{
+					id: "07F5EC0CEA9E74C8"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "iceandfire:fire_dragon"
+					id: "3FEE0FF747BE26A4"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["248E44975BC6B789"]
+			id: "2159018097339EB2"
+			rewards: [
+				{
+					count: 16
+					id: "0440D11526DA7A5A"
+					item: { count: 1, id: "irons_spellbooks:arcane_essence" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "irons_spellbooks:dead_king"
+					id: "442350CEFCCBDD65"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["05B0D29ACB4F12EC", "5BFB4DF7D3986398"]
+			id: "0498CAA496CC55D9"
+			rewards: [
+				{
+					count: 4
+					id: "1EB3BE62F6F58633"
+					item: { count: 1, id: "twilightforest:naga_scale" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "twilightforest:naga"
+					id: "3470B1F38099677B"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0498CAA496CC55D9"]
+			id: "1BF7F84E5934042F"
+			rewards: [
+				{
+					id: "725DCEBCF87FDA47"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "twilightforest:lich"
+					id: "58E0DA6968B8EFE1"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 5.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1BF7F84E5934042F"]
+			id: "09E95F12C6FD93B4"
+			rewards: [
+				{
+					count: 2
+					id: "3659A68F8A3BDB4E"
+					item: { count: 1, id: "twilightforest:fiery_blood" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "twilightforest:hydra"
+					id: "60AF1B3BFFA1E410"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["09E95F12C6FD93B4"]
+			id: "10175C226E034FF4"
+			rewards: [
+				{
+					id: "44AD42D01A61AA21"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "twilightforest:ur_ghast"
+					id: "3E92E23796CCC049"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 7.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["10175C226E034FF4"]
+			id: "7020EF095F9F3F68"
+			rewards: [
+				{
+					id: "44B1996EE44BBFAE"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "twilightforest:snow_queen"
+					id: "639476858D4F846D"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5D6B823AE034CEF1"]
+			id: "7899B3577C1431B8"
+			rewards: [
+				{
+					id: "2BB2B90ECA466A59"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "aether:slider"
+					id: "1328A9FB15A799AB"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 4.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["7899B3577C1431B8"]
+			id: "15E95D83F038D8C9"
+			rewards: [
+				{
+					id: "476F514CF0F820A3"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "aether:valkyrie_queen"
+					id: "36E9670019273592"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 5.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["15E95D83F038D8C9"]
+			id: "3CEC103F54F73999"
+			rewards: [
+				{
+					id: "1F0576966B87FF4B"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "aether:sun_spirit"
+					id: "519EA936281BDBD0"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 6.0d
+			y: -0.5d
+		}
+		{
+			dependencies: ["1EABAB1FC94F48B7", "2159018097339EB2"]
+			id: "702CC17D3DCA01E2"
+			rewards: [
+				{
+					id: "15F7FD69B2515451"
+					item: { count: 1, id: "cataclysm:ignitium_ingot" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "cataclysm:ignis"
+					id: "7DA05824E72D07CF"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 4.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["702CC17D3DCA01E2"]
+			id: "73FE2DF92203DF4D"
+			rewards: [
+				{
+					id: "20E68F72A4E1BDE7"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "cataclysm:netherite_monstrosity"
+					id: "42AB15ADDE1DF687"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 5.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["73FE2DF92203DF4D"]
+			id: "763E44ADE726C020"
+			rewards: [
+				{
+					id: "0F5E891B3EA84335"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "cataclysm:ender_guardian"
+					id: "444EC522E78575BB"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 6.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["2159018097339EB2"]
+			id: "2820DF606BE86D6B"
+			rewards: [
+				{
+					id: "7C4F4C6A26F1E1D9"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "minecraft:warden"
+					id: "78EEA7C1DC106089"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 4.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["2820DF606BE86D6B"]
+			id: "060B636608AA2CDF"
+			rewards: [
+				{
+					id: "6C504E8B3C7B549C"
+					item: { count: 1, id: "minecraft:beacon" }
+					type: "item"
+				}
+			]
+			size: 1.0d
+			tasks: [
+				{
+					entity: "minecraft:wither"
+					id: "0ED8424D36E3B28B"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 6.0d
+			y: 2.5d
+		}
+		{
+			dependencies: ["7020EF095F9F3F68", "3CEC103F54F73999", "763E44ADE726C020", "060B636608AA2CDF"]
+			id: "3E62AB0DFA5BE0F0"
+			rewards: [
+				{
+					id: "68D43B0897FF9CD1"
+					type: "xp_levels"
+					xp_levels: 50
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					entity: "minecraft:ender_dragon"
+					id: "04CA3D07768E9D16"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+	]
+}
