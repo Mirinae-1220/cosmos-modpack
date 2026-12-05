@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.14",
+ "packVersion": "1.1.15",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.15",
+   "date": "2026-12-06",
+   "changes": [
+    "fix: 셜커 상자와 예비 지갑 속 사망 패널티 누락 수정"
+   ]
+  },
   {
    "version": "1.1.14",
    "date": "2026-12-06",
@@ -92,16 +99,9 @@
     "feat: 모드 아이템 이름과 설명 한국어 번역 추가",
     "fix: 퀘스트 속 아이템 이름을 한국어 이름으로 수정"
    ]
-  },
-  {
-   "version": "1.1.5",
-   "date": "2026-12-05",
-   "changes": [
-    "feat: 21개 장 276개 퀘스트의 새 퀘스트북 추가"
-   ]
   }
  ],
- "generated": "2026-12-05T17:58:06Z",
+ "generated": "2026-12-05T18:05:06Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2304,10 +2304,10 @@
    "kind": "config"
   },
   {
-   "path": "mods/cosmos-death-1.0.4.jar",
-   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.4.jar",
-   "sha1": "c7385292ecb0a6217dfcdd7e0168500b8dd72b3e",
-   "size": 15016,
+   "path": "mods/cosmos-death-1.0.5.jar",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.5.jar",
+   "sha1": "a787d8f7bc3729bce971cb21a78006ba3852c838",
+   "size": 17772,
    "side": "server",
    "kind": "mod"
   },

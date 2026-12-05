@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.14",
+ "packVersion": "1.1.15",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -34,6 +34,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.15",
+   "date": "2026-12-06",
+   "changes": [
+    "fix: 셜커 상자와 예비 지갑 속 사망 패널티 누락 수정"
+   ]
+  },
   {
    "version": "1.1.14",
    "date": "2026-12-06",

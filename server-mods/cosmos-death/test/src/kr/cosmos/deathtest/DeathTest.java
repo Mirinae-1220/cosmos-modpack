@@ -129,6 +129,24 @@ public final class DeathTest {
         h.setStackInSlot(0, new ItemStack(Items.DIAMOND_PICKAXE));
         h.setStackInSlot(1, new ItemStack(Items.IRON_CHESTPLATE));
         h.setStackInSlot(2, new ItemStack(Items.BREAD, 10));
+        h.setStackInSlot(3, coins("lightmanscurrency:coin_gold", 10));
+        // a shulker box inside the backpack, holding a pickaxe
+        ItemStack innerBox = new ItemStack(Items.SHULKER_BOX);
+        innerBox.set(net.minecraft.core.component.DataComponents.CONTAINER,
+                net.minecraft.world.item.component.ItemContainerContents.fromItems(java.util.List.of(new ItemStack(Items.IRON_PICKAXE))));
+        h.setStackInSlot(4, innerBox);
+        // a shulker box in the inventory, holding a sword and coins
+        ItemStack box = new ItemStack(Items.SHULKER_BOX);
+        box.set(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.fromItems(
+                java.util.List.of(new ItemStack(Items.DIAMOND_SWORD), coins("lightmanscurrency:coin_gold", 10))));
+        fp.getInventory().setItem(6, box);
+        // a spare wallet (not equipped) in the inventory with 10 gold
+        ItemStack spare = coins("lightmanscurrency:wallet_gold", 1);
+        var wd = io.github.lightman314.lightmanscurrency.common.items.WalletItem.getDataWrapper(spare);
+        var wc = wd.getContents();
+        wc.setItem(0, coins("lightmanscurrency:coin_gold", 10));
+        wd.setContents(wc, fp);
+        fp.getInventory().setItem(7, spare);
         String back = "not tried";
         ItemStack bp2 = new ItemStack(bpItem);
         var curios = top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(fp);
@@ -146,6 +164,23 @@ public final class DeathTest {
         sb.append("backpack in inventory: pick damage=").append(after.getStackInSlot(0).getDamageValue()).append(" (want 223)")
                 .append(" chest damage=").append(after.getStackInSlot(1).getDamageValue()).append(" (want 35)")
                 .append(" bread=").append(after.getStackInSlot(2).getCount()).append("\n");
+        sb.append("coins in backpack after=").append(MoneyAPI.getApi().GetContainersMoneyHandler(
+                new net.minecraft.world.SimpleContainer(after.getStackInSlot(3).copy(), after.getStackInSlot(5).copy(), after.getStackInSlot(6).copy()), fp)
+                .getStoredMoney().getString()).append(" (want 8g, change may sit in the next slots)\n");
+        var inner = after.getStackInSlot(4).getOrDefault(net.minecraft.core.component.DataComponents.CONTAINER,
+                net.minecraft.world.item.component.ItemContainerContents.EMPTY);
+        sb.append("shulker in backpack: pick damage=").append(inner.copyOne().getDamageValue()).append(" (want 36)\n");
+        var boxAfter = fp.getInventory().getItem(6).getOrDefault(net.minecraft.core.component.DataComponents.CONTAINER,
+                net.minecraft.world.item.component.ItemContainerContents.EMPTY);
+        var boxItems = new java.util.ArrayList<ItemStack>();
+        boxAfter.nonEmptyItemsCopy().forEach(boxItems::add);
+        sb.append("shulker in inventory: ").append(boxItems).append(" (want sword damaged 223, 8 gold)\n");
+        for (ItemStack s : boxItems) {
+            if (s.is(Items.DIAMOND_SWORD)) sb.append("  sword damage=").append(s.getDamageValue()).append("\n");
+        }
+        var wd2 = io.github.lightman314.lightmanscurrency.common.items.WalletItem.getDataWrapper(fp.getInventory().getItem(7));
+        sb.append("spare wallet after=").append(MoneyAPI.getApi().GetContainersMoneyHandler(wd2.getContents(), fp).getStoredMoney().getString())
+                .append(" (want 8g)\n");
         if (back.equals("set")) {
             var h2 = net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackWrapper.fromStack(
                     curios.get().getStacksHandler("back").get().getStacks().getStackInSlot(0)).getInventoryHandler();

@@ -67,7 +67,13 @@ public final class CosmosDeath {
         }
         int worn = wearDown(player.getInventory());
         try {
-            worn += Carried.wear(player);
+            if (ModList.get().isLoaded("curios")) {
+                var curios = CuriosPart.equipped(player);
+                if (curios != null) {
+                    worn += wear(curios); // rings, charms: worn like armor
+                }
+            }
+            worn += Carried.visit(player, CosmosDeath::wear); // backpacks, shulker boxes and what is inside them
         } catch (Throwable t) {
             LOG.error("Failed to wear down backpack or curios items of {}", player.getGameProfile().getName(), t);
         }

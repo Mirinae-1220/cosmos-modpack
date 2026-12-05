@@ -13,6 +13,12 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 
+import io.github.lightman314.lightmanscurrency.common.items.WalletItem;
+import io.github.lightman314.lightmanscurrency.common.items.data.WalletDataWrapper;
+import net.minecraft.world.Container;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,13 +40,31 @@ final class Coins {
         }
     }
 
-    /** Destroys {@code percent}% of the wallet, loose inventory coins and the personal bank account. Returns what was lost, or null if nothing. */
+    /** Destroys {@code percent}% of the wallet, loose inventory coins, coins in carried storages and the personal bank account. Returns what was lost, or null if nothing. */
     static Component take(ServerPlayer player, int percent) {
         List<MoneyValue> lost = new ArrayList<>();
         // Loose coins first, then the wallet: change the wallet cannot hold spills into the inventory,
         // and must not be cut a second time. Only the 36 main slots are offered, so change never lands
         // in armor or offhand slots; change that does not fit is dropped at the (respawned) player.
         takeFrom(MoneyAPI.getApi().GetContainersMoneyHandler(new MainInventory(player.getInventory()), player), percent, lost);
+        // coins kept in backpacks, shulker boxes and other carried storages, and in spare wallets kept there
+        Carried.visit(player, h -> {
+            HandlerContainer box = new HandlerContainer(h);
+            takeFrom(MoneyAPI.getApi().GetContainersMoneyHandler(box, player), percent, lost);
+            box.flush();
+            for (int i = 0; i < h.getSlots(); i++) {
+                ItemStack wallet = h.getStackInSlot(i).copy();
+                if (cutSpareWallet(wallet, player, percent, lost)) {
+                    h.setStackInSlot(i, wallet);
+                }
+            }
+            return 0;
+        });
+        // spare wallets in the inventory (the equipped one lives in the wallet slot and is handled below)
+        Inventory inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            cutSpareWallet(inv.getItem(i), player, percent, lost);
+        }
         takeFrom(MoneyAPI.getApi().GetPlayersMoneyHandler(player), percent, lost);
 
         BankReference ref = PlayerBankReference.of(player);
@@ -65,6 +89,18 @@ final class Coins {
             text.append(lost.get(i).getText());
         }
         return text;
+    }
+
+    /** Cuts the coins inside a wallet item that is not the equipped one. Changes the stack in place. */
+    private static boolean cutSpareWallet(ItemStack stack, ServerPlayer player, int percent, List<MoneyValue> lost) {
+        if (stack.isEmpty() || !WalletItem.isWallet(stack) || WalletItem.isEmpty(stack)) {
+            return false;
+        }
+        WalletDataWrapper data = WalletItem.getDataWrapper(stack);
+        Container contents = data.getContents();
+        takeFrom(MoneyAPI.getApi().GetContainersMoneyHandler(contents, player), percent, lost);
+        data.setContents(contents, player);
+        return true;
     }
 
     private static void takeFrom(IMoneyHandler handler, int percent, List<MoneyValue> lost) {
