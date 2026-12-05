@@ -2248,6 +2248,21 @@
   "requiredBy": []
  },
  {
+  "id": "trashslot",
+  "title": "TrashSlot",
+  "source": "modrinth",
+  "project": "vRYk0bv7",
+  "versionId": "HY8Ybozd",
+  "version": "21.1.11+neoforge-1.21.1",
+  "file": "trashslot-neoforge-1.21.1-21.1.11.jar",
+  "url": "https://cdn.modrinth.com/data/vRYk0bv7/versions/HY8Ybozd/trashslot-neoforge-1.21.1-21.1.11.jar",
+  "sha1": "ce09d0128e6a7d225e731e1307f9c1deddac209a",
+  "size": 77535,
+  "side": "both",
+  "dep": false,
+  "requiredBy": []
+ },
+ {
   "id": "uranus",
   "title": "Uranus",
   "source": "modrinth",
@@ -2665,7 +2680,8 @@
    "default-options",
    "farming-for-blockheads",
    "netherportalfix",
-   "waystones"
+   "waystones",
+   "trashslot"
   ]
  },
  {
@@ -3418,8 +3434,8 @@
   "dep": true,
   "requiredBy": [
    "betterend-neoforge",
-   "worldweaver-neoforge",
-   "bclib-neoforge"
+   "bclib-neoforge",
+   "worldweaver-neoforge"
   ]
  },
  {

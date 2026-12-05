@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.15",
+ "packVersion": "1.1.16",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.16",
+   "date": "2026-12-06",
+   "changes": [
+    "feat: TrashSlot 추가"
+   ]
+  },
   {
    "version": "1.1.15",
    "date": "2026-12-06",
@@ -91,17 +98,9 @@
    "changes": [
     "feat: 손에 든 광원으로 주변을 밝히는 LambDynamicLights 추가"
    ]
-  },
-  {
-   "version": "1.1.6",
-   "date": "2026-12-05",
-   "changes": [
-    "feat: 모드 아이템 이름과 설명 한국어 번역 추가",
-    "fix: 퀘스트 속 아이템 이름을 한국어 이름으로 수정"
-   ]
   }
  ],
- "generated": "2026-12-05T18:05:06Z",
+ "generated": "2026-12-05T18:09:33Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -1284,6 +1283,14 @@
    "url": "https://cdn.modrinth.com/data/8pcjMDgj/versions/iAzPpBdI/TradingPost-v21.1.1-1.21.1-NeoForge.jar",
    "sha1": "030a4f9fb5be80db3f982ded814fbc36e5101a7e",
    "size": 121731,
+   "side": "both",
+   "kind": "mod"
+  },
+  {
+   "path": "mods/trashslot-neoforge-1.21.1-21.1.11.jar",
+   "url": "https://cdn.modrinth.com/data/vRYk0bv7/versions/HY8Ybozd/trashslot-neoforge-1.21.1-21.1.11.jar",
+   "sha1": "ce09d0128e6a7d225e731e1307f9c1deddac209a",
+   "size": 77535,
    "side": "both",
    "kind": "mod"
   },
