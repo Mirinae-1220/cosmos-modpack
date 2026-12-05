@@ -34,6 +34,21 @@ public final class DeathTest {
                     ctx.getSource().sendSuccess(() -> Component.literal(run(ctx.getSource().getServer().overworld())), false);
                     return 1;
                 })));
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(
+                Commands.literal("cdcheck").requires(s -> s.hasPermission(2)).executes(ctx -> {
+                    var server = ctx.getSource().getServer();
+                    var hidden = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.parse("c:hidden_from_recipe_viewers"));
+                    StringBuilder sb = new StringBuilder();
+                    for (String id : new String[]{"createdeco:netherite_coin", "createdeco:netherite_coinstack", "createdeco:pressing/coins/gold_coin", "createdeco:copper_coin", "minecraft:iron_ingot_from_blasting_iron_ore"}) {
+                        sb.append(id).append(" recipe=").append(server.getRecipeManager().byKey(ResourceLocation.parse(id)).isPresent()).append("\n");
+                    }
+                    for (String id : new String[]{"createdeco:netherite_coin", "createdeco:zinc_coinstack", "lightmanscurrency:coin_gold"}) {
+                        sb.append(id).append(" hidden=").append(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id))).is(hidden)).append("\n");
+                    }
+                    String out = sb.toString();
+                    ctx.getSource().sendSuccess(() -> Component.literal(out), false);
+                    return 1;
+                })));
     }
 
     static ItemStack coins(String id, int n) {

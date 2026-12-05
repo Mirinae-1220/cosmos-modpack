@@ -3150,8 +3150,8 @@
   "requiredBy": [
    "apotheosis",
    "gateways-to-eternity",
-   "apothic-spawners",
    "apothic-attributes",
+   "apothic-spawners",
    "apothic-enchanting"
   ]
  },
@@ -3403,8 +3403,8 @@
   "dep": true,
   "requiredBy": [
    "betterend-neoforge",
-   "worldweaver-neoforge",
-   "bclib-neoforge"
+   "bclib-neoforge",
+   "worldweaver-neoforge"
   ]
  },
  {
@@ -3490,20 +3490,6 @@
   "url": "https://mediafilez.forgecdn.net/files/9434/81/ftb-teams-neoforge-2101.1.12.jar",
   "sha1": "9c831fbbbccf2178827c3ccf278b2f2a0ce57306",
   "size": 308430,
-  "side": "both",
-  "dep": false,
-  "requiredBy": []
- },
- {
-  "id": "ftb-ultimine",
-  "title": "ftb-ultimine",
-  "source": "curseforge",
-  "fileId": 8231400,
-  "version": "ftb-ultimine-neoforge-2101.1.15.jar",
-  "file": "ftb-ultimine-neoforge-2101.1.15.jar",
-  "url": "https://mediafilez.forgecdn.net/files/8231/400/ftb-ultimine-neoforge-2101.1.15.jar",
-  "sha1": "c96a7cc0b52bf919660ea61c1536cebd9d5773b3",
-  "size": 177109,
   "side": "both",
   "dep": false,
   "requiredBy": []
