@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.10",
+ "packVersion": "1.1.11",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.11",
+   "date": "2026-12-05",
+   "changes": [
+    "fix: 퀘스트 문구를 담백하게 수정"
+   ]
+  },
   {
    "version": "1.1.10",
    "date": "2026-12-05",
@@ -91,17 +98,9 @@
     "fix: 기존 설치의 단축키 충돌 수정",
     "fix: Iris 단축키 제거"
    ]
-  },
-  {
-   "version": "1.1.1",
-   "date": "2026-12-05",
-   "changes": [
-    "fix: 첫 실행 안내 화면과 후원 메시지 제거",
-    "feat: 새로 설치할 때 한국어 기본 설정 추가"
-   ]
   }
  ],
- "generated": "2026-12-05T14:30:54Z",
+ "generated": "2026-12-05T14:34:22Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2114,16 +2113,16 @@
   {
    "path": "config/ftbquests/quests/lang/en_us.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/en_us.snbt",
-   "sha1": "3c296b5e7bd3945e1593a9db84a587b2cbf1dbef",
-   "size": 176246,
+   "sha1": "57ea29e863ca332dc1a13d5127dbd9b1fa4b5143",
+   "size": 166960,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/lang/ko_kr.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/ko_kr.snbt",
-   "sha1": "3c296b5e7bd3945e1593a9db84a587b2cbf1dbef",
-   "size": 176246,
+   "sha1": "57ea29e863ca332dc1a13d5127dbd9b1fa4b5143",
+   "size": 166960,
    "side": "both",
    "kind": "config"
   },

@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.10",
+ "packVersion": "1.1.11",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -34,6 +34,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.11",
+   "date": "2026-12-05",
+   "changes": [
+    "fix: 퀘스트 문구를 담백하게 수정"
+   ]
+  },
   {
    "version": "1.1.10",
    "date": "2026-12-05",
