@@ -50,6 +50,18 @@ pub fn total_ram_mb() -> u64 {
     sys.total_memory() / (1024 * 1024)
 }
 
+pub fn available_ram_mb() -> u64 {
+    let mut sys = System::new();
+    sys.refresh_memory();
+    sys.available_memory() / (1024 * 1024)
+}
+
+/// Opens Explorer with the file selected.
+pub fn reveal_file(path: &Path) {
+    use std::os::windows::process::CommandExt;
+    let _ = std::process::Command::new("explorer.exe").raw_arg(format!("/select,\"{}\"", path.display())).spawn();
+}
+
 struct Collect {
     pids: Vec<u32>,
     found: Vec<(HWND, u32, String)>,

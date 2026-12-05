@@ -94,6 +94,8 @@ struct App {
     settings: Option<SettingsDraft>,
     log_open: bool,
     log_copied: bool,
+    /// 0 idle, 1 saving, 2 saved, 3 failed
+    log_saving: Arc<Mutex<u8>>,
 }
 
 fn gunzip(b: &[u8]) -> Vec<u8> {
@@ -216,6 +218,7 @@ pub fn run(core: Arc<Core>, no_install: bool) {
                 settings: None,
                 log_open: false,
                 log_copied: false,
+                log_saving: Arc::new(Mutex::new(0)),
             }))
         }),
     );
@@ -1136,6 +1139,10 @@ impl App {
         if star_action(ui, "log", pos2(x, by), "로그", true, !overlay).0 {
             self.log_open = true;
             self.log_copied = false;
+            let mut s = self.log_saving.lock().unwrap();
+            if *s != 1 {
+                *s = 0;
+            }
         }
     }
 
@@ -1239,12 +1246,44 @@ impl App {
                 if star_action(ui, "logdir", pos2(content.min.x - 8.0, by), "로그 폴더 열기", true, true).0 {
                     sys::open_folder(&self.core.home);
                 }
-                if star_action(ui, "logcopy", pos2(content.min.x + 150.0, by), if self.log_copied { "복사됨" } else { "전체 복사" }, true, true).0 {
+                let (copy, copy_r) = star_action(ui, "logcopy", pos2(content.min.x + 150.0, by), if self.log_copied { "복사됨" } else { "전체 복사" }, true, true);
+                if copy {
                     let all = format!("{}
 ---- cosmos.log ----
 {}", self.core.log_text(), self.core.log_file_text());
                     ui.output_mut(|o| o.copied_text = all);
                     self.log_copied = true;
+                }
+                let saving = *self.log_saving.lock().unwrap();
+                let save_label = match saving {
+                    1 => "저장 중",
+                    2 => "바탕화면에 저장됨",
+                    3 => "저장 실패",
+                    _ => "로그 묶어 저장",
+                };
+                if saving == 1 {
+                    ui.ctx().request_repaint_after(Duration::from_millis(200));
+                }
+                if star_action(ui, "logzip", pos2(copy_r.max.x + 12.0, by), save_label, true, saving != 1).0 {
+                    *self.log_saving.lock().unwrap() = 1;
+                    let core = self.core.clone();
+                    let flag = self.log_saving.clone();
+                    let ctx = ui.ctx().clone();
+                    std::thread::spawn(move || {
+                        let r = core.save_log_bundle();
+                        let ok = match r {
+                            Ok(p) => {
+                                sys::reveal_file(&p);
+                                2
+                            }
+                            Err(e) => {
+                                core.log(format!("로그를 묶어 저장하지 못했습니다: {}", e));
+                                3
+                            }
+                        };
+                        *flag.lock().unwrap() = ok;
+                        ctx.request_repaint();
+                    });
                 }
                 if primary_button(ui, "logclose", Rect::from_min_size(pos2(content.max.x - 120.0, by), vec2(120.0, 44.0)), "닫기", fb(14.0), true) {
                     close = true;

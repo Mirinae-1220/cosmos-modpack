@@ -992,6 +992,85 @@ impl Core {
         self.log(if shaders { "셰이더를 켰습니다." } else { "셰이더를 껐습니다." });
     }
 
+    /// Packs the launcher, Prism, game and crash logs into one zip on the desktop so a friend can send it as a file.
+    /// Login tokens and the Windows user name are masked.
+    pub fn save_log_bundle(&self) -> Result<PathBuf, String> {
+        use zip::write::SimpleFileOptions;
+        let now = chrono_like_now();
+        let stamp: String = now.chars().filter(|c| c.is_ascii_digit()).collect();
+        let dir = dirs::desktop_dir().filter(|d| d.is_dir()).unwrap_or_else(|| self.home.clone());
+        let out = dir.join(format!("cosmos-log-{}-{}.zip", &stamp[..8], &stamp[8..12]));
+
+        let newest = |d: PathBuf, pick: &dyn Fn(&str) -> bool, n: usize| -> Vec<PathBuf> {
+            let mut v: Vec<(std::time::SystemTime, PathBuf)> = fs::read_dir(d)
+                .map(|rd| {
+                    rd.flatten()
+                        .filter(|e| pick(&e.file_name().to_string_lossy().to_lowercase()))
+                        .filter_map(|e| Some((e.metadata().ok()?.modified().ok()?, e.path())))
+                        .collect()
+                })
+                .unwrap_or_default();
+            v.sort_by(|a, b| b.0.cmp(&a.0));
+            v.into_iter().take(n).map(|x| x.1).collect()
+        };
+        let logs = self.game_dir.join("logs");
+        let mut files: Vec<(String, PathBuf)> = vec![
+            ("cosmos.log".into(), self.home.join("cosmos.log")),
+            ("game/latest.log".into(), logs.join("latest.log")),
+            ("game/debug.log".into(), logs.join("debug.log")),
+        ];
+        // Prism keeps the game's console output too, including errors from before latest.log starts
+        for p in newest(self.prism_dir.join("logs"), &|n| n.starts_with("prismlauncher-") && n.ends_with(".log") && !n.contains("updater"), 2) {
+            files.push((format!("prism/{}", p.file_name().unwrap_or_default().to_string_lossy()), p));
+        }
+        for p in newest(self.game_dir.join("crash-reports"), &|n| n.ends_with(".txt"), 3) {
+            files.push((format!("crash-reports/{}", p.file_name().unwrap_or_default().to_string_lossy()), p));
+        }
+        for p in newest(self.game_dir.clone(), &|n| n.starts_with("hs_err_pid") && n.ends_with(".log"), 2) {
+            files.push((format!("game/{}", p.file_name().unwrap_or_default().to_string_lossy()), p));
+        }
+
+        let user = dirs::home_dir().and_then(|h| h.file_name().map(|n| n.to_string_lossy().to_string())).unwrap_or_default();
+        let info = {
+            let st = self.state.lock().unwrap();
+            let set = self.settings.lock().unwrap();
+            format!(
+                "저장 시각: {}\r\n런처: {}\r\n팩: {}\r\nPC 메모리: {}GB, 지금 남은 메모리: {}GB\r\n메모리 설정: {}\r\n셰이더: {}\r\n게임 실행 중: {}\r\n",
+                now,
+                util::ver_str(util::own_version()),
+                st.info.pack_version,
+                self.ram_mb / 1024,
+                sys::available_ram_mb() / 1024,
+                if set.memory_gb > 0 { format!("{}GB (직접 설정)", set.memory_gb) } else { "자동".into() },
+                if set.shaders { "켬" } else { "끔" },
+                if self.game_running() { "예" } else { "아니오" },
+            )
+        };
+
+        let tmp = out.with_extension("zip.part");
+        let f = fs::File::create(&tmp).map_err(|e| format!("파일을 만들지 못했습니다: {}", e))?;
+        let mut z = zip::ZipWriter::new(f);
+        let opt = SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
+        z.start_file("info.txt", opt).map_err(|e| e.to_string())?;
+        z.write_all(info.as_bytes()).map_err(|e| e.to_string())?;
+        let mut added = 0;
+        for (name, path) in files {
+            // the game may be writing these right now; read what is there
+            let bytes = match fs::read(&path) {
+                Ok(b) => b,
+                Err(_) => continue,
+            };
+            let text = mask_private(&String::from_utf8_lossy(&bytes), &user);
+            z.start_file(name, opt).map_err(|e| e.to_string())?;
+            z.write_all(text.as_bytes()).map_err(|e| e.to_string())?;
+            added += 1;
+        }
+        z.finish().map_err(|e| e.to_string())?;
+        fs::rename(&tmp, &out).map_err(|e| e.to_string())?;
+        self.log(format!("로그 {}개를 묶어 저장했습니다: {}", added, mask_private(&out.display().to_string(), &user)));
+        Ok(out)
+    }
+
     pub fn log_text(&self) -> String {
         self.shared.lock().unwrap().log.join("\r\n")
     }
@@ -1015,9 +1094,102 @@ pub fn same_path(a: &Path, b: &Path) -> bool {
     ca.to_string_lossy().to_lowercase() == cb.to_string_lossy().to_lowercase()
 }
 
+/// Hides login tokens and the Windows user folder name before logs leave the PC.
+pub fn mask_private(s: &str, user: &str) -> String {
+    let mut out = s.to_string();
+    for key in ["accessToken", "access_token", "refresh_token", "Bearer"] {
+        let mut res = String::with_capacity(out.len());
+        let mut rest = out.as_str();
+        while let Some(i) = rest.find(key) {
+            let (head, tail) = rest.split_at(i + key.len());
+            res.push_str(head);
+            let sep = tail.char_indices().find(|(_, c)| !matches!(c, ',' | ' ' | '=' | ':' | '"')).map(|(j, _)| j).unwrap_or(tail.len());
+            res.push_str(&tail[..sep]);
+            let val = &tail[sep..];
+            let end = val.char_indices().find(|(_, c)| matches!(c, ',' | ' ' | ']' | '"' | '\r' | '\n' | '&' | ')')).map(|(j, _)| j).unwrap_or(val.len());
+            if end > 0 {
+                res.push_str("<가림>");
+            }
+            rest = &val[end..];
+        }
+        res.push_str(rest);
+        out = res;
+    }
+    if user.chars().count() >= 2 {
+        for sep in ["\\\\Users\\\\", "\\Users\\", "/Users/"] {
+            out = replace_ascii_ci(&out, &format!("{}{}", sep, user), &format!("{}<사용자>", sep));
+        }
+    }
+    out
+}
+
+fn replace_ascii_ci(hay: &str, needle: &str, with: &str) -> String {
+    // ASCII lowercasing keeps byte offsets, so indices found in the lowered copy are valid in the original
+    let lh = hay.to_ascii_lowercase();
+    let ln = needle.to_ascii_lowercase();
+    let mut res = String::with_capacity(hay.len());
+    let mut last = 0;
+    let mut from = 0;
+    while let Some(i) = lh[from..].find(&ln) {
+        let at = from + i;
+        res.push_str(&hay[last..at]);
+        res.push_str(with);
+        last = at + ln.len();
+        from = last;
+    }
+    res.push_str(&hay[last..]);
+    res
+}
+
 pub fn chrono_like_now() -> String {
     use windows_sys::Win32::Foundation::SYSTEMTIME;
     let mut st: SYSTEMTIME = unsafe { std::mem::zeroed() };
     unsafe { windows_sys::Win32::System::SystemInformation::GetLocalTime(&mut st) };
     format!("{:04}-{:02}-{:02} {:02}:{:02}:{:02}", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond)
+}
+
+#[cfg(test)]
+mod log_bundle_tests {
+    use super::*;
+
+    #[test]
+    fn masks_tokens_and_user() {
+        let s = r#"args [--username, Steve, --accessToken, eyJabc.def-123, --uuid, x] Bearer abc123 C:\Users\Minsung\AppData c:/users/minsung/x "C:\\Users\\Minsung\\y""#;
+        let m = mask_private(s, "Minsung");
+        assert!(!m.contains("eyJabc"), "{}", m);
+        assert!(!m.contains("abc123"), "{}", m);
+        assert!(!m.to_lowercase().contains("minsung"), "{}", m);
+        assert!(m.contains("--username, Steve"), "{}", m);
+        assert!(m.contains("--uuid, x"), "{}", m);
+    }
+
+    #[test]
+    fn bundle_collects_files() {
+        let home = std::env::temp_dir().join("cosmos-bundle-test");
+        let _ = fs::remove_dir_all(&home);
+        let g = home.join("prism").join("instances").join(INSTANCE).join("minecraft");
+        fs::create_dir_all(g.join("logs")).unwrap();
+        fs::create_dir_all(g.join("crash-reports")).unwrap();
+        fs::create_dir_all(home.join("prism").join("logs")).unwrap();
+        let user = dirs::home_dir().unwrap().file_name().unwrap().to_string_lossy().to_string();
+        fs::write(home.join("cosmos.log"), "launcher line\n").unwrap();
+        fs::write(g.join("logs").join("latest.log"), format!(r"path C:\Users\{}\x accessToken, SECRET123", user)).unwrap();
+        fs::write(g.join("crash-reports").join("crash-1.txt"), "crash body\n").unwrap();
+        fs::write(home.join("prism").join("logs").join("PrismLauncher-0.log"), "Exiting with ERROR\n").unwrap();
+        fs::write(home.join("prism").join("logs").join("PrismLauncherUpdater-CheckOnly-0.log"), "skip me\n").unwrap();
+        let core = Core::new(home.clone(), "http://127.0.0.1:9/none.json".into());
+        let out = core.save_log_bundle().unwrap();
+        let mut z = zip::ZipArchive::new(fs::File::open(&out).unwrap()).unwrap();
+        let mut names: Vec<String> = (0..z.len()).map(|i| z.by_index(i).unwrap().name().to_string()).collect();
+        names.sort();
+        let mut latest = String::new();
+        std::io::Read::read_to_string(&mut z.by_name("game/latest.log").unwrap(), &mut latest).unwrap();
+        let mut info = String::new();
+        std::io::Read::read_to_string(&mut z.by_name("info.txt").unwrap(), &mut info).unwrap();
+        println!("{}\n{:?}\n{}\n{}", out.display(), names, latest, info);
+        fs::remove_file(&out).unwrap();
+        assert_eq!(names, vec!["cosmos.log", "crash-reports/crash-1.txt", "game/latest.log", "info.txt", "prism/PrismLauncher-0.log"]);
+        assert!(!latest.contains("SECRET123") && !latest.contains(&user));
+        let _ = fs::remove_dir_all(&home);
+    }
 }
