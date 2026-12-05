@@ -26,43 +26,44 @@
    "version": "1.1.0",
    "date": "2026-12-05",
    "changes": [
-    "추가: Joy of Painting (직접 그림 그리기)",
-    "추가: MineColonies (주민이 일하는 마을 키우기)",
-    "추가: Ars Nouveau (주문을 직접 만드는 마법)",
-    "추가: Steam 'n' Rails (Create 기차 확장)",
-    "추가: Pufferfish's Skills (기술 나무)",
-    "추가: Paragliders (패러세일, 스태미나)",
-    "추가: Spice of Life Onion (골고루 먹으면 체력 증가)",
-    "추가: Gateways to Eternity (몬스터 관문)",
-    "추가: The Undergarden, Deep Aether, BetterEnd, Galosphere (새 차원과 지역)",
-    "추가: 요리 (Brewin' And Chewin', Cultural Delights, Corn Delight, My Nether's Delight, Ender's Delight, Meadow, Beachparty, HerbalBrews, Farming for Blockheads)",
-    "추가: 구조물 (Repurposed Structures, Moog's 구조물 3종, Structory, Better Archeology)",
-    "추가: 생물 (Critters and Companions, Variants and Ventures, Mutant Monsters, Wetland Whimsy, Creeper Overhaul)",
-    "추가: 건축과 음악 (FramedBlocks, Supplementaries Squared, Etched, Immersive Melodies, Double Doors)",
-    "추가: 편의 (Ping Wheel, Chat Heads, Trading Post, RightClickHarvest, Pick Up Notifier, Better Advancements, Villager Names, Watut, NetherPortalFix, Leaves Be Gone, Smarter Farmers, Just Enough Breeding)",
-    "추가: 분위기 (AmbientSounds, Particle Rain, Falling Leaves, Snow! Real Magic!)",
-    "추가: 성능 (Noisium, Structure Layout Optimizer, Alternate Current, Neruina, Dynamic FPS, Packet Fixer)",
-    "변경: 클라이언트 기본 설정 (단축키 충돌 정리, 인벤토리 정리 버튼만 남김, 관리자용 사이드바 버튼 숨김)"
+    "feat: Joy of Painting 추가",
+    "feat: MineColonies 추가",
+    "feat: Ars Nouveau 추가",
+    "feat: Steam 'n' Rails 추가",
+    "feat: Pufferfish's Skills 기술 나무 추가",
+    "feat: Paragliders 추가",
+    "feat: Spice of Life Onion 추가",
+    "feat: Gateways to Eternity 추가",
+    "feat: 지하정원, 깊은 에테르, BetterEnd, Galosphere 지역 추가",
+    "feat: Brewin' And Chewin' 등 요리 모드 9종 추가",
+    "feat: Repurposed Structures 등 구조물 모드 6종 추가",
+    "feat: Critters and Companions 등 생물 모드 5종 추가",
+    "feat: FramedBlocks 등 건축과 음악 모드 5종 추가",
+    "feat: Ping Wheel 등 편의 모드 12종 추가",
+    "feat: AmbientSounds 등 분위기 모드 4종 추가",
+    "feat: Noisium 등 성능 모드 6종 추가",
+    "fix: 단축키 충돌 수정",
+    "fix: 인벤토리 버튼과 사이드바 아이콘 겹침 수정"
    ]
   },
   {
    "version": "1.0.1",
    "date": "2026-12-05",
    "changes": [
-    "추가: Create Aeronautics (블록으로 비행선, 비행기 만들기)",
-    "추가: Sable (Aeronautics 물리 엔진)",
-    "추가: Iris Flywheel Compat (셰이더와 Create 호환)"
+    "feat: Create Aeronautics 비행선 추가",
+    "feat: Sable 물리 엔진 추가",
+    "feat: Iris Flywheel Compat 셰이더 호환 추가"
    ]
   },
   {
    "version": "1.0.0",
    "date": "2026-12-05",
    "changes": [
-    "첫 배포: 모드 144개, 한국어 퀘스트 70개"
+    "feat: 모드 144개와 한국어 퀘스트 70개 첫 배포"
    ]
   }
  ],
- "generated": "2026-12-05T08:07:37Z",
+ "generated": "2026-12-05T08:12:01Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",

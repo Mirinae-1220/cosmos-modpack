@@ -158,18 +158,23 @@ def resolve(meta, mods, upgrade=()):
 
 
 def diff(old, new):
-    o = {m["id"]: m["version"] for m in old}
-    n = {m["id"]: m["version"] for m in new}
+    # patch-note lines follow the commit title style: "feat: X 추가" / "fix: X 제거" (dependency libraries are left out)
+    o = {m["id"]: m for m in old}
+    n = {m["id"]: m for m in new}
     lines = []
     for k in sorted(set(o) | set(n)):
         if k not in o:
-            lines.append(f"추가: {k} {n[k]}")
+            print(f"  추가: {k} {n[k]['version']}")
+            if not n[k].get("dep"):
+                lines.append(f"feat: {n[k].get('title') or k} 추가")
         elif k not in n:
-            lines.append(f"제거: {k}")
-        elif o[k] != n[k]:
-            lines.append(f"업데이트: {k} {o[k]} → {n[k]}")
-    for line in lines:
-        print("  " + line)
+            print(f"  제거: {k}")
+            if not o[k].get("dep"):
+                lines.append(f"fix: {o[k].get('title') or k} 제거")
+        elif o[k]["version"] != n[k]["version"]:
+            print(f"  업데이트: {k} {o[k]['version']} → {n[k]['version']}")
+            if not n[k].get("dep"):
+                lines.append(f"fix: {n[k].get('title') or k} 업데이트")
     return lines
 
 
@@ -240,6 +245,7 @@ def apply(new, problems, old):
 
 def add_changelog(meta, lines):
     if not lines:
+        save(PACK_JSON, meta)
         return
     entry = {"version": meta["packVersion"], "date": time.strftime("%Y-%m-%d"), "changes": lines[:40]}
     meta["changelog"] = [entry] + meta.get("changelog", [])[:19]
