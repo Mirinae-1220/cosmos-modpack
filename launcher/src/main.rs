@@ -46,6 +46,20 @@ fn main() {
         }
     }
 
+    // One launcher per install folder. Two windows syncing the same folder at once can corrupt mod files.
+    // The lock is taken after the hand-off above, so a copy that just started the installed launcher never holds it.
+    let key = {
+        use sha1::Digest;
+        let h = sha1::Sha1::digest(home.to_string_lossy().to_lowercase().as_bytes());
+        hex::encode(h)[..16].to_string()
+    };
+    if !sys::single_instance(&key, 3000) {
+        if !sys::focus_other_launcher("COSMOS") {
+            sys::message_info("COSMOS", "COSMOS 런처가 이미 켜져 있습니다. 작업 표시줄에서 COSMOS 창을 찾아 주십시오.");
+        }
+        return;
+    }
+
     let core = core::Core::new(home, manifest);
     ui::run(core.clone(), no_install);
     if core.swap_on_exit.load(std::sync::atomic::Ordering::SeqCst) {

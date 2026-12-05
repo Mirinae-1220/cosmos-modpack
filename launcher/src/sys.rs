@@ -115,3 +115,64 @@ pub fn open_folder(path: &Path) {
 pub fn file_version(path: &Path) -> (u64, u64, u64) {
     crate::util::exe_version(path).unwrap_or((0, 0, 0))
 }
+
+/// Takes the launcher's single-instance lock for this home folder and keeps it until the process exits.
+/// Waits up to `wait_ms` so a window that is closing (self-update restart, quick reopen) can finish first.
+pub fn single_instance(key: &str, wait_ms: u32) -> bool {
+    use windows_sys::Win32::Foundation::{GetLastError, ERROR_ALREADY_EXISTS, WAIT_ABANDONED, WAIT_OBJECT_0};
+    use windows_sys::Win32::System::Threading::{CreateMutexW, WaitForSingleObject};
+    let name = wide(&format!("Local\\cosmos-launcher-{}", key));
+    unsafe {
+        let h = CreateMutexW(std::ptr::null(), 1, name.as_ptr());
+        if h == 0 || GetLastError() != ERROR_ALREADY_EXISTS {
+            // new lock (ours), or the lock could not be made at all: never block the user on that
+            return true;
+        }
+        let r = WaitForSingleObject(h, wait_ms);
+        r == WAIT_OBJECT_0 || r == WAIT_ABANDONED
+    }
+}
+
+struct Titled {
+    title: String,
+    me: u32,
+    found: Vec<(HWND, u32)>,
+}
+
+unsafe extern "system" fn titled_cb(hwnd: HWND, lparam: LPARAM) -> BOOL {
+    let c = &mut *(lparam as *mut Titled);
+    let mut pid: u32 = 0;
+    GetWindowThreadProcessId(hwnd, &mut pid);
+    if pid != c.me && IsWindowVisible(hwnd) != 0 {
+        let mut buf = [0u16; 64];
+        let n = GetWindowTextW(hwnd, buf.as_mut_ptr(), buf.len() as i32);
+        if String::from_utf16_lossy(&buf[..n.max(0) as usize]) == c.title {
+            c.found.push((hwnd, pid));
+        }
+    }
+    1
+}
+
+/// Brings another launcher's window to the front. False if none is visible yet.
+pub fn focus_other_launcher(title: &str) -> bool {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{IsIconic, SetForegroundWindow, ShowWindow, SW_RESTORE};
+    let mut c = Titled { title: title.to_string(), me: std::process::id(), found: Vec::new() };
+    unsafe {
+        EnumWindows(Some(titled_cb), &mut c as *mut Titled as LPARAM);
+    }
+    let sys = System::new_with_specifics(RefreshKind::new().with_processes(ProcessRefreshKind::new()));
+    for (h, pid) in c.found {
+        // only our launcher (any copy, e.g. "cosmos (1).exe" in Downloads), not some other "COSMOS" window
+        let ours = sys.process(sysinfo::Pid::from_u32(pid)).map(|p| p.name().to_lowercase().starts_with("cosmos")).unwrap_or(false);
+        if ours {
+            unsafe {
+                if IsIconic(h) != 0 {
+                    ShowWindow(h, SW_RESTORE);
+                }
+                SetForegroundWindow(h);
+            }
+            return true;
+        }
+    }
+    false
+}
