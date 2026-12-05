@@ -3,7 +3,7 @@ loaderVersion = "*"
 license = "All rights reserved"
 [[mods]]
 modId = "cosmosko"
-version = "1.0.0"
+version = "1.0.1"
 displayName = "Cosmos 한국어 보충"
 displayTest = "IGNORE_ALL_VERSION"
 description = '''
@@ -15,4 +15,11 @@ modId = "neoforge"
 type = "required"
 versionRange = "[21.1,)"
 ordering = "NONE"
+side = "CLIENT"
+# Load after mods whose own ko_kr we correct, so our values win.
+[[dependencies.cosmosko]]
+modId = "iceandfire"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
 side = "CLIENT"

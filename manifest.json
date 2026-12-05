@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.7",
+ "packVersion": "1.1.8",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.8",
+   "date": "2026-12-05",
+   "changes": [
+    "fix: 드래곤 뼈 활과 화살 이름이 뒤바뀐 문제 수정"
+   ]
+  },
   {
    "version": "1.1.7",
    "date": "2026-12-05",
@@ -108,16 +115,9 @@
     "feat: Sable 물리 엔진 추가",
     "feat: Iris Flywheel Compat 셰이더 호환 추가"
    ]
-  },
-  {
-   "version": "1.0.0",
-   "date": "2026-12-05",
-   "changes": [
-    "feat: 모드 144개와 한국어 퀘스트 70개 첫 배포"
-   ]
   }
  ],
- "generated": "2026-12-05T10:45:08Z",
+ "generated": "2026-12-05T12:24:20Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2282,8 +2282,8 @@
   {
    "path": "mods/cosmos-ko.jar",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/client/mods/cosmos-ko.jar",
-   "sha1": "e234917a0485940714cd45ab1c56deb0c9cee65a",
-   "size": 261497,
+   "sha1": "ac3cdff7924a8c7ec84ee89ff967ed06e485878e",
+   "size": 261588,
    "side": "client",
    "kind": "config"
   },
