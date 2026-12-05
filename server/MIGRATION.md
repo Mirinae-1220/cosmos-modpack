@@ -4,29 +4,33 @@
 
 ## 1. 지금 상태 (2026-12-06)
 
-- 서버: 집 PC(mainpc)에서 돌아갑니다. Windows, 포트 25565, RCON 127.0.0.1:25598(비밀번호는 서버 폴더 server.properties의 rcon.password).
-- 서버 폴더 위치: `SERVER_PATH.txt`(백업 폴더 안)에 적혀 있습니다. 집 PC에서 서버 폴더가 옮겨지면 이 파일도 고칩니다.
-- 켜기: 서버 폴더의 `server-start.ps1` (창 없이 켜고, 꺼지면 10초 뒤 다시 켬). 끄기: `server-stop.ps1`.
+- 서버: 집 PC(mainpc)의 `C:\cosmos-server`에서 돌아갑니다. Windows, 포트 25565, RCON 127.0.0.1:25598(비밀번호는 server.properties의 rcon.password).
+  예전 위치(Claude 세션 폴더의 testserver)는 옮기기 전 사본입니다. MOVED.txt가 있고 시작 스크립트 이름을 바꿔 두었으니 쓰지 않습니다.
+- 자동 시작: 예약 작업 `cosmos-server`(SYSTEM 계정)가 부팅 1분 뒤와 10분마다 `server-watchdog.ps1`을 실행합니다. 서버가 꺼져 있으면 켭니다. 로그인하지 않아도 됩니다.
+  - 서버를 일부러 꺼 둘 때(점검)는 먼저 `C:\cosmos-server\NO_AUTOSTART` 파일을 만들고, 끝나면 지웁니다. 이 파일이 없으면 10분 안에 서버가 다시 켜집니다.
+  - 서버 프로세스가 SYSTEM으로 돌기 때문에 끄기(server-stop.ps1)와 작업 실행(`schtasks /run /tn cosmos-server`)은 관리자 권한 셸에서 해야 합니다. 관리자 계정으로 SSH 접속한 셸은 관리자 권한입니다.
+  - 방화벽: `cosmos-server java TCP/UDP` 규칙이 C:\cosmos-server\jdk\bin\java.exe를 허용합니다. 서버 폴더를 또 옮기면 `setup-autostart.ps1`을 관리자 권한으로 다시 실행합니다.
+- 켜기: `server-start.ps1`(창 없이 켜고, 꺼지면 10초 뒤 다시 켬). 끄기: `server-stop.ps1`.
 - 친구 접속 주소: pack/pack.json의 `"server"` 값(현재 stellaris.kro.kr, 집 회선).
 - 새 호스팅: Contabo VPS 8(24GB RAM, Ubuntu)을 주문했고 본인 확인 대기 중입니다. 개통되면 IP와 root 비밀번호가 주인 메일로 옵니다.
 - 도메인: dalbitnest.com(Cloudflare). 서버용으로 `mc.dalbitnest.com`을 쓰기로 했고 아직 만들지 않았습니다.
 
-## 2. 아직 서버에 반영하지 않은 변경 (브랜치 pending-deploy)
+## 2. 반영 기록과 서버 파일 바꾸는 순서
 
-main보다 커밋 3개 앞선 `pending-deploy` 브랜치에 있습니다. 팩 1.1.14~1.1.16입니다.
-- 쓰레기 칸 모드(TrashSlot), 퀘스트 6장 추가(총 27장 408개), 철 이상 코인 주조 금지
-- 사망 모드 1.0.6(경험치 절반만 잃음, 배낭과 셜커 상자 속 내구도와 코인 패널티)
-- 스킬트리 데이터팩(전투, 채광, 생활, 탐험)
-
-반영 순서(접속자 0명일 때, 한 번에):
-1. 집 PC 저장소에서 `git fetch origin && git checkout pending-deploy`.
-2. `powershell -NoProfile -ExecutionPolicy Bypass -File server\deploy-pending.ps1 -Server <서버 폴더> -TrashJar <백업 폴더>\extras\trashslot-neoforge-1.21.1-21.1.11.jar`
-   접속자가 있으면 스크립트가 스스로 멈춥니다. 서버를 끄고 파일만 바꾸며, 다시 켜지는 않습니다.
-3. 서버를 켭니다. 로그(logs\latest.log)에서 확인합니다.
-   - `Loaded 27 chapters, 408 quests` 비슷한 줄
-   - `puffish_skills` 관련 오류가 없는지(데이터팩 파일 하나만 틀려도 스킬트리 전체가 안 뜹니다)
-4. 서버가 정상으로 켜진 것을 확인한 뒤에만 `pending-deploy`를 main에 합치고 푸시합니다(`git checkout main && git merge --ff-only pending-deploy && git push`). 그래야 친구 런처가 같은 버전(1.1.16)을 받습니다. 서버보다 먼저 main에 올리면 친구들 접속이 어긋날 수 있습니다.
-5. 문제가 생기면: mods-removed 폴더의 cosmos-death-1.0.2.jar를 mods로 되돌리고 cosmos-death-1.0.6.jar와 trashslot jar를 빼면 이전 상태입니다(퀘스트와 스킬의 이전 파일은 3번의 첫 백업 tar 안에 있습니다).
+- 2026-12-06 05:28: 팩 1.1.14~1.1.16의 서버 쪽 변경을 반영하고 main에 푸시했습니다(deploy-pending.ps1).
+  쓰레기 칸(TrashSlot), 퀘스트 27장 408개, 철 이상 코인 주조 금지, 사망 모드 1.0.6(경험치 절반), 스킬트리 데이터팩.
+- 문제가 생기면: mods-removed 폴더의 cosmos-death-1.0.2.jar를 mods로 되돌리고 cosmos-death-1.0.6.jar와 trashslot jar를 빼면 이전 상태입니다(이전 퀘스트와 스킬 파일은 3번의 첫 백업 tar 안에 있습니다).
+- 앞으로 서버 파일을 바꿀 때 순서:
+  1. 접속자 0명 확인(`list`)
+  2. NO_AUTOSTART 만들기
+  3. server-stop.ps1(관리자 셸)
+  4. 파일 교체
+  5. NO_AUTOSTART 지우기
+  6. `schtasks /run /tn cosmos-server` 또는 10분 기다림
+  7. 로그 확인. 아래 두 가지를 봅니다.
+     - `Loaded ... chapters, ... quests` 줄
+     - `puffish_skills ... loaded successfully`. 데이터팩 파일 하나만 틀려도 스킬트리 전체가 안 뜹니다.
+- 서버에서 정상 동작을 확인한 뒤에만 main에 푸시합니다. 서버보다 먼저 main에 올리면 친구들 접속이 어긋날 수 있습니다.
 
 ## 3. 백업 위치
 
@@ -36,7 +40,7 @@ main보다 커밋 3개 앞선 `pending-deploy` 브랜치에 있습니다. 팩 1.
 - 폴더째 복사하지 않고 tar 하나로 둡니다. ipTIME NAS가 SMB로 일부 폴더 목록을 잘못 보여 줘서, 폴더째 복사한 백업은 빠진 파일이 생겼습니다.
 - 풀기: `tar -xf cosmos-server-....tar -C <새 폴더>` (Windows 10 이상과 Ubuntu 모두 tar 내장). 풀기 전 `Get-FileHash` 또는 `sha256sum`으로 .sha256 값과 비교합니다.
 - 새로 뜨기(집 PC에서, 서버를 끄지 않음. save-off로 잠깐 저장을 멈춘 채 묶습니다):
-  `powershell -NoProfile -ExecutionPolicy Bypass -Command "& '<저장소>\server\snapshot.ps1' -Server '<서버 폴더>' -Dest @('Z:\cosmos-mc')"`
+  `powershell -NoProfile -ExecutionPolicy Bypass -Command "& '<저장소>\server\snapshot.ps1' -Server 'C:\cosmos-server' -Dest @('Z:\cosmos-mc')"`
   최근 3개만 남깁니다. minipc로는 그 뒤 `scp Z:\cosmos-mc\cosmos-server-*.tar* minipc:C:/cosmos-mc/`로 보내고 오래된 것은 지웁니다.
   -Dest 목록은 `-File`로 넘기면 하나로 붙어 버리니 위처럼 `-Command`로 부릅니다.
 - 첫 백업: cosmos-server-20261206-0518.tar (2.3GB, SHA256 AF7E6C7F…445F).
@@ -73,5 +77,5 @@ main보다 커밋 3개 앞선 `pending-deploy` 브랜치에 있습니다. 팩 1.
 - 집 PC 백업과 달리 VPS 백업은 VPS 안에만 있습니다. 한 달에 한 번 최신 백업 zip을 minipc나 NAS로 받아 둡니다.
 
 ## 5. 정기 작업 (권장)
-- 매일 1회: 집 PC 서버가 켜져 있는지 확인(포트 25565 연결). 꺼져 있으면 server-start.ps1.
+- 매일 1회: 집 PC 서버가 켜져 있는지 확인(포트 25565 연결). 자동 시작 작업이 있으니 10분 넘게 꺼져 있으면 원인(logs, crash-reports, 남아 있는 NO_AUTOSTART)을 봅니다.
 - 주 1회: snapshot.ps1로 NAS 백업을 새로 뜨고, minipc에도 복사합니다.
