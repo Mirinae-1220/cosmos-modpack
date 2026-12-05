@@ -31,7 +31,7 @@
      - `Loaded ... chapters, ... quests` 줄
      - `puffish_skills ... loaded successfully`. 데이터팩 파일 하나만 틀려도 스킬트리 전체가 안 뜹니다.
 - 서버에서 정상 동작을 확인한 뒤에만 main에 푸시합니다. 서버보다 먼저 main에 올리면 친구들 접속이 어긋날 수 있습니다.
-- 2026-12-06 08:17: 서버 상점을 넣고 `/lcterminal` 명령을 켰습니다(서버 재시작). 이어서 Chunky 사전 생성을 시작했습니다(오버월드 반경 4000, 중심 64 -192; 네더 반경 1000).
+- 2026-12-06 08:17: 서버 상점을 넣고 `/lcterminal` 명령을 켰습니다(서버 재시작). 이어서 Chunky 사전 생성을 시작했고, 08:33에 범위를 오버월드 반경 8000(중심 0,0)과 네더 반경 2000으로 넓혔습니다(2-2 참고).
   Chunky가 도는 동안 접속자가 렉을 호소하면 `chunky pause`, 한가할 때 `chunky continue`. 서버가 재시작되면 작업이 멈추니(continueOnRestart=false) `chunky continue`로 이어 갑니다. 진행은 `chunky progress`.
 - 상점 이전 설정 사본: `config\lightmanscurrency\PersistentTraders.json.bak-20261206`, `config\lightmanscurrency-server.txt.bak-20261206`.
 
@@ -46,6 +46,26 @@
   - 잡화점(cosmos_general): 코인을 쓰는 곳입니다. 진행을 건너뛰게 하는 물건(보스 전리품, 네더라이트, 겉날개, 수선 등)은 팔지 않습니다.
   - 매입소(cosmos_buyer): 농작물과 몹 전리품을 소량의 코인으로 삽니다. 거래마다 한 사람당 하루 2번까지라 무한 돈벌이가 되지 않습니다.
 
+## 2-2. 사전 생성 단계 확대 (Iris 담당)
+
+플레이어가 비행기로 빨리 멀리 가기 때문에, 아직 생성되지 않은 땅 위를 날면 서버가 버벅입니다. 미리 만들어 두는 범위를 플레이어가 가는 만큼 단계적으로 넓힙니다.
+
+- 현재(2026-12-06): 오버월드 정사각형 반경 8000(중심 0,0, X·Z -8000~8000), 네더 반경 2000. 그 전에 오버월드 반경 1500(중심 64,-192)은 이미 생성되어 있었습니다.
+- 매주 정기 점검 때 아래를 실행해 실제로 생성된 땅이 어디까지 갔는지 봅니다. 1MB가 넘는 지역 파일만 셉니다. 작은 파일은 탐험가 나침반이 구조물을 찾느라 남긴 빈 기록이라 무시합니다.
+  ```powershell
+  Get-ChildItem C:\cosmos-server\world\region -Filter 'r.*.mca' | Where-Object Length -gt 1MB | ForEach-Object {
+      if ($_.Name -match '^r\.(-?\d+)\.(-?\d+)\.mca$') { [Math]::Max([Math]::Abs([int]$Matches[1]*512+256), [Math]::Abs([int]$Matches[2]*512+256)) }
+  } | Measure-Object -Maximum
+  ```
+- 넓히는 기준: 위 최댓값이 현재 반경의 75%를 넘으면 반경을 2000 늘립니다. 네더는 오버월드 반경의 4분의 1로 맞춥니다.
+- 넓히는 방법(접속자 0명일 때, 새벽 권장, RCON):
+  `chunky world minecraft:overworld` → `chunky shape square` → `chunky center 0 0` → `chunky radius <새 반경>` → `chunky start`.
+  이미 생성된 곳은 건너뛰니 처음부터 다시 만들지 않습니다. 진행은 `chunky progress`. 도중에 누가 접속해 렉을 호소하면 `chunky pause`, 나가면 `chunky continue`.
+  서버가 재시작되면 이어서 돕니다(config/chunky/config.json의 continueOnRestart=true). 매일 백업은 도는 동안 Chunky를 잠깐 멈췄다가 다시 이어 줍니다.
+- 한도: 주인 승인 없이 오버월드 반경 10000을 넘기지 않습니다. 백업 한 개가 대략 "월드 크기 + 2GB"이고, minipc에 백업 2개가 들어가야 합니다.
+  넓히기 전에 minipc 남은 공간이 (예상 백업 크기 × 2 + 10GB)보다 큰지 확인합니다. 1청크는 약 11KB라서 반경 R의 오버월드는 약 (2R/16)² × 11KB입니다(R=10000이면 약 17GB).
+- 넓힌 다음 날 `C:\cosmos-mc\backup-status.json`이 success이고 크기가 예상과 비슷한지 확인하고 디스코드에 보고합니다(새 반경, 걸린 시간, 백업 크기).
+
 ## 3. 백업 위치
 
 - NAS: `\\192.168.0.29\nas\cosmos-mc\` (집 PC에서는 Z:\cosmos-mc). NAS의 `cosmos-backup` 폴더는 Iris 봇 백업이니 섞지 않습니다.
@@ -54,7 +74,7 @@
   - 실행 파일: `C:\cosmos-mc\ops\offsite-backup.ps1`, 연결 설정: 같은 폴더의 `offsite-backup.local.json`(Git 제외).
   - 메인 PC 실행 사본: `C:\cosmos-server\backup-tools\server\snapshot.ps1`, `backup-tools\tools\rcon.py`. 저장소의 미커밋 파일에 의존하지 않습니다. 소스를 고치면 실행 사본도 함께 갱신하고 해시를 비교합니다.
   - 결과: `C:\cosmos-mc\backup-status.json`의 `success`, `completedAt`, `archive`, `nas`를 확인합니다. 실패하면 작업 스케줄러 `LastTaskResult`가 0이 아닙니다.
-  - 메인 PC의 `C:\cosmos-backup-stage`에 스냅샷을 만들고 minipc로 복사해 SHA256을 대조한 뒤 최근 3개를 보관합니다. 성공 파일은 `.tar`, 전송 중 파일은 `.partial`입니다.
+  - 메인 PC의 `C:\cosmos-backup-stage`에 스냅샷을 만들고 minipc로 복사해 SHA256을 대조합니다. 메인 PC 스테이징에는 최근 3개, minipc에는 최근 2개를 보관합니다(월드가 커져서 2개로 줄였고, 공간이 모자라면 새 파일을 받기 전에 가장 오래된 것부터 지웁니다. 최신 1개는 항상 남깁니다). minipc 보관 개수는 `offsite-backup.local.json`에 `"keep": 3`처럼 적어 바꿀 수 있습니다. 성공 파일은 `.tar`, 전송 중 파일은 `.partial`입니다.
   - NAS도 접근 가능할 때 복사합니다. SSH 세션의 NAS 인증은 대화형 로그인과 달라서 `nas=unavailable`일 수 있습니다. 이때 minipc 백업 성공과 NAS 복사 성공을 혼동하지 않습니다.
   - 메인 PC가 꺼져 있으면 새 백업을 만들 수 없습니다. 예약 실패 후에는 기존에 성공한 백업을 사용합니다.
 - 내용: `cosmos-server-YYYYMMDD-HHMMSS.tar`(서버 폴더 전체를 묶은 파일 하나, 오래된 백업과 로그 제외, Windows용 jdk 포함)와 `.sha256`, `extras\`(TrashSlot jar), `SERVER_PATH.txt`, 이 문서, IRIS_PROMPT.md. 예전 백업은 분까지만 표기되어 있습니다.

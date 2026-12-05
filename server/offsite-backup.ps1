@@ -7,6 +7,8 @@ $ssh = Join-Path $env:WINDIR 'System32\OpenSSH\ssh.exe'
 $scp = Join-Path $env:WINDIR 'System32\OpenSSH\scp.exe'
 $options = @('-F', $config.sshConfig, '-i', $config.identity, '-o', "UserKnownHostsFile=$($config.knownHosts)", '-o', 'IdentitiesOnly=yes', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15')
 $statusPath = Join-Path $config.destination 'backup-status.json'
+# archives kept on this PC; the main PC stage keeps its own 3. Two since the world grew with the 8000-block pregen.
+$keep = if ($config.keep) { [int]$config.keep } else { 2 }
 $lock = $null
 try {
     $lock = [IO.File]::Open((Join-Path $config.destination '.offsite-backup.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
@@ -56,12 +58,21 @@ $warning = (@($output) | ForEach-Object { "$_" } | Where-Object { $_.StartsWith(
     $target = Join-Path $config.destination $backup.name
     $partial = "$target.partial"
     $remote = $config.mainHost + ':' + $config.sourceStage.Replace('\', '/') + '/' + $backup.name
+    # make room as the world grows: drop the oldest archives first, but always keep the newest verified one
+    $drive = (Get-Item -LiteralPath $config.destination).PSDrive
+    while ($drive.Free -lt [int64]$backup.bytes * 1.1) {
+        $old = @(Get-ChildItem -LiteralPath $config.destination -Filter 'cosmos-server-*.tar' -File | Sort-Object Name)
+        if ($old.Count -le 1) { throw ('Not enough disk space for the new archive ({0:N1} GB free)' -f ($drive.Free / 1GB)) }
+        Remove-Item -LiteralPath $old[0].FullName -Force
+        Remove-Item -LiteralPath ($old[0].FullName + '.sha256') -Force -ErrorAction SilentlyContinue
+        $drive = (Get-Item -LiteralPath $config.destination).PSDrive
+    }
     & $scp @options $remote $partial
     if ($LASTEXITCODE -ne 0) { throw 'Archive transfer failed' }
     if ((Get-FileHash -LiteralPath $partial -Algorithm SHA256).Hash -ne $backup.sha256) { throw 'Archive transfer hash mismatch' }
     Move-Item -LiteralPath $partial -Destination $target -Force
     Set-Content -LiteralPath "$target.sha256" -Value "$($backup.sha256)  $($backup.name)" -Encoding ascii
-    Get-ChildItem -LiteralPath $config.destination -Filter 'cosmos-server-*.tar' -File | Sort-Object Name -Descending | Select-Object -Skip 3 | ForEach-Object {
+    Get-ChildItem -LiteralPath $config.destination -Filter 'cosmos-server-*.tar' -File | Sort-Object Name -Descending | Select-Object -Skip $keep | ForEach-Object {
         Remove-Item -LiteralPath $_.FullName -Force
         Remove-Item -LiteralPath ($_.FullName + '.sha256') -Force -ErrorAction SilentlyContinue
     }

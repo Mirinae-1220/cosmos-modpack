@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory)] [string[]]$Dest,
     [int]$Keep = 3,
     [string]$Stage = $env:TEMP,
-    [string]$Rcon
+    [string]$Rcon,
+    [int]$RetryDelay = 10
 )
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSHOME 'Modules\Microsoft.PowerShell.Utility\Microsoft.PowerShell.Utility.psd1')
@@ -28,6 +29,7 @@ function Invoke-SnapshotRcon([string]$Command) {
 
 $lock = $null
 $restoreSaving = $false
+$chunkyPaused = $false
 $name = 'cosmos-server-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.tar'
 $tar = Join-Path $Stage (([Guid]::NewGuid().ToString('N')) + '.tar')
 try {
@@ -36,6 +38,10 @@ try {
     try {
         if ($online) {
             $restoreSaving = $true
+            # Chunky keeps writing region files even with saving off, and tar fails on a file that changes while it reads.
+            # Pause it while packing; "No tasks running" leaves nothing to resume.
+            $response = Invoke-SnapshotRcon 'chunky pause'
+            if ($response -match 'paused') { $chunkyPaused = $true }
             $response = Invoke-SnapshotRcon 'save-off'
             if ($response -match 'already') {
                 # Nothing on this server turns saving off on purpose. "Already off" means an earlier snapshot was killed
@@ -45,13 +51,28 @@ try {
             } elseif ($response -notmatch 'disabled') { throw 'The server did not confirm save-off' }
             $response = Invoke-SnapshotRcon 'save-all flush'
             if ($response -notmatch 'Saved the game') { throw 'The server did not confirm save-all flush' }
+            Start-Sleep -Seconds 3
         }
-        & tar -cf $tar -C $Server --exclude=./simplebackups --exclude=./backups-manual --exclude=./logs --exclude=./crash-reports --exclude=./.snapshot.lock --exclude=session.lock .
-        if ($LASTEXITCODE -ne 0) { throw "tar failed ($LASTEXITCODE)" }
+        # a chunk unloaded by a player can still be written while saving is off; retry instead of giving up the day's backup
+        for ($attempt = 1; ; $attempt++) {
+            $previousPreference = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            $tarOutput = @(& tar -cf $tar -C $Server --exclude=./simplebackups --exclude=./backups-manual --exclude=./logs --exclude=./crash-reports --exclude=./.snapshot.lock --exclude=session.lock . 2>&1)
+            $tarCode = $LASTEXITCODE
+            $ErrorActionPreference = $previousPreference
+            if ($tarCode -eq 0) { break }
+            if ($attempt -ge 3) { throw "tar failed ($tarCode) after $attempt attempts: $($tarOutput -join ' ')" }
+            "WARNING: tar attempt $attempt failed ($($tarOutput -join ' ')); retrying"
+            Start-Sleep -Seconds $RetryDelay
+        }
     } finally {
-        if ($restoreSaving) {
-            $response = Invoke-SnapshotRcon 'save-on'
-            if ($response -notmatch 'enabled|already') { throw 'The server did not confirm save-on' }
+        try {
+            if ($restoreSaving) {
+                $response = Invoke-SnapshotRcon 'save-on'
+                if ($response -notmatch 'enabled|already') { throw 'The server did not confirm save-on' }
+            }
+        } finally {
+            if ($chunkyPaused) { [void](Invoke-SnapshotRcon 'chunky continue') }
         }
     }
     $hash = (Get-FileHash -LiteralPath $tar -Algorithm SHA256).Hash

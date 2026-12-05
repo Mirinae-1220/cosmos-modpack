@@ -33,7 +33,7 @@ class SnapshotTests(unittest.TestCase):
         self.closed = threading.Event()
         self.connections = []
 
-    def configure(self, online=False, already_disabled=False):
+    def configure(self, online=False, already_disabled=False, chunky_running=True):
         game = socket.socket()
         game.bind(('127.0.0.1', 0))
         game_port = game.getsockname()[1]
@@ -64,8 +64,10 @@ class SnapshotTests(unittest.TestCase):
                     rcon.send(client, request_id, 2, '')
                     request_id, _, command = rcon.receive(client)
                     self.commands.append(command)
-                    responses = {'save-off': 'Saving is already turned off' if already_disabled else 'Automatic saving is now disabled', 'save-all flush': 'Saved the game', 'save-on': 'Automatic saving is now enabled'}
-                    rcon.send(client, request_id, 0, responses[command])
+                    responses = {'save-off': 'Saving is already turned off' if already_disabled else 'Automatic saving is now disabled', 'save-all flush': 'Saved the game', 'save-on': 'Automatic saving is now enabled',
+                                 'chunky pause': '[Chunky] Task paused for minecraft:overworld.' if chunky_running else '[Chunky] No tasks running.',
+                                 'chunky continue': '[Chunky] Task continuing for minecraft:overworld.'}
+                    rcon.send(client, request_id, 0, responses.get(command, 'Unknown command'))
 
         thread = threading.Thread(target=serve, daemon=True)
         thread.start()
@@ -73,7 +75,7 @@ class SnapshotTests(unittest.TestCase):
 
     def invoke(self, fail_archive=False):
         prefix = "function tar { $global:LASTEXITCODE=1 }; " if fail_archive else ''
-        command = prefix + f'& {quote(SCRIPT)} -Server {quote(self.server)} -Dest @({quote(self.destination)}) -Stage {quote(self.root)}'
+        command = prefix + f'& {quote(SCRIPT)} -Server {quote(self.server)} -Dest @({quote(self.destination)}) -Stage {quote(self.root)} -RetryDelay 0'
         return subprocess.run(['powershell.exe', '-NoProfile', '-Command', command], capture_output=True, timeout=30)
 
     def test_offline_archive_and_hash(self):
@@ -108,7 +110,7 @@ class SnapshotTests(unittest.TestCase):
         old.write_bytes(b'fake old backup')
         result = self.invoke(fail_archive=True)
         self.assertNotEqual(result.returncode, 0)
-        self.assertEqual(self.commands, ['save-off', 'save-all flush', 'save-on'])
+        self.assertEqual(self.commands, ['chunky pause', 'save-off', 'save-all flush', 'save-on', 'chunky continue'])
         self.assertEqual(old.read_bytes(), b'fake old backup')
         self.assertEqual(list(self.root.glob('*.tar')), [])
 
@@ -117,7 +119,7 @@ class SnapshotTests(unittest.TestCase):
         self.configure(online=True, already_disabled=True)
         result = self.invoke()
         self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
-        self.assertEqual(self.commands, ['save-off', 'save-all flush', 'save-on'])
+        self.assertEqual(self.commands, ['chunky pause', 'save-off', 'save-all flush', 'save-on', 'chunky continue'])
         self.assertEqual(len(list(self.destination.glob('*.tar'))), 1)
         self.assertIn(b'WARNING', result.stdout)
 
@@ -125,8 +127,27 @@ class SnapshotTests(unittest.TestCase):
         self.configure(online=True)
         result = self.invoke()
         self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
-        self.assertEqual(self.commands, ['save-off', 'save-all flush', 'save-on'])
+        self.assertEqual(self.commands, ['chunky pause', 'save-off', 'save-all flush', 'save-on', 'chunky continue'])
         self.assertEqual(len(list(self.destination.glob('*.tar'))), 1)
+
+    def test_idle_chunky_is_not_resumed(self):
+        # nothing was paused, so nothing must be continued (a cancelled or finished task stays stopped)
+        self.configure(online=True, chunky_running=False)
+        result = self.invoke()
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
+        self.assertEqual(self.commands, ['chunky pause', 'save-off', 'save-all flush', 'save-on'])
+
+    def test_tar_retry_then_success(self):
+        # the first pack fails (a file changed while reading), the second succeeds
+        self.configure(online=True)
+        flag = self.root / 'failed-once'
+        prefix = f"function tar {{ if (-not (Test-Path {quote(flag)})) {{ New-Item {quote(flag)} | Out-Null; $global:LASTEXITCODE=1; return }}; & tar.exe @args }}; "
+        command = prefix + f'& {quote(SCRIPT)} -Server {quote(self.server)} -Dest @({quote(self.destination)}) -Stage {quote(self.root)} -RetryDelay 0'
+        result = subprocess.run(['powershell.exe', '-NoProfile', '-Command', command], capture_output=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
+        self.assertIn(b'retrying', result.stdout)
+        self.assertEqual(len(list(self.destination.glob('*.tar'))), 1)
+        self.assertEqual(self.commands[-1], 'chunky continue')
 
 
 if __name__ == '__main__':
