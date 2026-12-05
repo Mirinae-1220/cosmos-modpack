@@ -654,6 +654,39 @@ impl App {
         let core = self.core.clone();
         let st = self.st.clone();
         std::thread::spawn(move || {
+            // The launcher may have stayed open since its last sync; never start an outdated pack.
+            core.status("업데이트 확인 중");
+            core.progress(-2.0);
+            match core.check_remote() {
+                Ok(info) if info.any() => {
+                    core.log(format!("플레이 전에 업데이트를 받습니다: {}", info.describe()));
+                    core.status("업데이트 중");
+                    match core.sync(false) {
+                        Ok(true) => {
+                            st.lock().unwrap().pending = None;
+                        }
+                        Ok(false) => {
+                            let mut s = st.lock().unwrap();
+                            if core.pending_self_update.load(Ordering::SeqCst) {
+                                core.status("런처 업데이트 후 다시 켭니다. 켜지면 플레이를 다시 눌러 주십시오.");
+                                s.request_close = true;
+                            } else {
+                                s.busy = false;
+                            }
+                            return;
+                        }
+                        Err(e) => {
+                            core.log(format!("오류가 발생했습니다: {}", e));
+                            core.status_err(format!("업데이트를 받지 못했습니다: {}", e));
+                            core.progress(-1.0);
+                            st.lock().unwrap().busy = false;
+                            return;
+                        }
+                    }
+                }
+                Ok(_) => {}
+                Err(e) => core.log(format!("업데이트를 확인하지 못해 지금 버전으로 시작합니다. ({})", e)),
+            }
             if need_login {
                 core.status("로그인 대기 (Prism 창)");
                 core.progress(-2.0);
