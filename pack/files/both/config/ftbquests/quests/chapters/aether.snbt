@@ -1,0 +1,316 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "aether"
+	group: "6AE58292A0FF2469"
+	icon: {
+		id: "aether:golden_parachute"
+	}
+	id: "115CA4399AD1EF0A"
+	order_index: 14
+	quest_links: [ ]
+	quests: [
+		{
+			id: "4BC3A153633B3621"
+			rewards: [
+				{
+					id: "071071EB0929F1A3"
+					item: { count: 1, id: "aether:golden_parachute" }
+					type: "item"
+				}
+				{
+					count: 3
+					id: "3DC4609DE33D94DE"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					dimension: "aether:the_aether"
+					id: "4FB9BB174B49E100"
+					type: "dimension"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["4BC3A153633B3621"]
+			id: "1DC4325ECD8A3AD3"
+			rewards: [
+				{
+					id: "5061454D08250E82"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 16
+					id: "638D10E136ED1903"
+					item: { count: 1, id: "aether:ambrosium_shard" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "aether:zanite"
+					criterion: ""
+					id: "467B3245451B7792"
+					type: "advancement"
+				}
+				{
+					advancement: "aether:craft_altar"
+					criterion: ""
+					id: "55927848555B80E9"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1DC4325ECD8A3AD3"]
+			id: "6B6FB3B7A27E27A3"
+			rewards: [
+				{
+					id: "78DD559BC6F7A97E"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 3
+					id: "2FC86D44DB5BD219"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "aether:enchanted_gravitite"
+					criterion: ""
+					id: "7382871B9F1677E1"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6B6FB3B7A27E27A3"]
+			id: "7899B3577C1431B8"
+			rewards: [
+				{
+					id: "2BB2B90ECA466A59"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 2
+					id: "6D6D04BD7B211B57"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "aether:slider"
+					id: "1328A9FB15A799AB"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7899B3577C1431B8"]
+			id: "15E95D83F038D8C9"
+			rewards: [
+				{
+					id: "476F514CF0F820A3"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 3
+					id: "05A6820AECA8CDEF"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "aether:valkyrie_queen"
+					id: "36E9670019273592"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["15E95D83F038D8C9"]
+			id: "3CEC103F54F73999"
+			rewards: [
+				{
+					id: "1F0576966B87FF4B"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					id: "286FB924B0D4C689"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "aether:sun_spirit"
+					id: "519EA936281BDBD0"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3CEC103F54F73999"]
+			id: "1A43326D5715CB66"
+			rewards: [
+				{
+					id: "624E4CE1D2DEDC7A"
+					type: "xp_levels"
+					xp_levels: 35
+				}
+				{
+					id: "03D58C59258EA57E"
+					item: { count: 1, id: "lightmanscurrency:coin_diamond" }
+					type: "item"
+				}
+				{
+					id: "0ED2A80E11ACE3CA"
+					table_id: 6414931794413002083L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "565C99B35975589D"
+					item: { count: 1, id: "deep_aether:stratus_chestplate" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1DC4325ECD8A3AD3"]
+			id: "25F0A2279F1571D2"
+			optional: true
+			rewards: [
+				{
+					id: "6D40E2AE2875BD58"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					count: 16
+					id: "00E586115C5F1D1F"
+					item: { count: 1, id: "aether:ambrosium_torch" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "aether:obtain_egg"
+					criterion: ""
+					id: "42C8E8792A138261"
+					type: "advancement"
+				}
+				{
+					advancement: "aether:incubate_moa"
+					criterion: ""
+					id: "664487F4B3F7A830"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4BC3A153633B3621"]
+			id: "3C249C198A7AB2A9"
+			optional: true
+			rewards: [
+				{
+					id: "20B1CE8B491B6FA5"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					id: "5F30B0199934F6B5"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					biome: "deep_aether:aerglow_forest"
+					id: "41DF3CBDFF5954E9"
+					type: "biome"
+				}
+				{
+					biome: "deep_aether:golden_heights"
+					id: "5E74CED04A34C810"
+					type: "biome"
+				}
+				{
+					count: 4L
+					id: "5A66413B06A4D7A2"
+					item: { count: 1, id: "deep_aether:skyjade" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7899B3577C1431B8"]
+			id: "218294A66A9C157F"
+			optional: true
+			rewards: [
+				{
+					id: "40305A58A2D30992"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					id: "5171D14748218392"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "72401F75E90D1590"
+					structure: "deep_aether:brass_dungeon"
+					type: "structure"
+				}
+				{
+					advancement: "deep_aether:brass_dungeon"
+					criterion: ""
+					id: "5F99A28D1AA625D0"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: -1.5d
+		}
+	]
+}

@@ -2,15 +2,98 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "magic"
+	group: "3DEC3FE5D52BD450"
 	icon: {
-		id: "irons_spellbooks:copper_spell_book"
+		id: "irons_spellbooks:gold_spell_book"
 	}
 	id: "7680758EEC120880"
-	order_index: 6
+	order_index: 17
 	quest_links: [ ]
 	quests: [
 		{
+			id: "79D7FC22A2C96FD7"
+			rewards: [
+				{
+					id: "65D59AF70805140C"
+					type: "xp"
+					xp: 80
+				}
+				{
+					count: 4
+					id: "6EEA803793E16E88"
+					item: { count: 1, id: "minecraft:lapis_lazuli" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					count: 2L
+					id: "56E6910B045F9799"
+					item: { count: 1, id: "minecraft:book" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["79D7FC22A2C96FD7"]
+			id: "1632B067CB2071A6"
+			rewards: [
+				{
+					id: "6BC2A759C1A2F210"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 8
+					id: "5AED849FF77F156C"
+					item: { count: 1, id: "minecraft:paper" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4F18F3FCB1C66AA2"
+					item: { count: 1, id: "irons_spellbooks:inscription_table" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1632B067CB2071A6"]
+			id: "0F1AC7AFE80E0734"
+			rewards: [
+				{
+					id: "2F5269C849E5979E"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 8
+					id: "3F88887A5BC3F8FE"
+					item: { count: 1, id: "lightmanscurrency:coin_copper" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "07F8A2C92D55FCD0"
+					item: { count: 1, id: "irons_spellbooks:copper_spell_book" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1632B067CB2071A6"]
 			id: "21AC209B17991962"
+			optional: true
 			rewards: [
 				{
 					id: "447240DCB873A011"
@@ -18,8 +101,6 @@
 					xp_levels: 3
 				}
 			]
-			shape: "hexagon"
-			size: 1.5d
 			tasks: [
 				{
 					count: 4L
@@ -28,53 +109,119 @@
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 0.0d
+			x: 4.0d
+			y: -3.0d
 		}
 		{
 			dependencies: ["21AC209B17991962"]
-			id: "0F1AC7AFE80E0734"
+			id: "47E953D49C487B42"
+			optional: true
 			rewards: [
 				{
-					id: "2F5269C849E5979E"
+					id: "755F4B967C407229"
 					type: "xp_levels"
-					xp_levels: 5
+					xp_levels: 6
+				}
+				{
+					id: "0A1BAF07AFF0C4C4"
+					table_id: 5138115053183790512L
+					type: "random"
 				}
 			]
-			size: 1.0d
 			tasks: [
 				{
-					id: "07F8A2C92D55FCD0"
-					item: { count: 1, id: "irons_spellbooks:copper_spell_book" }
+					id: "4DD4DFCE60119A8C"
+					item: { count: 1, id: "irons_spellbooks:wayward_compass" }
 					type: "item"
 				}
+				{
+					advancement: "irons_spellbooks:irons_spellbooks/enter_catacombs"
+					criterion: ""
+					id: "5AA92B7FC95B6550"
+					type: "advancement"
+				}
 			]
-			x: 2.0d
-			y: 0.0d
+			x: 6.0d
+			y: -3.0d
 		}
 		{
 			dependencies: ["0F1AC7AFE80E0734"]
-			id: "1632B067CB2071A6"
+			id: "5C81ED418BA6D8F9"
 			rewards: [
 				{
-					id: "6BC2A759C1A2F210"
-					type: "xp_levels"
-					xp_levels: 5
+					id: "6B7541EE450A44E3"
+					type: "xp"
+					xp: 250
 				}
-			]
-			size: 1.0d
-			tasks: [
 				{
-					id: "4F18F3FCB1C66AA2"
-					item: { count: 1, id: "irons_spellbooks:inscription_table" }
+					count: 6
+					id: "0DE8DFE330BBBA58"
+					item: { count: 1, id: "minecraft:leather" }
+					type: "item"
+				}
+				{
+					count: 3
+					id: "75029BFE3022ACEC"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
 					type: "item"
 				}
 			]
-			x: 4.0d
-			y: -1.0d
+			tasks: [
+				{
+					advancement: "irons_spellbooks:irons_spellbooks/make_scroll_forge"
+					criterion: ""
+					id: "3305B78988B313CB"
+					type: "advancement"
+				}
+				{
+					advancement: "irons_spellbooks:irons_spellbooks/ink_root"
+					criterion: ""
+					id: "4443C2746A287EED"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: -1.5d
 		}
 		{
-			dependencies: ["0F1AC7AFE80E0734"]
+			dependencies: ["5C81ED418BA6D8F9"]
+			id: "7E450FC367A4D4E5"
+			rewards: [
+				{
+					id: "0F6B3318CAFB0543"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "0B0F3102C84BA091"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "668B437913EE7B2A"
+					table_id: 59452767506378557L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "irons_spellbooks:irons_spellbooks/spell_book_iron"
+					criterion: ""
+					id: "79DCF6AC31CA3B44"
+					type: "advancement"
+				}
+				{
+					advancement: "irons_spellbooks:irons_spellbooks/spell_book_gold"
+					criterion: ""
+					id: "7B7BD4BAC630D3DA"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7E450FC367A4D4E5"]
 			id: "050FC505F0F471BA"
 			rewards: [
 				{
@@ -82,8 +229,13 @@
 					type: "xp_levels"
 					xp_levels: 5
 				}
+				{
+					count: 4
+					id: "556F413AB717DBC0"
+					item: { count: 1, id: "minecraft:amethyst_shard" }
+					type: "item"
+				}
 			]
-			size: 1.0d
 			tasks: [
 				{
 					id: "126B6E104E25CCA4"
@@ -91,92 +243,500 @@
 					type: "item"
 				}
 			]
-			x: 4.0d
-			y: 1.0d
+			x: 10.0d
+			y: -1.5d
 		}
 		{
-			dependencies: ["21AC209B17991962"]
-			id: "0A65780BBF50A0F6"
+			dependencies: ["050FC505F0F471BA"]
+			id: "2E96AD5A497CF9DC"
+			optional: true
 			rewards: [
 				{
-					id: "20C8ED5DCF1AA823"
+					id: "46E550385E0CE0DD"
 					type: "xp_levels"
-					xp_levels: 5
+					xp_levels: 10
 				}
-			]
-			size: 1.0d
-			tasks: [
 				{
-					id: "5A0772D26C6E75A8"
-					item: { count: 1, id: "apotheosis:gem" }
+					count: 8
+					id: "098A292F64391E69"
+					item: { count: 1, id: "irons_spellbooks:arcane_essence" }
 					type: "item"
 				}
 			]
-			x: 0.0d
-			y: 2.0d
-		}
-		{
-			dependencies: ["0A65780BBF50A0F6"]
-			id: "0A368AE80032571C"
-			rewards: [
-				{
-					id: "2A4416675DC70576"
-					type: "xp_levels"
-					xp_levels: 5
-				}
-			]
-			size: 1.0d
 			tasks: [
 				{
-					id: "2614DF524A7EB552"
-					item: { count: 1, id: "apotheosis:salvaging_table" }
+					id: "27CA4E28C8FC591D"
+					item: { count: 1, id: "irons_spellbooks:mithril_ingot" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["2E96AD5A497CF9DC"]
+			id: "00D39045180FCD90"
+			optional: true
+			rewards: [
+				{
+					id: "313C9C1E53B0CC7E"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					count: 4
+					id: "55F40FE461195D4A"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "02FA996590877FBF"
+					table_id: 59452767506378557L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "irons_spellbooks:irons_spellbooks/make_arcane_anvil"
+					criterion: ""
+					id: "202BB75F3511CF95"
+					type: "advancement"
+				}
+				{
+					id: "3FABB4AE908EB31A"
+					item: { count: 1, id: "irons_spellbooks:upgrade_orb" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["050FC505F0F471BA"]
+			id: "6340535170F6B093"
+			rewards: [
+				{
+					id: "79167C186F06F043"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					count: 2
+					id: "08AB56C7F3F6A7D5"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "72804AEE3FD3FB3C"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "irons_spellbooks:irons_spellbooks/ink_legendary"
+					criterion: ""
+					id: "3406EF7D8FD1B1D0"
+					type: "advancement"
+				}
+			]
+			x: 12.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["79D7FC22A2C96FD7"]
+			id: "781FAE402B39914C"
+			rewards: [
+				{
+					id: "27090FD3BD313460"
+					type: "xp"
+					xp: 60
+				}
+				{
+					count: 4
+					id: "30D44E167DE3BB99"
+					item: { count: 1, id: "minecraft:iron_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "27BD5594C3C3FC0A"
+					item: { count: 1, id: "ars_nouveau:worn_notebook" }
 					type: "item"
 				}
 			]
 			x: 2.0d
-			y: 2.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["0A368AE80032571C"]
-			id: "6DB89F2F2016F0BA"
+			dependencies: ["781FAE402B39914C"]
+			id: "4F042A475AE7E854"
 			rewards: [
 				{
-					id: "371DCED37443D11F"
-					type: "xp_levels"
-					xp_levels: 10
+					id: "260E139E34F7B9FB"
+					type: "xp"
+					xp: 200
+				}
+				{
+					count: 2
+					id: "0482EFA01D520BD8"
+					item: { count: 1, id: "minecraft:gold_ingot" }
+					type: "item"
+				}
+				{
+					count: 8
+					id: "2BFF01BEE3D86BCE"
+					item: { count: 1, id: "minecraft:lapis_lazuli" }
+					type: "item"
 				}
 			]
-			size: 1.0d
 			tasks: [
 				{
-					count: 4L
-					id: "0B96B999BD08469E"
-					item: { count: 1, id: "apothic_enchanting:hellshelf" }
+					advancement: "ars_nouveau:novice_spell_book"
+					criterion: ""
+					id: "37F57E5C58AC0D1D"
+					type: "advancement"
+				}
+				{
+					id: "19E036384A3D8C39"
+					item: { count: 1, id: "ars_nouveau:scribes_table" }
 					type: "item"
 				}
 			]
 			x: 4.0d
-			y: 3.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["1632B067CB2071A6", "050FC505F0F471BA"]
-			id: "606CED3BDDF93141"
+			dependencies: ["4F042A475AE7E854"]
+			id: "4611B69EF2BDE5EE"
 			rewards: [
 				{
-					id: "5DE8D24CBAB779F7"
+					id: "692533247C909132"
 					type: "xp_levels"
 					xp_levels: 5
 				}
+				{
+					count: 4
+					id: "6CB2933F893D2F02"
+					item: { count: 1, id: "ars_nouveau:source_gem" }
+					type: "item"
+				}
+				{
+					count: 4
+					id: "0C9F6241A83BD6BB"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
 			]
-			size: 1.0d
 			tasks: [
 				{
-					id: "537F80219D3B2520"
-					item: { count: 1, id: "simplyswords:iron_longsword" }
+					id: "0CBCBEF9CBD19D00"
+					item: { count: 1, id: "ars_nouveau:imbuement_chamber" }
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "2683DCF0661FC9A4"
+					item: { count: 1, id: "ars_nouveau:source_gem" }
+					type: "item"
+				}
+				{
+					id: "1CC7F4BF9565953B"
+					item: { count: 1, id: "ars_nouveau:source_jar" }
+					type: "item"
+				}
+				{
+					id: "4DC678F848035C26"
+					item: { count: 1, id: "ars_nouveau:volcanic_sourcelink" }
 					type: "item"
 				}
 			]
 			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["4611B69EF2BDE5EE"]
+			id: "73CAE496385F1816"
+			rewards: [
+				{
+					id: "6ED9F949B4992CBE"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					count: 4
+					id: "5493B6A2AA349B3A"
+					item: { count: 1, id: "minecraft:gold_ingot" }
+					type: "item"
+				}
+				{
+					id: "76B8D99F1D0EC748"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "790970D9A62EB08B"
+					item: { count: 1, id: "ars_nouveau:enchanting_apparatus" }
+					type: "item"
+				}
+				{
+					id: "7273FE4C6D176711"
+					item: { count: 1, id: "ars_nouveau:arcane_core" }
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "0DD777A29240D733"
+					item: { count: 1, id: "ars_nouveau:arcane_pedestal" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["73CAE496385F1816"]
+			id: "595D88DF2D756464"
+			optional: true
+			rewards: [
+				{
+					id: "381D89B87EDC02CC"
+					table_id: 59452767506378557L
+					type: "random"
+				}
+				{
+					id: "64B65819A33CE649"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "389C78946B548ECC"
+					item: { count: 1, id: "ars_nouveau:starbuncle_charm" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["73CAE496385F1816"]
+			id: "33CC9253F3343C9E"
+			rewards: [
+				{
+					id: "6D55EA39818B15A7"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					count: 3
+					id: "4A05EBBE87ED052C"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "3D60144146AB468E"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "ars_nouveau:apprentice_spell_book"
+					criterion: ""
+					id: "31B458FBAAB16D42"
+					type: "advancement"
+				}
+			]
+			x: 10.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["33CC9253F3343C9E"]
+			id: "2252A400B1604269"
+			rewards: [
+				{
+					id: "4D47275C15CB2D70"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 2
+					id: "2EB7FE2BD533D95F"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					count: 8
+					id: "39CDFE31E0148C62"
+					item: { count: 1, id: "ars_nouveau:source_gem" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "ars_nouveau:ritual_brazier"
+					criterion: ""
+					id: "59CC6CE39B1A672B"
+					type: "advancement"
+				}
+				{
+					advancement: "ars_nouveau:familiar"
+					criterion: ""
+					id: "7A3BF2815AF2F215"
+					type: "advancement"
+				}
+			]
+			x: 12.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["2252A400B1604269"]
+			id: "644E6D619286564B"
+			rewards: [
+				{
+					id: "21AEA75DC8A8CCC3"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					id: "4C2616BDC85F6E24"
+					item: { count: 1, id: "minecraft:lapis_block" }
+					type: "item"
+				}
+				{
+					id: "6BC55645F7AFA0A3"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "795D1E2EE3C8485A"
+					item: { count: 1, id: "ars_nouveau:wilden_horn" }
+					type: "item"
+				}
+				{
+					id: "5EA093EBB2343C65"
+					item: { count: 1, id: "ars_nouveau:wilden_spike" }
+					type: "item"
+				}
+				{
+					id: "405B3475F6232F42"
+					item: { count: 1, id: "ars_nouveau:wilden_wing" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["2252A400B1604269", "644E6D619286564B"]
+			id: "57F40C09A60C2F5B"
+			rewards: [
+				{
+					id: "7B8E0812438B5638"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					id: "0C3EF653F42D03BD"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:combat 2"
+					elevate_perms: true
+					id: "22308A40D2998390"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					entity: "ars_nouveau:wilden_boss"
+					id: "12E33EE0ECBCD5A6"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 14.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["57F40C09A60C2F5B"]
+			id: "76B3BE273663E12B"
+			rewards: [
+				{
+					id: "0481803B80D785F9"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					count: 2
+					id: "63013840CEE893F4"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "6A743354104BFC50"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "ars_nouveau:archmage_spell_book"
+					criterion: ""
+					id: "189BA9477C0526E9"
+					type: "advancement"
+				}
+			]
+			x: 16.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6340535170F6B093", "76B3BE273663E12B"]
+			dependency_requirement: "one_completed"
+			id: "2A6E309FC3BF3829"
+			rewards: [
+				{
+					id: "391040489AEA86AC"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					id: "43459555C2E1871C"
+					item: { count: 1, id: "lightmanscurrency:coin_diamond" }
+					type: "item"
+				}
+				{
+					id: "5ACE2A73FF1AF4AD"
+					table_id: 6414931794413002083L
+					type: "choice"
+				}
+				{
+					id: "483EC80BC2E60F1A"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "2579E03D5390D6D4"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 1
+				}
+			]
+			x: 18.0d
 			y: 0.0d
 		}
 	]

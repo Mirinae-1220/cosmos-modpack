@@ -1,0 +1,441 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "water"
+	group: "4949B25ACA95C117"
+	icon: {
+		id: "tide:fishing_journal"
+	}
+	id: "47B0CCDEC697E8DE"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			id: "784916F5AA554946"
+			rewards: [
+				{
+					count: 8
+					id: "25573E4FF37301DD"
+					item: { count: 1, id: "tide:bait" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "6C62CD03B0E2AD2E"
+					item: { count: 1, id: "minecraft:fishing_rod" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["784916F5AA554946"]
+			id: "0643C9E2CA678309"
+			rewards: [
+				{
+					id: "57BC7CA86E9E68D5"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "1B9632BE9924839B"
+					table_id: 6143847348146376380L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "6A7221755528CC45"
+					item: { count: 1, id: "tide:fishing_journal" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0643C9E2CA678309"]
+			id: "394F7CBA5EE42157"
+			rewards: [
+				{
+					id: "44E54E81E7E9BE06"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 4
+					id: "2C0F841DE93DFA61"
+					item: { count: 1, id: "tide:lucky_bait" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "20EDEE72E439CA23"
+					item: { count: 1, id: "tide:angling_table" }
+					type: "item"
+				}
+				{
+					id: "1098CF0F6D8892E1"
+					item: { count: 1, id: "tide:copper_line" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["394F7CBA5EE42157"]
+			id: "06FBC3524E29CD74"
+			rewards: [
+				{
+					id: "5A11621481AB701C"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+				{
+					count: 3
+					id: "791CF2A05A4B17DD"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "412E84487379756A"
+					item: { count: 1, id: "tide:iron_fishing_rod" }
+					type: "item"
+				}
+				{
+					id: "6B36AD975CEB81B6"
+					stat: "minecraft:fish_caught"
+					type: "stat"
+					value: 50
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["06FBC3524E29CD74"]
+			id: "73903AB82C58C2AE"
+			rewards: [
+				{
+					id: "593797980C81F6AA"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "142425DDA53CDA54"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "0BE2F0388390B736"
+					table_id: 6143847348146376380L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "1F3D44F105D34F1E"
+					item: { count: 1, id: "tide:diamond_fishing_rod" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["73903AB82C58C2AE"]
+			id: "36F84A8C21D604C3"
+			rewards: [
+				{
+					id: "7E86DEF0C0422531"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 3
+					id: "1080D33CA4B6F65F"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "1C92A385AA48873E"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "tide:journal_halfway_completed"
+					criterion: ""
+					id: "0C6AC79501E534AF"
+					type: "advancement"
+				}
+				{
+					id: "38FB54722837E553"
+					stat: "minecraft:fish_caught"
+					type: "stat"
+					value: 200
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["36F84A8C21D604C3"]
+			id: "682BAAD72BEE84A9"
+			rewards: [
+				{
+					id: "25208B94B9A7DC6B"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+				{
+					id: "5E25BBC5A439CBBA"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					count: 2
+					id: "736D580EEE0B1B59"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					advancement: "tide:catch_legendary"
+					criterion: ""
+					id: "6D121DCCEF4DC038"
+					type: "advancement"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0643C9E2CA678309"]
+			id: "394D14CD73F6116D"
+			optional: true
+			rewards: [
+				{
+					id: "2806EAA911BB3951"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "264369F13AF7418E"
+					table_id: 6143847348146376380L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "41C06A9102F030DE"
+					item: { count: 1, id: "fishofthieves:splashtail_bucket" }
+					type: "item"
+				}
+				{
+					id: "3F1864CD03B38808"
+					item: { count: 1, id: "fishofthieves:pondie_bucket" }
+					type: "item"
+				}
+				{
+					id: "3C298C723D0F0E7E"
+					item: { count: 1, id: "fishofthieves:plentifin_bucket" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["73903AB82C58C2AE"]
+			id: "2AFEFED6047F90CD"
+			optional: true
+			rewards: [
+				{
+					id: "6682FE0C8B359F44"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 2
+					id: "616C98C235127E2B"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "tide:fish_in_lava"
+					criterion: ""
+					id: "00C56520C98BD4AA"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0643C9E2CA678309"]
+			id: "1742E1B50E6B362E"
+			optional: true
+			rewards: [
+				{
+					id: "62B75283EA6195D8"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "1AF7418CD330D068"
+					table_id: 4131368766230751913L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "7EB65838EA2432F8"
+					observe_type: 5
+					timer: 40L
+					to_observe: "friendsandfoes:crab"
+					type: "observation"
+				}
+				{
+					id: "0290B7B8286CA725"
+					item: { count: 1, id: "friendsandfoes:crab_claw" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["394F7CBA5EE42157"]
+			id: "6CBF8F84784E6278"
+			optional: true
+			rewards: [
+				{
+					id: "6EB9C7867F72503A"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "6FCC6CDFB039A595"
+					table_id: 6143847348146376380L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "00E8713F3A4AA644"
+					observe_type: 5
+					timer: 40L
+					to_observe: "crittersandcompanions:otter"
+					type: "observation"
+				}
+				{
+					id: "04456660B94511A5"
+					item: { count: 1, id: "crittersandcompanions:koi_fish_bucket" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6CBF8F84784E6278"]
+			id: "40E4B6CF5DA4D512"
+			optional: true
+			rewards: [
+				{
+					id: "5537CE8CA0FABF7E"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+				{
+					count: 4
+					id: "3FB4B39921BDCF53"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "6E202D652E363ED6"
+					item: { count: 1, id: "crittersandcompanions:pearl" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["6CBF8F84784E6278"]
+			id: "6E7C8C110013E948"
+			optional: true
+			rewards: [
+				{
+					id: "000421094665B746"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "0D9D4B0B7A1DAE12"
+					table_id: 4131368766230751913L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "535EDF1968CF9F87"
+					item: { count: 1, id: "naturalist:capture_net" }
+					type: "item"
+				}
+				{
+					id: "516515CDAD3BBA35"
+					item: { count: 1, id: "naturalist:butterfly" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6CBF8F84784E6278"]
+			id: "44C23A75C49379F3"
+			optional: true
+			rewards: [
+				{
+					id: "34E6E8360B457B31"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 2
+					id: "7A8DB11927F54D0E"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "37CF5D8886C998AD"
+					item: { count: 1, id: "crittersandcompanions:grappling_hook" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 3.0d
+		}
+	]
+}

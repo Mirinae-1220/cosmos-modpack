@@ -1,0 +1,364 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "twilight"
+	group: "6AE58292A0FF2469"
+	icon: {
+		id: "twilightforest:naga_trophy"
+	}
+	id: "037533EF06EC9266"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			id: "6078FC5145F5D5BC"
+			rewards: [
+				{
+					id: "3C5366FB951B10F4"
+					item: { count: 1, id: "twilightforest:magic_map" }
+					type: "item"
+				}
+				{
+					count: 5
+					id: "3CBFA25911541588"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					dimension: "twilightforest:twilight_forest"
+					id: "4FD6719747A0CC84"
+					type: "dimension"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6078FC5145F5D5BC"]
+			id: "0498CAA496CC55D9"
+			rewards: [
+				{
+					count: 4
+					id: "1EB3BE62F6F58633"
+					item: { count: 1, id: "twilightforest:naga_scale" }
+					type: "item"
+				}
+				{
+					id: "1D48C67E82111E0F"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "twilightforest:naga"
+					id: "3470B1F38099677B"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0498CAA496CC55D9"]
+			id: "1BF7F84E5934042F"
+			rewards: [
+				{
+					id: "725DCEBCF87FDA47"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 2
+					id: "0AB1F18532A0FC66"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "twilightforest:lich"
+					id: "58E0DA6968B8EFE1"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1BF7F84E5934042F"]
+			id: "384429768273F399"
+			rewards: [
+				{
+					id: "2159F28CA8E35A50"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					count: 3
+					id: "649E1C35E81F1D18"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "394E9420D5BFD37D"
+					structure: "twilightforest:labyrinth"
+					type: "structure"
+				}
+				{
+					entity: "twilightforest:minoshroom"
+					id: "0EE793FF8C0E3C5E"
+					type: "kill"
+					value: 1L
+				}
+				{
+					advancement: "twilightforest:progress_labyrinth"
+					criterion: ""
+					id: "6C6C5E69CF930CC6"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["384429768273F399"]
+			id: "09E95F12C6FD93B4"
+			rewards: [
+				{
+					count: 2
+					id: "3659A68F8A3BDB4E"
+					item: { count: 1, id: "twilightforest:fiery_blood" }
+					type: "item"
+				}
+				{
+					count: 3
+					id: "4F5E61F7AA1A050D"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "twilightforest:hydra"
+					id: "60AF1B3BFFA1E410"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1BF7F84E5934042F"]
+			id: "7050E8FEFC959E87"
+			rewards: [
+				{
+					id: "2F4808D0E51F11A0"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					id: "131285CAA858951B"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "twilightforest:progress_trophy_pedestal"
+					criterion: ""
+					id: "4665A980B7D3A694"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["7050E8FEFC959E87"]
+			id: "28153DA9433311B7"
+			rewards: [
+				{
+					id: "15E068A1B5F6924F"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 4
+					id: "38570C6DEFCD84F0"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "70E56F95C4AEA996"
+					structure: "twilightforest:knight_stronghold"
+					type: "structure"
+				}
+				{
+					advancement: "twilightforest:progress_knights"
+					criterion: ""
+					id: "7ABF12A1BD4245A6"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["28153DA9433311B7"]
+			id: "10175C226E034FF4"
+			rewards: [
+				{
+					id: "44AD42D01A61AA21"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					count: 3
+					id: "6D5F38370B746632"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "twilightforest:ur_ghast"
+					id: "3E92E23796CCC049"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 10.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1BF7F84E5934042F"]
+			id: "158E22B4AC8309EB"
+			rewards: [
+				{
+					id: "3D8211859446761D"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					count: 3
+					id: "6B1402BD81364803"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "77914576F2217F02"
+					structure: "twilightforest:yeti_cave"
+					type: "structure"
+				}
+				{
+					advancement: "twilightforest:progress_yeti"
+					criterion: ""
+					id: "7C67D1446EBFAE19"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["158E22B4AC8309EB"]
+			id: "7020EF095F9F3F68"
+			rewards: [
+				{
+					id: "44B1996EE44BBFAE"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					count: 3
+					id: "11DFCB3C1274176F"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "twilightforest:snow_queen"
+					id: "639476858D4F846D"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 8.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["09E95F12C6FD93B4", "10175C226E034FF4", "7020EF095F9F3F68"]
+			id: "50518D8A03501684"
+			rewards: [
+				{
+					id: "4ED40F1AE179D2E6"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					id: "28116FC305D5EBE3"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "twilightforest:progress_troll"
+					criterion: ""
+					id: "710923EC8243D1C5"
+					type: "advancement"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["50518D8A03501684"]
+			id: "0108CEA80A1004AB"
+			rewards: [
+				{
+					id: "2419368981374F79"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					id: "25F1CC69543B41BF"
+					item: { count: 1, id: "lightmanscurrency:coin_diamond" }
+					type: "item"
+				}
+				{
+					id: "38E49A5BB422E1A7"
+					table_id: 6414931794413002083L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					advancement: "twilightforest:progression_end"
+					criterion: ""
+					id: "772E577F4B802989"
+					type: "advancement"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+	]
+}

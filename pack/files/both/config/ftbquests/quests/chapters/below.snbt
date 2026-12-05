@@ -1,0 +1,358 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "below"
+	group: "6AE58292A0FF2469"
+	icon: {
+		id: "minecraft:netherrack"
+	}
+	id: "5F38C2EA8C9B99A8"
+	order_index: 12
+	quest_links: [ ]
+	quests: [
+		{
+			id: "7805D6653448ADFB"
+			rewards: [
+				{
+					id: "2EDFD49FEE21CCF5"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 2
+					id: "235168F0DE830AFB"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					dimension: "minecraft:the_nether"
+					id: "5FA0C3570527B691"
+					type: "dimension"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7805D6653448ADFB"]
+			id: "700F1D93120C5843"
+			rewards: [
+				{
+					id: "33A0DABB424BF22C"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					id: "2D2D4F8808AD653B"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4A04352078B990DB"
+					structure: "betterfortresses:fortress"
+					type: "structure"
+				}
+				{
+					count: 6L
+					id: "7C055FE0FAAD708E"
+					item: { count: 1, id: "minecraft:blaze_rod" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["700F1D93120C5843"]
+			id: "5BDD608A1D35B45A"
+			rewards: [
+				{
+					id: "47C47EA9FEE72A04"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					id: "496D8F8D546FA4C7"
+					item: { count: 1, id: "minecraft:netherite_upgrade_smithing_template" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "6A4AE70497DFCB55"
+					item: { count: 1, id: "minecraft:netherite_ingot" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7805D6653448ADFB"]
+			id: "5AFA788494B9457B"
+			optional: true
+			rewards: [
+				{
+					id: "079D33DEC518DAE8"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 32
+					id: "11B893710A5A3457"
+					item: { count: 1, id: "minecraft:torch" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "undergarden:undergarden/enter_undergarden"
+					criterion: ""
+					id: "1DDFBFDC9B3C7057"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5AFA788494B9457B"]
+			id: "1DB72DE0ADDCC4C3"
+			optional: true
+			rewards: [
+				{
+					id: "5006866BCC0080FB"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					id: "7E445F73F2CBC60F"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "018E4BB3179452A5"
+					structure: "undergarden:catacombs"
+					type: "structure"
+				}
+				{
+					entity: "undergarden:forgotten_guardian"
+					id: "5BB0A7DABD97AED0"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["1DB72DE0ADDCC4C3"]
+			id: "4460787EF6B1E2BD"
+			optional: true
+			rewards: [
+				{
+					id: "6F1CBAD1E3563003"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					count: 4
+					id: "5BCB6385DCC9A8D4"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4FC0B166095B1B39"
+					item: { count: 1, id: "undergarden:forgotten_ingot" }
+					type: "item"
+				}
+				{
+					id: "678263FB30E59F57"
+					item: { count: 1, id: "undergarden:forgotten_upgrade_smithing_template" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5BDD608A1D35B45A"]
+			id: "7CE22AE721889BE0"
+			rewards: [
+				{
+					id: "48933692ADBDA788"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					id: "222F1DE11862810A"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "deeperdarker:main/find_ancient_city"
+					criterion: ""
+					id: "371CD2CDD9234DAD"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7CE22AE721889BE0"]
+			id: "2820DF606BE86D6B"
+			rewards: [
+				{
+					id: "7C4F4C6A26F1E1D9"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					count: 3
+					id: "10B66D3F05FEEAF3"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "minecraft:warden"
+					id: "78EEA7C1DC106089"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2820DF606BE86D6B"]
+			id: "05BA69B02532EB8D"
+			rewards: [
+				{
+					id: "09EED4D13B8CA9EE"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 2
+					id: "67DBDF0CCDEEDF71"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					dimension: "deeperdarker:otherside"
+					id: "5529F6B0EEC6AFA6"
+					type: "dimension"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["05BA69B02532EB8D"]
+			id: "6E4BB59846FF71C5"
+			rewards: [
+				{
+					id: "216DFBA8FB3043E3"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					id: "3773B53E54AE44D1"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "deeperdarker:main/find_ancient_temple"
+					criterion: ""
+					id: "5ACB33B03F1BC2A5"
+					type: "advancement"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E4BB59846FF71C5"]
+			id: "12C09114BC37272B"
+			rewards: [
+				{
+					id: "17AEBE9619F9C17D"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 8
+					id: "5092C0D126DA059F"
+					item: { count: 1, id: "minecraft:phantom_membrane" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "1D6C52CE1705A467"
+					item: { count: 1, id: "deeperdarker:reinforced_echo_shard" }
+					type: "item"
+				}
+				{
+					id: "2646630AECCD6669"
+					item: { count: 1, id: "deeperdarker:warden_upgrade_smithing_template" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["12C09114BC37272B"]
+			id: "05ABB9E1976DE1AE"
+			rewards: [
+				{
+					id: "6F898A9EAD5FEFB4"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					id: "1E6F332A52894808"
+					item: { count: 1, id: "lightmanscurrency:coin_diamond" }
+					type: "item"
+				}
+				{
+					id: "58CBF91F18A23920"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					advancement: "deeperdarker:main/warden_armor"
+					criterion: ""
+					id: "7C9E6935C2F320A1"
+					type: "advancement"
+				}
+			]
+			x: 16.0d
+			y: 0.0d
+		}
+	]
+}

@@ -1,0 +1,75 @@
+{
+	icon: {
+		id: "minecraft:barrel"
+	}
+	id: "474E406B001B6DB0"
+	loot_size: 1
+	order_index: 1
+	rewards: [
+		{
+			count: 16
+			id: "11A222BB4B5F71CC"
+			item: { count: 1, id: "minecraft:iron_ingot" }
+			weight: 3
+		}
+		{
+			count: 8
+			id: "6523CB3C2EC0EA55"
+			item: { count: 1, id: "minecraft:gold_ingot" }
+			weight: 2
+		}
+		{
+			count: 12
+			id: "00D75E2538A55D33"
+			item: { count: 1, id: "minecraft:golden_carrot" }
+			weight: 3
+		}
+		{
+			count: 4
+			id: "6BD3BDC0D33717BE"
+			item: { count: 1, id: "minecraft:ender_pearl" }
+			weight: 2
+		}
+		{
+			count: 24
+			id: "4CDF11EFAA05A4C6"
+			item: { count: 1, id: "minecraft:lapis_lazuli" }
+			weight: 2
+		}
+		{
+			count: 32
+			id: "0890225DBC996E84"
+			item: { count: 1, id: "minecraft:redstone" }
+			weight: 2
+		}
+		{
+			count: 8
+			id: "423B5CE478D47E5E"
+			item: { count: 1, id: "minecraft:experience_bottle" }
+			weight: 2
+		}
+		{
+			count: 6
+			id: "1894B1477EB2B581"
+			item: { count: 1, id: "lightmanscurrency:coin_iron" }
+			weight: 2
+		}
+		{
+			id: "51BBB9920AC27E0F"
+			item: { count: 1, id: "minecraft:name_tag" }
+		}
+		{
+			id: "0380B9D15575226C"
+			item: { count: 1, id: "minecraft:saddle" }
+		}
+		{
+			count: 16
+			id: "358B7BE0A91EF355"
+			item: { count: 1, id: "minecraft:amethyst_shard" }
+		}
+		{
+			id: "68686D3DA7FB71E5"
+			item: { count: 1, id: "paraglider:spirit_orb" }
+		}
+	]
+}

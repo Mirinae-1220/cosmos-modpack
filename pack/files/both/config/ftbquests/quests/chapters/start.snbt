@@ -2,8 +2,9 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "start"
+	group: "7379B721BD7F0742"
 	icon: {
-		id: "minecraft:oak_sapling"
+		id: "sophisticatedbackpacks:backpack"
 	}
 	id: "372391D7030961DD"
 	order_index: 0
@@ -16,6 +17,12 @@
 					id: "622B6C43DBF680DC"
 					type: "xp_levels"
 					xp_levels: 2
+				}
+				{
+					count: 5
+					id: "2C5CDB1EB329983E"
+					item: { count: 1, id: "lightmanscurrency:coin_copper" }
+					type: "item"
 				}
 			]
 			shape: "hexagon"
@@ -31,27 +38,6 @@
 		}
 		{
 			dependencies: ["3CE743E801ABDDF1"]
-			id: "5B2BCEFF44A67E16"
-			rewards: [
-				{
-					count: 8
-					id: "464C0CFF7EDF519E"
-					item: { count: 1, id: "minecraft:bread" }
-					type: "item"
-				}
-			]
-			size: 1.0d
-			tasks: [
-				{
-					id: "54B80FDCE538A1D7"
-					type: "checkmark"
-				}
-			]
-			x: 2.0d
-			y: -1.5d
-		}
-		{
-			dependencies: ["3CE743E801ABDDF1"]
 			id: "397DF8E1F4DA0A32"
 			rewards: [
 				{
@@ -61,7 +47,6 @@
 					type: "item"
 				}
 			]
-			size: 1.0d
 			tasks: [
 				{
 					id: "45AC57A06E1BC5E8"
@@ -83,7 +68,6 @@
 					type: "item"
 				}
 			]
-			size: 1.0d
 			tasks: [
 				{
 					count: 8L
@@ -106,7 +90,6 @@
 					type: "item"
 				}
 			]
-			size: 1.0d
 			tasks: [
 				{
 					id: "53D95ACBA300452B"
@@ -115,10 +98,10 @@
 				}
 			]
 			x: 6.0d
-			y: -1.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["397DF8E1F4DA0A32"]
+			dependencies: ["281A06CE3A8BDC26"]
 			id: "4DB0B0068E6A09CB"
 			rewards: [
 				{
@@ -128,7 +111,6 @@
 					type: "item"
 				}
 			]
-			size: 1.0d
 			tasks: [
 				{
 					id: "400664E78DBC284E"
@@ -136,11 +118,11 @@
 					type: "item"
 				}
 			]
-			x: 4.0d
-			y: -1.5d
+			x: 6.0d
+			y: 1.5d
 		}
 		{
-			dependencies: ["281A06CE3A8BDC26"]
+			dependencies: ["30DA68FFEDF344DF", "4DB0B0068E6A09CB"]
 			id: "0AC1EE38FBEBDBE1"
 			rewards: [
 				{
@@ -150,7 +132,6 @@
 					type: "item"
 				}
 			]
-			size: 1.0d
 			tasks: [
 				{
 					id: "0CA966C92D636176"
@@ -158,8 +139,8 @@
 					type: "item"
 				}
 			]
-			x: 6.0d
-			y: 1.0d
+			x: 8.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["0AC1EE38FBEBDBE1"]
@@ -171,7 +152,6 @@
 					xp_levels: 5
 				}
 			]
-			size: 1.0d
 			tasks: [
 				{
 					id: "2F60CAD00B393776"
@@ -184,27 +164,133 @@
 					type: "item"
 				}
 			]
-			x: 8.0d
+			x: 10.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["3CE743E801ABDDF1"]
-			id: "0B2982DEF644F560"
+			dependencies: ["5A096DACE6BC9462"]
+			icon: {
+				id: "minecraft:clock"
+			}
+			id: "0A8590A9E350D3ED"
 			rewards: [
 				{
-					id: "2170F1D8B1243CD8"
-					item: { count: 1, id: "minecraft:golden_apple" }
+					id: "241C31E2B618EB47"
+					type: "xp"
+					xp: 250
+				}
+				{
+					id: "36D7827C288BE497"
+					table_id: 5583560018688245743L
+					type: "choice"
+				}
+				{
+					id: "5F5230AF73D1B2F0"
+					table_id: 4131368766230751913L
+					type: "random"
+				}
+				{
+					count: 2
+					id: "0EBAA8D444CAE09C"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
 					type: "item"
 				}
 			]
-			size: 1.0d
+			shape: "gear"
+			size: 2.0d
 			tasks: [
 				{
-					id: "35D05FB9373DE57D"
-					type: "checkmark"
+					id: "6299F4603BD8D3B3"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 72000
 				}
 			]
-			x: 2.0d
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["397DF8E1F4DA0A32"]
+			id: "4BBF120EFC421823"
+			optional: true
+			rewards: [
+				{
+					id: "27D72CA88CD59019"
+					type: "xp"
+					xp: 80
+				}
+				{
+					count: 5
+					id: "1ED5328B5968848B"
+					item: { count: 1, id: "lightmanscurrency:coin_copper" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "6A5B92CF83A34D47"
+					item: { count: 1, id: "paraglider:paraglider" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["4BBF120EFC421823"]
+			id: "72BA12AC0E6691B2"
+			optional: true
+			rewards: [
+				{
+					id: "04B99685B91435DB"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "02A130A83D574431"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "paraglider:pray_to_the_goddess"
+					criterion: ""
+					id: "3D9ED5E6F7368984"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["397DF8E1F4DA0A32"]
+			icon: {
+				id: "minecraft:iron_sword"
+			}
+			id: "3E33F3C1E65311F2"
+			optional: true
+			rewards: [
+				{
+					id: "0427A2A86110AD49"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "2056210FE5A9B146"
+					table_id: 4131368766230751913L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "21115840BE0DD67B"
+					stat: "minecraft:mob_kills"
+					type: "stat"
+					value: 10
+				}
+			]
+			x: 4.0d
 			y: 1.5d
 		}
 	]

@@ -1,0 +1,56 @@
+{
+	icon: {
+		id: "solonion:lunchbag"
+	}
+	id: "1F548F2069096091"
+	loot_size: 1
+	order_index: 4
+	rewards: [
+		{
+			count: 4
+			id: "3E187C459237772E"
+			item: { count: 1, id: "farmersdelight:beef_stew" }
+			weight: 2
+		}
+		{
+			count: 4
+			id: "2846A688D744D4CE"
+			item: { count: 1, id: "farmersdelight:mixed_salad" }
+			weight: 2
+		}
+		{
+			id: "00C442F119EC5F5F"
+			item: { count: 1, id: "farmersdelight:apple_pie" }
+			weight: 2
+		}
+		{
+			id: "4F7A28E5826EC2B5"
+			item: { count: 1, id: "brewinandchewin:pizza" }
+		}
+		{
+			id: "3B9A326A7569519F"
+			item: { count: 1, id: "culturaldelights:chicken_roll" }
+		}
+		{
+			count: 4
+			id: "495CB96D77AEFA47"
+			item: { count: 1, id: "corn_delight:taco" }
+			weight: 2
+		}
+		{
+			id: "42AE474876414BD1"
+			item: { count: 1, id: "minecraft:cake" }
+		}
+		{
+			count: 8
+			id: "01030D010AB761BE"
+			item: { count: 1, id: "minecraft:golden_carrot" }
+			weight: 2
+		}
+		{
+			count: 4
+			id: "2828AF89D13C0F7A"
+			item: { count: 1, id: "oceansdelight:fugu_roll" }
+		}
+	]
+}

@@ -1,0 +1,38 @@
+{
+	icon: {
+		id: "minecraft:netherite_chestplate"
+	}
+	id: "59066A7AB0589D63"
+	loot_size: 1
+	order_index: 9
+	rewards: [
+		{
+			count: 2
+			id: "45609E0DA74020F7"
+			item: { count: 1, id: "minecraft:netherite_ingot" }
+		}
+		{
+			count: 2
+			id: "7E654816A6FC6522"
+			item: { count: 1, id: "paraglider:heart_container" }
+		}
+		{
+			id: "01BEF4C1A606EA3B"
+			item: { count: 1, id: "minecraft:elytra" }
+		}
+		{
+			count: 4
+			id: "6EF1D6B3F045348C"
+			item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+		}
+		{
+			count: 2
+			id: "0111548645D87FAD"
+			item: { count: 1, id: "minecraft:enchanted_golden_apple" }
+		}
+		{
+			id: "7D818CE5BC3AA626"
+			item: { count: 1, id: "lightmanscurrency:coin_diamond" }
+		}
+	]
+}

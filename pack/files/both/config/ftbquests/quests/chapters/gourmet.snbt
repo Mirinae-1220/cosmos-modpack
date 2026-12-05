@@ -1,0 +1,473 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "gourmet"
+	group: "4949B25ACA95C117"
+	icon: {
+		id: "solonion:lunchbox"
+	}
+	id: "7FCACE690F9252F3"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["2449E90CA38D437F"]
+			id: "62B4AF1A4FB60D29"
+			rewards: [
+				{
+					id: "543A72D817310FE1"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "20BA5D15200FAC71"
+					table_id: 2257586682583408785L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "3401BEAA57CA1D38"
+					item: { count: 1, id: "solonion:lunchbag" }
+					type: "item"
+				}
+				{
+					id: "10FB88CE669CEC10"
+					item: { count: 1, id: "solonion:food_book" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["62B4AF1A4FB60D29"]
+			id: "7D460777EE957820"
+			rewards: [
+				{
+					id: "5D6067BECA1AB022"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+				{
+					count: 3
+					id: "48EACA8505FEC652"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "39009A106238F233"
+					item: { count: 1, id: "farmersdelight:cooked_rice" }
+					type: "item"
+				}
+				{
+					id: "5AF0DE433D06A82B"
+					item: { count: 1, id: "brewinandchewin:kimchi" }
+					type: "item"
+				}
+				{
+					id: "011BE5DA18774E3B"
+					item: { count: 1, id: "farmersdelight:vegetable_noodles" }
+					type: "item"
+				}
+				{
+					id: "6E6D82B4D6CB4879"
+					item: { count: 1, id: "farmersdelight:bone_broth" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7D460777EE957820"]
+			id: "04923C5C29BAC609"
+			rewards: [
+				{
+					id: "07D83886C81BBA5A"
+					type: "xp_levels"
+					xp_levels: 4
+				}
+				{
+					id: "46E15B35768C4BBA"
+					table_id: 2257586682583408785L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "75F26E6683CEE894"
+					item: { count: 1, id: "culturaldelights:chicken_roll" }
+					type: "item"
+				}
+				{
+					id: "4C431D3F98494F99"
+					item: { count: 1, id: "culturaldelights:spicy_curry" }
+					type: "item"
+				}
+				{
+					id: "0EABDDFF8EDD1847"
+					item: { count: 1, id: "culturaldelights:empanada" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["04923C5C29BAC609"]
+			id: "2919FC2055E74EC4"
+			rewards: [
+				{
+					id: "4E57244CD31C2236"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "5D6E14D0356FDBE4"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "23603FA4C2897699"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "40A99AD791040F1F"
+					item: { count: 1, id: "solonion:lunchbox" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2919FC2055E74EC4"]
+			id: "76296C13833E2AA8"
+			rewards: [
+				{
+					id: "1D707558986197D9"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 2
+					id: "643CBA7F47105799"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "0DB3CD070D69F44D"
+					item: { count: 1, id: "mynethersdelight:nether_bricks_stove" }
+					type: "item"
+				}
+				{
+					id: "42EEA4E107D50464"
+					item: { count: 1, id: "mynethersdelight:spicy_hoglin_stew" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["45E17DC8C5D91CBB"]
+			id: "3F5CD5DF39E0FEE2"
+			optional: true
+			rewards: [
+				{
+					id: "362B4CA020725F24"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 5
+					id: "1C5442BF7C600C06"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "724D97222737305D"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "69F99BF7B8BFFA19"
+					item: { count: 1, id: "endersdelight:endstone_stove" }
+					type: "item"
+				}
+				{
+					id: "0A1100D7B4309ED9"
+					item: { count: 1, id: "endersdelight:stuffed_shulker_bowl" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["76296C13833E2AA8"]
+			id: "45E17DC8C5D91CBB"
+			rewards: [
+				{
+					id: "09D6BAAFE35F7450"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+				{
+					id: "224B8C52445D9141"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					count: 2
+					id: "12CB383709A24BFF"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					id: "1BE63A9147443349"
+					item: { count: 1, id: "solonion:golden_lunchbox" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7D460777EE957820"]
+			id: "6674F3BAC6D6F2E5"
+			optional: true
+			rewards: [
+				{
+					id: "279E97C6382EE11C"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "2108E490876933D0"
+					table_id: 6143847348146376380L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "6879172AC471EB03"
+					item: { count: 1, id: "oceansdelight:fugu_roll" }
+					type: "item"
+				}
+				{
+					id: "0BBC748BB372802C"
+					item: { count: 1, id: "wetland_whimsy:gumbo" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6674F3BAC6D6F2E5"]
+			id: "1A830CE79E677589"
+			optional: true
+			rewards: [
+				{
+					id: "25496674BBB98FE7"
+					type: "xp"
+					xp: 200
+				}
+				{
+					count: 3
+					id: "4B4E6B63CEF4CC5B"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "580AE4CE04EE995D"
+					item: { count: 1, id: "beachparty:mini_fridge" }
+					type: "item"
+				}
+				{
+					id: "28803234075A60CD"
+					item: { count: 1, id: "beachparty:coconut_cocktail" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["04923C5C29BAC609"]
+			id: "072E6293F853FBFF"
+			optional: true
+			rewards: [
+				{
+					id: "46A066D5E5140BBE"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "3BD4264F587E04FE"
+					table_id: 2257586682583408785L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "4A9C9E909B278F3C"
+					item: { count: 1, id: "corn_delight:popcorn" }
+					type: "item"
+				}
+				{
+					id: "695CBC7F622DCBCF"
+					item: { count: 1, id: "corn_delight:taco" }
+					type: "item"
+				}
+				{
+					id: "4A406A56DCB17115"
+					item: { count: 1, id: "corn_delight:cornbread" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2919FC2055E74EC4"]
+			id: "3E1F0C055BD04880"
+			optional: true
+			rewards: [
+				{
+					id: "7415C73DA29024EF"
+					type: "xp"
+					xp: 250
+				}
+				{
+					count: 4
+					id: "53573782E9DE878A"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "09F1877436EEAEF8"
+					item: { count: 1, id: "brewinandchewin:pizza" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["2919FC2055E74EC4"]
+			icon: {
+				id: "minecraft:cake"
+			}
+			id: "7039CF9521C2A6EB"
+			optional: true
+			rewards: [
+				{
+					id: "156D565AFD74D11C"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "66DBF4800359822C"
+					table_id: 2257586682583408785L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "13DD322F1E8F3F84"
+					stat: "minecraft:eat_cake_slice"
+					type: "stat"
+					value: 14
+				}
+			]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["76296C13833E2AA8"]
+			id: "0043247A9DB17D91"
+			optional: true
+			rewards: [
+				{
+					id: "2A82727ADD1A60D2"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					id: "7616AF7319929F88"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "74242AC3B703ECC7"
+					item: { count: 1, id: "undergarden:indigo_stew" }
+					type: "item"
+				}
+				{
+					id: "4D8A50D36ABCACFC"
+					item: { count: 1, id: "undergarden:veiled_stew" }
+					type: "item"
+				}
+				{
+					id: "7865FF8B59961656"
+					item: { count: 1, id: "undergarden:inky_stew" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7039CF9521C2A6EB"]
+			icon: {
+				id: "farmersdelight:roast_chicken_block"
+			}
+			id: "0B6EA8B96F6C1278"
+			optional: true
+			rewards: [
+				{
+					id: "4266F064EBA30190"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "430EF5F9FC8BDAD8"
+					table_id: 2257586682583408785L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "1297FA7796501812"
+					type: "checkmark"
+				}
+			]
+			x: 8.0d
+			y: 1.5d
+		}
+	]
+}

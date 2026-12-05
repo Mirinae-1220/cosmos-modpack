@@ -1,0 +1,50 @@
+{
+	icon: {
+		id: "ars_nouveau:source_gem"
+	}
+	id: "00D337FA2021AF3D"
+	loot_size: 1
+	order_index: 6
+	rewards: [
+		{
+			count: 8
+			id: "1021405A0C4AE9FE"
+			item: { count: 1, id: "ars_nouveau:source_gem" }
+			weight: 3
+		}
+		{
+			count: 8
+			id: "76977428F61F461B"
+			item: { count: 1, id: "irons_spellbooks:arcane_essence" }
+			weight: 3
+		}
+		{
+			count: 16
+			id: "3C460DD8395A3AF6"
+			item: { count: 1, id: "minecraft:amethyst_shard" }
+			weight: 2
+		}
+		{
+			count: 32
+			id: "3014C777DAD947EC"
+			item: { count: 1, id: "minecraft:lapis_lazuli" }
+			weight: 2
+		}
+		{
+			count: 16
+			id: "646E7D5EA8A3A021"
+			item: { count: 1, id: "minecraft:glowstone_dust" }
+			weight: 2
+		}
+		{
+			id: "220D752C923D024A"
+			item: { count: 1, id: "irons_spellbooks:upgrade_orb" }
+		}
+		{
+			count: 12
+			id: "483DE4B56EC38834"
+			item: { count: 1, id: "minecraft:experience_bottle" }
+			weight: 2
+		}
+	]
+}

@@ -1,0 +1,57 @@
+{
+	icon: {
+		id: "minecraft:diamond_block"
+	}
+	id: "57098AED5AA28003"
+	loot_size: 1
+	order_index: 3
+	rewards: [
+		{
+			count: 8
+			id: "578EE060037D941E"
+			item: { count: 1, id: "minecraft:diamond" }
+			weight: 3
+		}
+		{
+			id: "01DEF37EE2447861"
+			item: { count: 1, id: "minecraft:netherite_ingot" }
+			weight: 2
+		}
+		{
+			id: "3753FD4005E8D166"
+			item: { count: 1, id: "minecraft:enchanted_golden_apple" }
+			weight: 2
+		}
+		{
+			id: "418200FE03524398"
+			item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+			weight: 3
+		}
+		{
+			id: "4E8C5057A04FC95B"
+			item: { count: 1, id: "paraglider:heart_container" }
+			weight: 2
+		}
+		{
+			id: "548C13401FD2FBEA"
+			item: { count: 1, id: "paraglider:stamina_vessel" }
+			weight: 2
+		}
+		{
+			count: 2
+			id: "2CB03BD050E40DE4"
+			item: { count: 1, id: "minecraft:totem_of_undying" }
+			weight: 2
+		}
+		{
+			count: 2
+			id: "4F56DCE18A996819"
+			item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+			weight: 2
+		}
+		{
+			id: "7211B455AC42D32D"
+			item: { count: 1, id: "minecraft:elytra" }
+		}
+	]
+}

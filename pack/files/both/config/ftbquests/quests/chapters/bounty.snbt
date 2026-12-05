@@ -1,0 +1,223 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "bounty"
+	group: "7EB5DF5428E239F7"
+	icon: {
+		id: "minecraft:bell"
+	}
+	id: "38367327E705F44F"
+	order_index: 19
+	quest_links: [ ]
+	quests: [
+		{
+			id: "02ABA179F110D429"
+			optional: true
+			rewards: [ ]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "172E8F8F38CA34CE"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			id: "401C029EC9DC98E3"
+			repeat_cooldown: 86400L
+			rewards: [
+				{
+					count: 2
+					id: "230C39926D6B1CB7"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 64L
+					id: "7194EEC6091F81D1"
+					item: { count: 1, id: "minecraft:wheat" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -2.0d
+		}
+		{
+			can_repeat: true
+			id: "16780A7A626F0B89"
+			repeat_cooldown: 86400L
+			rewards: [
+				{
+					count: 3
+					id: "19162C7F91B4A6F9"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+				{
+					id: "729FE0E7DC2DD6F1"
+					type: "xp"
+					xp: 100
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 8L
+					id: "46B8F300B68E6FCA"
+					item: { count: 1, id: "farmersdelight:beef_stew" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -0.5d
+		}
+		{
+			can_repeat: true
+			id: "566EB2BABE6AA81D"
+			repeat_cooldown: 86400L
+			rewards: [
+				{
+					count: 2
+					id: "3FF55FB52F7F85F0"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 128L
+					id: "31C1A9386FAAB725"
+					item: { count: 1, id: "minecraft:stone_bricks" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			can_repeat: true
+			id: "39CD12C1A220AB01"
+			repeat_cooldown: 86400L
+			rewards: [
+				{
+					count: 3
+					id: "7270DEE5402E880E"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 64L
+					id: "170A54D7F681FF1B"
+					item: { count: 1, id: "minecraft:coal" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 32L
+					id: "3DD3E94E3CD1BEBC"
+					item: { count: 1, id: "minecraft:lapis_lazuli" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 2.5d
+		}
+		{
+			can_repeat: true
+			id: "25A2CBE362B8C771"
+			repeat_cooldown: 86400L
+			rewards: [
+				{
+					count: 3
+					id: "39D85FEC765DD8CB"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+				{
+					id: "2F388481F5BF13A0"
+					type: "xp"
+					xp: 200
+				}
+			]
+			tasks: [
+				{
+					entity: "minecraft:zombie"
+					entity_type_tag: "minecraft:undead"
+					id: "47CF2A44D027397F"
+					type: "kill"
+					value: 30L
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			can_repeat: true
+			id: "622A1E5A56F53A00"
+			repeat_cooldown: 259200L
+			rewards: [
+				{
+					id: "47385043C5B47553"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "1911A7B7DB01259A"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					entity: "minecraft:zombie"
+					entity_type_tag: "minecraft:raiders"
+					id: "597428A9D6F1640F"
+					type: "kill"
+					value: 3L
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: true
+			id: "17D10E4D55335EAD"
+			repeat_cooldown: 259200L
+			rewards: [
+				{
+					count: 2
+					id: "318716AD867573A5"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "124333573F19399E"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					entity: "minecraft:zombie"
+					entity_type_tag: "c:bosses"
+					id: "21870EFF53755703"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 4.0d
+			y: 1.5d
+		}
+	]
+}

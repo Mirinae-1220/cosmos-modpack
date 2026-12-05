@@ -35,6 +35,33 @@ public final class DeathTest {
                     return 1;
                 })));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(
+                Commands.literal("cdstruct").requires(s -> s.hasPermission(2)).then(Commands.argument("ids", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(ctx -> {
+                    var ra = ctx.getSource().getServer().registryAccess();
+                    var structs = ra.registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+                    var sets = ra.registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE_SET);
+                    java.util.Set<ResourceLocation> placed = new java.util.HashSet<>();
+                    for (var set : sets) {
+                        for (var entry : set.structures()) {
+                            entry.structure().unwrapKey().ifPresent(k -> placed.add(k.location()));
+                        }
+                    }
+                    StringBuilder sb = new StringBuilder();
+                    for (String id : com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "ids").split(" ")) {
+                        if (id.startsWith("#")) {
+                            var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.STRUCTURE, ResourceLocation.parse(id.substring(1)));
+                            var members = structs.getTag(tag).map(t -> t.stream().map(h -> h.unwrapKey().get().location()).toList()).orElse(java.util.List.of());
+                            long gen = members.stream().filter(placed::contains).count();
+                            sb.append(id).append(" members=").append(members.size()).append(" generating=").append(gen).append("\n");
+                        } else {
+                            ResourceLocation rl = ResourceLocation.parse(id);
+                            sb.append(id).append(" registered=").append(structs.containsKey(rl)).append(" generating=").append(placed.contains(rl)).append("\n");
+                        }
+                    }
+                    String out = sb.toString();
+                    ctx.getSource().sendSuccess(() -> Component.literal(out), false);
+                    return 1;
+                }))));
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(
                 Commands.literal("cdcheck").requires(s -> s.hasPermission(2)).executes(ctx -> {
                     var server = ctx.getSource().getServer();
                     var hidden = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.parse("c:hidden_from_recipe_viewers"));

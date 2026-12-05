@@ -1,0 +1,48 @@
+{
+	icon: {
+		id: "tide:fishing_journal"
+	}
+	id: "5543549C947D8EBC"
+	loot_size: 1
+	order_index: 5
+	rewards: [
+		{
+			count: 16
+			id: "1F864D420E571AC6"
+			item: { count: 1, id: "tide:bait" }
+			weight: 3
+		}
+		{
+			count: 4
+			id: "35EAF84E135625E1"
+			item: { count: 1, id: "tide:lucky_bait" }
+			weight: 2
+		}
+		{
+			count: 4
+			id: "3F76D8C9847735C3"
+			item: { count: 1, id: "tide:magnetic_bait" }
+		}
+		{
+			id: "1FD1882700612CFE"
+			item: { count: 1, id: "tide:iron_line" }
+		}
+		{
+			count: 12
+			id: "135693CEFE5393BE"
+			item: { count: 1, id: "minecraft:cooked_salmon" }
+			weight: 2
+		}
+		{
+			count: 2
+			id: "53640BEC989FB401"
+			item: { count: 1, id: "minecraft:nautilus_shell" }
+		}
+		{
+			count: 4
+			id: "277F972AC02A9995"
+			item: { count: 1, id: "lightmanscurrency:coin_iron" }
+			weight: 2
+		}
+	]
+}

@@ -1,0 +1,160 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "bumblezone"
+	group: "6AE58292A0FF2469"
+	icon: {
+		id: "the_bumblezone:honey_compass"
+	}
+	id: "157783202455D60F"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			id: "63C9C4973346E3AA"
+			rewards: [
+				{
+					count: 4
+					id: "5A7C76B8A2D70BD5"
+					item: { count: 1, id: "the_bumblezone:bee_bread" }
+					type: "item"
+				}
+				{
+					count: 3
+					id: "2E013F74CD6BC4A6"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					dimension: "the_bumblezone:the_bumblezone"
+					id: "2F3FBD9526322A6B"
+					type: "dimension"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["63C9C4973346E3AA"]
+			id: "310C335A84C05ADD"
+			rewards: [
+				{
+					id: "73B97CA4F88531CA"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					id: "477E65319825E40D"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "the_bumblezone:structures/enter_cell_maze"
+					criterion: ""
+					id: "53989284ACCB4130"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["63C9C4973346E3AA"]
+			id: "37CAA48F1E0B8A1E"
+			optional: true
+			rewards: [
+				{
+					id: "4B0E3078314AEE00"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					id: "45827B7046DAEC1E"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "the_bumblezone:stinger_spear/obtain_stinger_spear"
+					criterion: ""
+					id: "64B4145E6DBAF939"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["310C335A84C05ADD"]
+			id: "18EEB57B8E1B05C9"
+			rewards: [
+				{
+					id: "68ED85EB4E0C81F3"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					id: "1CD76A617A20E471"
+					item: { count: 1, id: "the_bumblezone:royal_jelly_bottle" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "the_bumblezone:structures/enter_throne_pillar"
+					criterion: ""
+					id: "50B39F9D5FF99C18"
+					type: "advancement"
+				}
+				{
+					advancement: "the_bumblezone:the_queens_desire/the_beginning"
+					criterion: ""
+					id: "6FE3A4A69383F978"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["18EEB57B8E1B05C9"]
+			id: "6356EBEACD352E76"
+			rewards: [
+				{
+					id: "71060DFEA3862CF3"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+				{
+					id: "4824BFB9CEEB5F7D"
+					item: { count: 1, id: "lightmanscurrency:coin_diamond" }
+					type: "item"
+				}
+				{
+					id: "79AB0AA328323E59"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					advancement: "the_bumblezone:essence/bee_essence_infusion"
+					criterion: ""
+					id: "623650780221E642"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+	]
+}

@@ -1,0 +1,304 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "end"
+	group: "6AE58292A0FF2469"
+	icon: {
+		id: "betterend:eternal_crystal"
+	}
+	id: "5CACD58D40A4DB48"
+	order_index: 16
+	quest_links: [ ]
+	quests: [
+		{
+			id: "6E57AA69D7553B25"
+			rewards: [
+				{
+					id: "21D0791070C0B6E6"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					id: "4CD96F08CFC92C4B"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					dimension: "minecraft:the_end"
+					id: "23B8BDE6F3C3F4DD"
+					type: "dimension"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["6E57AA69D7553B25"]
+			id: "3E62AB0DFA5BE0F0"
+			rewards: [
+				{
+					id: "68D43B0897FF9CD1"
+					type: "xp_levels"
+					xp_levels: 50
+				}
+				{
+					id: "33169F4A61CE4662"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "minecraft:ender_dragon"
+					id: "04CA3D07768E9D16"
+					type: "kill"
+					value: 1L
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3E62AB0DFA5BE0F0"]
+			id: "74631979E91C5A56"
+			rewards: [
+				{
+					id: "4094DE1445976FAE"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 8
+					id: "299E62BB5001EA77"
+					item: { count: 1, id: "minecraft:ender_pearl" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "betterend:hammer"
+					criterion: ""
+					id: "775A570A5E9DDDFB"
+					type: "advancement"
+				}
+				{
+					id: "1A354DA63294A62A"
+					item: { count: 1, id: "betterend:end_stone_smelter" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["74631979E91C5A56"]
+			id: "598D4191595C869B"
+			rewards: [
+				{
+					id: "59278E9BC324C967"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 5
+					id: "7BFBD453FC2BA5E1"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 8L
+					id: "5A536F51AC10435F"
+					item: { count: 1, id: "betterend:terminite_ingot" }
+					type: "item"
+				}
+				{
+					advancement: "betterend:terminite_armor"
+					criterion: ""
+					id: "7F06F1B35A6D9EBE"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["598D4191595C869B"]
+			id: "065EC4C03458E9D3"
+			rewards: [
+				{
+					id: "4B79A93D7A7F8A9F"
+					type: "xp_levels"
+					xp_levels: 45
+				}
+				{
+					id: "27140AD0C344AD5C"
+					item: { count: 1, id: "lightmanscurrency:coin_diamond" }
+					type: "item"
+				}
+				{
+					id: "053D68D378C9F4F6"
+					table_id: 6414931794413002083L
+					type: "choice"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					advancement: "betterend:aeternium_armor"
+					criterion: ""
+					id: "7EF1D0F3ED1F7CBB"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3E62AB0DFA5BE0F0"]
+			id: "5EFAB03E7E085C21"
+			optional: true
+			rewards: [
+				{
+					id: "4C1BA5CEBC6B1B88"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					id: "43E9BA56E7170733"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					biome: "betterend:megalake"
+					id: "5A2B6E27DA1483F7"
+					type: "biome"
+				}
+				{
+					biome: "betterend:crystal_mountains"
+					id: "471A74BF70C92D23"
+					type: "biome"
+				}
+				{
+					biome: "betterend:shadow_forest"
+					id: "240852CBC7EC1BC4"
+					type: "biome"
+				}
+				{
+					biome: "betterend:umbrella_jungle"
+					id: "1FACE444E5EC888F"
+					type: "biome"
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["5EFAB03E7E085C21"]
+			id: "06D806337F91DE3E"
+			optional: true
+			rewards: [
+				{
+					id: "25688A81DB843DC4"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					count: 4
+					id: "509B3B5F399F6C11"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "betterend:village"
+					criterion: ""
+					id: "41E3ABF45B849ADA"
+					type: "advancement"
+				}
+				{
+					id: "3A9DF0EC131D69AD"
+					structure: "mes:phantom_citadel"
+					type: "structure"
+				}
+			]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["5EFAB03E7E085C21"]
+			id: "3C6BB945FE6A116D"
+			optional: true
+			rewards: [
+				{
+					id: "3A19B500E7C6F1E4"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					id: "1E4DC57C59E3EF8A"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "betterend:infusion_finished"
+					criterion: ""
+					id: "03387921D9F1BBAB"
+					type: "advancement"
+				}
+				{
+					advancement: "betterend:portal_on"
+					criterion: ""
+					id: "196B825A362BB24F"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["3E62AB0DFA5BE0F0"]
+			id: "789BF56DE595FE84"
+			optional: true
+			rewards: [
+				{
+					id: "4B3F07682A83AC6D"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 32
+					id: "354EABF90945AFC9"
+					item: { count: 1, id: "minecraft:firework_rocket" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "35AB663AAE57CF8E"
+					item: { count: 1, id: "minecraft:elytra" }
+					type: "item"
+				}
+				{
+					id: "3983DBD40561EC98"
+					stat: "minecraft:aviate_one_cm"
+					type: "stat"
+					value: 100000
+				}
+			]
+			x: 4.0d
+			y: 1.5d
+		}
+	]
+}

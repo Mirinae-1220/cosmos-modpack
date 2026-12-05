@@ -1,0 +1,64 @@
+{
+	icon: {
+		id: "minecraft:gold_block"
+	}
+	id: "035BA885959D8F1F"
+	loot_size: 1
+	order_index: 2
+	rewards: [
+		{
+			count: 3
+			id: "653BAE83A64411EF"
+			item: { count: 1, id: "minecraft:diamond" }
+			weight: 3
+		}
+		{
+			count: 12
+			id: "7ED3EA9932B98EA7"
+			item: { count: 1, id: "minecraft:emerald" }
+			weight: 3
+		}
+		{
+			count: 3
+			id: "0F4D6C7BA78B0038"
+			item: { count: 1, id: "minecraft:golden_apple" }
+			weight: 3
+		}
+		{
+			count: 3
+			id: "63DC1F447BACE1BA"
+			item: { count: 1, id: "lightmanscurrency:coin_gold" }
+			weight: 2
+		}
+		{
+			id: "7873C2716C086BCB"
+			item: { count: 1, id: "minecraft:netherite_scrap" }
+		}
+		{
+			count: 2
+			id: "42AA9100C239042C"
+			item: { count: 1, id: "paraglider:spirit_orb" }
+			weight: 2
+		}
+		{
+			count: 24
+			id: "436B18A309382E11"
+			item: { count: 1, id: "minecraft:experience_bottle" }
+			weight: 2
+		}
+		{
+			id: "7AB8490536C374A0"
+			item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+		}
+		{
+			id: "356EC5994083687F"
+			item: { count: 1, id: "minecraft:totem_of_undying" }
+		}
+		{
+			count: 12
+			id: "699ACA4B007F4639"
+			item: { count: 1, id: "minecraft:ender_pearl" }
+			weight: 2
+		}
+	]
+}

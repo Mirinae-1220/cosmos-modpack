@@ -1,0 +1,81 @@
+{
+	icon: {
+		id: "minecraft:chest"
+	}
+	id: "395592010353EAA9"
+	loot_size: 1
+	order_index: 0
+	rewards: [
+		{
+			count: 8
+			id: "40FFB39A879AC712"
+			item: { count: 1, id: "minecraft:bread" }
+			weight: 3
+		}
+		{
+			count: 6
+			id: "7B71C62D34150BE7"
+			item: { count: 1, id: "minecraft:cooked_beef" }
+			weight: 3
+		}
+		{
+			count: 32
+			id: "603AE7744699A058"
+			item: { count: 1, id: "minecraft:torch" }
+			weight: 3
+		}
+		{
+			count: 6
+			id: "386F65687CB6C77D"
+			item: { count: 1, id: "minecraft:iron_ingot" }
+			weight: 2
+		}
+		{
+			count: 16
+			id: "2565033487472A1C"
+			item: { count: 1, id: "minecraft:coal" }
+			weight: 2
+		}
+		{
+			count: 32
+			id: "6B918BD59641F8F2"
+			item: { count: 1, id: "minecraft:oak_log" }
+			weight: 2
+		}
+		{
+			count: 6
+			id: "7527EF64E6C548E7"
+			item: { count: 1, id: "minecraft:leather" }
+			weight: 2
+		}
+		{
+			count: 24
+			id: "54C9285DBDDD5965"
+			item: { count: 1, id: "minecraft:arrow" }
+			weight: 2
+		}
+		{
+			count: 16
+			id: "03E96D1BEFFC75BA"
+			item: { count: 1, id: "minecraft:bone_meal" }
+			weight: 2
+		}
+		{
+			count: 2
+			id: "5AC67C785C1381CE"
+			item: { count: 1, id: "lightmanscurrency:coin_iron" }
+			weight: 2
+		}
+		{
+			count: 16
+			id: "2D490414CBB1EE33"
+			item: { count: 1, id: "minecraft:copper_ingot" }
+			weight: 2
+		}
+		{
+			count: 8
+			id: "76880DB664B49C43"
+			item: { count: 1, id: "minecraft:white_wool" }
+		}
+	]
+}

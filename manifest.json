@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.4",
+ "packVersion": "1.1.5",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.5",
+   "date": "2026-12-05",
+   "changes": [
+    "feat: 21개 장 276개 퀘스트의 새 퀘스트북 추가"
+   ]
+  },
   {
    "version": "1.1.4",
    "date": "2026-12-05",
@@ -95,7 +102,7 @@
    ]
   }
  ],
- "generated": "2026-12-05T09:23:37Z",
+ "generated": "2026-12-05T09:47:19Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -1916,8 +1923,8 @@
   {
    "path": "config/ftbquests/quests/chapter_groups.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapter_groups.snbt",
-   "sha1": "96a94513e340c3382d7e9dfb0cdd11d7a2380e06",
-   "size": 28,
+   "sha1": "68bacfb6ab7b10ef11e394bf3e8ab9339fdf0b1c",
+   "size": 326,
    "side": "both",
    "kind": "config"
   },
@@ -1930,74 +1937,266 @@
    "kind": "config"
   },
   {
-   "path": "config/ftbquests/quests/chapters/boss.snbt",
-   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/boss.snbt",
-   "sha1": "0fcfd3c056cef8cb7542bd30da682a11bb22e624",
-   "size": 7712,
+   "path": "config/ftbquests/quests/chapters/aether.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/aether.snbt",
+   "sha1": "dcf743aefa6f5e71d16270249fbd66b11ed19a25",
+   "size": 5828,
    "side": "both",
    "kind": "config"
   },
   {
-   "path": "config/ftbquests/quests/chapters/dims.snbt",
-   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/dims.snbt",
-   "sha1": "dab1d66432097acff0e38c1cb8ed2004d4677993",
-   "size": 2477,
+   "path": "config/ftbquests/quests/chapters/below.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/below.snbt",
+   "sha1": "0329c5cc8b64de5ec3f11f6a5d50945b068c4f61",
+   "size": 6727,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/boss.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/boss.snbt",
+   "sha1": "1bfb88e36215ceef3d4229c65b7b4090dba1312f",
+   "size": 15319,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/bounty.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/bounty.snbt",
+   "sha1": "daeb09cd9f6c69f7a7e57c0cc6ff7b86b9cd21e4",
+   "size": 4049,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/bumblezone.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/bumblezone.snbt",
+   "sha1": "1563476779c82526e019172044e267bf6180c527",
+   "size": 3099,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/chronicle.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/chronicle.snbt",
+   "sha1": "6e15c2cd6c3208dc2d7a4b03a3dd2fe96b0bd416",
+   "size": 7126,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/colony.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/colony.snbt",
+   "sha1": "c262562326c39aca10bf210da04a8ced2b61e2c1",
+   "size": 7451,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/create.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/create.snbt",
+   "sha1": "84cd0cbf576e0582b18ba8d744918d7a5cacfb23",
+   "size": 8015,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/dragons.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/dragons.snbt",
+   "sha1": "f6f0f5856dbedc4a0c23b61546588d92d03529e2",
+   "size": 5404,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/end.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/end.snbt",
+   "sha1": "836a17c11a0d4945b919c4bfc0fc033650b641e0",
+   "size": 5661,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/chapters/explore.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/explore.snbt",
-   "sha1": "bdeb9cb40395e0713e2635828e6e0dc8e853141d",
-   "size": 3307,
+   "sha1": "49150c5a2e875c1dd259d3b11eccf39c63e7df08",
+   "size": 11884,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/chapters/farm.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/farm.snbt",
-   "sha1": "450c0ed939ba26eb4b837b594bdf53ac3985b738",
-   "size": 4626,
+   "sha1": "839c6787b789e257553e24feadf43b82ea209efa",
+   "size": 8557,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/gear.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/gear.snbt",
+   "sha1": "4a2ed902c9691043129903146df5ab8b5ea690a6",
+   "size": 8509,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/gourmet.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/gourmet.snbt",
+   "sha1": "f3bc2e2213b2c7c082750d289ec6b51b0c5f3dbb",
+   "size": 8905,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/guide.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/guide.snbt",
+   "sha1": "6c21668b65443b473e82895e62f59f48937ebc5b",
+   "size": 2465,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/chapters/home.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/home.snbt",
-   "sha1": "74c2994eaf7999092608ae0d7870e8d652ecc0a9",
-   "size": 3990,
+   "sha1": "aca9be8cc98134f3a872990b712584543f91993e",
+   "size": 8506,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/chapters/magic.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/magic.snbt",
-   "sha1": "37039b45fe1a212c036f72365b5f7ddf9b5c588e",
-   "size": 3185,
+   "sha1": "3c053bd0670b9f70b27f8ca8059ec4d901653bad",
+   "size": 14491,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/rails.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/rails.snbt",
+   "sha1": "4738244f7e850d0110ee328849b5f020b5ef7027",
+   "size": 7804,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/chapters/start.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/start.snbt",
-   "sha1": "48e1514469cf0880a56577871cafe4673db58a2d",
-   "size": 3721,
+   "sha1": "3495b6e2e79920bc5ad8d27d7306be175ac28358",
+   "size": 5380,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/twilight.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/twilight.snbt",
+   "sha1": "1f1476c5435500e767c5b6a9f38ba903e6dccf68",
+   "size": 6869,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/chapters/water.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/water.snbt",
+   "sha1": "46885e94a671a64f95f8cfc141c3adb3773250c4",
+   "size": 8139,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/lang/en_us.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/en_us.snbt",
-   "sha1": "a57ac03274895b65dd173d50da564375b6f147cc",
-   "size": 15667,
+   "sha1": "fec73e2e39230205b63f84a53a8e5c9cfedc61a8",
+   "size": 176319,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/lang/ko_kr.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/ko_kr.snbt",
-   "sha1": "a57ac03274895b65dd173d50da564375b6f147cc",
-   "size": 15667,
+   "sha1": "fec73e2e39230205b63f84a53a8e5c9cfedc61a8",
+   "size": 176319,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/reward_tables/00D337FA2021AF3D.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/reward_tables/00D337FA2021AF3D.snbt",
+   "sha1": "c15e51d9a7d4526d95385d530de4c85f94759616",
+   "size": 946,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/reward_tables/035BA885959D8F1F.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/reward_tables/035BA885959D8F1F.snbt",
+   "sha1": "4f1d7b3790ccecc3e2d8e8c75fa098e5b7184caa",
+   "size": 1228,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/reward_tables/1F548F2069096091.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/reward_tables/1F548F2069096091.snbt",
+   "sha1": "8c8edeb3945dd695a5137bb9a13b7b63c04747ca",
+   "size": 1069,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/reward_tables/395592010353EAA9.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/reward_tables/395592010353EAA9.snbt",
+   "sha1": "01255a23bacd8bd2e3a831e16d5870d900442377",
+   "size": 1473,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/reward_tables/474E406B001B6DB0.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/reward_tables/474E406B001B6DB0.snbt",
+   "sha1": "88384340af438a67dd2e4358facd6421b38f93e7",
+   "size": 1427,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/reward_tables/4D7CCA4107FC7FEF.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/reward_tables/4D7CCA4107FC7FEF.snbt",
+   "sha1": "49c1515f5bbe122ff232fffde63e878808d11f96",
+   "size": 938,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/reward_tables/5543549C947D8EBC.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/reward_tables/5543549C947D8EBC.snbt",
+   "sha1": "c601a9732c8ca518ff11d3792bef1f1564f03b88",
+   "size": 866,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/reward_tables/57098AED5AA28003.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/reward_tables/57098AED5AA28003.snbt",
+   "sha1": "eb74dbf79822a5d3d7e3b86a7fdb2f313be73fc1",
+   "size": 1116,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/reward_tables/59066A7AB0589D63.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/reward_tables/59066A7AB0589D63.snbt",
+   "sha1": "5986822e9fa74cb48dc68a4196ba4b0f98ed54ce",
+   "size": 752,
+   "side": "both",
+   "kind": "config"
+  },
+  {
+   "path": "config/ftbquests/quests/reward_tables/6921D5839C5F2603.snbt",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/reward_tables/6921D5839C5F2603.snbt",
+   "sha1": "1884fca90e958d376ab2a25b8d5a879e9ab622bc",
+   "size": 859,
    "side": "both",
    "kind": "config"
   },

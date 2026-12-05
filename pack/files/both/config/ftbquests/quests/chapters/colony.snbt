@@ -1,0 +1,384 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "colony"
+	group: "18B160D2E9BD60E4"
+	icon: {
+		id: "minecolonies:blockhuttownhall"
+	}
+	id: "7A97183FC77A1975"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			id: "65A1C1AB546B947D"
+			rewards: [
+				{
+					id: "19272B415DF6633A"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "59BBF3150CAB6057"
+					table_id: 4131368766230751913L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "4E3C98C35D07D4B9"
+					item: { count: 1, id: "minecolonies:supplycampdeployer" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -1.0d
+		}
+		{
+			id: "6AC15F2A9A9710C4"
+			rewards: [
+				{
+					id: "47E46CE7C83A53C2"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "50FF42AF7B1470B1"
+					table_id: 4131368766230751913L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					id: "796DE572F1E6E8E3"
+					item: { count: 1, id: "minecolonies:supplychestdeployer" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 1.0d
+		}
+		{
+			dependencies: ["65A1C1AB546B947D", "6AC15F2A9A9710C4"]
+			dependency_requirement: "one_completed"
+			id: "357A7931429FE1E6"
+			rewards: [
+				{
+					id: "2F4BF59A401CFD54"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+				{
+					id: "4D46D8DA4FCA3B88"
+					table_id: 2257586682583408785L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/place_townhall"
+					criterion: ""
+					id: "3EAE9B27E9B89E15"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["357A7931429FE1E6"]
+			id: "45D3BAE4E453DDE4"
+			rewards: [
+				{
+					id: "4A547BC000E541AB"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "422BCF1D957B5189"
+					table_id: 2257586682583408785L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/check_out_guide"
+					criterion: ""
+					id: "7A72072D2D54AF98"
+					type: "advancement"
+				}
+				{
+					advancement: "minecolonies:minecolonies/start_builder"
+					criterion: ""
+					id: "1F18BD30E2768DD7"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["45D3BAE4E453DDE4"]
+			id: "63AA75917AAE66BF"
+			rewards: [
+				{
+					id: "3896665CE527EAD0"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 5
+					id: "2B567D4BF7536788"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/fulfill_request"
+					criterion: ""
+					id: "441B0FF2A43E354A"
+					type: "advancement"
+				}
+				{
+					advancement: "minecolonies:minecolonies/build_builder"
+					criterion: ""
+					id: "645F301ED2B0F35F"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["63AA75917AAE66BF"]
+			id: "5B3E68A7B3DD86A4"
+			rewards: [
+				{
+					id: "216D9FB6F0EC1E73"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "08A13A06CB270DD3"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/build_tavern"
+					criterion: ""
+					id: "67BA85F789E3FAB0"
+					type: "advancement"
+				}
+				{
+					advancement: "minecolonies:minecolonies/build_citizen"
+					criterion: ""
+					id: "53016649AF246402"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5B3E68A7B3DD86A4"]
+			id: "7623E5634D167F52"
+			rewards: [
+				{
+					id: "383AD586EDA77EC5"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					id: "6E711DBCC4DEB048"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/colony_population_10"
+					criterion: ""
+					id: "21159C078914F8D3"
+					type: "advancement"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7623E5634D167F52"]
+			id: "66891C518143511B"
+			rewards: [
+				{
+					id: "2651BE50F7421BFB"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 3
+					id: "7B1FC50E2ECC8AA7"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "1052703B2B725E63"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/build_town_hall"
+					criterion: ""
+					id: "7634983B777D8E1E"
+					type: "advancement"
+				}
+				{
+					advancement: "minecolonies:minecolonies/colony_population_25"
+					criterion: ""
+					id: "04EE6E6EE1884311"
+					type: "advancement"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["66891C518143511B"]
+			id: "2DCA45C0FED2F9FF"
+			rewards: [
+				{
+					id: "72964BC39B18B155"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					id: "65C178F0FDDA8684"
+					item: { count: 1, id: "lightmanscurrency:coin_diamond" }
+					type: "item"
+				}
+				{
+					id: "10570DE9E39665E2"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/colony_population_50"
+					criterion: ""
+					id: "4D6C07C46EB51AF5"
+					type: "advancement"
+				}
+			]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["63AA75917AAE66BF"]
+			id: "1413CF48AC825AB4"
+			optional: true
+			rewards: [
+				{
+					id: "540ECC22BA8CC63A"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:combat 1"
+					elevate_perms: true
+					id: "772904B0E9F3CD26"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecolonies:minecolonies/build_guard_tower"
+					criterion: ""
+					id: "125515FCD6063F6A"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["63AA75917AAE66BF"]
+			id: "7C6ACED5DB199E64"
+			optional: true
+			rewards: [
+				{
+					id: "2B1A42B38C32D55D"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "5D4AD205A328A023"
+					table_id: 7575570809454798339L
+					type: "choice"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_lumberjack"
+					criterion: ""
+					id: "024F868A182C4CF9"
+					type: "advancement"
+				}
+				{
+					advancement: "minecolonies:production/build_farmer"
+					criterion: ""
+					id: "3D46AA0488652188"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7C6ACED5DB199E64"]
+			id: "47EAF3929A5AB024"
+			optional: true
+			rewards: [
+				{
+					id: "0FE6088AD381C443"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					count: 2
+					id: "0BBC74DA79CF0756"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "minecolonies:production/build_warehouse"
+					criterion: ""
+					id: "1364343A0A188E17"
+					type: "advancement"
+				}
+				{
+					advancement: "minecolonies:production/build_delivery_person"
+					criterion: ""
+					id: "40C47DECD85AE1B9"
+					type: "advancement"
+				}
+			]
+			x: 10.0d
+			y: 1.5d
+		}
+	]
+}

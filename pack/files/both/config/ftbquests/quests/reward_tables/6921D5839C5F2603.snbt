@@ -1,0 +1,45 @@
+{
+	icon: {
+		id: "minecraft:wheat_seeds"
+	}
+	id: "6921D5839C5F2603"
+	loot_size: 1
+	order_index: 7
+	rewards: [
+		{
+			count: 16
+			id: "5C33D3E76ADBABDC"
+			item: { count: 1, id: "farmersdelight:cabbage_seeds" }
+		}
+		{
+			count: 16
+			id: "421EEAA0225F21E0"
+			item: { count: 1, id: "farmersdelight:tomato_seeds" }
+		}
+		{
+			count: 16
+			id: "1C958F726FF490F8"
+			item: { count: 1, id: "farmersdelight:rice" }
+		}
+		{
+			count: 16
+			id: "0EEBB939F707D5B7"
+			item: { count: 1, id: "corn_delight:corn_seeds" }
+		}
+		{
+			count: 64
+			id: "66E30FDEE3D0B991"
+			item: { count: 1, id: "minecraft:bone_meal" }
+		}
+		{
+			count: 16
+			id: "05D52CD315A9FDB5"
+			item: { count: 1, id: "minecraft:oak_sapling" }
+		}
+		{
+			count: 8
+			id: "0A35BB05F6D377B9"
+			item: { count: 1, id: "minecraft:cherry_sapling" }
+		}
+	]
+}

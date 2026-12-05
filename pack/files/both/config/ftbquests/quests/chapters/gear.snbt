@@ -1,0 +1,446 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "gear"
+	group: "3DEC3FE5D52BD450"
+	icon: {
+		id: "apotheosis:gem_cutting_table"
+	}
+	id: "6E087A3A8C3C5D0F"
+	order_index: 18
+	quest_links: [ ]
+	quests: [
+		{
+			id: "41B2744AB1BD1580"
+			rewards: [
+				{
+					id: "5699B03F10F12A6D"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "05685F5657F3F0B2"
+					table_id: 4131368766230751913L
+					type: "random"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					advancement: "apotheosis:progression/haven"
+					criterion: ""
+					id: "2C43E3631458C496"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41B2744AB1BD1580"]
+			id: "0E1F2183B42005C1"
+			rewards: [
+				{
+					id: "5D518E05234ADF23"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 5
+					id: "7C959767A67E927B"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+				{
+					id: "0322312D9926F060"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "apotheosis:progression/frontier"
+					criterion: ""
+					id: "1BD52AED6FAB9A62"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0E1F2183B42005C1"]
+			id: "1A070F4DC4C3B4BD"
+			rewards: [
+				{
+					id: "2515DD4BDEA4A3B4"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					count: 4
+					id: "0FC959E4298B5122"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:combat 1"
+					elevate_perms: true
+					id: "489AA235C4B865B7"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					advancement: "apotheosis:progression/ascent"
+					criterion: ""
+					id: "0411D37C77445E1D"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["1A070F4DC4C3B4BD"]
+			id: "393FB2DFC0BE2F11"
+			rewards: [
+				{
+					id: "4645F251E4D1510A"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					count: 2
+					id: "4DD999F5F7738C92"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:combat 2"
+					elevate_perms: true
+					id: "502F0948EF612432"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					advancement: "apotheosis:progression/summit"
+					criterion: ""
+					id: "6C4A85B7184CF7C7"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["393FB2DFC0BE2F11"]
+			id: "2E47F42018BD9544"
+			rewards: [
+				{
+					id: "0CD15DA1DFD33937"
+					type: "xp_levels"
+					xp_levels: 50
+				}
+				{
+					id: "34270BCF0233EC4D"
+					item: { count: 1, id: "lightmanscurrency:coin_diamond" }
+					type: "item"
+				}
+				{
+					id: "7FE74B90F050AFC3"
+					table_id: 6414931794413002083L
+					type: "choice"
+				}
+				{
+					id: "1C2400773838B8EF"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					advancement: "apotheosis:progression/pinnacle"
+					criterion: ""
+					id: "40CD74FF6C273A0A"
+					type: "advancement"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["41B2744AB1BD1580"]
+			id: "290421629F5EABB7"
+			optional: true
+			rewards: [
+				{
+					command: "/puffish_skills points add {p} puffish_skills:combat 1"
+					elevate_perms: true
+					id: "05E4D156DFC8CC0C"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:mining 1"
+					elevate_perms: true
+					id: "7D4395485EA0A61F"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "6C04C4CEA6AAC18F"
+					stat: "minecraft:mob_kills"
+					type: "stat"
+					value: 200
+				}
+			]
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["41B2744AB1BD1580"]
+			id: "0A65780BBF50A0F6"
+			rewards: [
+				{
+					id: "20C8ED5DCF1AA823"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "5BD7CB59BB17485F"
+					item: { count: 1, id: "minecraft:anvil" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5A0772D26C6E75A8"
+					item: { count: 1, id: "apotheosis:gem" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0A65780BBF50A0F6"]
+			id: "0A368AE80032571C"
+			rewards: [
+				{
+					id: "2A4416675DC70576"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 4
+					id: "6DA80583BA8586D7"
+					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "2614DF524A7EB552"
+					item: { count: 1, id: "apotheosis:salvaging_table" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0A368AE80032571C"]
+			id: "4F48BCE34ED7A46C"
+			rewards: [
+				{
+					id: "7ED68B1E4F79E09A"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					count: 2
+					id: "1A0C585AA62D773F"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					count: 8
+					id: "3C7E233A54F4C3AA"
+					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "2F8EB57368AA6A2C"
+					item: { count: 1, id: "apotheosis:gem_cutting_table" }
+					type: "item"
+				}
+				{
+					id: "425570B089DF38F1"
+					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["4F48BCE34ED7A46C"]
+			id: "0F1EED6F9178BDBA"
+			optional: true
+			rewards: [
+				{
+					id: "5A2A199C96E35FEA"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 4
+					id: "748B7B499E654C61"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "21218F521B990F8F"
+					item: { count: 1, id: "apotheosis:reforging_table" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["41B2744AB1BD1580"]
+			id: "606CED3BDDF93141"
+			rewards: [
+				{
+					id: "5DE8D24CBAB779F7"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					count: 2
+					id: "202B0C45DFD94A95"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "537F80219D3B2520"
+					item: { count: 1, id: "simplyswords:iron_longsword" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["606CED3BDDF93141"]
+			id: "0AA5F9757FAB7BD1"
+			optional: true
+			rewards: [
+				{
+					id: "2C0550B296A5D3C2"
+					type: "xp_levels"
+					xp_levels: 6
+				}
+				{
+					id: "38A7A43CB28AFBD5"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "artifacts:amateur_archaeologist"
+					criterion: ""
+					id: "681FD9594F10627B"
+					type: "advancement"
+				}
+				{
+					advancement: "artifacts:chest_slayer"
+					criterion: ""
+					id: "5ECE546AD7FF4A62"
+					type: "advancement"
+				}
+			]
+			x: 0.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["0E1F2183B42005C1"]
+			id: "6DB89F2F2016F0BA"
+			rewards: [
+				{
+					id: "371DCED37443D11F"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 4
+					id: "57D8972AA1EB1D49"
+					item: { count: 1, id: "minecraft:blaze_rod" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					count: 4L
+					id: "0B96B999BD08469E"
+					item: { count: 1, id: "apothic_enchanting:hellshelf" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["6DB89F2F2016F0BA"]
+			id: "5D87D336C955D2F2"
+			rewards: [
+				{
+					id: "03D8D14BC3DB1BFA"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					count: 5
+					id: "2788EBE560CE9A88"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "4F0660FD7347B008"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "1E7E0F13EC88DFCD"
+					item: { count: 1, id: "apothic_enchanting:library" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 1.5d
+		}
+	]
+}

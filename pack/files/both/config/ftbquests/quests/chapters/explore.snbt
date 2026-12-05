@@ -2,11 +2,12 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: "circle"
 	filename: "explore"
+	group: "2F10CBFC615A4223"
 	icon: {
-		id: "minecraft:filled_map"
+		id: "explorerscompass:explorerscompass"
 	}
 	id: "2CBAA3793AFB05A6"
-	order_index: 3
+	order_index: 9
 	quest_links: [ ]
 	quests: [
 		{
@@ -16,6 +17,12 @@
 					count: 8
 					id: "3EEF7B262DDC3088"
 					item: { count: 1, id: "minecraft:cooked_beef" }
+					type: "item"
+				}
+				{
+					count: 2
+					id: "4B66710205DD9979"
+					item: { count: 1, id: "waystones:warp_scroll" }
 					type: "item"
 				}
 			]
@@ -33,49 +40,33 @@
 		}
 		{
 			dependencies: ["6CBE68C2B1A24435"]
-			id: "7440825C5F21CD2B"
+			id: "68C8CE2A83B4F12D"
 			rewards: [
 				{
-					id: "1F0B82599E0EFC5B"
-					type: "xp_levels"
-					xp_levels: 5
+					id: "42D40A0C446B2636"
+					type: "xp"
+					xp: 150
 				}
-			]
-			size: 1.0d
-			tasks: [
 				{
-					id: "5D15239771A9A6D2"
-					structure: "terralith:fortified_village"
-					type: "structure"
-				}
-			]
-			x: 2.0d
-			y: -1.0d
-		}
-		{
-			dependencies: ["6CBE68C2B1A24435"]
-			id: "6E9C7787E5CE17DB"
-			rewards: [
-				{
-					count: 4
-					id: "18E0A52447A88DB1"
-					item: { count: 1, id: "minecraft:gold_ingot" }
+					count: 2
+					id: "68229AB6ACAECF07"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
 					type: "item"
 				}
 			]
-			size: 1.0d
 			tasks: [
 				{
-					id: "09BCC0E9C67D1D52"
-					structure: "aquamirae:pirate_ship"
-					type: "structure"
+					advancement: "lootr:10loot"
+					criterion: ""
+					id: "1DD6CB551E101654"
+					type: "advancement"
 				}
 			]
 			x: 2.0d
-			y: 1.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["7440825C5F21CD2B", "6E9C7787E5CE17DB"]
+			dependencies: ["68C8CE2A83B4F12D"]
 			id: "40F009FA164D3FE6"
 			rewards: [
 				{
@@ -83,8 +74,13 @@
 					type: "xp_levels"
 					xp_levels: 8
 				}
+				{
+					count: 3
+					id: "291827E1B54F30B9"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
 			]
-			size: 1.0d
 			tasks: [
 				{
 					id: "0C50157617F4484B"
@@ -97,59 +93,46 @@
 		}
 		{
 			dependencies: ["40F009FA164D3FE6"]
-			id: "58BC778832BB49B0"
+			id: "7440825C5F21CD2B"
 			rewards: [
 				{
-					count: 8
-					id: "793C7058B63B3580"
-					item: { count: 1, id: "minecraft:emerald" }
-					type: "item"
+					id: "1F0B82599E0EFC5B"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "1D424D195D2A4E64"
+					table_id: 4131368766230751913L
+					type: "random"
 				}
 			]
-			size: 1.0d
 			tasks: [
 				{
-					id: "3C8EA49951C59CA6"
-					structure: "dungeons_arise:bandit_towers"
+					id: "5D15239771A9A6D2"
+					structure: "terralith:fortified_village"
 					type: "structure"
 				}
 			]
 			x: 6.0d
-			y: -1.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["40F009FA164D3FE6"]
-			id: "17E06D52D37205B4"
-			rewards: [
-				{
-					count: 8
-					id: "570BAF35CCA53C30"
-					item: { count: 1, id: "irons_spellbooks:arcane_essence" }
-					type: "item"
-				}
-			]
-			size: 1.0d
-			tasks: [
-				{
-					id: "065502B103F9684C"
-					structure: "irons_spellbooks:catacombs"
-					type: "structure"
-				}
-			]
-			x: 6.0d
-			y: 1.0d
-		}
-		{
-			dependencies: ["58BC778832BB49B0", "17E06D52D37205B4"]
+			dependencies: ["7440825C5F21CD2B"]
 			id: "0DF24E5DCED3397C"
+			optional: true
 			rewards: [
 				{
 					id: "301C5618DEF28E06"
 					type: "xp_levels"
 					xp_levels: 10
 				}
+				{
+					count: 5
+					id: "37C668C8F86B940A"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
 			]
-			size: 1.0d
 			tasks: [
 				{
 					id: "71D40A20573A9DDE"
@@ -158,11 +141,254 @@
 				}
 			]
 			x: 8.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["7440825C5F21CD2B"]
+			id: "17E06D52D37205B4"
+			rewards: [
+				{
+					count: 8
+					id: "570BAF35CCA53C30"
+					item: { count: 1, id: "irons_spellbooks:arcane_essence" }
+					type: "item"
+				}
+				{
+					id: "5754333C102345B6"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "065502B103F9684C"
+					structure: "irons_spellbooks:catacombs"
+					type: "structure"
+				}
+			]
+			x: 8.0d
 			y: 0.0d
 		}
 		{
-			dependencies: ["0DF24E5DCED3397C"]
+			dependencies: ["17E06D52D37205B4"]
+			id: "58BC778832BB49B0"
+			rewards: [
+				{
+					count: 8
+					id: "793C7058B63B3580"
+					item: { count: 1, id: "minecraft:emerald" }
+					type: "item"
+				}
+				{
+					count: 2
+					id: "1656409D7FED72AC"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3C8EA49951C59CA6"
+					structure: "dungeons_arise:bandit_towers"
+					type: "structure"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["58BC778832BB49B0"]
+			id: "74E056EF367A3963"
+			rewards: [
+				{
+					id: "06F4D336AFB02028"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					id: "46A09CEA303538FE"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					id: "2DDBB70C75A108DF"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "dungeons_arise:find_shiraz_palace"
+					criterion: ""
+					id: "575E2FF58E708933"
+					type: "advancement"
+				}
+				{
+					advancement: "dungeons_arise:find_coliseum"
+					criterion: ""
+					id: "18E4E042892AAC6F"
+					type: "advancement"
+				}
+				{
+					advancement: "dungeons_arise:find_typhon"
+					criterion: ""
+					id: "73366BDFCCD4BBA9"
+					type: "advancement"
+				}
+				{
+					advancement: "dungeons_arise:find_heavenly_conqueror"
+					criterion: ""
+					id: "78822577D2E300E0"
+					type: "advancement"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["74E056EF367A3963", "0CA346E2BC155912"]
+			dependency_requirement: "one_completed"
+			icon: {
+				id: "explorerscompass:explorerscompass"
+			}
+			id: "18AB6DBFABB072BF"
+			rewards: [
+				{
+					id: "45B1882516DD5AD9"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					id: "7F4F9DF6D89BB2A6"
+					table_id: 6414931794413002083L
+					type: "choice"
+				}
+				{
+					id: "69CF5171BEAFB8D3"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			shape: "gear"
+			size: 2.0d
+			tasks: [
+				{
+					advancement: "dungeons_arise:wda_root"
+					criterion: ""
+					id: "242BAA3507B9602A"
+					type: "advancement"
+				}
+			]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["68C8CE2A83B4F12D"]
+			id: "1C0C0F2D5E7E2411"
+			optional: true
+			rewards: [
+				{
+					id: "7D6E7042374E0899"
+					type: "xp_levels"
+					xp_levels: 3
+				}
+				{
+					id: "790DF4FFAD306016"
+					table_id: 4131368766230751913L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "lootr:25loot"
+					criterion: ""
+					id: "7AB86A09D9E830D0"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["1C0C0F2D5E7E2411"]
+			id: "72924F898B71DC38"
+			optional: true
+			rewards: [
+				{
+					id: "36F9D0AA2DDF9225"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "3EBDFFD218376BF5"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "lootr:50loot"
+					criterion: ""
+					id: "378BC201824C6190"
+					type: "advancement"
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["72924F898B71DC38"]
+			id: "6C10F07C497CD113"
+			optional: true
+			rewards: [
+				{
+					id: "541BB4DC8BED8DB2"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					id: "652DB4A508F4D19A"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "lootr:100loot"
+					criterion: ""
+					id: "144EDE8E9F5892D4"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["7440825C5F21CD2B"]
+			id: "6E9C7787E5CE17DB"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "18E0A52447A88DB1"
+					item: { count: 1, id: "minecraft:gold_ingot" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "09BCC0E9C67D1D52"
+					structure: "aquamirae:pirate_ship"
+					type: "structure"
+				}
+			]
+			x: 8.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["17E06D52D37205B4"]
 			id: "7CCE3FC2E74363D4"
+			optional: true
 			rewards: [
 				{
 					count: 4
@@ -170,8 +396,12 @@
 					item: { count: 1, id: "minecraft:ender_eye" }
 					type: "item"
 				}
+				{
+					id: "304BBC38D4796322"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
+				}
 			]
-			size: 1.0d
 			tasks: [
 				{
 					id: "039AAAAE279B122E"
@@ -180,7 +410,222 @@
 				}
 			]
 			x: 10.0d
-			y: 0.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["58BC778832BB49B0"]
+			id: "0CA346E2BC155912"
+			rewards: [
+				{
+					id: "00E900353CCE27D1"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					id: "6EF1F908016ABBB3"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "713E1BB5D96DF91B"
+					stat: "minecraft:walk_one_cm"
+					type: "stat"
+					value: 10000000
+				}
+			]
+			x: 12.0d
+			y: -1.5d
+		}
+		{
+			dependencies: ["6CBE68C2B1A24435"]
+			id: "7869311846F70560"
+			optional: true
+			rewards: [
+				{
+					id: "04D701BE22134E1B"
+					type: "xp"
+					xp: 150
+				}
+				{
+					count: 2
+					id: "45E4DEE4638EFB6D"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5852A82CD6DDB3C6"
+					item: { count: 1, id: "betterarcheology:iron_brush" }
+					type: "item"
+				}
+				{
+					advancement: "betterarcheology:artifact_shards"
+					criterion: ""
+					id: "11C19E3EDF191257"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7869311846F70560"]
+			id: "30A2AC28B195C7BC"
+			optional: true
+			rewards: [
+				{
+					id: "32608521B0DC436D"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "1C51D968F741EDFC"
+					table_id: 59452767506378557L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					advancement: "betterarcheology:unidentified_artifact"
+					criterion: ""
+					id: "3B894B3B84447EAD"
+					type: "advancement"
+				}
+				{
+					id: "4CF6952265A930B5"
+					item: { count: 1, id: "betterarcheology:archeology_table" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7869311846F70560"]
+			id: "5EBA76C7105CD645"
+			optional: true
+			rewards: [
+				{
+					id: "431C2A21013C2F13"
+					type: "xp"
+					xp: 200
+				}
+				{
+					count: 3
+					id: "5D90D09119ECE032"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "betterarcheology:fossil_found"
+					criterion: ""
+					id: "124B11E26F7E0554"
+					type: "advancement"
+				}
+			]
+			x: 2.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["40F009FA164D3FE6"]
+			id: "01A13FB7627F2FD1"
+			optional: true
+			rewards: [
+				{
+					id: "26E51BE29B8C8281"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "73DF58DA22D0469A"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "paraglider:pray_to_the_goddess"
+					criterion: ""
+					id: "1E7F1B09878445D3"
+					type: "advancement"
+				}
+			]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["7440825C5F21CD2B"]
+			id: "362C7B9382094724"
+			optional: true
+			rewards: [
+				{
+					id: "700D1581BF5E166C"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					count: 3
+					id: "503429A5054B18F8"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "318B3DF455D8D329"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "423071DEA1FEBA39"
+					structure: "#repurposed_structures:collections/mansions"
+					type: "structure"
+				}
+				{
+					id: "127DEFB240A0E28C"
+					structure: "#repurposed_structures:collections/mineshafts"
+					type: "structure"
+				}
+				{
+					id: "58BCBA6317C163BA"
+					structure: "#repurposed_structures:collections/monuments"
+					type: "structure"
+				}
+			]
+			x: 8.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["0DF24E5DCED3397C"]
+			id: "715D64B78BB1E18D"
+			optional: true
+			rewards: [
+				{
+					id: "4393556AF74F706E"
+					type: "xp"
+					xp: 250
+				}
+				{
+					count: 4
+					id: "01657BB26C191584"
+					item: { count: 1, id: "lightmanscurrency:coin_iron" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "21DCD80FDF77BFEB"
+					structure: "#structory:all_structory_structures"
+					type: "structure"
+				}
+			]
+			x: 10.0d
+			y: 3.0d
 		}
 	]
 }

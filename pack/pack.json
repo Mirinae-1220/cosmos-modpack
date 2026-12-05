@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.4",
+ "packVersion": "1.1.5",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -29,6 +29,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.5",
+   "date": "2026-12-05",
+   "changes": [
+    "feat: 21개 장 276개 퀘스트의 새 퀘스트북 추가"
+   ]
+  },
   {
    "version": "1.1.4",
    "date": "2026-12-05",

@@ -1,0 +1,161 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "circle"
+	filename: "guide"
+	group: "7379B721BD7F0742"
+	icon: {
+		id: "ftbquests:book"
+	}
+	id: "0F87F3E24F3A773C"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			id: "7131EB528DF8ACEF"
+			optional: true
+			rewards: [
+				{
+					id: "7099B09CDADE15AF"
+					type: "xp"
+					xp: 20
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			tasks: [
+				{
+					id: "7557745220174F2A"
+					type: "checkmark"
+				}
+			]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			id: "5B2BCEFF44A67E16"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "464C0CFF7EDF519E"
+					item: { count: 1, id: "minecraft:bread" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "54B80FDCE538A1D7"
+					type: "checkmark"
+				}
+			]
+			x: 2.0d
+			y: -1.5d
+		}
+		{
+			id: "0B2982DEF644F560"
+			optional: true
+			rewards: [
+				{
+					id: "2170F1D8B1243CD8"
+					item: { count: 1, id: "minecraft:golden_apple" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "35D05FB9373DE57D"
+					type: "checkmark"
+				}
+			]
+			x: 2.0d
+			y: 1.5d
+		}
+		{
+			icon: {
+				id: "minecraft:note_block"
+			}
+			id: "4CB191137D7C4B98"
+			optional: true
+			rewards: [
+				{
+					id: "23F7CC72392AD6E0"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "14BD3470F87A2DCE"
+					type: "checkmark"
+				}
+			]
+			x: 4.0d
+			y: -1.5d
+		}
+		{
+			icon: {
+				id: "minecraft:bell"
+			}
+			id: "76276DBE117F1167"
+			optional: true
+			rewards: [
+				{
+					id: "568F7050F5508C19"
+					type: "xp"
+					xp: 20
+				}
+			]
+			tasks: [
+				{
+					id: "4051B0F4CEBB6CFA"
+					type: "checkmark"
+				}
+			]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			id: "7575779282F950F0"
+			optional: true
+			rewards: [
+				{
+					count: 5
+					id: "7A652740DDCDD490"
+					item: { count: 1, id: "lightmanscurrency:coin_copper" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "431D311C9C278DE3"
+					item: { count: 1, id: "lightmanscurrency:coin_copper" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -1.5d
+		}
+		{
+			icon: {
+				id: "minecraft:diamond_sword"
+			}
+			id: "40DB90C9D659DC26"
+			optional: true
+			rewards: [
+				{
+					id: "11C0044673E57BFA"
+					type: "xp"
+					xp: 30
+				}
+			]
+			tasks: [
+				{
+					id: "179E45A7A25936FE"
+					type: "checkmark"
+				}
+			]
+			x: 6.0d
+			y: 1.5d
+		}
+	]
+}

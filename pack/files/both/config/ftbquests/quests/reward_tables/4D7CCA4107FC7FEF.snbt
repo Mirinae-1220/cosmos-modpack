@@ -1,0 +1,50 @@
+{
+	icon: {
+		id: "minecraft:bricks"
+	}
+	id: "4D7CCA4107FC7FEF"
+	loot_size: 1
+	order_index: 8
+	rewards: [
+		{
+			count: 64
+			id: "2456FCB5F9ABF489"
+			item: { count: 1, id: "minecraft:stone_bricks" }
+		}
+		{
+			count: 64
+			id: "75982EE876ABE24B"
+			item: { count: 1, id: "minecraft:oak_planks" }
+		}
+		{
+			count: 64
+			id: "7DAC047B138EB80A"
+			item: { count: 1, id: "minecraft:spruce_planks" }
+		}
+		{
+			count: 64
+			id: "37D689FE453AA179"
+			item: { count: 1, id: "minecraft:glass" }
+		}
+		{
+			count: 64
+			id: "5CD98E700F5A9C89"
+			item: { count: 1, id: "minecraft:bricks" }
+		}
+		{
+			count: 64
+			id: "776CC49821E77D6A"
+			item: { count: 1, id: "minecraft:deepslate_tiles" }
+		}
+		{
+			count: 64
+			id: "0F5A43ED49604026"
+			item: { count: 1, id: "minecraft:white_concrete" }
+		}
+		{
+			count: 16
+			id: "0F7A9A27C5B5EDEA"
+			item: { count: 1, id: "minecraft:lantern" }
+		}
+	]
+}
