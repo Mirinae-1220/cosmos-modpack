@@ -31,6 +31,20 @@
      - `Loaded ... chapters, ... quests` 줄
      - `puffish_skills ... loaded successfully`. 데이터팩 파일 하나만 틀려도 스킬트리 전체가 안 뜹니다.
 - 서버에서 정상 동작을 확인한 뒤에만 main에 푸시합니다. 서버보다 먼저 main에 올리면 친구들 접속이 어긋날 수 있습니다.
+- 2026-12-06 08:17: 서버 상점을 넣고 `/lcterminal` 명령을 켰습니다(서버 재시작). 이어서 Chunky 사전 생성을 시작했습니다(오버월드 반경 4000, 중심 64 -192; 네더 반경 1000).
+  Chunky가 도는 동안 접속자가 렉을 호소하면 `chunky pause`, 한가할 때 `chunky continue`. 서버가 재시작되면 작업이 멈추니(continueOnRestart=false) `chunky continue`로 이어 갑니다. 진행은 `chunky progress`.
+- 상점 이전 설정 사본: `config\lightmanscurrency\PersistentTraders.json.bak-20261206`, `config\lightmanscurrency-server.txt.bak-20261206`.
+
+## 2-1. 서버 상점 (Lightman's Currency 영구 상점)
+
+- 원본: 저장소 `tools/gen_shop.py`. 상품, 개수, 가격(구리 코인 단위), 하루 제한을 이 파일에서 고칩니다. 파일을 직접 손으로 고치지 않습니다.
+- 만들기: `python tools/gen_shop.py C:\cosmos-server\config\lightmanscurrency\PersistentTraders.json`
+- 반영: 접속자 0명일 때 서버 콘솔(RCON)에서 `lcconfig reload` 또는 서버 재시작. 로그에 `Successfully loaded persistent trader 'cosmos_general'`, `'cosmos_buyer'`가 나와야 하고 `Error parsing item trade`가 없어야 합니다.
+- 상점 ID(cosmos_general, cosmos_buyer)는 바꾸지 않습니다. 바꾸면 하루 제한 기록이 초기화됩니다.
+- 플레이어는 거래 단말기(블록 또는 휴대용, 제작 가능)나 `/lcterminal` 명령으로 상점을 엽니다. `/lcterminal`은 `config\lightmanscurrency-server.txt`의 `lcterminalCommand=true`로 켜 두었습니다(저장소에는 없는 서버 설정입니다).
+- 가격 기준: 구리 코인 1개는 주조기에서 구리 주괴 1개로 만듭니다. 철 코인 = 구리 10개, 금 코인 = 구리 100개. 퀘스트 전체 보상은 한 사람당 약 구리 24만 개어치입니다.
+  - 잡화점(cosmos_general): 코인을 쓰는 곳입니다. 진행을 건너뛰게 하는 물건(보스 전리품, 네더라이트, 겉날개, 수선 등)은 팔지 않습니다.
+  - 매입소(cosmos_buyer): 농작물과 몹 전리품을 소량의 코인으로 삽니다. 거래마다 한 사람당 하루 2번까지라 무한 돈벌이가 되지 않습니다.
 
 ## 3. 백업 위치
 
