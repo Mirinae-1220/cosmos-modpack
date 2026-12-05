@@ -26,14 +26,20 @@ main보다 커밋 3개 앞선 `pending-deploy` 브랜치에 있습니다. 팩 1.
    - `Loaded 27 chapters, 408 quests` 비슷한 줄
    - `puffish_skills` 관련 오류가 없는지(데이터팩 파일 하나만 틀려도 스킬트리 전체가 안 뜹니다)
 4. 서버가 정상으로 켜진 것을 확인한 뒤에만 `pending-deploy`를 main에 합치고 푸시합니다(`git checkout main && git merge --ff-only pending-deploy && git push`). 그래야 친구 런처가 같은 버전(1.1.16)을 받습니다. 서버보다 먼저 main에 올리면 친구들 접속이 어긋날 수 있습니다.
-5. 문제가 생기면: mods-removed 폴더의 cosmos-death-1.0.2.jar를 mods로 되돌리고 cosmos-death-1.0.6.jar와 trashslot jar를 빼면 이전 상태입니다(퀘스트와 스킬은 이전 파일이 백업 폴더 server 안에 있습니다).
+5. 문제가 생기면: mods-removed 폴더의 cosmos-death-1.0.2.jar를 mods로 되돌리고 cosmos-death-1.0.6.jar와 trashslot jar를 빼면 이전 상태입니다(퀘스트와 스킬의 이전 파일은 3번의 첫 백업 tar 안에 있습니다).
 
 ## 3. 백업 위치
 
 - NAS: `\\192.168.0.29\nas\cosmos-mc\` (집 PC에서는 Z:\cosmos-mc). NAS의 `cosmos-backup` 폴더는 Iris 봇 백업이니 섞지 않습니다.
 - minipc: `C:\cosmos-mc\`
-- 내용: `server\`(서버 폴더 전체, 오래된 백업과 로그 제외, Windows용 jdk 포함), `extras\`(TrashSlot jar), `SERVER_PATH.txt`, 이 문서.
-- 새로 뜨기: 집 PC에서 `server\snapshot.ps1 -Server <서버 폴더> -Dest Z:\cosmos-mc\server`. 서버를 끄지 않고 save-off로 잠깐 저장을 멈춘 채 복사합니다.
+- 내용: `cosmos-server-YYYYMMDD-HHMM.tar`(서버 폴더 전체를 묶은 파일 하나, 오래된 백업과 로그 제외, Windows용 jdk 포함)와 `.sha256`, `extras\`(TrashSlot jar), `SERVER_PATH.txt`, 이 문서, IRIS_PROMPT.md.
+- 폴더째 복사하지 않고 tar 하나로 둡니다. ipTIME NAS가 SMB로 일부 폴더 목록을 잘못 보여 줘서, 폴더째 복사한 백업은 빠진 파일이 생겼습니다.
+- 풀기: `tar -xf cosmos-server-....tar -C <새 폴더>` (Windows 10 이상과 Ubuntu 모두 tar 내장). 풀기 전 `Get-FileHash` 또는 `sha256sum`으로 .sha256 값과 비교합니다.
+- 새로 뜨기(집 PC에서, 서버를 끄지 않음. save-off로 잠깐 저장을 멈춘 채 묶습니다):
+  `powershell -NoProfile -ExecutionPolicy Bypass -Command "& '<저장소>\server\snapshot.ps1' -Server '<서버 폴더>' -Dest @('Z:\cosmos-mc')"`
+  최근 3개만 남깁니다. minipc로는 그 뒤 `scp Z:\cosmos-mc\cosmos-server-*.tar* minipc:C:/cosmos-mc/`로 보내고 오래된 것은 지웁니다.
+  -Dest 목록은 `-File`로 넘기면 하나로 붙어 버리니 위처럼 `-Command`로 부릅니다.
+- 첫 백업: cosmos-server-20261206-0518.tar (2.3GB, SHA256 AF7E6C7F…445F).
 
 ## 4. 집 PC가 꺼졌을 때
 
@@ -48,8 +54,10 @@ main보다 커밋 3개 앞선 `pending-deploy` 브랜치에 있습니다. 팩 1.
 
 ### 4-2. 설치
 1. `scp -i ~/.ssh/cosmos_contabo server/vps/setup-vps.sh root@<IP>:/root/` 후 `ssh ... 'bash /root/setup-vps.sh'`
-2. 서버 폴더 올리기(minipc나 NAS의 최신 백업에서). jdk 폴더와 *.bat, *.ps1, *.cmd는 빼도 됩니다.
-   `scp -r` 또는 `tar`로 묶어 올린 뒤 VPS에서 `/srv/cosmos`에 풉니다. 그 다음 `chown -R mc:mc /srv/cosmos`.
+2. 서버 올리기: minipc의 최신 tar를 그대로 보냅니다.
+   `scp -i ~/.ssh/cosmos_contabo C:/cosmos-mc/cosmos-server-<날짜>.tar root@<IP>:/srv/`
+   VPS에서 `tar -xf /srv/cosmos-server-<날짜>.tar -C /srv/cosmos && rm -rf /srv/cosmos/jdk && chown -R mc:mc /srv/cosmos`.
+   Windows용 jdk, *.bat, *.ps1, *.cmd는 VPS에서 쓰지 않습니다(남아 있어도 문제는 없습니다).
 3. VPS의 `/srv/cosmos/config/packetfixer.properties`에 timeout=180인지 확인합니다.
 4. `systemctl start cosmos` → `journalctl -u cosmos -f` 또는 `/srv/cosmos/logs/latest.log`에서 `Done (` 줄 확인.
 5. 로컬에서 접속 확인: VPS에서 `RCON_PORT=25598 python3 rcon.py <비번> list`.

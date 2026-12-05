@@ -4,10 +4,11 @@
 # (start it with server-start.ps1 or the cosmos-server scheduled task).
 param(
     [Parameter(Mandatory)] [string]$Server,
-    [string]$Repo = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path,
+    [string]$Repo,
     [Parameter(Mandatory)] [string]$TrashJar
 )
 $ErrorActionPreference = 'Stop'
+if (-not $Repo) { $Repo = (Resolve-Path (Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) '..')).Path }
 $rcon = Join-Path $Repo 'tools\rcon.py'
 $pack = Join-Path $Repo 'pack\files\server'
 $pw = (Get-Content "$Server\server.properties" | Where-Object { $_ -like 'rcon.password=*' }) -replace 'rcon.password=', ''
