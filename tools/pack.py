@@ -139,7 +139,12 @@ def resolve(meta, mods, upgrade=()):
             "url": f["url"], "sha1": f["hashes"]["sha1"], "size": f["size"],
             "side": side_of(p, force), "dep": parent is not None, "requiredBy": [parent] if parent else [],
         }
+        # pack.json "skipDeps": {"<slug>": ["<dep slug>", ...]} for multi-loader jars whose Modrinth
+        # dependency list mixes in other loaders' requirements (e.g. Fabric API)
+        skip = {mr.project(s)["id"] for s in meta.get("skipDeps", {}).get(p["slug"], []) if mr.project(s)}
         for d in v["dependencies"]:
+            if d.get("project_id") in skip:
+                continue
             if d.get("project_id") and d["dependency_type"] == "required":
                 queue.append((d["project_id"], p["slug"]))
             elif d.get("project_id") and d["dependency_type"] == "incompatible":

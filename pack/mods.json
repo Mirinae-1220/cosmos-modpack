@@ -1126,6 +1126,21 @@
   "requiredBy": []
  },
  {
+  "id": "lambdynamiclights",
+  "title": "LambDynamicLights - Dynamic Lights",
+  "source": "modrinth",
+  "project": "yBW8D80W",
+  "versionId": "ksaGCvSu",
+  "version": "4.8.11+1.21.1",
+  "file": "lambdynamiclights-4.8.11+1.21.1.jar",
+  "url": "https://cdn.modrinth.com/data/yBW8D80W/versions/ksaGCvSu/lambdynamiclights-4.8.11%2B1.21.1.jar",
+  "sha1": "7b5afc75a094b4e8a7118f9856eec959b10f2422",
+  "size": 2023375,
+  "side": "client",
+  "dep": false,
+  "requiredBy": []
+ },
+ {
   "id": "leaves-be-gone",
   "title": "Leaves Be Gone",
   "source": "modrinth",
@@ -3403,8 +3418,8 @@
   "dep": true,
   "requiredBy": [
    "betterend-neoforge",
-   "bclib-neoforge",
-   "worldweaver-neoforge"
+   "worldweaver-neoforge",
+   "bclib-neoforge"
   ]
  },
  {

@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.6",
+ "packVersion": "1.1.7",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -11,6 +11,11 @@
   "repurposed-structures-farmers-delight-compat": "server",
   "repurposed-structures-friends-and-foes-compat": "server",
   "biolith": "both"
+ },
+ "skipDeps": {
+  "lambdynamiclights": [
+   "fabric-api"
+  ]
  },
  "prism": {
   "version": "12.0.0",
@@ -29,6 +34,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.7",
+   "date": "2026-12-05",
+   "changes": [
+    "feat: 손에 든 광원으로 주변을 밝히는 LambDynamicLights 추가"
+   ]
+  },
   {
    "version": "1.1.6",
    "date": "2026-12-05",
