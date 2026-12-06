@@ -37,7 +37,7 @@ Wants=network-online.target
 [Service]
 User=mc
 WorkingDirectory=/srv/cosmos
-ExecStart=/usr/bin/java -Xms4G -Xmx${HEAP} -Dneoforge.readTimeout=180 @libraries/net/neoforged/neoforge/21.1.268/unix_args.txt nogui
+ExecStart=/usr/bin/java -Xms4G -Xmx${HEAP} -XX:+UseZGC -XX:+ZGenerational -Xlog:gc*:file=logs/gc.log:time,uptime,level,tags:filecount=5,filesize=20M -Dneoforge.readTimeout=180 @libraries/net/neoforged/neoforge/21.1.268/unix_args.txt nogui
 Restart=always
 RestartSec=30
 SuccessExitStatus=0 143
