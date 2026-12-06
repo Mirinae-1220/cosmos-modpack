@@ -20,7 +20,7 @@
 - 퀘스트 생성 도구: tools/quests/ (v2/SPEC.md 작성 규칙, v2/dsl.py, v2/book_*.py 장별 원고, v2/gen2.py 생성기, v2/check_book.py 검사기, reg.json 아이템과 몹 목록, quests_v1src 원본 퀘스트)
 - 팩 빌드: python tools/pack.py build (manifest.json 갱신)
 - 작업 기록: 커밋 메시지와 디스코드 보고로 남깁니다(별도 작업 일지 파일은 없습니다).
-- 작업 위치: minipc에는 GitHub 푸시 권한이 없으므로 저장소 작업과 푸시는 `ssh mainpc`로 들어가 mainpc의 C:\Users\USER\Documents\github\cosmos-modpack에서 합니다.
+- 작업 위치: minipc에는 GitHub 푸시 권한이 없으므로 저장소 작업과 푸시는 `ssh mainpc`로 들어가 mainpc의 C:\Users\USER\Documents\github\cosmos-modpack에서 합니다. SSH 세션에서도 푸시되도록 이 저장소 전용 배포 키(`C:\Users\USER\.ssh\cosmos_modpack_deploy`, 저장소 git 설정 `core.sshCommand`와 `remote.origin.pushurl`)를 씁니다(2026-12-06). 키와 이 설정은 바꾸거나 다른 곳에 복사하지 않습니다.
 
 ## 3. 절대 규칙
 1. 서버 재시작, 퀘스트 파일 교체, 월드 파일 수정은 접속자가 0명일 때만 합니다. 매번 먼저 콘솔의 `list`로 확인합니다. 접속자가 있으면 다음 예약으로 미룹니다. 서버 콘솔에서 `ftbquests reload`는 쓰지 않습니다(진행이 되돌아갈 수 있습니다).

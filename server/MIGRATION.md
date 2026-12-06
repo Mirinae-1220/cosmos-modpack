@@ -21,10 +21,10 @@
   1. 서버가 꺼져 있으면 켭니다.
   2. 백업이 저장을 꺼 둔 채 중간에 죽었으면(`.save-off-marker`가 20분 넘게 남음) 저장을 다시 켜고, 멈춰 둔 Chunky를 이어 줍니다.
   3. 포트는 열려 있는데 RCON이 3번 연속(약 30분) 답하지 않으면 서버가 멈춘 것으로 보고 java를 끕니다. 재시작 루프가 10초 뒤 다시 켭니다. 이 서버는 `max-tick-time=-1`이라 마인크래프트 자체 감시가 꺼져 있어서 이 장치가 대신합니다.
-  - 한 일은 모두 `C:\cosmos-server\watchdog.log`에 남습니다. 점검 때 이 파일을 봅니다.
+  - 한 일은 모두 `C:\cosmos-server\watchdog.log`에 남습니다. 꺼진 서버를 켠 일은 `server was not running; starting it`으로 남습니다(재시작 루프가 다시 켜는 중일 때는 남기지 않습니다). 파일 첫 줄은 `watchdog log created`이고, 그 뒤 줄이 없으면 아직 아무 일도 없었다는 뜻입니다. 점검 때 이 파일을 봅니다.
   - 서버를 일부러 꺼 둘 때(점검)는 먼저 `C:\cosmos-server\NO_AUTOSTART` 파일을 만들고, 끝나면 지웁니다. 이 파일이 있으면 위 세 가지를 모두 하지 않습니다.
   - 서버 프로세스가 SYSTEM으로 돌기 때문에 `server-start.ps1`, `server-stop.ps1`, `schtasks /run /tn cosmos-server`는 관리자 권한 셸에서만 됩니다. 관리자 권한이 아니면 두 스크립트는 안내만 하고 멈춥니다.
-  - `server-stop.ps1`은 재시작 루프를 끝내고 `stop`을 보낸 뒤, 포트가 닫힐 때까지 최대 3분 기다립니다. "서버가 꺼졌습니다."가 나온 뒤에만 파일을 바꿉니다.
+  - `server-stop.ps1`은 재시작 루프를 끝내고 `stop`을 보낸 뒤, 서버 java가 완전히 끝날 때까지 최대 5분 기다립니다(포트는 저장이 끝나기 몇 초 전에 닫히므로 포트만 보지 않습니다). "서버가 꺼졌습니다."가 나온 뒤에만 파일을 바꿉니다.
   - 방화벽: `cosmos-server java TCP/UDP` 규칙이 C:\cosmos-server\jdk\bin\java.exe를 허용합니다. 게임 포트(TCP 25565, UDP 25565와 24454)만 엽니다(2026-12-06 적용, minipc에서 25565 열림과 RCON 25598 막힘 확인). RCON은 mainpc 안에서만 씁니다(`ssh mainpc` 뒤 127.0.0.1).
 - 친구 접속 주소: `mc.dalbitnest.com`(팩 1.1.17부터 pack/pack.json의 `"server"`). Cloudflare에서 CNAME으로 집 회선 주소 `stellaris.kro.kr`를 가리키고, 프록시는 끔(DNS only)입니다. 서버를 옮길 때는 이 DNS 기록만 바꾸면 되고 런처 배포가 필요 없습니다.
 - 새 호스팅: Contabo VPS 8(24GB RAM, Ubuntu)을 주문했고 본인 확인 대기 중입니다. 개통되면 IP와 root 비밀번호가 주인 메일로 옵니다.
@@ -40,11 +40,12 @@
 - 2026-12-06 08:33: Chunky 사전 생성을 오버월드 반경 8000(중심 0,0), 네더 반경 2000으로 시작했습니다(2-2). 서버가 재시작되어도 이어서 돕니다(continueOnRestart=true). 로그가 넘치지 않게 silent=true입니다.
 - 2026-12-06 10시쯤: SimpleBackups를 하루 한 번 전체 백업과 3시간마다 바뀐 파일만 백업하는 방식으로 바꿨습니다(3번). 이전 설정 사본은 `config\simplebackups-common.toml.bak-20261206`.
 - 2026-12-06 11시쯤(팩 1.1.18): 몹 코인 드롭을 끄고(`lightmanscurrency-common.txt`의 `[loot.entities] enabled=false`), 구조물 상자 코인은 1~2단계(구리, 철)만 남겼습니다. 퀘스트 설명을 고치고 상점 안내를 넣었습니다(글만 바뀜, 퀘스트 ID 그대로). 상점 엔더 진주 4개를 구리 100으로 올렸습니다.
+- 2026-12-06 낮(팩 1.1.20): 잡화점에 고가 상품(구리 1천~1만, 불사의 토템과 마법이 부여된 황금 사과는 하루 1개)을 추가했습니다. 첫날부터 플레이어가 구리 2천~7만 5천어치 코인을 들고 있어서 쓸 곳을 만든 것입니다. 보스 처치 수, ATM 환전, 파티 처치 판정 퀘스트 문구를 고쳤습니다(글만 바뀜). server-stop.ps1이 java 종료까지 기다리고, 감시 스크립트가 서버를 켠 일을 기록합니다.
 - 퀘스트 글 파일만 바꿀 때 주의: 서버가 꺼지면서 퀘스트 파일을 다시 저장할 수 있으니, 파일 교체는 서버가 완전히 꺼진 뒤에 합니다(아래 순서의 3번 뒤).
 - 앞으로 서버 파일을 바꿀 때 순서:
   1. 0번 명령으로 `list`를 보내 접속자 0명 확인
   2. `New-Item C:\cosmos-server\NO_AUTOSTART`
-  3. 관리자 셸에서 `powershell -NoProfile -ExecutionPolicy Bypass -File C:\cosmos-server\server-stop.ps1`, "서버가 꺼졌습니다." 확인. 3분이 지나도 안 꺼지면 멈추고 보고합니다.
+  3. 관리자 셸에서 `powershell -NoProfile -ExecutionPolicy Bypass -File C:\cosmos-server\server-stop.ps1`, "서버가 꺼졌습니다." 확인. 5분이 지나도 안 꺼지면 멈추고 보고합니다.
   4. 파일 교체
   5. `Remove-Item C:\cosmos-server\NO_AUTOSTART`
   6. `schtasks /run /tn cosmos-server`(관리자 셸) 또는 10분 기다림
@@ -62,7 +63,7 @@
 - 상점 ID(cosmos_general, cosmos_buyer)는 바꾸지 않습니다. 바꾸면 하루 제한 기록이 초기화됩니다.
 - 플레이어는 거래 단말기(블록 또는 휴대용, 제작 가능)나 `/lcterminal` 명령으로 상점을 엽니다. `/lcterminal`은 `config\lightmanscurrency-server.txt`의 `lcterminalCommand=true`로 켜 두었습니다(저장소에는 없는 서버 설정입니다).
 - 가격 기준: 구리 코인 1개는 주조기에서 구리 주괴 1개로 만듭니다. 철 코인 = 구리 10개, 금 코인 = 구리 100개. 퀘스트 전체 보상은 한 사람당 약 구리 24만 개어치입니다.
-  - 잡화점(cosmos_general): 코인을 쓰는 곳입니다. 진행을 건너뛰게 하는 물건(보스 전리품, 네더라이트, 겉날개, 수선 등)은 팔지 않습니다.
+  - 잡화점(cosmos_general): 코인을 쓰는 곳입니다. 진행을 건너뛰게 하는 물건(보스 전리품, 네더라이트, 겉날개, 수선 등)은 팔지 않습니다. 구리 1천 이상 상품(머리, 갑옷 장식 형판, 웨이스톤, 바다의 심장, 불사의 토템, 마법이 부여된 황금 사과 등)은 퀘스트로 모인 큰 코인을 쓰게 하려고 넣었습니다(2026-12-06 첫날 보유량 구리 2천~7만 5천어치).
   - 매입소(cosmos_buyer): 농작물과 몹 전리품을 소량의 코인(철 코인)으로 삽니다. 거래마다 한 사람당 하루 2번까지라 무한 돈벌이가 되지 않습니다.
 
 ## 2-2. 사전 생성 단계 확대 (Iris 담당)
@@ -111,7 +112,7 @@
 
 - 서버가 계속 켜졌다 꺼짐: `console-hidden.log`에 `Starting server...`가 1시간 안에 3번 넘게 나오면 `NO_AUTOSTART`를 만들고 server-stop.ps1, `crash-reports`의 최신 파일과 latest.log 끝부분을 보고합니다. 직전에 바꾼 파일이 있으면 되돌린 뒤 NO_AUTOSTART를 지웁니다.
 - 서버가 멈춤: 감시 스크립트가 30분 안에 java를 끕니다. watchdog.log에 기록이 반복되면 보고합니다.
-- 월드 손상(청크가 깨짐, 접속하면 튕김): 주인 승인 뒤에만 복원합니다. 순서: 접속자 0명 확인, NO_AUTOSTART, server-stop.ps1, `Rename-Item C:\cosmos-server cosmos-server.bad-<날짜>`, 해시를 확인한 최신 tar를 새 `C:\cosmos-server`에 풀기, SimpleBackups에 더 최근 시점이 있으면 그 zip의 world로 교체(전체 zip을 먼저 풀고, 그 뒤 바뀐 파일 zip을 덮어씀), NO_AUTOSTART 지우기, schtasks /run.
+- 월드 손상(청크가 깨짐, 접속하면 튕김): 주인 승인 뒤에만 복원합니다. 순서: 접속자 0명 확인, NO_AUTOSTART, server-stop.ps1, `Rename-Item C:\cosmos-server cosmos-server.bad-<날짜>`, `New-Item -ItemType Directory C:\cosmos-server` 후 바로 `New-Item C:\cosmos-server\NO_AUTOSTART`(NO_AUTOSTART는 이름을 바꾼 옛 폴더로 따라가므로, 새 폴더에 다시 만들지 않으면 푸는 도중 감시 스크립트가 서버를 켭니다), 해시를 확인한 최신 tar를 새 `C:\cosmos-server`에 풀기, SimpleBackups에 더 최근 시점이 있으면 그 zip의 world로 교체(전체 zip을 먼저 풀고, 그 뒤 바뀐 파일 zip을 덮어씀), NO_AUTOSTART 지우기, schtasks /run.
 - 디스크: 매주 mainpc C:와 minipc C: 남은 공간을 봅니다. 50GB 아래면 보고합니다.
 - 정전: 두 PC가 전기가 돌아오면 스스로 켜지려면 BIOS의 "전원 복구 시 켜짐" 설정이 필요합니다(주인이 해야 하는 일, 아직 확인 안 됨). PC가 켜지지 않으면 집에 있는 사람에게 전원 버튼을 부탁하도록 주인에게 알립니다.
 
@@ -153,3 +154,4 @@
 - 매일(예약 권장): 서버 포트 25565가 열려 있는지, `watchdog.log`에 새 기록이 있는지, `backup-status.json`이 success이고 completedAt이 하루 안쪽인지 봅니다. 이상만 보고합니다.
 - 매주: 위 내용과 함께 2-2 사전 생성 점검, 3-1 디스크 점검, latest.log의 `Can't keep up` 빈도, crash-reports를 봅니다. 푸시하지 않은 퀘스트 커밋이 남아 있으면 2번 순서로 서버에 반영한 뒤 푸시합니다.
 - 분기: IRIS_PROMPT 5번의 퀘스트 장 추가.
+- Iris 예약: 다음 회차는 실행할 때마다 다시 등록합니다. 주간 점검은 '7일 뒤'가 아니라 달력상 다음 월요일로 잡습니다. 분기 퀘스트 예약은 다음 회차(3, 6, 9, 12월 1일)까지 30일 이하로 남았을 때 매일 점검이나 주간 점검이 등록합니다. Iris 예약 표식은 60일 뒤 지워져서, 그보다 먼 예약은 실행되지 않고 버려집니다(2026-12-06 Iris 코드로 확인).

@@ -1,5 +1,5 @@
 ﻿# Stops the server for good: ends the auto-restart loop, then sends "stop" over RCON so the world is saved,
-# and waits (up to 3 minutes) until the server has really closed. Needs an admin shell: the loop runs as SYSTEM,
+# and waits (up to 5 minutes) until the server's java process has exited (the world is fully saved only then). Needs an admin shell: the loop runs as SYSTEM,
 # and a non-admin shell cannot end it, so the server would come back 10 seconds later.
 # To keep it off for maintenance, also create NO_AUTOSTART in this folder first (the scheduled task restarts it otherwise).
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -32,14 +32,16 @@ function Send-Packet($stream, [int]$id, [int]$type, [string]$body) {
 }
 function Read-Packet($stream) {
     $head = New-Object byte[] 4
-    $n = 0; while ($n -lt 4) { $n += $stream.Read($head, $n, 4 - $n) }
+    $n = 0; while ($n -lt 4) { $r = $stream.Read($head, $n, 4 - $n); if ($r -le 0) { throw 'RCON 연결이 끊겼습니다.' }; $n += $r }
     $len = [BitConverter]::ToInt32($head, 0)
     $rest = New-Object byte[] $len
-    $n = 0; while ($n -lt $len) { $n += $stream.Read($rest, $n, $len - $n) }
+    $n = 0; while ($n -lt $len) { $r = $stream.Read($rest, $n, $len - $n); if ($r -le 0) { throw 'RCON 연결이 끊겼습니다.' }; $n += $r }
     return [BitConverter]::ToInt32($rest, 0)
 }
 try {
     $client = New-Object Net.Sockets.TcpClient('127.0.0.1', [int]$props['rcon.port'])
+    $client.ReceiveTimeout = 15000   # a hung server must not block this script forever
+    $client.SendTimeout = 15000
     $s = $client.GetStream()
     Send-Packet $s 1 3 $props['rcon.password']
     if ((Read-Packet $s) -eq -1) { throw "RCON 비밀번호가 맞지 않습니다." }
@@ -51,11 +53,16 @@ try {
 } catch {
     Write-Host "서버에 연결하지 못했습니다. 이미 꺼져 있을 수 있습니다. ($($_.Exception.Message))"
 }
-# wait until the world is saved and the port is closed, so files are not swapped under a running server
-$deadline = (Get-Date).AddMinutes(3)
-while ((Get-Date) -lt $deadline -and (Get-NetTCPConnection -LocalPort ([int]$props['server-port']) -State Listen -ErrorAction SilentlyContinue)) { Start-Sleep -Seconds 5 }
-if (Get-NetTCPConnection -LocalPort ([int]$props['server-port']) -State Listen -ErrorAction SilentlyContinue) {
-    Write-Host "3분이 지나도 서버가 꺼지지 않았습니다. 파일을 바꾸지 말고 로그를 확인하십시오."
+# wait until java has exited, so files are not swapped under a running server. The port closes a few seconds
+# before the last chunks and quest files are written, so the port alone is not enough.
+function Test-ServerRunning {
+    $java = Get-CimInstance Win32_Process -Filter "Name='java.exe'" | Where-Object { $_.ExecutablePath -eq "$dir\jdk\bin\java.exe" }
+    return [bool]$java -or [bool](Get-NetTCPConnection -LocalPort ([int]$props['server-port']) -State Listen -ErrorAction SilentlyContinue)
+}
+$deadline = (Get-Date).AddMinutes(5)
+while ((Get-Date) -lt $deadline -and (Test-ServerRunning)) { Start-Sleep -Seconds 5 }
+if (Test-ServerRunning) {
+    Write-Host "5분이 지나도 서버가 꺼지지 않았습니다. 파일을 바꾸지 말고 로그를 확인하십시오."
     exit 2
 }
 Write-Host "서버가 꺼졌습니다."

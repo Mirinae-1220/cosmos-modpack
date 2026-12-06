@@ -9,6 +9,8 @@ $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (Test-Path "$dir\NO_AUTOSTART") { exit 0 }
 $log = Join-Path $dir 'watchdog.log'
 function Write-Log([string]$text) { Add-Content -Path $log -Value ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $text) -Encoding UTF8 }
+# an empty log means nothing has happened yet; create it so a missing file is never mistaken for that
+if (-not (Test-Path $log)) { Write-Log 'watchdog log created' }
 
 $props = @{}
 Get-Content "$dir\server.properties" | Where-Object { $_ -match '^[^#].*=' } | ForEach-Object {
@@ -64,6 +66,8 @@ function Test-BackupRunning {
 $listening = [bool](Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue)
 if (-not $listening) {
     Remove-Item (Join-Path $dir '.watchdog-fails') -ErrorAction SilentlyContinue
+    $loop = Get-CimInstance Win32_Process -Filter "Name='cmd.exe'" | Where-Object { $_.CommandLine -like "*$dir\run-server.bat*" }
+    if (-not $loop) { Write-Log 'server was not running; starting it' }   # with the loop alive it is only booting or restarting
     & "$dir\server-start.ps1"
     exit 0
 }
