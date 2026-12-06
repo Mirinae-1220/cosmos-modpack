@@ -61,7 +61,8 @@ while ($true) {
 
 Write-Output ("AFK for {0}+ min: {1}" -f $IdleMinutes, ($ps -join ', '))
 if ($DryRun) { exit 0 }
-[void](Rcon 'tellraw @a {"text":"[서버] 1분 뒤 점검을 위해 서버를 재시작합니다. 자리에 있다면 조금 움직여 주세요.","color":"yellow"}')
+# say, not tellraw: Windows PowerShell 5.1 strips the double quotes of JSON passed to python, which breaks tellraw
+[void](Rcon 'say 1분 뒤 점검을 위해 서버를 재시작합니다. 자리에 있다면 조금 움직여 주세요.')
 Start-Sleep -Seconds 60
 $ps = Sample
 if ($ps -is [string]) { Write-Output "after warning: $ps"; exit $(if ($ps -eq 'rcon') { 2 } else { 1 }) }
