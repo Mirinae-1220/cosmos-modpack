@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.18",
+ "packVersion": "1.1.19",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.19",
+   "date": "2026-12-06",
+   "changes": [
+    "fix: 서버 상점 이름을 잡화점과 매입소로 변경"
+   ]
+  },
   {
    "version": "1.1.18",
    "date": "2026-12-06",
@@ -96,19 +103,9 @@
    "changes": [
     "fix: 퀘스트 속 1년 표현 정리"
    ]
-  },
-  {
-   "version": "1.1.9",
-   "date": "2026-12-05",
-   "changes": [
-    "fix: 보스와 약탈자 처치 퀘스트가 좀비로 인정되던 문제 수정",
-    "fix: 퀘스트북 장 순서 수정",
-    "fix: 바닐라와 겹치거나 틀린 번역 이름 수정",
-    "fix: 사망 패널티 코인 거스름돈이 사망 지점에 떨어지던 문제 수정"
-   ]
   }
  ],
- "generated": "2026-12-06T01:04:29Z",
+ "generated": "2026-12-06T01:33:17Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2177,16 +2174,16 @@
   {
    "path": "config/ftbquests/quests/lang/en_us.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/en_us.snbt",
-   "sha1": "453cea8e0c6aa6552530ff6aa734e517c10a6d01",
-   "size": 252099,
+   "sha1": "fe6ecba2804cad7e212058c0ea2ea26013289bf5",
+   "size": 252021,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/lang/ko_kr.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/ko_kr.snbt",
-   "sha1": "453cea8e0c6aa6552530ff6aa734e517c10a6d01",
-   "size": 252099,
+   "sha1": "fe6ecba2804cad7e212058c0ea2ea26013289bf5",
+   "size": 252021,
    "side": "both",
    "kind": "config"
   },

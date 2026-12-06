@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.18",
+ "packVersion": "1.1.19",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -34,6 +34,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.19",
+   "date": "2026-12-06",
+   "changes": [
+    "fix: 서버 상점 이름을 잡화점과 매입소로 변경"
+   ]
+  },
   {
    "version": "1.1.18",
    "date": "2026-12-06",

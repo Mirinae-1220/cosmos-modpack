@@ -1,7 +1,7 @@
 # Builds the server shop: config/lightmanscurrency/PersistentTraders.json (Lightman's Currency 2.3.0.6).
 # Two creative network traders, reached from a Trading Terminal (block, portable item or /lcterminal):
-#   cosmos_general  sells convenience items for coins (a coin sink, nothing that skips progression)
-#   cosmos_buyer    buys bulk farm and mob goods for small change, each trade 2 times per player per day
+#   cosmos_general (잡화점) sells convenience items for coins (a coin sink, nothing that skips progression)
+#   cosmos_buyer (매입소) buys bulk farm and mob goods for small change, each trade 2 times per player per day
 # Prices in copper coins (1 copper coin = 1 copper ingot via the mint; iron = 10, gold = 100).
 # Usage: python gen_shop.py <output PersistentTraders.json>
 import json
@@ -84,11 +84,11 @@ PURCHASE = [
 
 def build():
     general = {
-        'Type': 'lightmanscurrency:item_trader', 'ID': 'cosmos_general', 'Name': '코스모스 잡화점', 'OwnerName': 'COSMOS',
+        'Type': 'lightmanscurrency:item_trader', 'ID': 'cosmos_general', 'Name': '잡화점', 'OwnerName': '서버',
         'Trades': [trade('SALE', i, n, p, d) for i, n, p, d in SALE],
     }
     buyer = {
-        'Type': 'lightmanscurrency:item_trader', 'ID': 'cosmos_buyer', 'Name': '코스모스 매입소', 'OwnerName': 'COSMOS',
+        'Type': 'lightmanscurrency:item_trader', 'ID': 'cosmos_buyer', 'Name': '매입소', 'OwnerName': '서버',
         'Trades': [trade('PURCHASE', i, n, p, 2) for i, n, p in PURCHASE],
     }
     return {'Traders': [general, buyer], 'Auctions': []}
