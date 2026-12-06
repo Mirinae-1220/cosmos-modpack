@@ -15,7 +15,7 @@
     - 로그인 정보와 주소는 VPS의 `/root/.config/cosmos-nas/`(권한 0600)에만 있고, 출력하거나 복사하지 않습니다. 바꿀 때는 주인이 `/srv/cosmos-ops/set-nas-password.sh admin`을 직접 실행합니다. NAS 주소는 공개 저장소와 디스코드에 쓰지 않습니다.
     - NAS는 외부 접속을 한국과 VPS IP만 허용합니다. 공유기 포트포워드(외부 28080 → NAS 80)로 열려 있습니다. NAS, 공유기 설정과 `/root/.config/cosmos-nas`는 주인에게 묻고 바꿉니다.
     - `push-nas.sh`는 snapshot.sh가 만드는 이름과 위치에 기댑니다. 둘 중 하나를 바꾸면 다른 쪽도 맞춥니다.
-    - snapshot.sh는 지금 minipc의 오프사이트 백업 작업이 매일 06:10에 부를 때만 돕니다. minipc가 꺼져 있으면 새 tar가 없으니 NAS에도 새 백업이 올라가지 않습니다(push-nas.sh는 이미 올린 파일이면 건너뜀). `nas-push-status.json`의 archive 날짜가 하루 넘게 그대로면 보고합니다.
+    - 백업 tar는 VPS가 스스로 만듭니다: timer `cosmos-snapshot.timer`가 매일 06:00에 snapshot.sh를 실행합니다(서비스 `cosmos`가 enabled일 때만, 대기 상태에서는 건너뜀). minipc가 꺼져 있어도 06:00 백업과 07:10 NAS 업로드가 돕니다. `nas-push-status.json`의 archive 날짜가 하루 넘게 그대로면 보고합니다.
     - minipc의 예약 작업(S4U)과 SSH 세션은 NAS 공유 폴더에 접근하지 못합니다(저장된 자격 증명을 못 씀). 그래서 NAS 복사는 VPS가 직접 합니다. minipc 백업 결과의 `"nas":"unavailable"`은 정상입니다.
   - 방화벽: 22, 25565(TCP/UDP), 24454(UDP)만 열려 있습니다. RCON 25598은 VPS 안에서만 씁니다.
   - 시간대는 한국 시간입니다. 주인이 VPS에 다른 서비스도 올릴 예정이니 마크 서버 메모리를 더 올리지 않습니다.
@@ -24,7 +24,7 @@
   2. mainpc에서 서버 폴더를 tar로 묶습니다(snapshot.ps1과 같은 제외 목록). minipc가 받아 와서 `scp`로 VPS `/srv/`에 올립니다.
   3. VPS: `systemctl stop cosmos`, `/srv/cosmos`를 비우고 tar를 풀기, `rm -rf /srv/cosmos/jdk`, `chown -R mc:mc /srv/cosmos`, `systemctl enable --now cosmos`, latest.log에서 `Done (`와 `Loaded ... quests` 확인.
   4. 주인에게 Cloudflare `mc` 기록을 VPS IP의 A 기록(DNS only)으로 바꿔 달라고 부탁합니다.
-  5. minipc `C:\cosmos-mc\ops\offsite-backup.local.json`에 `"serverKind": "linux"`, `"mainHost": "cosmos-vps"`, `"identity": "C:\\Users\\USER\\.ssh\\cosmos_contabo"`를 넣습니다. 다음 백업부터 VPS에서 받아 옵니다.
+  5. 백업은 VPS가 혼자 합니다(06:00 tar, 07:10 NAS 업로드). minipc의 예약 작업 "COSMOS Minecraft offsite backup"은 주인 결정(2026-12-06)에 따라 지웁니다. offsite-backup.ps1의 linux 모드(`"serverKind": "linux"`, `"mainHost": "cosmos-vps"`)는 필요할 때 VPS 백업을 minipc로 손으로 받아 오는 용도로만 남깁니다.
   6. Iris 작업(점검, 퀘스트 반영, 푸시)을 VPS 기준으로 바꿉니다. 저장소 작업과 푸시를 어디서 할지(VPS에 저장소와 배포 키)는 주인 승인 뒤에 정합니다.
   7. mainpc는 NO_AUTOSTART를 둔 채로 주인이 끌 때까지 그대로 둡니다.
 
