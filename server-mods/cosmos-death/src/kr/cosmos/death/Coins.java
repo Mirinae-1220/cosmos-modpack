@@ -6,6 +6,7 @@ import io.github.lightman314.lightmanscurrency.api.money.bank.IBankAccount;
 import io.github.lightman314.lightmanscurrency.api.money.bank.reference.BankReference;
 import io.github.lightman314.lightmanscurrency.api.money.bank.reference.builtin.PlayerBankReference;
 import io.github.lightman314.lightmanscurrency.api.money.value.MoneyValue;
+import io.github.lightman314.lightmanscurrency.api.money.value.builtin.CoinValue;
 import io.github.lightman314.lightmanscurrency.common.gamerule.ModGameRules;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -71,6 +72,9 @@ final class Coins {
         IBankAccount account = ref == null ? null : ref.get();
         if (account != null) {
             for (MoneyValue value : List.copyOf(account.getMoneyStorage().allValues())) {
+                if (!isCoin(value)) {
+                    continue;
+                }
                 MoneyValue cut = value.percentageOfValue(percent);
                 if (!cut.isEmpty()) {
                     add(lost, account.withdrawMoney(cut));
@@ -103,8 +107,19 @@ final class Coins {
         return true;
     }
 
+    /**
+     * Lightman's Currency also defines an "emeralds" money chain (emeralds and emerald blocks count as money in its
+     * money handlers). Those are trade goods here, not coins, so the death cut leaves them alone.
+     */
+    static boolean isCoin(MoneyValue value) {
+        return !(value instanceof CoinValue coin) || !"emeralds".equals(coin.getChain());
+    }
+
     private static void takeFrom(IMoneyHandler handler, int percent, List<MoneyValue> lost) {
         for (MoneyValue value : List.copyOf(handler.getStoredMoney().allValues())) {
+            if (!isCoin(value)) {
+                continue;
+            }
             MoneyValue cut = value.percentageOfValue(percent);
             if (cut.isEmpty()) {
                 continue;

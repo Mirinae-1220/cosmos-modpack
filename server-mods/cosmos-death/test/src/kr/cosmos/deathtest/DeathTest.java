@@ -362,6 +362,7 @@ public final class DeathTest {
         p.setItemSlot(EquipmentSlot.OFFHAND, shield);
         inv.setItem(5, coins("lightmanscurrency:coin_gold", 1));       // loose coin: 20% cut forces change
         for (int i = 6; i < 36; i++) inv.setItem(i, new ItemStack(Items.DIRT, 64));
+        inv.setItem(6, new ItemStack(Items.EMERALD, 10));                // emeralds are a money chain in LC but not coins: must stay
         p.experienceLevel = 30;
         p.totalExperience = 1395;
         // wallet with coins
@@ -411,6 +412,10 @@ public final class DeathTest {
             sb.append("bank after=").append(acc.getMoneyStorage().getAllValueText().getString()).append(" (want 8 gold)\n");
             acc.withdrawMoney(acc.getMoneyStorage().allValues().get(0));
         }
+        if (inv.getItem(6).getItem() != Items.EMERALD || inv.getItem(6).getCount() != 10) {
+            throw new IllegalStateException("Emeralds were cut: " + inv.getItem(6));
+        }
+        sb.append("emeralds=").append(inv.getItem(6).getCount()).append(" (want 10)\n");
         String out = sb.toString();
         com.mojang.logging.LogUtils.getLogger().info("CDTEST\n{}", out);
         return out;
