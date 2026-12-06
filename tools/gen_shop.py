@@ -31,7 +31,7 @@ SALE = [
     # item, count, price in copper, per-player daily limit
     ('minecraft:name_tag', 1, 200, None),
     ('minecraft:saddle', 1, 200, None),
-    ('minecraft:ender_pearl', 4, 60, None),
+    ('minecraft:ender_pearl', 4, 100, None),
     ('minecraft:experience_bottle', 16, 300, 2),
     ('minecraft:slime_ball', 8, 50, None),
     ('minecraft:sponge', 1, 100, None),

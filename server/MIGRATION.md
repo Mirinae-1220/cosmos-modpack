@@ -39,6 +39,8 @@
 - 2026-12-06 08:17: 서버 상점을 넣고 `/lcterminal` 명령을 켰습니다(서버 재시작). 이전 설정 사본은 `config\lightmanscurrency\PersistentTraders.json.bak-20261206`, `config\lightmanscurrency-server.txt.bak-20261206`.
 - 2026-12-06 08:33: Chunky 사전 생성을 오버월드 반경 8000(중심 0,0), 네더 반경 2000으로 시작했습니다(2-2). 서버가 재시작되어도 이어서 돕니다(continueOnRestart=true). 로그가 넘치지 않게 silent=true입니다.
 - 2026-12-06 10시쯤: SimpleBackups를 하루 한 번 전체 백업과 3시간마다 바뀐 파일만 백업하는 방식으로 바꿨습니다(3번). 이전 설정 사본은 `config\simplebackups-common.toml.bak-20261206`.
+- 2026-12-06 11시쯤(팩 1.1.18): 몹 코인 드롭을 끄고(`lightmanscurrency-common.txt`의 `[loot.entities] enabled=false`), 구조물 상자 코인은 1~2단계(구리, 철)만 남겼습니다. 퀘스트 설명을 고치고 상점 안내를 넣었습니다(글만 바뀜, 퀘스트 ID 그대로). 상점 엔더 진주 4개를 구리 100으로 올렸습니다.
+- 퀘스트 글 파일만 바꿀 때 주의: 서버가 꺼지면서 퀘스트 파일을 다시 저장할 수 있으니, 파일 교체는 서버가 완전히 꺼진 뒤에 합니다(아래 순서의 3번 뒤).
 - 앞으로 서버 파일을 바꿀 때 순서:
   1. 0번 명령으로 `list`를 보내 접속자 0명 확인
   2. `New-Item C:\cosmos-server\NO_AUTOSTART`

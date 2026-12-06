@@ -146,7 +146,7 @@ def reward(spec, base, idx):
         cat, _, n = rest.partition("*")
         r.update(type="command", command=f"/puffish_skills points add {{p}} puffish_skills:{cat} {int(n or 1)}",
                  elevate_perms=True, silent=True, permission_level=2)
-        lang[f"reward.{r['id']}.title"] = f"기술 포인트 +{int(n or 1)} ({ {'combat': '전투', 'mining': '채광', 'life': '생활', 'exploration': '탐험'}[cat] })"
+        lang[f"reward.{r['id']}.title"] = f"스킬 포인트 +{int(n or 1)} ({ {'combat': '전투', 'mining': '채광', 'life': '생활', 'exploration': '탐험'}[cat] })"
     else:
         raise ValueError(spec)
     return r

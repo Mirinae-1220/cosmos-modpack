@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.17",
+ "packVersion": "1.1.18",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -34,6 +34,16 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.18",
+   "date": "2026-12-06",
+   "changes": [
+    "fix: 몹 코인 드롭을 끄고 구조물 상자 코인을 구리와 철 정도로 줄임",
+    "feat: 퀘스트북에 서버 상점(/lcterminal) 안내 추가",
+    "fix: 사망 패널티, 코인 얻는 방법, 사전 생성 범위 등 낡은 퀘스트 설명 수정",
+    "fix: 상점 엔더 진주 가격 조정"
+   ]
+  },
   {
    "version": "1.1.17",
    "date": "2026-12-06",

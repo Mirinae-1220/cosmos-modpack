@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.17",
+ "packVersion": "1.1.18",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,16 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.18",
+   "date": "2026-12-06",
+   "changes": [
+    "fix: 몹 코인 드롭을 끄고 구조물 상자 코인을 구리와 철 정도로 줄임",
+    "feat: 퀘스트북에 서버 상점(/lcterminal) 안내 추가",
+    "fix: 사망 패널티, 코인 얻는 방법, 사전 생성 범위 등 낡은 퀘스트 설명 수정",
+    "fix: 상점 엔더 진주 가격 조정"
+   ]
+  },
   {
    "version": "1.1.17",
    "date": "2026-12-06",
@@ -96,16 +106,9 @@
     "fix: 바닐라와 겹치거나 틀린 번역 이름 수정",
     "fix: 사망 패널티 코인 거스름돈이 사망 지점에 떨어지던 문제 수정"
    ]
-  },
-  {
-   "version": "1.1.8",
-   "date": "2026-12-05",
-   "changes": [
-    "fix: 드래곤 뼈 활과 화살 이름이 뒤바뀐 문제 수정"
-   ]
   }
  ],
- "generated": "2026-12-06T01:01:38Z",
+ "generated": "2026-12-06T01:04:29Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2174,16 +2177,16 @@
   {
    "path": "config/ftbquests/quests/lang/en_us.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/en_us.snbt",
-   "sha1": "21e711e1cc239aa35ebd1920b85fd8345d20a413",
-   "size": 251417,
+   "sha1": "453cea8e0c6aa6552530ff6aa734e517c10a6d01",
+   "size": 252099,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/lang/ko_kr.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/ko_kr.snbt",
-   "sha1": "21e711e1cc239aa35ebd1920b85fd8345d20a413",
-   "size": 251417,
+   "sha1": "453cea8e0c6aa6552530ff6aa734e517c10a6d01",
+   "size": 252099,
    "side": "both",
    "kind": "config"
   },
@@ -2350,8 +2353,8 @@
   {
    "path": "config/lightmanscurrency-common.txt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/config/lightmanscurrency-common.txt",
-   "sha1": "b3cc64e8995fd99f815c6c3ce33c597b5ec8bff9",
-   "size": 16953,
+   "sha1": "0219d6034c20816ac4111bc76c93e9c9a09b38ea",
+   "size": 16956,
    "side": "server",
    "kind": "config"
   },
