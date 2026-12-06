@@ -426,7 +426,7 @@ impl Core {
         let tmp = self.home.join("cosmos.new.exe");
         net::download(&url, &tmp, &s(l, "sha256"), Algo::Sha256, &|_| {})?;
         let cmd = format!(
-            "/c for /L %i in (1,1,15) do @(ping 127.0.0.1 -n 3 > nul & move /y \"{t}\" \"{e}\" > nul 2>&1 && (start \"\" \"{e}\" & exit)) & start \"\" \"{e}\"",
+            "/c (for /L %i in (1,1,15) do @(ping 127.0.0.1 -n 3 > nul & move /y \"{t}\" \"{e}\" > nul 2>&1 && (start \"\" \"{e}\" & exit))) & start \"\" \"{e}\"",
             t = tmp.display(),
             e = exe.display()
         );
@@ -687,7 +687,7 @@ impl Core {
             let done = AtomicI64::new(0);
             let count = AtomicUsize::new(0);
             let next = AtomicUsize::new(0);
-            let errors: Mutex<Vec<String>> = Mutex::new(Vec::new());
+            let errors: Mutex<Vec<(String, String)>> = Mutex::new(Vec::new());
             std::thread::scope(|scope| {
                 for _ in 0..4 {
                     scope.spawn(|| loop {
@@ -708,17 +708,20 @@ impl Core {
                                 self.status(format!("파일 받는 중  {} / {}", c, todo.len()));
                                 self.log(format!("받았습니다: {}", f.path));
                             }
-                            Err(e) => errors.lock().unwrap().push(format!("{}: {}", f.path, e)),
+                            Err(e) => errors.lock().unwrap().push((f.path.clone(), e.to_string())),
                         }
                     });
                 }
             });
             let errors = errors.into_inner().unwrap();
             if !errors.is_empty() {
-                for e in &errors {
-                    self.log(format!("받지 못했습니다: {}", e));
+                for (p, e) in &errors {
+                    self.log(format!("받지 못했습니다: {}: {}", p, e));
                 }
-                self.save_state(&state_path, &mut state, &files.iter().map(|f| (f.path.clone(), f.sha1.clone(), f.kind.clone())).collect::<Vec<_>>());
+                // a file that failed to download may still exist in its old form; recording it with the new sha1
+                // would make the next start skip it, so only the files that did not fail are recorded
+                let failed: HashSet<&str> = errors.iter().map(|(p, _)| p.as_str()).collect();
+                self.save_state(&state_path, &mut state, &files.iter().filter(|f| !failed.contains(f.path.as_str())).map(|f| (f.path.clone(), f.sha1.clone(), f.kind.clone())).collect::<Vec<_>>());
                 return Err(format!("{}개 파일을 받지 못했습니다.", errors.len()));
             }
         }
