@@ -34,14 +34,26 @@ $name = 'cosmos-server-' + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.tar'
 $tar = Join-Path $Stage (([Guid]::NewGuid().ToString('N')) + '.tar')
 try {
     $lock = [IO.File]::Open((Join-Path $Server '.snapshot.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
+    # leftovers of a run that was killed (a stage tar or a half-copied .partial is as big as the world)
+    Get-ChildItem -LiteralPath $Stage -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^[0-9a-f]{32}\.tar$' -and $_.LastWriteTime -lt (Get-Date).AddHours(-2) } | Remove-Item -Force
+    foreach ($d in $Dest) { Get-ChildItem -LiteralPath $d -Filter '*.partial' -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -lt (Get-Date).AddHours(-2) } | Remove-Item -Force }
+    # .save-off-marker exists only between save-off and a confirmed save-on. If this process is killed in between (SSH drop),
+    # server-watchdog.ps1 (SYSTEM, every 10 min) turns saving back on after 20 minutes and resumes Chunky when chunky=1.
+    $marker = Join-Path $Server '.save-off-marker'
+    $staleChunky = (Test-Path -LiteralPath $marker) -and ((Get-Content -LiteralPath $marker -Raw) -match 'chunky=1')
     $online = [bool](Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue)
+    $savedOn = $false
     try {
         if ($online) {
             $restoreSaving = $true
+            Set-Content -LiteralPath $marker -Value 'chunky=0' -Encoding ascii
             # Chunky keeps writing region files even with saving off, and tar fails on a file that changes while it reads.
-            # Pause it while packing; "No tasks running" leaves nothing to resume.
+            # Pause it while packing; "No tasks running" leaves nothing to resume unless an interrupted run had paused it.
             $response = Invoke-SnapshotRcon 'chunky pause'
-            if ($response -match 'paused') { $chunkyPaused = $true }
+            if ($response -match 'paused' -or $staleChunky) {
+                $chunkyPaused = $true
+                Set-Content -LiteralPath $marker -Value 'chunky=1' -Encoding ascii
+            }
             $response = Invoke-SnapshotRcon 'save-off'
             if ($response -match 'already') {
                 # Nothing on this server turns saving off on purpose. "Already off" means an earlier snapshot was killed
@@ -57,7 +69,7 @@ try {
         for ($attempt = 1; ; $attempt++) {
             $previousPreference = $ErrorActionPreference
             $ErrorActionPreference = 'Continue'
-            $tarOutput = @(& tar -cf $tar -C $Server --exclude=./simplebackups --exclude=./backups-manual --exclude=./logs --exclude=./crash-reports --exclude=./.snapshot.lock --exclude=session.lock . 2>&1)
+            $tarOutput = @(& tar -cf $tar -C $Server --exclude=./simplebackups --exclude=./backups-manual --exclude=./logs --exclude=./crash-reports --exclude=./.snapshot.lock --exclude=./.save-off-marker --exclude=./.watchdog-fails --exclude=session.lock . 2>&1)
             $tarCode = $LASTEXITCODE
             $ErrorActionPreference = $previousPreference
             if ($tarCode -eq 0) { break }
@@ -70,9 +82,11 @@ try {
             if ($restoreSaving) {
                 $response = Invoke-SnapshotRcon 'save-on'
                 if ($response -notmatch 'enabled|already') { throw 'The server did not confirm save-on' }
+                $savedOn = $true
             }
         } finally {
             if ($chunkyPaused) { [void](Invoke-SnapshotRcon 'chunky continue') }
+            if ($savedOn) { Remove-Item -LiteralPath $marker -Force -ErrorAction SilentlyContinue }
         }
     }
     $hash = (Get-FileHash -LiteralPath $tar -Algorithm SHA256).Hash

@@ -38,7 +38,7 @@ Wants=network-online.target
 User=mc
 WorkingDirectory=/srv/cosmos
 ExecStart=/usr/bin/java -Xms4G -Xmx${HEAP} -Dneoforge.readTimeout=180 @libraries/net/neoforged/neoforge/21.1.268/unix_args.txt nogui
-Restart=on-failure
+Restart=always
 RestartSec=30
 SuccessExitStatus=0 143
 TimeoutStopSec=180

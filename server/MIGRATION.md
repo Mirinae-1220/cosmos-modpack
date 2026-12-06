@@ -1,94 +1,123 @@
 # cosmos 서버 운영과 이전 안내 (Iris용)
 
 주인은 2026-12-06부터 약 20개월 동안 휴대폰으로만 연락할 수 있습니다. 이 문서만 보고 혼자 진행할 수 있게 썼습니다. 확실하지 않으면 멈추고 디스코드로 주인에게 묻습니다. IRIS_PROMPT의 절대 규칙(접속자 0명일 때만 재시작, `ftbquests reload` 금지, 비밀 정보 공개 금지)이 여기에도 그대로 적용됩니다.
+이 문서와 server/IRIS_PROMPT.md가 기준입니다. C:\cosmos-server\CODEX_HANDOFF.md는 2026-12-06 아침의 과거 기록이라, 내용이 다르면 이 문서를 따릅니다.
+
+## 0. 자주 쓰는 명령 (mainpc, PowerShell)
+
+- RCON 명령 보내기(예: 접속자 확인):
+  ```powershell
+  $env:RCON_PASSWORD = ((Select-String '^rcon.password=' C:\cosmos-server\server.properties).Line -split '=', 2)[1]
+  python C:\cosmos-server\backup-tools\tools\rcon.py list
+  ```
+  여러 명령을 한 번에 보낼 수 있습니다: `python ...\rcon.py list "chunky progress"`. 응답은 `list -> There are 0 of a max of 20 players online` 형태입니다.
+- 서버 켜기와 끄기는 관리자 권한 셸에서만 합니다(아래 1번). Iris가 `ssh mainpc`로 들어간 셸은 관리자 계정이라 관리자 권한입니다. 처음 한 번 `([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators')`가 True인지 확인합니다.
 
 ## 1. 지금 상태 (2026-12-06)
 
 - 서버: 집 PC(mainpc)의 `C:\cosmos-server`에서 돌아갑니다. Windows, 포트 25565, RCON 127.0.0.1:25598(비밀번호는 server.properties의 rcon.password).
   예전 위치(Claude 세션 폴더의 testserver)는 옮기기 전 사본입니다. MOVED.txt가 있고 시작 스크립트 이름을 바꿔 두었으니 쓰지 않습니다.
-- 자동 시작: 예약 작업 `cosmos-server`(SYSTEM 계정)가 부팅 1분 뒤와 10분마다 `server-watchdog.ps1`을 실행합니다. 서버가 꺼져 있으면 켭니다. 로그인하지 않아도 됩니다.
-  - 서버를 일부러 꺼 둘 때(점검)는 먼저 `C:\cosmos-server\NO_AUTOSTART` 파일을 만들고, 끝나면 지웁니다. 이 파일이 없으면 10분 안에 서버가 다시 켜집니다.
-  - 서버 프로세스가 SYSTEM으로 돌기 때문에 끄기(server-stop.ps1)와 작업 실행(`schtasks /run /tn cosmos-server`)은 관리자 권한 셸에서 해야 합니다. 관리자 계정으로 SSH 접속한 셸은 관리자 권한입니다.
-  - 방화벽: `cosmos-server java TCP/UDP` 규칙이 C:\cosmos-server\jdk\bin\java.exe를 허용합니다. 서버 폴더를 또 옮기면 `setup-autostart.ps1`을 관리자 권한으로 다시 실행합니다.
-- 켜기: `server-start.ps1`(창 없이 켜고, 꺼지면 10초 뒤 다시 켬). 끄기: `server-stop.ps1`.
+- 자동 시작과 감시: 예약 작업 `cosmos-server`(SYSTEM 계정)가 부팅 1분 뒤와 10분마다 `server-watchdog.ps1`을 실행합니다. 로그인하지 않아도 됩니다. 이 스크립트가 하는 일:
+  1. 서버가 꺼져 있으면 켭니다.
+  2. 백업이 저장을 꺼 둔 채 중간에 죽었으면(`.save-off-marker`가 20분 넘게 남음) 저장을 다시 켜고, 멈춰 둔 Chunky를 이어 줍니다.
+  3. 포트는 열려 있는데 RCON이 3번 연속(약 30분) 답하지 않으면 서버가 멈춘 것으로 보고 java를 끕니다. 재시작 루프가 10초 뒤 다시 켭니다. 이 서버는 `max-tick-time=-1`이라 마인크래프트 자체 감시가 꺼져 있어서 이 장치가 대신합니다.
+  - 한 일은 모두 `C:\cosmos-server\watchdog.log`에 남습니다. 점검 때 이 파일을 봅니다.
+  - 서버를 일부러 꺼 둘 때(점검)는 먼저 `C:\cosmos-server\NO_AUTOSTART` 파일을 만들고, 끝나면 지웁니다. 이 파일이 있으면 위 세 가지를 모두 하지 않습니다.
+  - 서버 프로세스가 SYSTEM으로 돌기 때문에 `server-start.ps1`, `server-stop.ps1`, `schtasks /run /tn cosmos-server`는 관리자 권한 셸에서만 됩니다. 관리자 권한이 아니면 두 스크립트는 안내만 하고 멈춥니다.
+  - `server-stop.ps1`은 재시작 루프를 끝내고 `stop`을 보낸 뒤, 포트가 닫힐 때까지 최대 3분 기다립니다. "서버가 꺼졌습니다."가 나온 뒤에만 파일을 바꿉니다.
+  - 방화벽: `cosmos-server java TCP/UDP` 규칙이 C:\cosmos-server\jdk\bin\java.exe를 허용합니다. 저장소와 서버의 `setup-autostart.ps1`은 게임 포트(TCP 25565, UDP 25565와 24454)만 여는 판인데, 2026-12-06 현재 실제 규칙은 아직 모든 포트를 여는 예전 판입니다(관리자 승인 대기). 주인이 승인하면 관리자 권한으로 이 스크립트를 한 번 실행합니다.
 - 친구 접속 주소: pack/pack.json의 `"server"` 값(현재 stellaris.kro.kr, 집 회선).
 - 새 호스팅: Contabo VPS 8(24GB RAM, Ubuntu)을 주문했고 본인 확인 대기 중입니다. 개통되면 IP와 root 비밀번호가 주인 메일로 옵니다.
 - 도메인: dalbitnest.com(Cloudflare). 서버용으로 `mc.dalbitnest.com`을 쓰기로 했고 아직 만들지 않았습니다.
+- 저장소의 `server/server-sync.ps1`은 쓰지 않습니다. 서버를 켤 때마다 GitHub에서 모드를 맞추는 예전 방식이라, 주인 없이 자동으로 돌면 위험해서 뺐습니다.
 
 ## 2. 반영 기록과 서버 파일 바꾸는 순서
 
 - 2026-12-06 05:28: 팩 1.1.14~1.1.16의 서버 쪽 변경을 반영하고 main에 푸시했습니다(deploy-pending.ps1).
   쓰레기 칸(TrashSlot), 퀘스트 27장 408개, 철 이상 코인 주조 금지, 사망 모드 1.0.6(경험치 절반), 스킬트리 데이터팩.
-- 문제가 생기면: mods-removed 폴더의 cosmos-death-1.0.2.jar를 mods로 되돌리고 cosmos-death-1.0.6.jar와 trashslot jar를 빼면 이전 상태입니다(이전 퀘스트와 스킬 파일은 3번의 첫 백업 tar 안에 있습니다).
+  문제가 생기면: mods-removed 폴더의 cosmos-death-1.0.2.jar를 mods로 되돌리고 cosmos-death-1.0.6.jar와 trashslot jar를 빼면 이전 상태입니다.
+- 2026-12-06 08:17: 서버 상점을 넣고 `/lcterminal` 명령을 켰습니다(서버 재시작). 이전 설정 사본은 `config\lightmanscurrency\PersistentTraders.json.bak-20261206`, `config\lightmanscurrency-server.txt.bak-20261206`.
+- 2026-12-06 08:33: Chunky 사전 생성을 오버월드 반경 8000(중심 0,0), 네더 반경 2000으로 시작했습니다(2-2). 서버가 재시작되어도 이어서 돕니다(continueOnRestart=true). 로그가 넘치지 않게 silent=true입니다.
+- 2026-12-06 10시쯤: SimpleBackups를 하루 한 번 전체 백업과 3시간마다 바뀐 파일만 백업하는 방식으로 바꿨습니다(3번). 이전 설정 사본은 `config\simplebackups-common.toml.bak-20261206`.
 - 앞으로 서버 파일을 바꿀 때 순서:
-  1. 접속자 0명 확인(`list`)
-  2. NO_AUTOSTART 만들기
-  3. server-stop.ps1(관리자 셸)
+  1. 0번 명령으로 `list`를 보내 접속자 0명 확인
+  2. `New-Item C:\cosmos-server\NO_AUTOSTART`
+  3. 관리자 셸에서 `powershell -NoProfile -ExecutionPolicy Bypass -File C:\cosmos-server\server-stop.ps1`, "서버가 꺼졌습니다." 확인. 3분이 지나도 안 꺼지면 멈추고 보고합니다.
   4. 파일 교체
-  5. NO_AUTOSTART 지우기
-  6. `schtasks /run /tn cosmos-server` 또는 10분 기다림
-  7. 로그 확인. 아래 두 가지를 봅니다.
-     - `Loaded ... chapters, ... quests` 줄
-     - `puffish_skills ... loaded successfully`. 데이터팩 파일 하나만 틀려도 스킬트리 전체가 안 뜹니다.
+  5. `Remove-Item C:\cosmos-server\NO_AUTOSTART`
+  6. `schtasks /run /tn cosmos-server`(관리자 셸) 또는 10분 기다림
+  7. `C:\cosmos-server\logs\latest.log`에서 확인합니다.
+     - `Loaded 9 chapter groups, 27 chapters, 408 quests` 같은 줄(숫자는 그때그때 다름)
+     - `puffish_skills`가 들어 있고 `loaded successfully`로 끝나는 줄. 데이터팩 파일 하나만 틀려도 스킬트리 전체가 안 뜹니다.
 - 서버에서 정상 동작을 확인한 뒤에만 main에 푸시합니다. 서버보다 먼저 main에 올리면 친구들 접속이 어긋날 수 있습니다.
-- 2026-12-06 08:17: 서버 상점을 넣고 `/lcterminal` 명령을 켰습니다(서버 재시작). 이어서 Chunky 사전 생성을 시작했고, 08:33에 범위를 오버월드 반경 8000(중심 0,0)과 네더 반경 2000으로 넓혔습니다(2-2 참고).
-  Chunky가 도는 동안 접속자가 렉을 호소하면 `chunky pause`, 한가할 때 `chunky continue`. 서버가 재시작되면 작업이 멈추니(continueOnRestart=false) `chunky continue`로 이어 갑니다. 진행은 `chunky progress`.
-- 상점 이전 설정 사본: `config\lightmanscurrency\PersistentTraders.json.bak-20261206`, `config\lightmanscurrency-server.txt.bak-20261206`.
 
 ## 2-1. 서버 상점 (Lightman's Currency 영구 상점)
 
-- 원본: 저장소 `tools/gen_shop.py`. 상품, 개수, 가격(구리 코인 단위), 하루 제한을 이 파일에서 고칩니다. 파일을 직접 손으로 고치지 않습니다.
+- 상품과 가격 변경은 주인 승인 뒤에만 합니다. Iris는 이상한 점(너무 싸서 돈이 쏟아지는 거래 등)을 보고만 합니다.
+- 원본: 저장소 `tools/gen_shop.py`. 상품, 개수, 가격(구리 코인 단위), 하루 제한을 이 파일에서 고칩니다. 결과 파일을 손으로 고치지 않습니다.
 - 만들기: `python tools/gen_shop.py C:\cosmos-server\config\lightmanscurrency\PersistentTraders.json`
-- 반영: 접속자 0명일 때 서버 콘솔(RCON)에서 `lcconfig reload` 또는 서버 재시작. 로그에 `Successfully loaded persistent trader 'cosmos_general'`, `'cosmos_buyer'`가 나와야 하고 `Error parsing item trade`가 없어야 합니다.
+- 반영: 2번 순서대로 서버를 재시작합니다(`lcconfig reload`도 있지만 동작을 확인하지 않았으니 재시작을 씁니다). 로그에 `Successfully loaded persistent trader 'cosmos_general'`, `'cosmos_buyer'`가 나와야 하고 `Error parsing item trade`가 없어야 합니다.
 - 상점 ID(cosmos_general, cosmos_buyer)는 바꾸지 않습니다. 바꾸면 하루 제한 기록이 초기화됩니다.
 - 플레이어는 거래 단말기(블록 또는 휴대용, 제작 가능)나 `/lcterminal` 명령으로 상점을 엽니다. `/lcterminal`은 `config\lightmanscurrency-server.txt`의 `lcterminalCommand=true`로 켜 두었습니다(저장소에는 없는 서버 설정입니다).
 - 가격 기준: 구리 코인 1개는 주조기에서 구리 주괴 1개로 만듭니다. 철 코인 = 구리 10개, 금 코인 = 구리 100개. 퀘스트 전체 보상은 한 사람당 약 구리 24만 개어치입니다.
   - 잡화점(cosmos_general): 코인을 쓰는 곳입니다. 진행을 건너뛰게 하는 물건(보스 전리품, 네더라이트, 겉날개, 수선 등)은 팔지 않습니다.
-  - 매입소(cosmos_buyer): 농작물과 몹 전리품을 소량의 코인으로 삽니다. 거래마다 한 사람당 하루 2번까지라 무한 돈벌이가 되지 않습니다.
+  - 매입소(cosmos_buyer): 농작물과 몹 전리품을 소량의 코인(철 코인)으로 삽니다. 거래마다 한 사람당 하루 2번까지라 무한 돈벌이가 되지 않습니다.
 
 ## 2-2. 사전 생성 단계 확대 (Iris 담당)
 
-플레이어가 비행기로 빨리 멀리 가기 때문에, 아직 생성되지 않은 땅 위를 날면 서버가 버벅입니다. 미리 만들어 두는 범위를 플레이어가 가는 만큼 단계적으로 넓힙니다.
+플레이어가 비행기로 빨리 멀리 가기 때문에, 아직 생성되지 않은 땅 위를 날면 서버가 버벅입니다. 미리 만들어 두는 범위를 플레이어가 실제로 가는 만큼 넓힙니다.
 
-- 현재(2026-12-06): 오버월드 정사각형 반경 8000(중심 0,0, X와 Z 모두 -8000~8000), 네더 반경 2000. 그 전에 오버월드 반경 1500(중심 64,-192)은 이미 생성되어 있었습니다.
-- 매주 정기 점검 때 아래를 실행해 실제로 생성된 땅이 어디까지 갔는지 봅니다. 1MB가 넘는 지역 파일만 셉니다. 작은 파일은 탐험가 나침반이 구조물을 찾느라 남긴 빈 기록이라 무시합니다.
+- 현재(2026-12-06): 오버월드 정사각형 반경 8000(중심 0,0, X와 Z 모두 -8000~8000), 네더 반경 2000.
+- 먼저 작업이 끝났는지 봅니다. `chunky progress`가 `No tasks running`일 때만 넓힙니다. 도는 중이면 다음 주로 미룹니다.
+- 매주 점검 때, 현재 반경 바깥에 플레이어가 실제로 만든 땅이 얼마나 있는지 셉니다. Chunky는 반경 안만 만들기 때문에 바깥의 큰 지역 파일은 플레이어가 다닌 흔적입니다. 1MB 이하 파일은 탐험가 나침반이 남긴 빈 기록이라 셈에서 뺍니다.
   ```powershell
-  Get-ChildItem C:\cosmos-server\world\region -Filter 'r.*.mca' | Where-Object Length -gt 1MB | ForEach-Object {
-      if ($_.Name -match '^r\.(-?\d+)\.(-?\d+)\.mca$') { [Math]::Max([Math]::Abs([int]$Matches[1]*512+256), [Math]::Abs([int]$Matches[2]*512+256)) }
-  } | Measure-Object -Maximum
+  $R = 8000   # 현재 오버월드 반경
+  (Get-ChildItem C:\cosmos-server\world\region -Filter 'r.*.mca' | Where-Object Length -gt 1MB | Where-Object {
+      $_.Name -match '^r\.(-?\d+)\.(-?\d+)\.mca$' -and [Math]::Max([Math]::Abs([int]$Matches[1]*512+256), [Math]::Abs([int]$Matches[2]*512+256)) -gt $R
+  }).Count
   ```
-- 넓히는 기준: 위 최댓값이 현재 반경의 75%를 넘으면 반경을 2000 늘립니다. 네더는 오버월드 반경의 4분의 1로 맞춥니다.
-- 넓히는 방법(접속자 0명일 때, 새벽 권장, RCON):
-  `chunky world minecraft:overworld` → `chunky shape square` → `chunky center 0 0` → `chunky radius <새 반경>` → `chunky start`.
-  이미 생성된 곳은 건너뛰니 처음부터 다시 만들지 않습니다. 진행은 `chunky progress`. 도중에 누가 접속해 렉을 호소하면 `chunky pause`, 나가면 `chunky continue`.
-  서버가 재시작되면 이어서 돕니다(config/chunky/config.json의 continueOnRestart=true). 매일 백업은 도는 동안 Chunky를 잠깐 멈췄다가 다시 이어 줍니다.
-- 한도: 주인 승인 없이 오버월드 반경 10000을 넘기지 않습니다. 백업 한 개가 대략 "월드 크기 + 2GB"이고, minipc에 백업 2개가 들어가야 합니다.
-  넓히기 전에 minipc 남은 공간이 (예상 백업 크기 × 2 + 10GB)보다 큰지 확인합니다. 1청크는 약 11KB라서 반경 R의 오버월드는 약 (2R/16)² × 11KB입니다(R=10000이면 약 17GB).
-- 넓힌 다음 날 `C:\cosmos-mc\backup-status.json`이 success이고 크기가 예상과 비슷한지 확인하고 디스코드에 보고합니다(새 반경, 걸린 시간, 백업 크기).
+- 넓히는 기준: 위 숫자가 20 이상이면 오버월드 반경을 1000 늘립니다. 네더는 오버월드 반경의 4분의 1로 맞춥니다(9000이면 2250).
+- 공간 확인(넓히기 전에 반드시): 최근 백업 크기 B(`backup-status.json`의 bytes), 새 반경 N, 지금 반경 R이면 예상 백업 크기는 B × (N/R)²입니다.
+  minipc의 (C: 남은 공간 + 보관 중인 백업 파일 크기 합)이 예상 백업 크기 × 2.2보다 커야 합니다. mainpc C: 남은 공간도 100GB 이상이어야 합니다. 둘 중 하나라도 모자라면 넓히지 않고 보고합니다.
+- 넓히는 방법(접속자 0명일 때, 새벽 권장, 0번의 RCON):
+  `chunky world minecraft:overworld` `chunky shape square` `chunky center 0 0` `chunky radius <새 반경>` `chunky start`
+  이어서 `chunky world minecraft:the_nether` `chunky center 0 0` `chunky radius <새 네더 반경>` `chunky start`.
+  응답에 `confirm`을 요구하면 `chunky confirm`을 보냅니다. 이미 생성된 곳은 건너뜁니다. 진행은 `chunky progress`. 도중에 누가 접속해 렉을 호소하면 `chunky pause`, 나가면 `chunky continue`.
+- 한도: 주인 승인 없이 오버월드 반경 10000을 넘기지 않습니다. 공간 확인이 먼저 막으면 그 전에 멈춥니다.
+- 넓힌 뒤 첫 백업(`backup-status.json`)이 success이고 크기가 예상과 비슷한지 확인하고 디스코드에 보고합니다(새 반경, 걸린 시간, 백업 크기).
 
-## 3. 백업 위치
+## 3. 백업
 
-- NAS: `\\192.168.0.29\nas\cosmos-mc\` (집 PC에서는 Z:\cosmos-mc). NAS의 `cosmos-backup` 폴더는 Iris 봇 백업이니 섞지 않습니다.
-- minipc: `C:\cosmos-mc\`
-- 자동 외부 백업: minipc의 작업 스케줄러 `COSMOS Minecraft offsite backup`이 매일 06:10(한국 시각)에 실행됩니다. 사용자 계정 S4U 방식으로 로그인 없이 실행하고, 기존 SSH 키로 mainpc에 접속합니다.
-  - 실행 파일: `C:\cosmos-mc\ops\offsite-backup.ps1`, 연결 설정: 같은 폴더의 `offsite-backup.local.json`(Git 제외).
-  - 메인 PC 실행 사본: `C:\cosmos-server\backup-tools\server\snapshot.ps1`, `backup-tools\tools\rcon.py`. 저장소의 미커밋 파일에 의존하지 않습니다. 소스를 고치면 실행 사본도 함께 갱신하고 해시를 비교합니다.
-  - 결과: `C:\cosmos-mc\backup-status.json`의 `success`, `completedAt`, `archive`, `nas`를 확인합니다. 실패하면 작업 스케줄러 `LastTaskResult`가 0이 아닙니다.
-  - 메인 PC의 `C:\cosmos-backup-stage`에 스냅샷을 만들고 minipc로 복사해 SHA256을 대조합니다. 메인 PC 스테이징에는 최근 3개, minipc에는 최근 2개를 보관합니다(월드가 커져서 2개로 줄였고, 공간이 모자라면 새 파일을 받기 전에 가장 오래된 것부터 지웁니다. 최신 1개는 항상 남깁니다). minipc 보관 개수는 `offsite-backup.local.json`에 `"keep": 3`처럼 적어 바꿀 수 있습니다. 성공 파일은 `.tar`, 전송 중 파일은 `.partial`입니다.
-  - NAS도 접근 가능할 때 복사합니다. SSH 세션의 NAS 인증은 대화형 로그인과 달라서 `nas=unavailable`일 수 있습니다. 이때 minipc 백업 성공과 NAS 복사 성공을 혼동하지 않습니다.
-  - 메인 PC가 꺼져 있으면 새 백업을 만들 수 없습니다. 예약 실패 후에는 기존에 성공한 백업을 사용합니다.
-- 내용: `cosmos-server-YYYYMMDD-HHMMSS.tar`(서버 폴더 전체를 묶은 파일 하나, 오래된 백업과 로그 제외, Windows용 jdk 포함)와 `.sha256`, `extras\`(TrashSlot jar), `SERVER_PATH.txt`, 이 문서, IRIS_PROMPT.md. 예전 백업은 분까지만 표기되어 있습니다.
-- 폴더째 복사하지 않고 tar 하나로 둡니다. ipTIME NAS가 SMB로 일부 폴더 목록을 잘못 보여 줘서, 폴더째 복사한 백업은 빠진 파일이 생겼습니다.
-- 풀기: `tar -xf cosmos-server-....tar -C <새 폴더>` (Windows 10 이상과 Ubuntu 모두 tar 내장). 풀기 전 `Get-FileHash` 또는 `sha256sum`으로 .sha256 값과 비교합니다.
-- 새로 뜨기(집 PC에서, 서버를 끄지 않음. save-off로 잠깐 저장을 멈춘 채 묶습니다):
-  `powershell -NoProfile -ExecutionPolicy Bypass -Command "& '<저장소>\server\snapshot.ps1' -Server 'C:\cosmos-server' -Dest @('Z:\cosmos-mc')"`
-  최근 3개만 남깁니다. minipc로는 그 뒤 `scp Z:\cosmos-mc\cosmos-server-*.tar* minipc:C:/cosmos-mc/`로 보내고 오래된 것은 지웁니다.
-  -Dest 목록은 `-File`로 넘기면 하나로 붙어 버리니 위처럼 `-Command`로 부릅니다.
-- 첫 백업: cosmos-server-20261206-0518.tar (2.3GB, SHA256 AF7E6C7F…445F).
+세 가지가 있습니다.
 
-## 4. 집 PC가 꺼졌을 때
+1. SimpleBackups(서버 안, mainpc): `C:\cosmos-server\simplebackups`. 접속자가 있을 때만 3시간마다 만들고, 하루 한 번은 전체, 나머지는 그 전체 이후 바뀐 파일만 담습니다(MODIFIED_SINCE_FULL). 24개, 최대 60GB까지 둡니다. 최근 며칠 안의 시점으로 되돌릴 때 씁니다.
+2. 매일 외부 백업(minipc): 작업 스케줄러 `COSMOS Minecraft offsite backup`이 매일 06:10(한국 시각)에 실행됩니다. 사용자 계정 S4U 방식으로 로그인 없이 실행하고, 기존 SSH 키로 mainpc에 접속합니다.
+   - 실행 파일: `C:\cosmos-mc\ops\offsite-backup.ps1`, 연결 설정: 같은 폴더의 `offsite-backup.local.json`(Git 제외).
+   - mainpc 실행 사본: `C:\cosmos-server\backup-tools\server\snapshot.ps1`, `backup-tools\tools\rcon.py`. 저장소 파일을 고치면 실행 사본도 함께 바꾸고 해시를 비교합니다(minipc의 ops 사본도 마찬가지).
+   - 하는 일: Chunky를 잠깐 멈추고, 저장을 끄고, 서버 폴더를 tar 하나로 묶고, 저장을 켜고, Chunky를 잇습니다. 그동안 `.save-off-marker`가 있고, 중간에 죽으면 1번의 감시 스크립트가 저장을 다시 켭니다.
+   - 보관: mainpc `C:\cosmos-backup-stage`에 최근 3개, minipc `C:\cosmos-mc`에 최근 2개. minipc는 공간이 모자라면 새 파일을 받기 전에 오래된 것부터 지우되 최신 1개는 남깁니다. 보관 개수는 `offsite-backup.local.json`에 `"keep": 3`처럼 적어 바꿀 수 있습니다.
+   - 결과: `C:\cosmos-mc\backup-status.json`의 `success`, `completedAt`, `archive`, `bytes`, `warning`. 실패하면 작업 스케줄러 `LastTaskResult`가 0이 아니고 `error`에 이유가 있습니다.
+   - 손으로 한 번 더 백업하려면 minipc 관리자 셸에서 `(Get-ScheduledTask 'COSMOS Minecraft offsite backup').State`가 Running이 아닌지 먼저 보고 `Start-ScheduledTask 'COSMOS Minecraft offsite backup'`를 한 번만 실행합니다. 백업 파일을 손으로 지우지 않습니다.
+   - mainpc가 꺼져 있으면 새 백업을 만들 수 없습니다. 그때는 이미 있는 백업을 씁니다.
+3. NAS: `\\192.168.0.29\nas\cosmos-mc\`에 2026-12-06의 첫 백업 두 개(05:18, 05:30)가 있습니다. SSH 세션에서는 NAS 인증이 안 되어 자동 복사는 하지 않습니다(`nas=unavailable`은 정상). NAS의 `cosmos-backup` 폴더는 Iris 봇 백업이니 섞지 않습니다.
 
-먼저 다시 켤 수 있는지 봅니다(정전 뒤 자동 부팅 등). 켜졌으면 서버만 켭니다. 집 PC를 못 살리면 VPS로 옮깁니다. 이때 월드는 마지막 백업 시점으로 돌아가므로 디스코드에 그 시각을 알립니다.
+- tar 내용: 서버 폴더 전체(오래된 백업과 로그 제외, Windows용 jdk 포함)와 `.sha256`.
+- 풀기: 먼저 `Get-FileHash` 또는 `sha256sum`으로 .sha256 값과 비교한 뒤 `tar -xf cosmos-server-....tar -C <새 폴더>`(Windows 10 이상과 Ubuntu 모두 tar 내장).
+- 폴더째 복사하지 않고 tar 하나로 두는 이유: ipTIME NAS가 SMB로 일부 폴더 목록을 잘못 보여 줘서, 폴더째 복사한 백업에서 파일이 빠졌습니다.
+
+## 3-1. 장애 대응
+
+- 서버가 계속 켜졌다 꺼짐: `console-hidden.log`에 `Starting server...`가 1시간 안에 3번 넘게 나오면 `NO_AUTOSTART`를 만들고 server-stop.ps1, `crash-reports`의 최신 파일과 latest.log 끝부분을 보고합니다. 직전에 바꾼 파일이 있으면 되돌린 뒤 NO_AUTOSTART를 지웁니다.
+- 서버가 멈춤: 감시 스크립트가 30분 안에 java를 끕니다. watchdog.log에 기록이 반복되면 보고합니다.
+- 월드 손상(청크가 깨짐, 접속하면 튕김): 주인 승인 뒤에만 복원합니다. 순서: 접속자 0명 확인, NO_AUTOSTART, server-stop.ps1, `Rename-Item C:\cosmos-server cosmos-server.bad-<날짜>`, 해시를 확인한 최신 tar를 새 `C:\cosmos-server`에 풀기, SimpleBackups에 더 최근 시점이 있으면 그 zip의 world로 교체(전체 zip을 먼저 풀고, 그 뒤 바뀐 파일 zip을 덮어씀), NO_AUTOSTART 지우기, schtasks /run.
+- 디스크: 매주 mainpc C:와 minipc C: 남은 공간을 봅니다. 50GB 아래면 보고합니다.
+- 정전: 두 PC가 전기가 돌아오면 스스로 켜지려면 BIOS의 "전원 복구 시 켜짐" 설정이 필요합니다(주인이 해야 하는 일, 아직 확인 안 됨). PC가 켜지지 않으면 집에 있는 사람에게 전원 버튼을 부탁하도록 주인에게 알립니다.
+
+## 4. 집 PC가 죽었을 때 (VPS로 이전)
+
+- 판단 기준: mainpc가 48시간 동안 응답하지 않으면 주인에게 묻고, 72시간 동안 답이 없으면 이전을 시작합니다. 월드는 마지막 백업 시점으로 돌아가므로 디스코드에 그 시각을 알립니다.
+- 미리 갖춰져 있어야 하는 것(2026-12-06 현재 아직 안 됨, 주인 결정 대기): VPS 개통, VPS에 공개 키 등록, minipc에서 GitHub에 푸시할 권한 또는 접속 주소를 바꿀 다른 방법. 이게 없으면 Iris 혼자서는 친구들 접속 주소를 바꿀 수 없으니 주인에게 부탁합니다.
+- 이전한 뒤 mainpc가 다시 살아나면 서버가 두 개 뜨지 않게 `C:\cosmos-server\NO_AUTOSTART`를 먼저 만듭니다.
 
 ### 4-1. VPS 접속 준비 (주인 도움 한 번 필요)
 - SSH 키: minipc의 `~/.ssh/cosmos_contabo`(개인 키), `.pub`(공개 키). 공개 키는 `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBCj418YoK0pMBUEGUSxcUJpmMa9fzPpTtQnR8sP5Xzl cosmos-server`.
@@ -108,15 +137,18 @@
 5. 로컬에서 접속 확인: VPS에서 `RCON_PORT=25598 python3 rcon.py <비번> list`.
 
 ### 4-3. 친구 접속 주소 바꾸기
+- 긴급 이전 때의 접속 주소 변경은 런처 배포 금지 규칙의 예외로 허용합니다.
 - 가장 빠른 방법: pack/pack.json의 `"server"`를 VPS IP로 바꾸고 packVersion을 올린 뒤 `python tools/pack.py build`, 커밋, 푸시. 런처가 다음 실행 때 새 주소를 받습니다.
 - 도메인으로 하려면 Cloudflare에서 `mc` A 레코드(VPS IP, 프록시 끔, 회색 구름)를 만들고 `"server"`를 `mc.dalbitnest.com`으로 바꿉니다. Cloudflare 권한이 없으면 주인에게 부탁합니다.
 - 디스코드에 새 주소와 "런처를 다시 켜 달라"는 안내를 올립니다.
 
 ### 4-4. VPS 운영
-- 재시작: `systemctl restart cosmos`(접속자 0명일 때만). 끄기: `systemctl stop cosmos`.
+- 재시작: `systemctl restart cosmos`(접속자 0명일 때만). 끄기: `systemctl stop cosmos`. 게임 안의 /stop은 다시 켜집니다(Restart=always).
 - 서버 안의 SimpleBackups가 자동 백업합니다. 디스크가 150GB이니 `config/simplebackups-common.toml`의 최대 용량을 40GB 정도로 둡니다.
-- 집 PC 백업과 달리 VPS 백업은 VPS 안에만 있습니다. 한 달에 한 번 최신 백업 zip을 minipc나 NAS로 받아 둡니다.
+- VPS 백업은 VPS 안에만 있습니다. 한 달에 한 번 최신 전체 백업 zip을 minipc로 받아 둡니다.
 
-## 5. 정기 작업 (권장)
-- 매일 1회: 집 PC 서버가 켜져 있는지 확인(포트 25565 연결). 자동 시작 작업이 있으니 10분 넘게 꺼져 있으면 원인(logs, crash-reports, 남아 있는 NO_AUTOSTART)을 봅니다.
-- 주 1회: minipc의 `backup-status.json`과 예약 작업 결과를 확인합니다. 자동 백업은 매일 실행됩니다. NAS가 계속 unavailable이면 사용자 세션에서 수동 복사하거나 별도 NAS 인증 구성을 승인받습니다.
+## 5. 정기 작업
+
+- 매일(예약 권장): 서버 포트 25565가 열려 있는지, `watchdog.log`에 새 기록이 있는지, `backup-status.json`이 success이고 completedAt이 하루 안쪽인지 봅니다. 이상만 보고합니다.
+- 매주: 위 내용과 함께 2-2 사전 생성 점검, 3-1 디스크 점검, latest.log의 `Can't keep up` 빈도, crash-reports를 봅니다. 푸시하지 않은 퀘스트 커밋이 남아 있으면 2번 순서로 서버에 반영한 뒤 푸시합니다.
+- 분기: IRIS_PROMPT 5번의 퀘스트 장 추가.

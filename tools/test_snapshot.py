@@ -130,6 +130,32 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(self.commands, ['chunky pause', 'save-off', 'save-all flush', 'save-on', 'chunky continue'])
         self.assertEqual(len(list(self.destination.glob('*.tar'))), 1)
 
+    def test_marker_removed_after_success(self):
+        self.configure(online=True)
+        result = self.invoke()
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
+        self.assertFalse((self.server / '.save-off-marker').exists())
+
+    def test_killed_run_with_paused_chunky_is_resumed(self):
+        # an earlier run was killed after pausing Chunky: its marker says chunky=1, so this run must continue Chunky
+        self.configure(online=True, already_disabled=True, chunky_running=False)
+        (self.server / '.save-off-marker').write_text('chunky=1')
+        result = self.invoke()
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
+        self.assertEqual(self.commands, ['chunky pause', 'save-off', 'save-all flush', 'save-on', 'chunky continue'])
+        self.assertFalse((self.server / '.save-off-marker').exists())
+
+    def test_old_partial_files_are_cleaned(self):
+        import os, time
+        self.configure()
+        stale = self.destination / 'cosmos-server-20000101-000000.tar.partial'
+        stale.write_bytes(b'half copied')
+        old = time.time() - 3 * 3600
+        os.utime(stale, (old, old))
+        result = self.invoke()
+        self.assertEqual(result.returncode, 0, result.stderr.decode(errors='replace'))
+        self.assertFalse(stale.exists())
+
     def test_idle_chunky_is_not_resumed(self):
         # nothing was paused, so nothing must be continued (a cancelled or finished task stays stopped)
         self.configure(online=True, chunky_running=False)

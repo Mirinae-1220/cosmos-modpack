@@ -8,12 +8,12 @@ You are writing part of a Korean FTB Quests book for a friends-only Minecraft se
 - Progress is **per player** (FTB default). "Community" goals must be worded as optional server projects.
 
 ## Format
-Write a Python file `book_<letter>.py` in this folder that defines `CHAPTERS = [chapter(...), ...]` using `from dsl import Q, chapter` (read dsl.py for the exact specs). Run `python check_book.py book_<letter>.py` from this folder until there are 0 PROBLEMs; read the WARNs and fix the real ones. Do not edit any other file.
+Write a Python file `book_<letter>.py` in this folder that defines `CHAPTERS = [chapter(...), ...]` using `from dsl import Q, chapter` (read dsl.py for the exact specs). Run `python check_book.py book_<letter>.py` from this folder until there are 0 PROBLEMs; read the WARNs and fix the real ones. Do not edit any other quest-tool file (dsl.py, gen2.py, check_book.py, other book_*.py). Changing pack/pack.json and running tools/pack.py build afterwards is part of the release procedure in server/IRIS_PROMPT.md.
 
 ## Reference data (read, do not edit)
 - `live_quests.txt`: the 70 quests already live on the server. Every live quest listed for your chapters MUST appear exactly once via `live="ID"` (keep the ID; you write a new title/subtitle/description, position and deps; its tasks/rewards stay as they are; you may add `extra_rewards=[...]`).
 - `../reg.json`: every item/block (with official ko_kr names where they exist), entity, structure, biome, dimension and advancement id in the pack. Use `python ../find.py <ns[:substr]> [item|entity|structure|biome]` to search, or load reg.json in Python (key "advancement" is a list).
-- Mod jars (for checking mechanics before you claim them): `C:\Users\USER\AppData\Local\Temp\claude\dca7587bc5a19a70\a3fe5946-8917-4592-aeea-93176342a540\scratchpad\set-client\` and `...\set-server\`. Lang files (assets/<ns>/lang/en_us.json, ko_kr.json), advancement JSONs (data/<ns>/advancement/...), recipes. If you are not sure a mechanic works the way you describe, check the data or write the description more generally. Wrong instructions are worse than vague ones.
+- Mod jars (for checking mechanics before you claim them): the live server's `C:\cosmos-server\mods\` on mainpc (client-only mods are listed in pack/mods.json; download one from its source if you need to inspect it). Note: reg.json is a registry dump that misses vanilla ids and some block items; for those, check the jars. Lang files (assets/<ns>/lang/en_us.json, ko_kr.json), advancement JSONs (data/<ns>/advancement/...), recipes. If you are not sure a mechanic works the way you describe, check the data or write the description more generally. Wrong instructions are worse than vague ones.
 - Use official Korean item names (ko_kr in reg.json) in text so players can find them in JEI. If an item has no Korean name, write the English name.
 
 ## Writing rules
@@ -51,7 +51,7 @@ Rewards should often be the next step's ingredient (e.g. andesite alloy before t
 ## Chapter groups (for `group=`): start, life, town, machine, adventure, worlds, power, year
 
 ## Useful verified facts
-- Coins chain is the default 10:1. The live server world was pre-generated to radius 1500; new mod structures appear only outside it (often 2-8 km away). Galosphere crystal canyons ~6 km, Cataclysm cursed pyramid ~8 km from spawn in this seed.
+- Coins chain is the default 10:1. The overworld is pre-generated to a square radius of 8000 around 0,0 (nether 2000) and Iris widens it step by step (server/MIGRATION.md 2-2); structures of mods added later appear only outside the pre-generated area. Do not write fixed pre-generation distances in quest text. Galosphere crystal canyons ~6 km, Cataclysm cursed pyramid ~8 km from spawn in this seed.
 - No vanilla Swamp exists in this world (Terralith/BOP); Wetland Whimsy's marsh biome does not generate, but crawfish spawn in rivers/swamps.
 - Paragliders: running/swimming do NOT use stamina; paragliding does. 4 spirit orbs at a goddess statue = heart container or stamina vessel. Updraft from campfires is on.
 - Spice of Life Onion: diversity of recently eaten foods gives benefits (max health, strength, regeneration, speed, armor toughness). The food record resets on death.
@@ -65,7 +65,7 @@ Rewards should often be the next step's ingredient (e.g. andesite alloy before t
 - Death: the inventory is kept, but every damageable item (inventory, armor, curios, and inside carried backpacks/shulker boxes) loses 1/7 of its max durability, HALF of the XP levels are lost (rounded in the player's favour: level 30 keeps 15), and 20% of coins (wallet, loose coins, coins in carried storages, personal bank) are destroyed. Players get up to 60 s of join protection after logging in until they first move.
 - Create Deco coins are disabled; Lightman's Currency coins are the only money.
 - Pufferfish skill trees: combat, mining, life, exploration. Reward spec skill:<combat|mining|life|exploration>*N.
-- Existing chapters you must not duplicate: read the other book_*.py files first (book_a .. book_f) and do not repeat their quests.
+- Existing chapters you must not duplicate: read the other book_*.py files first (book_a .. book_k and any newer ones) and do not repeat their quests.
 - Coin Mint (December 2026 change): only COPPER ingots can be minted into copper coins. Iron, gold, emerald, diamond and netherite minting is disabled, melting is disabled. Coins of iron and above now come only from quests, bounties and trading between players. Never tell players to mint ingots/gems into iron/gold/emerald/diamond coins.
 - Chapter titles are renumbered automatically; never write a chapter number in quest text. Refer to other chapters by name only, e.g. '보스 사다리' 장.
 - Live quests whose original task can no longer be completed may use tasks_override=[...] (see dsl.py); keep the live id.

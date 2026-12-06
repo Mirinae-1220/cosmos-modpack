@@ -6,8 +6,9 @@ $log = Join-Path $dir 'setup-autostart.log'
 try {
     $java = Join-Path $dir 'jdk\bin\java.exe'
     Get-NetFirewallRule -DisplayName 'cosmos-server java*' -ErrorAction SilentlyContinue | Remove-NetFirewallRule
-    New-NetFirewallRule -DisplayName 'cosmos-server java TCP' -Direction Inbound -Action Allow -Program $java -Protocol TCP -Profile Any | Out-Null
-    New-NetFirewallRule -DisplayName 'cosmos-server java UDP' -Direction Inbound -Action Allow -Program $java -Protocol UDP -Profile Any | Out-Null
+    # game 25565 (TCP, and UDP for Sable), voice chat 24454 UDP. RCON 25598 stays closed to other machines.
+    New-NetFirewallRule -DisplayName 'cosmos-server java TCP' -Direction Inbound -Action Allow -Program $java -Protocol TCP -LocalPort 25565 -Profile Any | Out-Null
+    New-NetFirewallRule -DisplayName 'cosmos-server java UDP' -Direction Inbound -Action Allow -Program $java -Protocol UDP -LocalPort 25565,24454 -Profile Any | Out-Null
 
     $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$dir\server-watchdog.ps1`"" -WorkingDirectory $dir
     $boot = New-ScheduledTaskTrigger -AtStartup

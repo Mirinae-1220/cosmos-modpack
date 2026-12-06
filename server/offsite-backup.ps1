@@ -21,7 +21,7 @@ $repo = '__REPO__'
 $server = '__SERVER__'
 $stage = '__STAGE__'
 $nas = '__NAS__'
-$output = @(& (Join-Path $repo 'server\snapshot.ps1') -Server $server -Dest @($stage))
+$output = @(& (Join-Path $repo 'server\snapshot.ps1') -Server $server -Dest @($stage) -Stage $stage)
 $archive = Get-ChildItem -LiteralPath $stage -Filter 'cosmos-server-*.tar' -File | Sort-Object Name -Descending | Select-Object -First 1
 if (-not $archive) { throw 'Snapshot archive missing' }
 $hash = (Get-FileHash -LiteralPath $archive.FullName -Algorithm SHA256).Hash
@@ -49,8 +49,15 @@ $warning = (@($output) | ForEach-Object { "$_" } | Where-Object { $_.StartsWith(
         $template = $template.Replace($entry[0], $entry[1].Replace("'", "''"))
     }
     $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($template))
+    # a half-copied archive from a killed run would never be cleaned by the *.tar retention below
+    Get-ChildItem -LiteralPath $config.destination -Filter '*.partial' -File | Remove-Item -Force
+    # Windows PowerShell 5.1 turns any stderr line of a native command into a terminating error under 'Stop'
+    # (an ssh warning alone would fail the backup), so judge ssh and scp by their exit codes instead
+    $ErrorActionPreference = 'Continue'
     $result = @(& $ssh @options $config.mainHost "powershell -NoProfile -EncodedCommand $encoded" 2>&1)
-    if ($LASTEXITCODE -ne 0) { throw 'Main PC snapshot failed; check main PC connectivity and snapshot.ps1' }
+    $sshCode = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    if ($sshCode -ne 0) { throw ('Main PC snapshot failed; check main PC connectivity and snapshot.ps1: ' + (($result | Select-Object -Last 3) -join ' ')) }
     $marker = $result | ForEach-Object { $_.ToString() } | Where-Object { $_.StartsWith('BACKUP_RESULT=') } | Select-Object -Last 1
     if (-not $marker) { throw 'Snapshot result missing' }
     $backup = $marker.Substring('BACKUP_RESULT='.Length) | ConvertFrom-Json
@@ -67,8 +74,11 @@ $warning = (@($output) | ForEach-Object { "$_" } | Where-Object { $_.StartsWith(
         Remove-Item -LiteralPath ($old[0].FullName + '.sha256') -Force -ErrorAction SilentlyContinue
         $drive = (Get-Item -LiteralPath $config.destination).PSDrive
     }
-    & $scp @options $remote $partial
-    if ($LASTEXITCODE -ne 0) { throw 'Archive transfer failed' }
+    $ErrorActionPreference = 'Continue'
+    $scpOutput = @(& $scp @options $remote $partial 2>&1)
+    $scpCode = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    if ($scpCode -ne 0) { throw ('Archive transfer failed: ' + ($scpOutput -join ' ')) }
     if ((Get-FileHash -LiteralPath $partial -Algorithm SHA256).Hash -ne $backup.sha256) { throw 'Archive transfer hash mismatch' }
     Move-Item -LiteralPath $partial -Destination $target -Force
     Set-Content -LiteralPath "$target.sha256" -Value "$($backup.sha256)  $($backup.name)" -Encoding ascii
