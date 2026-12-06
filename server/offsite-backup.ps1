@@ -57,7 +57,8 @@ $warning = (@($output) | ForEach-Object { "$_" } | Where-Object { $_.StartsWith(
     # "serverKind": "linux" in the config = the server runs on the VPS, where server/vps/snapshot.sh makes the archive
     $linux = $config.serverKind -eq 'linux'
     if ($linux) {
-        $result = @(& $ssh @options $config.mainHost 'bash /srv/cosmos-ops/snapshot.sh' 2>&1)
+        # -n: no stdin, otherwise Windows ssh can wait on an open stdin pipe after the remote script has finished
+        $result = @(& $ssh @options -n $config.mainHost 'bash /srv/cosmos-ops/snapshot.sh' 2>&1)
     } else {
         $result = @(& $ssh @options $config.mainHost "powershell -NoProfile -EncodedCommand $encoded" 2>&1)
     }
