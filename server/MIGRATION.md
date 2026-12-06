@@ -8,7 +8,7 @@
 - 본 서버는 Contabo VPS(Cloud VPS 8, Tokyo 2, Ubuntu 24.04, 8코어, 메모리 23GB, 디스크 145GB)입니다. mainpc(`C:\cosmos-server`)는 VPS로 옮기기 전까지만 쓰는 임시 서버이고, 옮긴 뒤 주인이 끕니다. 아래 1~3번의 mainpc 내용은 이전 전까지만 유효합니다.
 - 접속: minipc에서 `ssh cosmos-vps`(minipc `~/.ssh/config`의 별칭, root, 키 `~/.ssh/cosmos_contabo`). IP는 디스코드나 문서에 쓰지 않습니다. mainpc에도 같은 키와 `cosmos-vps` 별칭이 있어서(2026-12-06) mainpc에서 바로 `ssh cosmos-vps`로 갑니다. Git Bash에서 긴 명령은 `ssh cosmos-vps 'bash -s' < 스크립트.sh`.
 - VPS 구성(server/vps/setup-vps.sh가 만듦):
-  - 서버 폴더 `/srv/cosmos`(계정 mc), systemd 서비스 `cosmos`(종료되면 30초 뒤 다시 켬, Java 21, ZGC, 최대 10GB). 켜기 `systemctl enable --now cosmos`, 재시작 `systemctl restart cosmos`, 끄기 `systemctl stop cosmos`.
+  - 서버 폴더 `/srv/cosmos`(계정 mc), systemd 서비스 `cosmos`(종료되면 30초 뒤 다시 켬, Java 21, ZGC, 최대 16GB. 2026-12-07 주인이 VPS에 다른 서비스를 올리지 않기로 해서 10GB에서 올림). 켜기 `systemctl enable --now cosmos`, 재시작 `systemctl restart cosmos`, 끄기 `systemctl stop cosmos`.
   - 운영 스크립트 `/srv/cosmos-ops/`: `watchdog.sh`(timer `cosmos-watchdog.timer`가 10분마다 실행. mainpc의 server-watchdog.ps1과 같은 일: 꺼진 서버 켜기, 멈춘 서버 재시작, 접속자가 있으면 Chunky 멈춤, 백업이 끊겨 꺼진 저장 되살리기. 기록 `/srv/cosmos/watchdog.log`, 실행 표시 `/srv/cosmos/.watchdog-last-run`), `kick-afk.sh`(잠수 확인, 종료 코드는 kick-afk.ps1과 같음), `snapshot.sh`(백업 tar를 `/srv/backup-stage`에 만듦), `rcon.py`.
   - 서비스가 disabled 상태면 감시 스크립트도 서버를 켜지 않습니다. 이전하는 날 전까지는 disabled로 둡니다.
   - NAS 백업(2026-12-06 주인 요청): `push-nas.sh`가 `/srv/backup-stage`의 가장 최근 `cosmos-server-YYYYMMDD-HHMMSS.tar`와 `.sha256`을 집 NAS(ipTIME NAS4dual)의 WebDAV 폴더 `cosmos-mc`로 올립니다. timer `cosmos-nas-push.timer`, 매일 07:10 전후. `.partial`로 올리고 크기를 확인한 뒤 이름을 바꾸며, NAS에는 이 이름 형식의 최근 3개만 남깁니다. 결과는 `/srv/backup-stage/nas-push-status.json`.

@@ -5,7 +5,7 @@
 #   systemctl enable --now cosmos      (the watchdog leaves a disabled service alone)
 set -euo pipefail
 
-HEAP="${HEAP:-10G}"          # Contabo VPS 8 has 24 GB RAM; the server really uses 2-3 GB, the rest is for other services
+HEAP="${HEAP:-16G}"          # Contabo VPS 8 has 24 GB RAM and runs only Minecraft (owner, 2026-12-07); leaves about 5 GB for the OS and backups
 SWAP_GB="${SWAP_GB:-8}"
 
 timedatectl set-timezone Asia/Seoul   # logs and backup names in the same time as the players
