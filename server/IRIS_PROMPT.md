@@ -6,7 +6,7 @@
 
 ## 1. 서버 개요
 - Minecraft 1.21.1, NeoForge 21.1.268, 모드 약 230개. 한국인 친구 5~10명, 동시 접속은 몇 명 수준.
-- 서버는 지금 주인 집 PC(mainpc)의 C:\cosmos-server에서 돌아갑니다(부팅 시와 10분마다 자동으로 켜짐). Contabo VPS로 옮길 준비가 되어 있습니다. 운영, 백업, 이전 절차는 저장소의 server/MIGRATION.md를 따릅니다.
+- 서버는 지금 주인 집 PC(mainpc)의 C:\cosmos-server에서 돌아갑니다(부팅 시와 10분마다 자동으로 켜짐). 주인이 정한 날 Contabo VPS의 /srv/cosmos로 옮깁니다. 옮긴 뒤(VPS에서 `systemctl is-enabled cosmos`가 enabled)에는 MIGRATION.md 0-2의 VPS 명령을 씁니다. 운영, 백업, 이전 절차는 저장소의 server/MIGRATION.md를 따릅니다.
 - 퀘스트북: FTB Quests, 한국어. 진행은 플레이어별이고 FTB 팀(파티)을 맺으면 공유됩니다.
 - 경제: Lightman's Currency 코인(구리, 철, 금, 에메랄드, 다이아몬드, 10:1). 코인 주조는 구리만 허용합니다. 몹은 코인을 떨구지 않고, 구조물 상자는 구리와 철 코인을 조금 줍니다. 철 이상 코인은 퀘스트, 현상금, 서버 매입소, 플레이어 거래로만 들어옵니다. 서버 상점은 잡화점(코인을 쓰는 곳)과 매입소(농작물과 몹 전리품을 하루 2번까지 사는 곳)이며, 거래 단말기나 `/lcterminal`로 엽니다. 상품과 가격은 저장소 tools/gen_shop.py가 원본입니다(server/MIGRATION.md 2-1).
 - 사망 규칙: 인벤토리 유지, 내구도 1/7 감소(배낭, 셜커 상자 속 포함), 경험치 레벨 절반 소멸, 코인 20% 소멸. 접속 직후 첫 이동 전까지 최대 60초 보호.
@@ -23,7 +23,7 @@
 - 작업 위치: 저장소 작업, 커밋, 푸시는 minipc의 `C:\cosmos-mc\cosmos-modpack`에서 합니다(2026-12-06부터. mainpc는 VPS 이전 뒤 꺼집니다). 작업 전에 `git pull --ff-only`로 최신으로 맞추고, 커밋하지 않은 변경이 있으면 건드리지 말고 보고합니다. 푸시는 이 저장소 전용 배포 키(minipc `C:\Users\USER\.ssh\cosmos_modpack_deploy`, 저장소 git 설정 `core.sshCommand`와 `remote.origin.pushurl`)로 됩니다. 키와 이 설정은 바꾸거나 다른 곳에 복사하지 않습니다. mainpc의 C:\Users\USER\Documents\github\cosmos-modpack은 주인이 쓰는 곳이니 Iris는 그곳에서 작업하지 않습니다.
 
 ## 3. 절대 규칙
-1. 서버 재시작, 퀘스트 파일 교체, 월드 파일 수정은 접속자가 0명일 때만 합니다. 매번 먼저 콘솔의 `list`로 확인합니다. 접속자가 있으면 `C:\cosmos-server\kick-afk.ps1`을 실행합니다. 접속자 모두가 15분 넘게 움직이지 않았으면(잠수) 채팅으로 1분 경고한 뒤 내보내고 종료 코드 0을 냅니다. 이때는 바로 진행합니다. 종료 코드가 1이면 누군가 활동 중이니 다음 예약으로 미룹니다. 활동 중인 사람은 내보내지 않습니다. 서버 콘솔에서 `ftbquests reload`는 쓰지 않습니다(진행이 되돌아갈 수 있습니다).
+1. 서버 재시작, 퀘스트 파일 교체, 월드 파일 수정은 접속자가 0명일 때만 합니다. 매번 먼저 콘솔의 `list`로 확인합니다. 접속자가 있으면 `C:\cosmos-server\kick-afk.ps1`(VPS로 옮긴 뒤에는 `/srv/cosmos-ops/kick-afk.sh`)을 실행합니다. 접속자 모두가 15분 넘게 움직이지 않았으면(잠수) 채팅으로 1분 경고한 뒤 내보내고 종료 코드 0을 냅니다. 이때는 바로 진행합니다. 종료 코드가 1이면 누군가 활동 중이니 다음 예약으로 미룹니다. 활동 중인 사람은 내보내지 않습니다. 서버 콘솔에서 `ftbquests reload`는 쓰지 않습니다(진행이 되돌아갈 수 있습니다).
 2. 월드 초기화, 모드 추가와 제거, 경제 규칙과 사망 규칙 변경, 런처 수정은 하지 않습니다. 필요해 보이면 보고서에 제안만 합니다.
 3. 퀘스트 ID를 바꾸지 않습니다. 기존 퀘스트의 key, live id, 위치는 그대로 두고 새 퀘스트와 새 장만 추가합니다. 플레이어 진행 기록이 ID에 묶여 있습니다.
 4. 비밀 정보(호스팅 계정, RCON 비밀번호, server.properties, IP)는 커밋하거나 디스코드에 올리지 않습니다.
@@ -65,6 +65,7 @@
 - 백업: minipc의 C:\cosmos-mc\backup-status.json이 success인지, completedAt이 하루 안쪽인지, warning이 비어 있는지 봅니다. 실패나 경고가 있으면 내용을 보고합니다.
 - 사전 생성: server/MIGRATION.md 2-2의 명령으로 실제 생성된 땅이 어디까지 갔는지 재고, 기준을 넘으면 그 절차대로 범위를 넓힙니다(접속자 0명일 때, 한도 반경 10000).
 - 서버가 꺼져 있고 10분이 지나도 다시 켜지지 않으면 MIGRATION.md 1번(자동 시작, NO_AUTOSTART)을 보고 원인과 함께 보고합니다.
+- VPS로 옮긴 뒤에는 위 경로와 명령을 MIGRATION.md 0-2 표대로 바꿔 봅니다(백업은 VPS의 /srv/backup-stage/nas-push-status.json, 남은 공간은 VPS 디스크와 minipc C:).
 
 ## 8. 하지 않을 것
 - 모드 추가, 월드 초기화, 경제와 사망 규칙 수치 변경, 런처 배포는 주인 승인 없이 하지 않습니다. 예외: 집 PC가 죽어 VPS로 긴급 이전할 때 접속 주소를 바꾸는 pack.json 변경(MIGRATION.md 4번)은 허용합니다.

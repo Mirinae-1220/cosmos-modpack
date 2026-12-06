@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prepares a fresh Ubuntu VPS (22.04 or 24.04) for the cosmos server. Run as root from a folder that also holds
-# watchdog.sh, kick-afk.sh, snapshot.sh and rcon.py (they go to /srv/cosmos-ops). Safe to run again.
+# the ops scripts listed below (watchdog.sh, rcon.py and the rest) (they go to /srv/cosmos-ops). Safe to run again.
 # After this, upload the server folder to /srv/cosmos (owned by user mc) and run:
 #   systemctl enable --now cosmos      (the watchdog leaves a disabled service alone)
 set -euo pipefail
@@ -55,7 +55,7 @@ EOF
 
 SRC=$(dirname "$(readlink -f "$0")")
 mkdir -p /srv/cosmos-ops /srv/backup-stage
-for f in watchdog.sh kick-afk.sh snapshot.sh rcon.py push-nas.sh set-nas-password.sh; do
+for f in watchdog.sh kick-afk.sh snapshot.sh rcon.py rcon.sh count-outside.sh push-nas.sh set-nas-password.sh migrate-in.sh; do
   install -m 0755 "$SRC/$f" /srv/cosmos-ops/$f
   sed -i 's/\r$//' /srv/cosmos-ops/$f
 done

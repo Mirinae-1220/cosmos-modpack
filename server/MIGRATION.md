@@ -19,14 +19,45 @@
     - minipc의 예약 작업(S4U)과 SSH 세션은 NAS 공유 폴더에 접근하지 못합니다(저장된 자격 증명을 못 씀). 그래서 NAS 복사는 VPS가 직접 합니다. minipc 백업 결과의 `"nas":"unavailable"`은 정상입니다.
   - 방화벽: 22, 25565(TCP/UDP), 24454(UDP)만 열려 있습니다. RCON 25598은 VPS 안에서만 씁니다.
   - 시간대는 한국 시간입니다. 주인이 VPS에 다른 서비스도 올릴 예정이니 마크 서버 메모리를 더 올리지 않습니다.
-- 이전 순서(주인이 날짜를 정하면 진행합니다):
-  1. mainpc 서버 접속자 0명 확인(잠수면 kick-afk.ps1) → `C:\cosmos-server\NO_AUTOSTART` 만들기 → 관리자 셸에서 server-stop.ps1.
-  2. mainpc에서 서버 폴더를 tar로 묶습니다(snapshot.ps1과 같은 제외 목록). minipc가 받아 와서 `scp`로 VPS `/srv/`에 올립니다.
-  3. VPS: `systemctl stop cosmos`, `/srv/cosmos`를 비우고 tar를 풀기, `rm -rf /srv/cosmos/jdk`, `chown -R mc:mc /srv/cosmos`, `systemctl enable --now cosmos`, latest.log에서 `Done (`와 `Loaded ... quests` 확인.
-  4. 주인에게 Cloudflare `mc` 기록을 VPS IP의 A 기록(DNS only)으로 바꿔 달라고 부탁합니다.
+- 이전 순서(주인이 "옮겨"라고 하면 주인의 Claude 세션이 mainpc에서 진행합니다. Iris가 하는 일이 아닙니다):
+  1~3. mainpc Git Bash에서 `bash server/migrate/run-migration.sh`. 먼저 `--check`로 연결을 확인합니다. 이 스크립트가 차례로 합니다:
+     - minipc를 거쳐 mainpc 관리자 셸로 `server/migrate/mainpc-pack.ps1` 실행: 접속자가 있으면 kick-afk.ps1(활동 중인 사람이 있으면 아무것도 바꾸지 않고 멈춤), 백업 잠금, `NO_AUTOSTART`, server-stop.ps1, `C:\cosmos-migrate\cosmos-migrate-<시각>.tar`(snapshot.ps1 제외 목록에 jdk와 NO_AUTOSTART를 더 뺌, 약 6GB)와 `.sha256`.
+     - mainpc에서 VPS `/srv/migrate/`로 바로 scp(mainpc `~/.ssh/config`의 `cosmos-vps` 별칭). 2026-12-06 측정 약 5.5MB/s라 18분 안팎입니다.
+     - VPS `/srv/cosmos-ops/migrate-in.sh`: 해시 확인, 서비스 끄기, 새 폴더에 풀기, 예전 `/srv/cosmos`는 `/srv/cosmos-before-<시각>`으로 남김, 권한, `systemctl enable --now cosmos`, `Done (`, 퀘스트 수, `list`까지 확인하고 `MIGRATE_IN={...}`를 출력합니다. 2026-12-06 리허설(`--rehearsal`)에서 기동까지 186초였습니다.
+  4. Cloudflare(주인 계정, 주인 브라우저에서 로그인된 대시보드): DNS의 `mc` 기록(지금 CNAME `stellaris.kro.kr`, DNS only)을 지우고, 같은 이름의 A 기록을 VPS IP로, 프록시 끔(DNS only)으로 만듭니다. 그 뒤 `python server/migrate/mcping.py mc.dalbitnest.com`으로 새 서버가 답하는지 봅니다(출력의 주소는 VPS IP이니 옮겨 적지 않습니다). 친구 PC의 DNS 캐시 때문에 몇 분 동안은 옛 주소로 갈 수 있습니다.
   5. 백업은 VPS가 혼자 합니다(06:00 tar, 07:10 NAS 업로드). minipc의 예약 작업 "COSMOS Minecraft offsite backup"은 주인 결정(2026-12-06)에 따라 지웁니다. offsite-backup.ps1의 linux 모드(`"serverKind": "linux"`, `"mainHost": "cosmos-vps"`)는 필요할 때 VPS 백업을 minipc로 손으로 받아 오는 용도로만 남깁니다.
-  6. Iris 작업(점검, 퀘스트 반영)을 VPS 기준으로 바꿉니다. 저장소 작업과 푸시는 2026-12-06부터 이미 minipc의 `C:\cosmos-mc\cosmos-modpack`에서 하므로 바꿀 것이 없습니다(IRIS_PROMPT 2번). mainpc의 배포 키(GitHub 저장소 Deploy keys의 "mainpc push (Iris over SSH)")는 주인에게 알리고 지웁니다.
+  6. Iris 작업(점검, 퀘스트 반영)을 VPS 기준으로 바꿉니다: minipc에서 `python C:\cosmos-mc\iris\swap-to-vps.py`. 미리 만들어 둔 VPS용 지시문(`mc-*.vps.md`)을 `mc-*.md`로 바꾸고(이전 것은 `.mainpc.md`로 남김), 대기 중인 매일, 주간 예약의 message도 바꿉니다. 이전 뒤 Iris는 아래 0-2를 따릅니다. 저장소 작업과 푸시는 2026-12-06부터 이미 minipc의 `C:\cosmos-mc\cosmos-modpack`에서 하므로 바꿀 것이 없습니다(IRIS_PROMPT 2번). mainpc의 배포 키(GitHub 저장소 Deploy keys의 "mainpc push (Iris over SSH)")는 주인에게 알리고 지웁니다.
   7. mainpc는 NO_AUTOSTART를 둔 채로 주인이 끌 때까지 그대로 둡니다.
+  8. 일주일 동안 문제가 없으면 VPS의 `/srv/cosmos-before-*`와 `/srv/migrate/`, mainpc의 `C:\cosmos-migrate`를 지웁니다.
+
+## 0-2. 이전 뒤 VPS 운영 (Iris용)
+
+이전이 끝나면(VPS 서비스 `cosmos`가 enabled, mainpc에 NO_AUTOSTART) 아래 1~3번과 5번의 mainpc 명령은 이 표의 VPS 명령으로 바꿔 읽습니다. 규칙(접속자 0명일 때만, `ftbquests reload` 금지, 비밀 정보 공개 금지)은 같습니다.
+
+- 접속: minipc에서 `ssh cosmos-vps`(root, bash). 한 줄 명령은 `ssh cosmos-vps "명령"`. 여러 줄은 minipc에서 .sh 파일을 만들어(줄 끝 LF) `scp 파일 cosmos-vps:/tmp/`로 보낸 뒤 `ssh cosmos-vps "bash /tmp/파일; rm /tmp/파일"`로 실행합니다. PowerShell에는 `<` 입력 연결이 없습니다.
+
+| 할 일 | mainpc(이전 전) | VPS(이전 뒤) |
+|---|---|---|
+| 콘솔 명령(접속자 확인 등) | 0번의 rcon.py | `/srv/cosmos-ops/rcon.sh list` (여러 개: `rcon.sh list "chunky progress"`) |
+| 잠수자 내보내기 | `C:\cosmos-server\kick-afk.ps1` | `/srv/cosmos-ops/kick-afk.sh` (종료 코드 같음: 0 비었음, 1 활동 중, 2 RCON 실패) |
+| 서버 끄기(파일 교체용) | NO_AUTOSTART, server-stop.ps1 | `touch /srv/cosmos/NO_AUTOSTART && systemctl stop cosmos` 뒤 `systemctl is-active cosmos`가 inactive인지 확인(저장 끝날 때까지 최대 3분 기다림) |
+| 다시 켜기 | NO_AUTOSTART 지우기, schtasks /run | `rm /srv/cosmos/NO_AUTOSTART && systemctl start cosmos` |
+| 재시작만 | (해당 없음) | `systemctl restart cosmos` (게임 안의 /stop도 30초 뒤 다시 켜짐) |
+| 포트 확인 | Get-NetTCPConnection | `ss -ltn 'sport = :25565'` 에 LISTEN이 있는지 |
+| 서버 로그 | `C:\cosmos-server\logs\latest.log`, `logs\gc.log` | `/srv/cosmos/logs/latest.log`, `/srv/cosmos/logs/gc.log`, 서비스 기록 `journalctl -u cosmos --since "1 day ago"` |
+| 감시 기록 | `C:\cosmos-server\watchdog.log`, `.watchdog-last-run` | `/srv/cosmos/watchdog.log`, `/srv/cosmos/.watchdog-last-run` (timer `cosmos-watchdog.timer`, 10분마다) |
+| 매일 백업 | minipc `backup-status.json` | VPS 06:00 `/srv/backup-stage/cosmos-server-*.tar`(최근 2개), NAS 업로드 결과 `/srv/backup-stage/nas-push-status.json` |
+| 남은 공간 | C: | `df -h /` (VPS 디스크 145GB) |
+| 반경 밖 지역 파일 수(2-2) | PowerShell 식 | `/srv/cosmos-ops/count-outside.sh <현재 반경>` |
+| 콘솔 출력 파일 정리 | console-hidden.log 이름 바꾸기 | 하지 않음(journald가 정리) |
+
+- 파일 교체(퀘스트 반영): 저장소(minipc `C:\cosmos-mc\cosmos-modpack`)의 폴더를 VPS 임시 폴더로 보낸 뒤 서버가 꺼진 상태에서 덮어씁니다.
+  1. `scp -r C:\cosmos-mc\cosmos-modpack\pack\files\both\config\ftbquests\quests cosmos-vps:/tmp/quests-new`
+  2. 위 표대로 끄기(접속자 0명 확인 뒤).
+  3. `ssh cosmos-vps "rsync -a /tmp/quests-new/ /srv/cosmos/config/ftbquests/quests/ && chown -R mc:mc /srv/cosmos/config && rm -rf /tmp/quests-new"`. `--delete`는 쓰지 않습니다.
+  4. 켜기, latest.log에서 `Loaded ... quests` 숫자와 오류 확인. 서버 전용 파일(pack/files/server)도 같은 방법으로 `/srv/cosmos/` 아래 같은 경로에 둡니다. 파일을 바꾼 뒤에는 꼭 `chown -R mc:mc`를 합니다(root 소유로 두면 서버가 그 파일을 고치지 못합니다).
+- 사전 생성 2-2의 공간 확인: VPS `df`의 남은 공간이 예상 백업 크기 × 4(백업 2개와 압축 중 사본)보다 커야 합니다. minipc 공간은 보지 않습니다.
+- 3-1 장애 대응의 "계속 켜졌다 꺼짐"은 `journalctl -u cosmos`에서 `Started cosmos` 횟수로 봅니다. 월드 복원은 주인 승인 뒤, `/srv/backup-stage`의 tar로 migrate-in.sh(서버를 켬)를 씁니다.
 
 ## 0. 자주 쓰는 명령 (mainpc, PowerShell)
 
