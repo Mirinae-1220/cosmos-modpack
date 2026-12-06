@@ -65,7 +65,7 @@ Rewards should often be the next step's ingredient (e.g. andesite alloy before t
 
 ## Changes since the first v2 book (December 2026, must be respected)
 - FTB Ultimine and Corpse were REMOVED. Never mention vein mining or corpse/grave recovery.
-- Death: the inventory is kept, but every damageable item (inventory, armor, curios, and inside carried backpacks/shulker boxes) loses 1/7 of its max durability, HALF of the XP levels are lost (rounded in the player's favour: level 30 keeps 15), and 20% of coins (wallet, loose coins, coins in carried storages, personal bank) are destroyed. Players get up to 60 s of join protection after logging in until they first move.
+- Death: the inventory is kept, but every damageable item (inventory, armor, curios, and inside carried backpacks/shulker boxes) loses 1/7 of its max durability, HALF of the XP levels are lost (an odd level count rounds the loss up: level 30 keeps 15, level 31 keeps 15), and 20% of coins (wallet, loose coins, coins in carried storages, personal bank) are destroyed. Emeralds are not touched (cosmos-death 1.0.7 fixed a bug that also cut them, because Lightman's Currency treats emeralds as a money chain). Players get up to 60 s of join protection after logging in until they first move.
 - Create Deco coins are disabled; Lightman's Currency coins are the only money.
 - Pufferfish skill trees: combat, mining, life, exploration. Reward spec skill:<combat|mining|life|exploration>*N.
 - Existing chapters you must not duplicate: read the other book_*.py files first (book_a .. book_k and any newer ones) and do not repeat their quests.
