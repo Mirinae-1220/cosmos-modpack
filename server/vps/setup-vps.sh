@@ -55,7 +55,7 @@ EOF
 
 SRC=$(dirname "$(readlink -f "$0")")
 mkdir -p /srv/cosmos-ops /srv/backup-stage
-for f in watchdog.sh kick-afk.sh snapshot.sh rcon.py; do
+for f in watchdog.sh kick-afk.sh snapshot.sh rcon.py push-nas.sh set-nas-password.sh; do
   install -m 0755 "$SRC/$f" /srv/cosmos-ops/$f
   sed -i 's/\r$//' /srv/cosmos-ops/$f
 done
@@ -81,6 +81,34 @@ OnUnitActiveSec=10min
 WantedBy=timers.target
 EOF
 
+cat > /etc/systemd/system/cosmos-nas-push.service <<EOF
+[Unit]
+Description=Copy the newest Minecraft snapshot to the home NAS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/srv/cosmos-ops/push-nas.sh
+Nice=10
+IOSchedulingClass=idle
+EOF
+
+cat > /etc/systemd/system/cosmos-nas-push.timer <<EOF
+[Unit]
+Description=Copy the newest Minecraft snapshot to the home NAS daily
+
+[Timer]
+OnCalendar=*-*-* 07:10:00
+RandomizedDelaySec=300
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+
 systemctl daemon-reload
 systemctl enable --now cosmos-watchdog.timer
+# needs the NAS login once: /srv/cosmos-ops/set-nas-password.sh admin <webdav folder url>  (owner runs it)
+systemctl enable --now cosmos-nas-push.timer
 echo "done. upload the server to /srv/cosmos, then: chown -R mc:mc /srv/cosmos && systemctl enable --now cosmos"

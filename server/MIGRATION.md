@@ -11,6 +11,12 @@
   - 서버 폴더 `/srv/cosmos`(계정 mc), systemd 서비스 `cosmos`(종료되면 30초 뒤 다시 켬, Java 21, ZGC, 최대 10GB). 켜기 `systemctl enable --now cosmos`, 재시작 `systemctl restart cosmos`, 끄기 `systemctl stop cosmos`.
   - 운영 스크립트 `/srv/cosmos-ops/`: `watchdog.sh`(timer `cosmos-watchdog.timer`가 10분마다 실행. mainpc의 server-watchdog.ps1과 같은 일: 꺼진 서버 켜기, 멈춘 서버 재시작, 접속자가 있으면 Chunky 멈춤, 백업이 끊겨 꺼진 저장 되살리기. 기록 `/srv/cosmos/watchdog.log`, 실행 표시 `/srv/cosmos/.watchdog-last-run`), `kick-afk.sh`(잠수 확인, 종료 코드는 kick-afk.ps1과 같음), `snapshot.sh`(백업 tar를 `/srv/backup-stage`에 만듦), `rcon.py`.
   - 서비스가 disabled 상태면 감시 스크립트도 서버를 켜지 않습니다. 이전하는 날 전까지는 disabled로 둡니다.
+  - NAS 백업(2026-12-06 주인 요청): `push-nas.sh`가 `/srv/backup-stage`의 가장 최근 `cosmos-server-YYYYMMDD-HHMMSS.tar`와 `.sha256`을 집 NAS(ipTIME NAS4dual)의 WebDAV 폴더 `cosmos-mc`로 올립니다. timer `cosmos-nas-push.timer`, 매일 07:10 전후. `.partial`로 올리고 크기를 확인한 뒤 이름을 바꾸며, NAS에는 이 이름 형식의 최근 3개만 남깁니다. 결과는 `/srv/backup-stage/nas-push-status.json`.
+    - 로그인 정보와 주소는 VPS의 `/root/.config/cosmos-nas/`(권한 0600)에만 있고, 출력하거나 복사하지 않습니다. 바꿀 때는 주인이 `/srv/cosmos-ops/set-nas-password.sh admin`을 직접 실행합니다. NAS 주소는 공개 저장소와 디스코드에 쓰지 않습니다.
+    - NAS는 외부 접속을 한국과 VPS IP만 허용합니다. 공유기 포트포워드(외부 28080 → NAS 80)로 열려 있습니다. NAS, 공유기 설정과 `/root/.config/cosmos-nas`는 주인에게 묻고 바꿉니다.
+    - `push-nas.sh`는 snapshot.sh가 만드는 이름과 위치에 기댑니다. 둘 중 하나를 바꾸면 다른 쪽도 맞춥니다.
+    - snapshot.sh는 지금 minipc의 오프사이트 백업 작업이 매일 06:10에 부를 때만 돕니다. minipc가 꺼져 있으면 새 tar가 없으니 NAS에도 새 백업이 올라가지 않습니다(push-nas.sh는 이미 올린 파일이면 건너뜀). `nas-push-status.json`의 archive 날짜가 하루 넘게 그대로면 보고합니다.
+    - minipc의 예약 작업(S4U)과 SSH 세션은 NAS 공유 폴더에 접근하지 못합니다(저장된 자격 증명을 못 씀). 그래서 NAS 복사는 VPS가 직접 합니다. minipc 백업 결과의 `"nas":"unavailable"`은 정상입니다.
   - 방화벽: 22, 25565(TCP/UDP), 24454(UDP)만 열려 있습니다. RCON 25598은 VPS 안에서만 씁니다.
   - 시간대는 한국 시간입니다. 주인이 VPS에 다른 서비스도 올릴 예정이니 마크 서버 메모리를 더 올리지 않습니다.
 - 이전 순서(주인이 날짜를 정하면 진행합니다):
