@@ -1050,12 +1050,17 @@ impl Core {
             )
         };
 
+        // PC and game settings, so rendering problems can be told apart without asking the friend for them
+        let system = mask_private(&format!("[PC]\r\n{}\r\n[게임 설정]\r\n{}", sys::hardware_report(), self.game_settings_report()), &user);
+
         let tmp = out.with_extension("zip.part");
         let f = fs::File::create(&tmp).map_err(|e| format!("파일을 만들지 못했습니다: {}", e))?;
         let mut z = zip::ZipWriter::new(f);
         let opt = SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
         z.start_file("info.txt", opt).map_err(|e| e.to_string())?;
         z.write_all(info.as_bytes()).map_err(|e| e.to_string())?;
+        z.start_file("system.txt", opt).map_err(|e| e.to_string())?;
+        z.write_all(system.as_bytes()).map_err(|e| e.to_string())?;
         let mut added = 0;
         for (name, path) in files {
             // the game may be writing these right now; read what is there
@@ -1072,6 +1077,52 @@ impl Core {
         fs::rename(&tmp, &out).map_err(|e| e.to_string())?;
         self.log(format!("로그 {}개를 묶어 저장했습니다: {}", added, mask_private(&out.display().to_string(), &user)));
         Ok(out)
+    }
+
+    /// Render-related settings: options.txt, Iris shader state, Sodium options, the instance's memory and JVM arguments.
+    fn game_settings_report(&self) -> String {
+        let mut out = String::new();
+        const KEYS: [&str; 12] = [
+            "renderDistance", "simulationDistance", "graphicsMode", "maxFps", "enableVsync", "fullscreen", "guiScale",
+            "mipmapLevels", "biomeBlendRadius", "entityDistanceScaling", "renderClouds", "prioritizeChunkUpdates",
+        ];
+        match fs::read_to_string(self.game_dir.join("options.txt")) {
+            Ok(t) => {
+                for line in t.lines() {
+                    if let Some((k, _)) = line.split_once(':') {
+                        if KEYS.contains(&k) {
+                            out.push_str(&format!("options.txt {}\r\n", line.trim()));
+                        }
+                    }
+                }
+            }
+            Err(_) => out.push_str("options.txt 없음\r\n"),
+        }
+        match fs::read_to_string(self.game_dir.join("config").join("iris.properties")) {
+            Ok(t) => {
+                for line in t.lines().filter(|l| l.starts_with("enableShaders") || l.starts_with("shaderPack")) {
+                    out.push_str(&format!("iris {}\r\n", line.trim()));
+                }
+            }
+            Err(_) => out.push_str("iris.properties 없음\r\n"),
+        }
+        if let Ok(t) = fs::read_to_string(self.game_dir.join("config").join("sodium-options.json")) {
+            out.push_str("sodium-options.json:\r\n");
+            out.push_str(&t.replace("\r\n", "\n").replace('\n', "\r\n"));
+            out.push_str("\r\n");
+        }
+        if let Some(inst) = self.game_dir.parent() {
+            if let Ok(t) = fs::read_to_string(inst.join("instance.cfg")) {
+                for line in t.lines().filter(|l| l.starts_with("MaxMemAlloc") || l.starts_with("MinMemAlloc") || l.starts_with("JvmArgs") || l.starts_with("JavaPath")) {
+                    out.push_str(&format!("instance.cfg {}\r\n", line.trim()));
+                }
+            }
+        }
+        if let Ok(rd) = fs::read_dir(self.game_dir.join("shaderpacks")) {
+            let names: Vec<String> = rd.flatten().map(|e| e.file_name().to_string_lossy().to_string()).collect();
+            out.push_str(&format!("shaderpacks: {}\r\n", if names.is_empty() { "없음".into() } else { names.join(", ") }));
+        }
+        out
     }
 
     pub fn log_text(&self) -> String {
@@ -1180,6 +1231,9 @@ mod log_bundle_tests {
         fs::write(g.join("crash-reports").join("crash-1.txt"), "crash body\n").unwrap();
         fs::write(home.join("prism").join("logs").join("PrismLauncher-0.log"), "Exiting with ERROR\n").unwrap();
         fs::write(home.join("prism").join("logs").join("PrismLauncherUpdater-CheckOnly-0.log"), "skip me\n").unwrap();
+        fs::write(g.join("options.txt"), "version:3955\nrenderDistance:12\ngraphicsMode:1\nlang:ko_kr\n").unwrap();
+        fs::create_dir_all(g.join("config")).unwrap();
+        fs::write(g.join("config").join("iris.properties"), "enableShaders=true\nshaderPack=ComplementaryReimagined.zip\n").unwrap();
         let core = Core::new(home.clone(), "http://127.0.0.1:9/none.json".into());
         let out = core.save_log_bundle().unwrap();
         let mut z = zip::ZipArchive::new(fs::File::open(&out).unwrap()).unwrap();
@@ -1189,10 +1243,15 @@ mod log_bundle_tests {
         std::io::Read::read_to_string(&mut z.by_name("game/latest.log").unwrap(), &mut latest).unwrap();
         let mut info = String::new();
         std::io::Read::read_to_string(&mut z.by_name("info.txt").unwrap(), &mut info).unwrap();
-        println!("{}\n{:?}\n{}\n{}", out.display(), names, latest, info);
+        let mut system = String::new();
+        std::io::Read::read_to_string(&mut z.by_name("system.txt").unwrap(), &mut system).unwrap();
+        println!("{}\n{:?}\n{}\n{}\n{}", out.display(), names, latest, info, system);
         fs::remove_file(&out).unwrap();
-        assert_eq!(names, vec!["cosmos.log", "crash-reports/crash-1.txt", "game/latest.log", "info.txt", "prism/PrismLauncher-0.log"]);
+        assert_eq!(names, vec!["cosmos.log", "crash-reports/crash-1.txt", "game/latest.log", "info.txt", "prism/PrismLauncher-0.log", "system.txt"]);
         assert!(!latest.contains("SECRET123") && !latest.contains(&user));
+        assert!(system.contains("그래픽: ") && system.contains("CPU: ") && system.contains("OS: "), "{}", system);
+        assert!(system.contains("options.txt renderDistance:12") && system.contains("iris enableShaders=true"), "{}", system);
+        assert!(!system.contains("lang:ko_kr") && !system.contains(&user), "{}", system);
         let _ = fs::remove_dir_all(&home);
     }
 }

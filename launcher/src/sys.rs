@@ -56,6 +56,67 @@ pub fn available_ram_mb() -> u64 {
     sys.available_memory() / (1024 * 1024)
 }
 
+/// PC summary for the log bundle: OS, CPU, memory, every graphics card with its driver and real VRAM, screens.
+/// Runs a hidden PowerShell (WMI and the display class registry key) and gives up after 20 seconds.
+pub fn hardware_report() -> String {
+    use std::io::Read;
+    use std::os::windows::process::CommandExt;
+    // WMI's AdapterRAM stops at 4 GB, so the driver's qwMemorySize in the registry is preferred
+    let script = r##"
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$ErrorActionPreference = 'SilentlyContinue'
+$os = Get-CimInstance Win32_OperatingSystem
+"OS: $($os.Caption) $($os.Version) ($($os.OSArchitecture))"
+$cpu = Get-CimInstance Win32_Processor | Select-Object -First 1
+"CPU: $($cpu.Name.Trim()), 코어 $($cpu.NumberOfCores)개, 스레드 $($cpu.NumberOfLogicalProcessors)개"
+$mem = @(Get-CimInstance Win32_PhysicalMemory)
+"메모리: {0}GB ({1}개 장착, {2}MHz)" -f [math]::Round(($mem | Measure-Object Capacity -Sum).Sum / 1GB), $mem.Count, $mem[0].ConfiguredClockSpeed
+$vram = @{}
+Get-ItemProperty 'HKLM:\SYSTEM\ControlSet001\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0*' | ForEach-Object {
+    $q = $_.'HardwareInformation.qwMemorySize'
+    if ($q -is [byte[]]) { $q = [BitConverter]::ToUInt64($q, 0) }
+    if ($q) { $vram[$_.DriverDesc] = [double]$q }
+}
+foreach ($g in Get-CimInstance Win32_VideoController) {
+    $v = if ($vram[$g.Name]) { $vram[$g.Name] } else { [double]$g.AdapterRAM }
+    $date = if ($g.DriverDate) { $g.DriverDate.ToString('yyyy-MM-dd') } else { '?' }
+    "그래픽: {0}, 드라이버 {1} ({2}), 전용 메모리 {3:N1}GB, 화면 {4}x{5} {6}Hz" -f $g.Name, $g.DriverVersion, $date, ($v / 1GB), $g.CurrentHorizontalResolution, $g.CurrentVerticalResolution, $g.CurrentRefreshRate
+}
+foreach ($d in Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3') { "디스크 {0} 남은 공간: {1:N0}GB / {2:N0}GB" -f $d.DeviceID, ($d.FreeSpace / 1GB), ($d.Size / 1GB) }
+"##;
+    let child = std::process::Command::new("powershell.exe")
+        .args(["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", script])
+        .creation_flags(0x0800_0000)
+        .stdin(std::process::Stdio::null())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::null())
+        .spawn();
+    let mut child = match child {
+        Ok(c) => c,
+        Err(e) => return format!("PC 사양을 읽지 못했습니다: {}\r\n", e),
+    };
+    let pid = child.id();
+    let mut stdout = child.stdout.take();
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let mut buf = Vec::new();
+        if let Some(out) = stdout.as_mut() {
+            let _ = out.read_to_end(&mut buf);
+        }
+        let _ = tx.send(buf);
+    });
+    match rx.recv_timeout(std::time::Duration::from_secs(20)) {
+        Ok(buf) => {
+            let _ = child.wait();
+            String::from_utf8_lossy(&buf).replace("\r\n", "\n").replace('\n', "\r\n")
+        }
+        Err(_) => {
+            kill(pid);
+            "PC 사양을 20초 안에 읽지 못했습니다.\r\n".into()
+        }
+    }
+}
+
 /// Opens Explorer with the file selected.
 pub fn reveal_file(path: &Path) {
     use std::os::windows::process::CommandExt;
