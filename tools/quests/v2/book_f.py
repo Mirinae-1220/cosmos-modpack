@@ -159,7 +159,7 @@ chron.append(Q("hours5", 0, -4.5, "플레이 5시간", "",
                 "늦게 들어온 사람도 처음 몇 시간 안에 기본 보급을 받도록 앞쪽 단계의 간격을 좁게 두었습니다. 이 줄의 시간 기록은 1000시간까지 이어집니다."],
                [f"stat:minecraft:play_time*{5 * HOUR}"], ["xpp:200", "table:crate_2"], [], optional=True))
 chron.append(Q("hours10", 2, -4.5, "플레이 10시간", "",
-               ["이 서버에서 10시간을 보내면 완료됩니다. 보상의 스킬 포인트는 생활 기술 나무에 바로 쓸 수 있습니다."],
+               ["이 서버에서 10시간을 보내면 완료됩니다. 보상의 스킬 포인트는 생활 스킬 트리에 바로 쓸 수 있습니다."],
                [f"stat:minecraft:play_time*{10 * HOUR}"], ["xp:5", "skill:life*1", "table:crate_2"], ["hours5"], optional=True))
 chron.append(Q("hours20", 4, -4.5, "플레이 20시간", "",
                ["이 서버에서 20시간을 보내면 완료됩니다."],

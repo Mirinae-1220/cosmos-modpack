@@ -109,7 +109,7 @@
    ]
   }
  ],
- "generated": "2026-12-06T07:50:00Z",
+ "generated": "2026-12-06T07:52:38Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2178,7 +2178,7 @@
   {
    "path": "config/ftbquests/quests/lang/en_us.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/en_us.snbt",
-   "sha1": "1277652cbe5e6c572115788936cf092d048241a3",
+   "sha1": "07be13300b5d73d5e13220c26d0da1467ad29daa",
    "size": 261928,
    "side": "both",
    "kind": "config"
@@ -2186,7 +2186,7 @@
   {
    "path": "config/ftbquests/quests/lang/ko_kr.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/ko_kr.snbt",
-   "sha1": "1277652cbe5e6c572115788936cf092d048241a3",
+   "sha1": "07be13300b5d73d5e13220c26d0da1467ad29daa",
    "size": 261928,
    "side": "both",
    "kind": "config"
