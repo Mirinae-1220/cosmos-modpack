@@ -6,7 +6,7 @@
 ## 0-1. 본 서버는 VPS입니다 (2026-12-06 주인 결정)
 
 - 본 서버는 Contabo VPS(Cloud VPS 8, Tokyo 2, Ubuntu 24.04, 8코어, 메모리 23GB, 디스크 145GB)입니다. mainpc(`C:\cosmos-server`)는 VPS로 옮기기 전까지만 쓰는 임시 서버이고, 옮긴 뒤 주인이 끕니다. 아래 1~3번의 mainpc 내용은 이전 전까지만 유효합니다.
-- 접속: minipc에서 `ssh cosmos-vps`(minipc `~/.ssh/config`의 별칭, root, 키 `~/.ssh/cosmos_contabo`). IP는 디스코드나 문서에 쓰지 않습니다. mainpc에는 VPS 키가 없으므로 mainpc에서는 `ssh minipc "ssh cosmos-vps ..."`로 거쳐 갑니다. PowerShell을 두 번 거치면 따옴표가 깨지니 긴 명령은 bash 스크립트를 표준 입력으로 넘깁니다: `ssh minipc 'ssh cosmos-vps bash -s' < 스크립트.sh`.
+- 접속: minipc에서 `ssh cosmos-vps`(minipc `~/.ssh/config`의 별칭, root, 키 `~/.ssh/cosmos_contabo`). IP는 디스코드나 문서에 쓰지 않습니다. mainpc에도 같은 키와 `cosmos-vps` 별칭이 있어서(2026-12-06) mainpc에서 바로 `ssh cosmos-vps`로 갑니다. Git Bash에서 긴 명령은 `ssh cosmos-vps 'bash -s' < 스크립트.sh`.
 - VPS 구성(server/vps/setup-vps.sh가 만듦):
   - 서버 폴더 `/srv/cosmos`(계정 mc), systemd 서비스 `cosmos`(종료되면 30초 뒤 다시 켬, Java 21, ZGC, 최대 10GB). 켜기 `systemctl enable --now cosmos`, 재시작 `systemctl restart cosmos`, 끄기 `systemctl stop cosmos`.
   - 운영 스크립트 `/srv/cosmos-ops/`: `watchdog.sh`(timer `cosmos-watchdog.timer`가 10분마다 실행. mainpc의 server-watchdog.ps1과 같은 일: 꺼진 서버 켜기, 멈춘 서버 재시작, 접속자가 있으면 Chunky 멈춤, 백업이 끊겨 꺼진 저장 되살리기. 기록 `/srv/cosmos/watchdog.log`, 실행 표시 `/srv/cosmos/.watchdog-last-run`), `kick-afk.sh`(잠수 확인, 종료 코드는 kick-afk.ps1과 같음), `snapshot.sh`(백업 tar를 `/srv/backup-stage`에 만듦), `rcon.py`.
