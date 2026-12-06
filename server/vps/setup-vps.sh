@@ -81,6 +81,32 @@ OnUnitActiveSec=10min
 WantedBy=timers.target
 EOF
 
+# daily backup made by the VPS itself (06:00), so it does not depend on minipc being on; push-nas.sh sends it to the NAS at 07:10.
+# Skipped while the server is disabled (standby before the move), so a stale test world is never backed up.
+cat > /etc/systemd/system/cosmos-snapshot.service <<EOF
+[Unit]
+Description=Daily backup archive of the cosmos server (/srv/backup-stage)
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/systemctl is-enabled --quiet cosmos
+ExecStart=/srv/cosmos-ops/snapshot.sh
+Nice=10
+IOSchedulingClass=idle
+EOF
+
+cat > /etc/systemd/system/cosmos-snapshot.timer <<EOF
+[Unit]
+Description=Daily cosmos backup archive
+
+[Timer]
+OnCalendar=*-*-* 06:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+
 cat > /etc/systemd/system/cosmos-nas-push.service <<EOF
 [Unit]
 Description=Copy the newest Minecraft snapshot to the home NAS
@@ -109,6 +135,7 @@ EOF
 
 systemctl daemon-reload
 systemctl enable --now cosmos-watchdog.timer
+systemctl enable --now cosmos-snapshot.timer
 # needs the NAS login once: /srv/cosmos-ops/set-nas-password.sh admin <webdav folder url>  (owner runs it)
 systemctl enable --now cosmos-nas-push.timer
 echo "done. upload the server to /srv/cosmos, then: chown -R mc:mc /srv/cosmos && systemctl enable --now cosmos"
