@@ -28,7 +28,8 @@
    "changes": [
     "feat: 플레이 시간 기록 9단계와 장기 기록 단계 추가",
     "feat: 주간 합동 의뢰와 30일마다 돌아오는 정기 보급 추가",
-    "fix: 이레 의뢰 보상 일부를 코인에서 인장, 보석 가루, 전설 상자로 변경"
+    "fix: 이레 의뢰 보상 일부를 코인에서 인장, 보석 가루, 전설 상자로 변경",
+    "fix: 죽을 때 에메랄드가 코인처럼 20% 사라지던 문제 수정"
    ]
   },
   {
@@ -108,7 +109,7 @@
    ]
   }
  ],
- "generated": "2026-12-06T07:16:33Z",
+ "generated": "2026-12-06T07:45:48Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2375,10 +2376,10 @@
    "kind": "config"
   },
   {
-   "path": "mods/cosmos-death-1.0.6.jar",
-   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.6.jar",
-   "sha1": "59882544c5bf7a7fc0b8c9387f595bacdc5a0f49",
-   "size": 17954,
+   "path": "mods/cosmos-death-1.0.7.jar",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.7.jar",
+   "sha1": "fe6fb39f9aaff00e144b6b903558da5f4dbae2e7",
+   "size": 18136,
    "side": "server",
    "kind": "mod"
   },
