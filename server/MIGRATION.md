@@ -25,7 +25,7 @@
   - 서버를 일부러 꺼 둘 때(점검)는 먼저 `C:\cosmos-server\NO_AUTOSTART` 파일을 만들고, 끝나면 지웁니다. 이 파일이 있으면 위 세 가지를 모두 하지 않습니다.
   - 서버 프로세스가 SYSTEM으로 돌기 때문에 `server-start.ps1`, `server-stop.ps1`, `schtasks /run /tn cosmos-server`는 관리자 권한 셸에서만 됩니다. 관리자 권한이 아니면 두 스크립트는 안내만 하고 멈춥니다.
   - `server-stop.ps1`은 재시작 루프를 끝내고 `stop`을 보낸 뒤, 포트가 닫힐 때까지 최대 3분 기다립니다. "서버가 꺼졌습니다."가 나온 뒤에만 파일을 바꿉니다.
-  - 방화벽: `cosmos-server java TCP/UDP` 규칙이 C:\cosmos-server\jdk\bin\java.exe를 허용합니다. 저장소와 서버의 `setup-autostart.ps1`은 게임 포트(TCP 25565, UDP 25565와 24454)만 여는 판인데, 2026-12-06 현재 실제 규칙은 아직 모든 포트를 여는 예전 판입니다(관리자 승인 대기). 주인이 승인하면 관리자 권한으로 이 스크립트를 한 번 실행합니다.
+  - 방화벽: `cosmos-server java TCP/UDP` 규칙이 C:\cosmos-server\jdk\bin\java.exe를 허용합니다. 게임 포트(TCP 25565, UDP 25565와 24454)만 엽니다(2026-12-06 적용, minipc에서 25565 열림과 RCON 25598 막힘 확인). RCON은 mainpc 안에서만 씁니다(`ssh mainpc` 뒤 127.0.0.1).
 - 친구 접속 주소: `mc.dalbitnest.com`(팩 1.1.17부터 pack/pack.json의 `"server"`). Cloudflare에서 CNAME으로 집 회선 주소 `stellaris.kro.kr`를 가리키고, 프록시는 끔(DNS only)입니다. 서버를 옮길 때는 이 DNS 기록만 바꾸면 되고 런처 배포가 필요 없습니다.
 - 새 호스팅: Contabo VPS 8(24GB RAM, Ubuntu)을 주문했고 본인 확인 대기 중입니다. 개통되면 IP와 root 비밀번호가 주인 메일로 옵니다.
 - 도메인: dalbitnest.com(Cloudflare, 주인 계정). Iris에게는 Cloudflare 권한이 없습니다.
