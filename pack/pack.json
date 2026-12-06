@@ -1,10 +1,10 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.16",
+ "packVersion": "1.1.17",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
- "server": "stellaris.kro.kr",
+ "server": "mc.dalbitnest.com",
  "rawBase": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main",
  "forceSide": {
   "lithostitched": "both",
@@ -34,6 +34,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.17",
+   "date": "2026-12-06",
+   "changes": [
+    "fix: 서버 주소를 mc.dalbitnest.com으로 변경 (같은 서버, 이사 대비)"
+   ]
+  },
   {
    "version": "1.1.16",
    "date": "2026-12-06",

@@ -26,9 +26,9 @@
   - 서버 프로세스가 SYSTEM으로 돌기 때문에 `server-start.ps1`, `server-stop.ps1`, `schtasks /run /tn cosmos-server`는 관리자 권한 셸에서만 됩니다. 관리자 권한이 아니면 두 스크립트는 안내만 하고 멈춥니다.
   - `server-stop.ps1`은 재시작 루프를 끝내고 `stop`을 보낸 뒤, 포트가 닫힐 때까지 최대 3분 기다립니다. "서버가 꺼졌습니다."가 나온 뒤에만 파일을 바꿉니다.
   - 방화벽: `cosmos-server java TCP/UDP` 규칙이 C:\cosmos-server\jdk\bin\java.exe를 허용합니다. 저장소와 서버의 `setup-autostart.ps1`은 게임 포트(TCP 25565, UDP 25565와 24454)만 여는 판인데, 2026-12-06 현재 실제 규칙은 아직 모든 포트를 여는 예전 판입니다(관리자 승인 대기). 주인이 승인하면 관리자 권한으로 이 스크립트를 한 번 실행합니다.
-- 친구 접속 주소: pack/pack.json의 `"server"` 값(현재 stellaris.kro.kr, 집 회선).
+- 친구 접속 주소: `mc.dalbitnest.com`(팩 1.1.17부터 pack/pack.json의 `"server"`). Cloudflare에서 CNAME으로 집 회선 주소 `stellaris.kro.kr`를 가리키고, 프록시는 끔(DNS only)입니다. 서버를 옮길 때는 이 DNS 기록만 바꾸면 되고 런처 배포가 필요 없습니다.
 - 새 호스팅: Contabo VPS 8(24GB RAM, Ubuntu)을 주문했고 본인 확인 대기 중입니다. 개통되면 IP와 root 비밀번호가 주인 메일로 옵니다.
-- 도메인: dalbitnest.com(Cloudflare). 서버용으로 `mc.dalbitnest.com`을 쓰기로 했고 아직 만들지 않았습니다.
+- 도메인: dalbitnest.com(Cloudflare, 주인 계정). Iris에게는 Cloudflare 권한이 없습니다.
 - 저장소의 `server/server-sync.ps1`은 쓰지 않습니다. 서버를 켤 때마다 GitHub에서 모드를 맞추는 예전 방식이라, 주인 없이 자동으로 돌면 위험해서 뺐습니다.
 
 ## 2. 반영 기록과 서버 파일 바꾸는 순서
@@ -116,7 +116,7 @@
 ## 4. 집 PC가 죽었을 때 (VPS로 이전)
 
 - 판단 기준: mainpc가 48시간 동안 응답하지 않으면 주인에게 묻고, 72시간 동안 답이 없으면 이전을 시작합니다. 월드는 마지막 백업 시점으로 돌아가므로 디스코드에 그 시각을 알립니다.
-- 미리 갖춰져 있어야 하는 것(2026-12-06 현재 아직 안 됨, 주인 결정 대기): VPS 개통, VPS에 공개 키 등록, minipc에서 GitHub에 푸시할 권한 또는 접속 주소를 바꿀 다른 방법. 이게 없으면 Iris 혼자서는 친구들 접속 주소를 바꿀 수 없으니 주인에게 부탁합니다.
+- 미리 갖춰져 있어야 하는 것: VPS 개통과 공개 키 등록(2026-12-06 현재 아직 안 됨). 접속 주소는 이미 도메인(mc.dalbitnest.com)으로 바꿔 두었으니, 이전 때는 주인에게 Cloudflare에서 `mc` 기록을 VPS IP의 A 기록(DNS only)으로 바꿔 달라고 부탁하면 됩니다. 휴대폰으로 1분이면 됩니다.
 - 이전한 뒤 mainpc가 다시 살아나면 서버가 두 개 뜨지 않게 `C:\cosmos-server\NO_AUTOSTART`를 먼저 만듭니다.
 
 ### 4-1. VPS 접속 준비 (주인 도움 한 번 필요)
@@ -137,10 +137,9 @@
 5. 로컬에서 접속 확인: VPS에서 `RCON_PORT=25598 python3 rcon.py <비번> list`.
 
 ### 4-3. 친구 접속 주소 바꾸기
-- 긴급 이전 때의 접속 주소 변경은 런처 배포 금지 규칙의 예외로 허용합니다.
-- 가장 빠른 방법: pack/pack.json의 `"server"`를 VPS IP로 바꾸고 packVersion을 올린 뒤 `python tools/pack.py build`, 커밋, 푸시. 런처가 다음 실행 때 새 주소를 받습니다.
-- 도메인으로 하려면 Cloudflare에서 `mc` A 레코드(VPS IP, 프록시 끔, 회색 구름)를 만들고 `"server"`를 `mc.dalbitnest.com`으로 바꿉니다. Cloudflare 권한이 없으면 주인에게 부탁합니다.
-- 디스코드에 새 주소와 "런처를 다시 켜 달라"는 안내를 올립니다.
+- 기본: 주인에게 Cloudflare에서 `mc.dalbitnest.com` 기록을 VPS IP의 A 기록(프록시 끔, 회색 구름)으로 바꿔 달라고 부탁합니다. 런처와 팩은 바꾸지 않습니다. 몇 분 안에 친구들은 같은 주소로 새 서버에 접속합니다.
+- 주인이 답하지 못할 때만: pack/pack.json의 `"server"`를 VPS IP로 바꾸고 packVersion을 올린 뒤 `python tools/pack.py build`, 커밋, 푸시(mainpc가 죽었으면 푸시할 수 없으니 이 방법도 막힙니다). 긴급 이전 때의 이 변경은 런처 배포 금지 규칙의 예외로 허용합니다. 나중에 주인이 DNS를 고치면 다시 `mc.dalbitnest.com`으로 되돌립니다.
+- 디스코드에 새 서버로 옮겼다는 안내와, 접속이 안 되면 런처를 다시 켜 달라는 안내를 올립니다.
 
 ### 4-4. VPS 운영
 - 재시작: `systemctl restart cosmos`(접속자 0명일 때만). 끄기: `systemctl stop cosmos`. 게임 안의 /stop은 다시 켜집니다(Restart=always).
