@@ -69,7 +69,7 @@ try {
         for ($attempt = 1; ; $attempt++) {
             $previousPreference = $ErrorActionPreference
             $ErrorActionPreference = 'Continue'
-            $tarOutput = @(& tar -cf $tar -C $Server --exclude=./simplebackups --exclude=./backups-manual --exclude=./logs --exclude=./crash-reports --exclude=./.snapshot.lock --exclude=./.save-off-marker --exclude=./.watchdog-fails --exclude=session.lock . 2>&1)
+            $tarOutput = @(& tar -cf $tar -C $Server --exclude=./simplebackups --exclude=./backups-manual --exclude=./logs --exclude=./crash-reports --exclude=./.snapshot.lock --exclude=./.save-off-marker --exclude=./.watchdog-fails --exclude=./.watchdog-last-run --exclude=session.lock . 2>&1)
             $tarCode = $LASTEXITCODE
             $ErrorActionPreference = $previousPreference
             if ($tarCode -eq 0) { break }

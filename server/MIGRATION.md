@@ -22,7 +22,8 @@
   2. 백업이 저장을 꺼 둔 채 중간에 죽었으면(`.save-off-marker`가 20분 넘게 남음) 저장을 다시 켜고, 멈춰 둔 Chunky를 이어 줍니다.
   3. 포트는 열려 있는데 RCON이 3번 연속(약 30분) 답하지 않으면 서버가 멈춘 것으로 보고 java를 끕니다. 재시작 루프가 10초 뒤 다시 켭니다. 이 서버는 `max-tick-time=-1`이라 마인크래프트 자체 감시가 꺼져 있어서 이 장치가 대신합니다.
   4. 사전 생성(Chunky)은 아무도 없을 때만 돌게 합니다. 접속자가 있으면 `chunky pause`, 모두 나가면 `chunky continue`를 보냅니다(멈춘 표시 파일 `.chunky-paused-for-players`). 백업 중이거나 백업 표시 파일이 남아 있으면 백업 쪽이 Chunky를 다루므로 건드리지 않습니다. 사람이 들어온 뒤 최대 10분은 계속 돌 수 있습니다.
-  - 한 일은 모두 `C:\cosmos-server\watchdog.log`에 남습니다. 꺼진 서버를 켠 일은 `server was not running; starting it`으로 남습니다(재시작 루프가 다시 켜는 중일 때는 남기지 않습니다). 파일 첫 줄은 `watchdog log created`이고, 그 뒤 줄이 없으면 아직 아무 일도 없었다는 뜻입니다. 점검 때 이 파일을 봅니다.
+  - 한 일은 모두 `C:\cosmos-server\watchdog.log`에 남습니다. 꺼진 서버를 켠 일은 `server was not running; starting it`으로 남습니다(재시작 루프가 다시 켜는 중일 때는 남기지 않습니다). 파일 첫 줄은 `watchdog log created`이고, 그 뒤 줄이 없으면 아직 아무 일도 없었다는 뜻입니다. 점검 때 이 파일을 봅니다. 스크립트 오류도 `watchdog error at line ...`으로 남습니다.
+  - 감시 작업은 실행할 때마다 `C:\cosmos-server\.watchdog-last-run`에 시각을 적습니다(관리자 권한 없이는 예약 작업 결과를 볼 수 없어서 넣음). 이 시각이 30분보다 오래됐으면 감시 작업이 돌지 않는 것이니 보고합니다.
   - 서버를 일부러 꺼 둘 때(점검)는 먼저 `C:\cosmos-server\NO_AUTOSTART` 파일을 만들고, 끝나면 지웁니다. 이 파일이 있으면 위 네 가지를 모두 하지 않습니다.
   - 서버 프로세스가 SYSTEM으로 돌기 때문에 `server-start.ps1`, `server-stop.ps1`, `schtasks /run /tn cosmos-server`는 관리자 권한 셸에서만 됩니다. 관리자 권한이 아니면 두 스크립트는 안내만 하고 멈춥니다.
   - `server-stop.ps1`은 재시작 루프를 끝내고 `stop`을 보낸 뒤, 서버 java가 완전히 끝날 때까지 최대 5분 기다립니다(포트는 저장이 끝나기 몇 초 전에 닫히므로 포트만 보지 않습니다). "서버가 꺼졌습니다."가 나온 뒤에만 파일을 바꿉니다.

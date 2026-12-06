@@ -7,9 +7,13 @@
 # 4. Chunky pregeneration runs only while nobody is online: paused when players are on, continued when everyone has left.
 # Everything it does is logged to watchdog.log in this folder.
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
+# heartbeat: proves the SYSTEM task really runs every 10 minutes (its result is not readable without admin rights)
+Set-Content -Path (Join-Path $dir '.watchdog-last-run') -Value (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') -Encoding ascii
 if (Test-Path "$dir\NO_AUTOSTART") { exit 0 }
 $log = Join-Path $dir 'watchdog.log'
 function Write-Log([string]$text) { Add-Content -Path $log -Value ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + ' ' + $text) -Encoding UTF8 }
+# a script error would otherwise vanish with the SYSTEM task's output
+trap { Write-Log ('watchdog error at line ' + $_.InvocationInfo.ScriptLineNumber + ': ' + $_.Exception.Message); exit 1 }
 # an empty log means nothing has happened yet; create it so a missing file is never mistaken for that
 if (-not (Test-Path $log)) { Write-Log 'watchdog log created' }
 
