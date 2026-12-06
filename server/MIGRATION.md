@@ -3,6 +3,25 @@
 주인은 2026-12-06부터 약 20개월 동안 휴대폰으로만 연락할 수 있습니다. 이 문서만 보고 혼자 진행할 수 있게 썼습니다. 확실하지 않으면 멈추고 디스코드로 주인에게 묻습니다. IRIS_PROMPT의 절대 규칙(접속자 0명일 때만 재시작, `ftbquests reload` 금지, 비밀 정보 공개 금지)이 여기에도 그대로 적용됩니다.
 이 문서와 server/IRIS_PROMPT.md가 기준입니다. C:\cosmos-server\CODEX_HANDOFF.md는 2026-12-06 아침의 과거 기록이라, 내용이 다르면 이 문서를 따릅니다.
 
+## 0-1. 본 서버는 VPS입니다 (2026-12-06 주인 결정)
+
+- 본 서버는 Contabo VPS(Cloud VPS 8, Tokyo 2, Ubuntu 24.04, 8코어, 메모리 23GB, 디스크 145GB)입니다. mainpc(`C:\cosmos-server`)는 VPS로 옮기기 전까지만 쓰는 임시 서버이고, 옮긴 뒤 주인이 끕니다. 아래 1~3번의 mainpc 내용은 이전 전까지만 유효합니다.
+- 접속: minipc에서 `ssh cosmos-vps`(minipc `~/.ssh/config`의 별칭, root, 키 `~/.ssh/cosmos_contabo`). IP는 디스코드나 문서에 쓰지 않습니다. mainpc에는 VPS 키가 없으므로 mainpc에서는 `ssh minipc "ssh cosmos-vps ..."`로 거쳐 갑니다. PowerShell을 두 번 거치면 따옴표가 깨지니 긴 명령은 bash 스크립트를 표준 입력으로 넘깁니다: `ssh minipc 'ssh cosmos-vps bash -s' < 스크립트.sh`.
+- VPS 구성(server/vps/setup-vps.sh가 만듦):
+  - 서버 폴더 `/srv/cosmos`(계정 mc), systemd 서비스 `cosmos`(종료되면 30초 뒤 다시 켬, Java 21, ZGC, 최대 10GB). 켜기 `systemctl enable --now cosmos`, 재시작 `systemctl restart cosmos`, 끄기 `systemctl stop cosmos`.
+  - 운영 스크립트 `/srv/cosmos-ops/`: `watchdog.sh`(timer `cosmos-watchdog.timer`가 10분마다 실행. mainpc의 server-watchdog.ps1과 같은 일: 꺼진 서버 켜기, 멈춘 서버 재시작, 접속자가 있으면 Chunky 멈춤, 백업이 끊겨 꺼진 저장 되살리기. 기록 `/srv/cosmos/watchdog.log`, 실행 표시 `/srv/cosmos/.watchdog-last-run`), `kick-afk.sh`(잠수 확인, 종료 코드는 kick-afk.ps1과 같음), `snapshot.sh`(백업 tar를 `/srv/backup-stage`에 만듦), `rcon.py`.
+  - 서비스가 disabled 상태면 감시 스크립트도 서버를 켜지 않습니다. 이전하는 날 전까지는 disabled로 둡니다.
+  - 방화벽: 22, 25565(TCP/UDP), 24454(UDP)만 열려 있습니다. RCON 25598은 VPS 안에서만 씁니다.
+  - 시간대는 한국 시간입니다. 주인이 VPS에 다른 서비스도 올릴 예정이니 마크 서버 메모리를 더 올리지 않습니다.
+- 이전 순서(주인이 날짜를 정하면 진행합니다):
+  1. mainpc 서버 접속자 0명 확인(잠수면 kick-afk.ps1) → `C:\cosmos-server\NO_AUTOSTART` 만들기 → 관리자 셸에서 server-stop.ps1.
+  2. mainpc에서 서버 폴더를 tar로 묶습니다(snapshot.ps1과 같은 제외 목록). minipc가 받아 와서 `scp`로 VPS `/srv/`에 올립니다.
+  3. VPS: `systemctl stop cosmos`, `/srv/cosmos`를 비우고 tar를 풀기, `rm -rf /srv/cosmos/jdk`, `chown -R mc:mc /srv/cosmos`, `systemctl enable --now cosmos`, latest.log에서 `Done (`와 `Loaded ... quests` 확인.
+  4. 주인에게 Cloudflare `mc` 기록을 VPS IP의 A 기록(DNS only)으로 바꿔 달라고 부탁합니다.
+  5. minipc `C:\cosmos-mc\ops\offsite-backup.local.json`에 `"serverKind": "linux"`, `"mainHost": "cosmos-vps"`, `"identity": "C:\\Users\\USER\\.ssh\\cosmos_contabo"`를 넣습니다. 다음 백업부터 VPS에서 받아 옵니다.
+  6. Iris 작업(점검, 퀘스트 반영, 푸시)을 VPS 기준으로 바꿉니다. 저장소 작업과 푸시를 어디서 할지(VPS에 저장소와 배포 키)는 주인 승인 뒤에 정합니다.
+  7. mainpc는 NO_AUTOSTART를 둔 채로 주인이 끌 때까지 그대로 둡니다.
+
 ## 0. 자주 쓰는 명령 (mainpc, PowerShell)
 
 - RCON 명령 보내기(예: 접속자 확인):

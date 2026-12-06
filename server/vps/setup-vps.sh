@@ -40,6 +40,8 @@ Wants=network-online.target
 [Service]
 User=mc
 WorkingDirectory=/srv/cosmos
+# backups leave logs/ out, and the JVM refuses to start when the gc.log folder is missing
+ExecStartPre=/usr/bin/mkdir -p /srv/cosmos/logs
 ExecStart=/usr/bin/java -Xms4G -Xmx${HEAP} -XX:+UseZGC -XX:+ZGenerational -Xlog:gc*:file=logs/gc.log:time,uptime,level,tags:filecount=5,filesize=20M -Dneoforge.readTimeout=180 @libraries/net/neoforged/neoforge/21.1.268/unix_args.txt nogui
 Restart=always
 RestartSec=30
