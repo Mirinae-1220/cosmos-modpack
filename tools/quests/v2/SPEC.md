@@ -3,8 +3,9 @@
 You are writing part of a Korean FTB Quests book for a friends-only Minecraft server (1.21.1 NeoForge, ~5-10 Korean players, runs about a year, the owner will be away so the book must guide players without an admin). The previous book was rejected as a boring item checklist. Quality bar: every quest should feel like a goal with a reason, give real guidance, and lead somewhere.
 
 ## Decisions already made by the owner
-- Voice: **neutral, friendly guide** (no story narrator, no letters). Light humour in subtitles is fine.
-- Korean style: **합쇼체** everywhere (~입니다/~합니다/~하세요). Never 해요체 or 반말.
+- Voice: **neutral, plain guide** (no story narrator, no letters). Plain factual sentences only: no jokes, puns, praise, exaggeration, sentimental or "cringey" lines (e.g. "당신의 여정이 시작됩니다", "서버의 살림을 담습니다", "~의 기록입니다"). The owner removed 381 such lines in December 2026; do not add new ones.
+- Korean style: **합쇼체** everywhere (~입니다/~합니다/~하세요). Never 해요체 or 반말. Every sentence ends properly; no noun-only fragments like "시민 50명.".
+- Never use the middle dot character (·). Use commas or "와/과" instead.
 - Progress is **per player** (FTB default). "Community" goals must be worded as optional server projects.
 
 ## Format
@@ -17,7 +18,9 @@ Write a Python file `book_<letter>.py` in this folder that defines `CHAPTERS = [
 - Use official Korean item names (ko_kr in reg.json) in text so players can find them in JEI. If an item has no Korean name, write the English name.
 
 ## Writing rules
-- Title: short (2-8 characters ideal). Subtitle (`sub`): one line of personality or a location hint, e.g. "얼음 황무지의 버려진 요새" or a light pun. Most quests should have one.
+- Title: short (2-8 characters ideal). Subtitle (`sub`): one plain line with a location or fact hint, e.g. "얼음 황무지의 버려진 요새". No puns. Most quests should have one.
+- Rules text must match the server's current rules (death penalty, coins, shop, skill trees, pre-generation) as listed under "Useful verified facts" below. If a rule changes, fix every quest that mentions it.
+- Do not change existing official Korean translations of item names; use them as they are. If one looks wrong, report it instead.
 - Description: 2-4 sentences for normal quests (about 80-250 Korean characters), up to 6 for chapter payoffs. Each contains: (1) why it matters / hook, (2) concrete how/where (where it spawns, how it's made, JEI hint: 아이템 위에서 R=레시피, U=용도), (3) danger or tip when relevant, (4) what it leads to. Never just "X를 얻으세요".
 - Colour codes: at most 1-2 highlights per quest (&e item, &c danger, &a good, &b mod name), always closed with &r.
 - Boss quests: say where it is / how to summon it, recommended gear and party size, and one tactic. Only state tactics you can support from the mod's data or that are generic and safe.
