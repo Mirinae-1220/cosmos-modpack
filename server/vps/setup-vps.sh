@@ -30,6 +30,9 @@ ufw allow 25565/tcp
 ufw allow 25565/udp
 ufw allow 24454/udp
 ufw --force enable
+# key-only SSH (owner, 2026-12-07); 10- sorts before cloud-init's 50- file, so these values win
+printf '%s\n' 'PasswordAuthentication no' 'KbdInteractiveAuthentication no' 'PermitRootLogin prohibit-password' > /etc/ssh/sshd_config.d/10-cosmos-keyonly.conf
+sshd -t && systemctl reload ssh
 
 cat > /etc/systemd/system/cosmos.service <<EOF
 [Unit]

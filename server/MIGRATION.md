@@ -7,6 +7,7 @@
 
 - 이전 기록(2026-12-07): 03:04 접속자 내보냄, 03:05 저장 끝, 자바 종료까지 4분(03:08:57), 묶기 115초(17.5GB, 월드 16GB), 전송 03:10~04:00(약 45Mbps), 풀기와 기동 197초, 퀘스트 432개, 오류 줄 230개. 같은 시각 Cloudflare `mc`를 CNAME(stellaris.kro.kr)에서 A(VPS IP, DNS only)로 바꿈. minipc 예약 작업 "COSMOS Minecraft offsite backup" 삭제, GitHub 배포 키 "mainpc push (Iris over SSH)" 삭제, mainpc 예약 작업 `cosmos-server` 사용 안 함(NO_AUTOSTART도 그대로), Iris 지시문은 swap-to-vps.py로 VPS용으로 바꿈.
 - 집(KT)에서 VPS로 올리는 속도는 연결 1개 약 40Mbps, 여러 개를 합쳐도 약 75Mbps가 한계입니다(2026-12-07 측정, 집에서 서울로는 200Mbps 넘음). KT에서 NTT를 거쳐 Contabo 도쿄로 나가는 해외 구간 탓으로 봅니다. VPS에서 집 NAS 방향은 약 150Mbps로 빠릅니다. 큰 파일을 VPS로 올릴 일이 생기면 시간을 넉넉히 잡습니다.
+- 보안(2026-12-07 주인 승인): VPS SSH는 키로만 접속합니다(`/etc/ssh/sshd_config.d/10-cosmos-keyonly.conf`: PasswordAuthentication no, PermitRootLogin prohibit-password). minipc와 mainpc의 `~/.ssh/cosmos_contabo` 키로 들어갑니다. 키를 잃으면 Contabo 웹 콘솔(VNC)에서 root 비밀번호로 들어가 고칩니다. 화이트리스트는 꺼 둡니다(white-list=false). 2026-12-07 주인 결정: 친구가 더 들어올 수 있어서 지금은 켜지 않음. 12-05~06에 모르는 계정 MinecartMadison이 해외 IP에서 여러 번 접속을 시도했습니다.
 - 성능(2026-12-07): VPS 코어 하나가 mainpc(Ryzen 7 9800X3D)보다 약 3.4배 느립니다. 이전 직후 친구 1명 접속에 오버월드가 8~14 TPS까지 떨어져서 /srv/cosmos/server.properties 를 view-distance 10→8, simulation-distance 8→6 으로, config/sable-server.toml 의 sub_level_substeps_per_tick 를 2→1 로 줄였습니다(백업 /root/*.bak-20261207). 그 뒤 플레이어 주변 크기(약 300청크)를 강제로 불러온 시험에서 25~35ms/tick(한도 50). 렉 원인 기록용으로 /root/lag-sampler.sh 가 접속자가 있을 때 1초마다 스레드 덤프를 journal 에 남깁니다(2026-12-08 05시쯤 자동 종료, unit lag-sampler2). 렉이 잦으면 `/srv/cosmos-ops/rcon.sh "neoforge tps"` 수치와 함께 주인에게 보고합니다. 설정을 더 낮추는 것은 주인 승인 뒤에 합니다.
 - 보이스챗(UDP 24454): mainpc 때는 바깥 친구들이 음성 인증까지 가지 못했습니다(공유기 UDP 포워딩 없음으로 추정). VPS는 방화벽에 UDP 24454가 열려 있습니다. 친구가 접속한 뒤 `grep "Successfully authenticated" /srv/cosmos/logs/latest.log`로 인증이 되는지 확인합니다.
 
@@ -16,7 +17,7 @@
   - 서버 폴더 `/srv/cosmos`(계정 mc), systemd 서비스 `cosmos`(종료되면 30초 뒤 다시 켬, Java 21, ZGC, 최대 16GB. 2026-12-07 주인이 VPS에 다른 서비스를 올리지 않기로 해서 10GB에서 올림). 켜기 `systemctl enable --now cosmos`, 재시작 `systemctl restart cosmos`, 끄기 `systemctl stop cosmos`.
   - 운영 스크립트 `/srv/cosmos-ops/`: `watchdog.sh`(timer `cosmos-watchdog.timer`가 10분마다 실행. mainpc의 server-watchdog.ps1과 같은 일: 꺼진 서버 켜기, 멈춘 서버 재시작, 접속자가 있으면 Chunky 멈춤, 백업이 끊겨 꺼진 저장 되살리기. 기록 `/srv/cosmos/watchdog.log`, 실행 표시 `/srv/cosmos/.watchdog-last-run`), `kick-afk.sh`(잠수 확인, 종료 코드는 kick-afk.ps1과 같음), `snapshot.sh`(백업 tar를 `/srv/backup-stage`에 만듦), `rcon.py`.
   - 서비스가 disabled 상태면 감시 스크립트도 서버를 켜지 않습니다. 이전하는 날 전까지는 disabled로 둡니다.
-  - NAS 백업(2026-12-06 주인 요청): `push-nas.sh`가 `/srv/backup-stage`의 가장 최근 `cosmos-server-YYYYMMDD-HHMMSS.tar`와 `.sha256`을 집 NAS(ipTIME NAS4dual)의 WebDAV 폴더 `cosmos-mc`로 올립니다. timer `cosmos-nas-push.timer`, 매일 07:10 전후. `.partial`로 올리고 크기를 확인한 뒤 이름을 바꾸며, NAS에는 이 이름 형식의 최근 3개만 남깁니다. 결과는 `/srv/backup-stage/nas-push-status.json`.
+  - NAS 백업(2026-12-06 주인 요청): `push-nas.sh`가 `/srv/backup-stage`의 가장 최근 `cosmos-server-YYYYMMDD-HHMMSS.tar`와 `.sha256`을 집 NAS(ipTIME NAS4dual)의 WebDAV 폴더 `cosmos-mc`로 올립니다. timer `cosmos-nas-push.timer`, 매일 07:10 전후. `.partial`로 올리고 크기를 확인한 뒤 이름을 바꾸며, NAS에는 이 이름 형식의 최근 3개에 더해 최근 4주의 주마다 1개, 최근 3달의 달마다 1개를 남깁니다(2026-12-07 주인 결정, 겹쳐서 보통 7~10개, 약 2달 전까지 복원 가능). 결과는 `/srv/backup-stage/nas-push-status.json`.
     - 로그인 정보와 주소는 VPS의 `/root/.config/cosmos-nas/`(권한 0600)에만 있고, 출력하거나 복사하지 않습니다. 바꿀 때는 주인이 `/srv/cosmos-ops/set-nas-password.sh admin`을 직접 실행합니다. NAS 주소는 공개 저장소와 디스코드에 쓰지 않습니다.
     - NAS는 외부 접속을 한국과 VPS IP만 허용합니다. 공유기 포트포워드(외부 28080 → NAS 80)로 열려 있습니다. NAS, 공유기 설정과 `/root/.config/cosmos-nas`는 주인에게 묻고 바꿉니다.
     - `push-nas.sh`는 snapshot.sh가 만드는 이름과 위치에 기댑니다. 둘 중 하나를 바꾸면 다른 쪽도 맞춥니다.
@@ -212,7 +213,7 @@
 
 ### 4-4. VPS 운영
 - 재시작: `systemctl restart cosmos`(접속자 0명일 때만). 끄기: `systemctl stop cosmos`. 게임 안의 /stop은 다시 켜집니다(Restart=always).
-- 서버 안의 SimpleBackups가 자동 백업합니다. 디스크가 150GB이니 `config/simplebackups-common.toml`의 최대 용량을 40GB 정도로 둡니다.
+- 서버 안의 SimpleBackups가 자동 백업합니다(`/srv/cosmos/simplebackups`). 2026-12-07부터 `config/simplebackups-common.toml`의 maxDiskSize는 15GB입니다(매일 tar 2개와 월드를 합치면 디스크가 찰 수 있어서 줄임).
 - VPS 백업은 VPS 안에만 있습니다. 한 달에 한 번 최신 전체 백업 zip을 minipc로 받아 둡니다.
 
 ## 5. 정기 작업
