@@ -54,7 +54,13 @@ $warning = (@($output) | ForEach-Object { "$_" } | Where-Object { $_.StartsWith(
     # Windows PowerShell 5.1 turns any stderr line of a native command into a terminating error under 'Stop'
     # (an ssh warning alone would fail the backup), so judge ssh and scp by their exit codes instead
     $ErrorActionPreference = 'Continue'
-    $result = @(& $ssh @options $config.mainHost "powershell -NoProfile -EncodedCommand $encoded" 2>&1)
+    # "serverKind": "linux" in the config = the server runs on the VPS, where server/vps/snapshot.sh makes the archive
+    $linux = $config.serverKind -eq 'linux'
+    if ($linux) {
+        $result = @(& $ssh @options $config.mainHost 'bash /srv/cosmos-ops/snapshot.sh' 2>&1)
+    } else {
+        $result = @(& $ssh @options $config.mainHost "powershell -NoProfile -EncodedCommand $encoded" 2>&1)
+    }
     $sshCode = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
     if ($sshCode -ne 0) { throw ('Main PC snapshot failed; check main PC connectivity and snapshot.ps1: ' + (($result | Select-Object -Last 3) -join ' ')) }
@@ -64,7 +70,8 @@ $warning = (@($output) | ForEach-Object { "$_" } | Where-Object { $_.StartsWith(
     if ($backup.name -notmatch '^cosmos-server-\d{8}-\d{6}\.tar$' -or $backup.sha256 -notmatch '^[A-Fa-f0-9]{64}$') { throw 'Invalid snapshot result' }
     $target = Join-Path $config.destination $backup.name
     $partial = "$target.partial"
-    $remote = $config.mainHost + ':' + $config.sourceStage.Replace('\', '/') + '/' + $backup.name
+    $remoteStage = if ($linux) { '/srv/backup-stage' } else { $config.sourceStage.Replace('\', '/') }
+    $remote = $config.mainHost + ':' + $remoteStage + '/' + $backup.name
     # make room as the world grows: drop the oldest archives first, but always keep the newest verified one
     $drive = (Get-Item -LiteralPath $config.destination).PSDrive
     while ($drive.Free -lt [int64]$backup.bytes * 1.1) {

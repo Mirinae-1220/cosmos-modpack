@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# Prepares a fresh Ubuntu VPS (22.04 or 24.04) for the cosmos server. Run once as root.
-# After this, upload the server folder to /srv/cosmos (owned by user mc) and run: systemctl start cosmos
+# Prepares a fresh Ubuntu VPS (22.04 or 24.04) for the cosmos server. Run as root from a folder that also holds
+# watchdog.sh, kick-afk.sh, snapshot.sh and rcon.py (they go to /srv/cosmos-ops). Safe to run again.
+# After this, upload the server folder to /srv/cosmos (owned by user mc) and run:
+#   systemctl enable --now cosmos      (the watchdog leaves a disabled service alone)
 set -euo pipefail
 
-HEAP="${HEAP:-14G}"          # Contabo VPS 8 has 24 GB RAM
+HEAP="${HEAP:-10G}"          # Contabo VPS 8 has 24 GB RAM; the server really uses 2-3 GB, the rest is for other services
 SWAP_GB="${SWAP_GB:-8}"
 
+timedatectl set-timezone Asia/Seoul   # logs and backup names in the same time as the players
 apt-get update
 DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-21-jre-headless ufw rsync unzip python3 tmux
 
@@ -48,6 +51,34 @@ LimitNOFILE=65535
 WantedBy=multi-user.target
 EOF
 
+SRC=$(dirname "$(readlink -f "$0")")
+mkdir -p /srv/cosmos-ops /srv/backup-stage
+for f in watchdog.sh kick-afk.sh snapshot.sh rcon.py; do
+  install -m 0755 "$SRC/$f" /srv/cosmos-ops/$f
+  sed -i 's/\r$//' /srv/cosmos-ops/$f
+done
+
+cat > /etc/systemd/system/cosmos-watchdog.service <<EOF
+[Unit]
+Description=cosmos watchdog (restart a hung server, Chunky only while nobody is online)
+
+[Service]
+Type=oneshot
+ExecStart=/srv/cosmos-ops/watchdog.sh
+EOF
+
+cat > /etc/systemd/system/cosmos-watchdog.timer <<EOF
+[Unit]
+Description=run the cosmos watchdog every 10 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+
+[Install]
+WantedBy=timers.target
+EOF
+
 systemctl daemon-reload
-systemctl enable cosmos
-echo "done. upload the server to /srv/cosmos, then: chown -R mc:mc /srv/cosmos && systemctl start cosmos"
+systemctl enable --now cosmos-watchdog.timer
+echo "done. upload the server to /srv/cosmos, then: chown -R mc:mc /srv/cosmos && systemctl enable --now cosmos"
