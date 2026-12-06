@@ -7,6 +7,7 @@
 
 - 이전 기록(2026-12-07): 03:04 접속자 내보냄, 03:05 저장 끝, 자바 종료까지 4분(03:08:57), 묶기 115초(17.5GB, 월드 16GB), 전송 03:10~04:00(약 45Mbps), 풀기와 기동 197초, 퀘스트 432개, 오류 줄 230개. 같은 시각 Cloudflare `mc`를 CNAME(stellaris.kro.kr)에서 A(VPS IP, DNS only)로 바꿈. minipc 예약 작업 "COSMOS Minecraft offsite backup" 삭제, GitHub 배포 키 "mainpc push (Iris over SSH)" 삭제, mainpc 예약 작업 `cosmos-server` 사용 안 함(NO_AUTOSTART도 그대로), Iris 지시문은 swap-to-vps.py로 VPS용으로 바꿈.
 - 집(KT)에서 VPS로 올리는 속도는 연결 1개 약 40Mbps, 여러 개를 합쳐도 약 75Mbps가 한계입니다(2026-12-07 측정, 집에서 서울로는 200Mbps 넘음). KT에서 NTT를 거쳐 Contabo 도쿄로 나가는 해외 구간 탓으로 봅니다. VPS에서 집 NAS 방향은 약 150Mbps로 빠릅니다. 큰 파일을 VPS로 올릴 일이 생기면 시간을 넉넉히 잡습니다.
+- 성능(2026-12-07): VPS 코어 하나가 mainpc(Ryzen 7 9800X3D)보다 약 3.4배 느립니다. 이전 직후 친구 1명 접속에 오버월드가 8~14 TPS까지 떨어져서 /srv/cosmos/server.properties 를 view-distance 10→8, simulation-distance 8→6 으로, config/sable-server.toml 의 sub_level_substeps_per_tick 를 2→1 로 줄였습니다(백업 /root/*.bak-20261207). 그 뒤 플레이어 주변 크기(약 300청크)를 강제로 불러온 시험에서 25~35ms/tick(한도 50). 렉 원인 기록용으로 /root/lag-sampler.sh 가 접속자가 있을 때 1초마다 스레드 덤프를 journal 에 남깁니다(2026-12-08 05시쯤 자동 종료, unit lag-sampler2). 렉이 잦으면  수치와 함께 주인에게 보고합니다. 설정을 더 낮추는 것은 주인 승인 뒤에 합니다.
 - 보이스챗(UDP 24454): mainpc 때는 바깥 친구들이 음성 인증까지 가지 못했습니다(공유기 UDP 포워딩 없음으로 추정). VPS는 방화벽에 UDP 24454가 열려 있습니다. 친구가 접속한 뒤 `grep "Successfully authenticated" /srv/cosmos/logs/latest.log`로 인증이 되는지 확인합니다.
 
 - 본 서버는 Contabo VPS(Cloud VPS 8, Tokyo 2, Ubuntu 24.04, 8코어, 메모리 23GB, 디스크 145GB)입니다. mainpc(`C:\cosmos-server`)는 VPS로 옮기기 전까지만 쓰는 임시 서버이고, 옮긴 뒤 주인이 끕니다. 아래 1~3번의 mainpc 내용은 이전 전까지만 유효합니다.
