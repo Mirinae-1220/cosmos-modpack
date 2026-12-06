@@ -21,14 +21,14 @@
   - 시간대는 한국 시간입니다. 주인이 VPS에 다른 서비스도 올릴 예정이니 마크 서버 메모리를 더 올리지 않습니다.
 - 이전 순서(주인이 "옮겨"라고 하면 주인의 Claude 세션이 mainpc에서 진행합니다. Iris가 하는 일이 아닙니다):
   1~3. mainpc Git Bash에서 `bash server/migrate/run-migration.sh`. 먼저 `--check`로 연결을 확인합니다. 이 스크립트가 차례로 합니다:
-     - minipc를 거쳐 mainpc 관리자 셸로 `server/migrate/mainpc-pack.ps1` 실행: 접속자가 있으면 kick-afk.ps1(활동 중인 사람이 있으면 아무것도 바꾸지 않고 멈춤), 백업 잠금, `NO_AUTOSTART`, server-stop.ps1, `C:\cosmos-migrate\cosmos-migrate-<시각>.tar`(snapshot.ps1 제외 목록에 jdk와 NO_AUTOSTART를 더 뺌, 약 6GB)와 `.sha256`.
+     - mainpc 관리자 셸로 `server/migrate/mainpc-pack.ps1` 실행. 관리자 셸은 mainpc가 자기 자신에게 SSH로 로그인해서 얻습니다(키 `~/.ssh/mainpc_self`, 2026-12-07 주인이 `C:\ProgramData\ssh\administrators_authorized_keys`에 등록). 이 로그인이 안 되면 예전처럼 minipc를 거쳐 들어갑니다. 하는 일: 접속자가 있으면 kick-afk.ps1(활동 중인 사람이 있으면 아무것도 바꾸지 않고 멈춤), 백업 잠금, `NO_AUTOSTART`, server-stop.ps1, `C:\cosmos-migrate\cosmos-migrate-<시각>.tar`(snapshot.ps1 제외 목록에 jdk와 NO_AUTOSTART를 더 뺌, 약 6GB)와 `.sha256`.
      - mainpc에서 VPS `/srv/migrate/`로 바로 scp(mainpc `~/.ssh/config`의 `cosmos-vps` 별칭). 2026-12-06 측정 약 5.5MB/s라 18분 안팎입니다.
      - VPS `/srv/cosmos-ops/migrate-in.sh`: 해시 확인, 서비스 끄기, 새 폴더에 풀기, 예전 `/srv/cosmos`는 `/srv/cosmos-before-<시각>`으로 남김, 권한, `systemctl enable --now cosmos`, `Done (`, 퀘스트 수, `list`까지 확인하고 `MIGRATE_IN={...}`를 출력합니다. 2026-12-06 리허설(`--rehearsal`)에서 기동까지 186초였습니다.
   4. Cloudflare(주인 계정, 주인 브라우저에서 로그인된 대시보드): DNS의 `mc` 기록(지금 CNAME `stellaris.kro.kr`, DNS only)을 지우고, 같은 이름의 A 기록을 VPS IP로, 프록시 끔(DNS only)으로 만듭니다. 그 뒤 `python server/migrate/mcping.py mc.dalbitnest.com`으로 새 서버가 답하는지 봅니다(출력의 주소는 VPS IP이니 옮겨 적지 않습니다). 친구 PC의 DNS 캐시 때문에 몇 분 동안은 옛 주소로 갈 수 있습니다.
   5. 백업은 VPS가 혼자 합니다(06:00 tar, 07:10 NAS 업로드). minipc의 예약 작업 "COSMOS Minecraft offsite backup"은 주인 결정(2026-12-06)에 따라 지웁니다. offsite-backup.ps1의 linux 모드(`"serverKind": "linux"`, `"mainHost": "cosmos-vps"`)는 필요할 때 VPS 백업을 minipc로 손으로 받아 오는 용도로만 남깁니다.
   6. Iris 작업(점검, 퀘스트 반영)을 VPS 기준으로 바꿉니다: minipc에서 `python C:\cosmos-mc\iris\swap-to-vps.py`. 미리 만들어 둔 VPS용 지시문(`mc-*.vps.md`)을 `mc-*.md`로 바꾸고(이전 것은 `.mainpc.md`로 남김), 대기 중인 매일, 주간 예약의 message도 바꿉니다. 이전 뒤 Iris는 아래 0-2를 따릅니다. 저장소 작업과 푸시는 2026-12-06부터 이미 minipc의 `C:\cosmos-mc\cosmos-modpack`에서 하므로 바꿀 것이 없습니다(IRIS_PROMPT 2번). mainpc의 배포 키(GitHub 저장소 Deploy keys의 "mainpc push (Iris over SSH)")는 주인에게 알리고 지웁니다.
   7. mainpc는 NO_AUTOSTART를 둔 채로 주인이 끌 때까지 그대로 둡니다.
-  8. 일주일 동안 문제가 없으면 VPS의 `/srv/cosmos-before-*`와 `/srv/migrate/`, mainpc의 `C:\cosmos-migrate`를 지웁니다.
+  8. 일주일 동안 문제가 없으면 VPS의 `/srv/cosmos-before-*`와 `/srv/migrate/`, mainpc의 `C:\cosmos-migrate`를 지웁니다. mainpc를 계속 켜 둘 경우에만 `administrators_authorized_keys`의 `mainpc self admin login` 줄을 빼 달라고 주인에게 말합니다(관리자 권한 필요).
 
 ## 0-2. 이전 뒤 VPS 운영 (Iris용)
 

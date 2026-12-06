@@ -1,23 +1,34 @@
 #!/usr/bin/env bash
-# Moving day driver. Run in Git Bash on mainpc (any user; the admin part goes through minipc, which logs in to mainpc as admin).
+# Moving day driver. Run in Git Bash on mainpc (any user). The admin part logs in to mainpc itself as admin over ssh
+# (key ~/.ssh/mainpc_self, listed in C:\ProgramData\ssh\administrators_authorized_keys); if that fails it goes through minipc.
 #   bash server/migrate/run-migration.sh            the real move
 #   bash server/migrate/run-migration.sh --check    only checks that every connection and script is in place
 # Steps: 1 mainpc-pack.ps1 (clear players, stop for good, tar)  2 copy to the VPS  3 migrate-in.sh (unpack, start, check).
 # The DNS change (Cloudflare mc record -> VPS) is done after this, then mcping.py checks mc.dalbitnest.com.
-# Needs: mainpc ~/.ssh/config alias cosmos-vps (root, key cosmos_contabo); minipc ~/.ssh/config alias mainpc.
+# Needs: mainpc ~/.ssh/config alias cosmos-vps (root, key cosmos_contabo); mainpc_self key (fallback: minipc ~/.ssh/config alias mainpc).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 PACK_PS1='C:\Users\USER\Documents\github\cosmos-modpack\server\migrate\mainpc-pack.ps1'
 GITSSH='& "C:\Program Files\Git\usr\bin\ssh.exe" -n -o BatchMode=yes -o ServerAliveInterval=30'
 SSHOPT=(-o BatchMode=yes -o ServerAliveInterval=30 -o LogLevel=ERROR)
 stamp() { date '+%H:%M:%S'; }
-as_admin() { ssh -n "${SSHOPT[@]}" minipc "$GITSSH mainpc \"$1\""; }
+SELF=(-i "$HOME/.ssh/mainpc_self" -o IdentitiesOnly=yes -o ConnectTimeout=10)
+ADMIN_VIA=self
+as_admin() {
+  if [ "$ADMIN_VIA" = self ]; then ssh -n "${SSHOPT[@]}" "${SELF[@]}" localhost "$1"
+  else ssh -n "${SSHOPT[@]}" minipc "$GITSSH mainpc \"$1\""; fi
+}
+IS_ADMIN='([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)'
+admin_ok() { as_admin "$IS_ADMIN" 2>/dev/null | tr -d '\r' | grep -qx True; }
 
 echo "$(stamp) checks"
 ssh -n "${SSHOPT[@]}" cosmos-vps 'test -x /srv/cosmos-ops/migrate-in.sh && df -BG --output=avail /srv | tail -1 && systemctl is-enabled cosmos || true'
-as_admin "([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)" | grep -qx True \
-  || { echo "minipc -> mainpc admin login failed"; exit 1; }
-echo "admin login on mainpc ok"
+if ! admin_ok; then
+  echo "mainpc self admin login failed; trying through minipc"
+  ADMIN_VIA=minipc
+  admin_ok || { echo "minipc -> mainpc admin login failed too"; exit 1; }
+fi
+echo "admin login on mainpc ok (via $ADMIN_VIA)"
 [ "${1:-}" = "--check" ] && exit 0
 
 echo "$(stamp) 1/3 clear players, stop mainpc server, pack"
