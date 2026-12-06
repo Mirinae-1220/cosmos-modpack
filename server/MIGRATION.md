@@ -3,7 +3,11 @@
 주인은 2026-12-06부터 약 20개월 동안 휴대폰으로만 연락할 수 있습니다. 이 문서만 보고 혼자 진행할 수 있게 썼습니다. 확실하지 않으면 멈추고 디스코드로 주인에게 묻습니다. IRIS_PROMPT의 절대 규칙(접속자 0명일 때만 재시작, `ftbquests reload` 금지, 비밀 정보 공개 금지)이 여기에도 그대로 적용됩니다.
 이 문서와 server/IRIS_PROMPT.md가 기준입니다. C:\cosmos-server\CODEX_HANDOFF.md는 2026-12-06 아침의 과거 기록이라, 내용이 다르면 이 문서를 따릅니다.
 
-## 0-1. 본 서버는 VPS입니다 (2026-12-06 주인 결정)
+## 0-1. 본 서버는 VPS입니다 (2026-12-06 주인 결정, 2026-12-07 04:05 이전 완료)
+
+- 이전 기록(2026-12-07): 03:04 접속자 내보냄, 03:05 저장 끝, 자바 종료까지 4분(03:08:57), 묶기 115초(17.5GB, 월드 16GB), 전송 03:10~04:00(약 45Mbps), 풀기와 기동 197초, 퀘스트 432개, 오류 줄 230개. 같은 시각 Cloudflare `mc`를 CNAME(stellaris.kro.kr)에서 A(VPS IP, DNS only)로 바꿈. minipc 예약 작업 "COSMOS Minecraft offsite backup" 삭제, GitHub 배포 키 "mainpc push (Iris over SSH)" 삭제, mainpc 예약 작업 `cosmos-server` 사용 안 함(NO_AUTOSTART도 그대로), Iris 지시문은 swap-to-vps.py로 VPS용으로 바꿈.
+- 집(KT)에서 VPS로 올리는 속도는 연결 1개 약 40Mbps, 여러 개를 합쳐도 약 75Mbps가 한계입니다(2026-12-07 측정, 집에서 서울로는 200Mbps 넘음). KT에서 NTT를 거쳐 Contabo 도쿄로 나가는 해외 구간 탓으로 봅니다. VPS에서 집 NAS 방향은 약 150Mbps로 빠릅니다. 큰 파일을 VPS로 올릴 일이 생기면 시간을 넉넉히 잡습니다.
+- 보이스챗(UDP 24454): mainpc 때는 바깥 친구들이 음성 인증까지 가지 못했습니다(공유기 UDP 포워딩 없음으로 추정). VPS는 방화벽에 UDP 24454가 열려 있습니다. 친구가 접속한 뒤 `grep "Successfully authenticated" /srv/cosmos/logs/latest.log`로 인증이 되는지 확인합니다.
 
 - 본 서버는 Contabo VPS(Cloud VPS 8, Tokyo 2, Ubuntu 24.04, 8코어, 메모리 23GB, 디스크 145GB)입니다. mainpc(`C:\cosmos-server`)는 VPS로 옮기기 전까지만 쓰는 임시 서버이고, 옮긴 뒤 주인이 끕니다. 아래 1~3번의 mainpc 내용은 이전 전까지만 유효합니다.
 - 접속: minipc에서 `ssh cosmos-vps`(minipc `~/.ssh/config`의 별칭, root, 키 `~/.ssh/cosmos_contabo`). IP는 디스코드나 문서에 쓰지 않습니다. mainpc에도 같은 키와 `cosmos-vps` 별칭이 있어서(2026-12-06) mainpc에서 바로 `ssh cosmos-vps`로 갑니다. Git Bash에서 긴 명령은 `ssh cosmos-vps 'bash -s' < 스크립트.sh`.

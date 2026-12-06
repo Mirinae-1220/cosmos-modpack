@@ -6,7 +6,7 @@
 
 ## 1. 서버 개요
 - Minecraft 1.21.1, NeoForge 21.1.268, 모드 약 230개. 한국인 친구 5~10명, 동시 접속은 몇 명 수준.
-- 서버는 지금 주인 집 PC(mainpc)의 C:\cosmos-server에서 돌아갑니다(부팅 시와 10분마다 자동으로 켜짐). 주인이 정한 날 Contabo VPS의 /srv/cosmos로 옮깁니다. 옮긴 뒤(VPS에서 `systemctl is-enabled cosmos`가 enabled)에는 MIGRATION.md 0-2의 VPS 명령을 씁니다. 운영, 백업, 이전 절차는 저장소의 server/MIGRATION.md를 따릅니다.
+- 서버는 2026-12-07 04:05부터 Contabo VPS의 /srv/cosmos에서 돌아갑니다(mainpc에서 옮김, 접속 주소 mc.dalbitnest.com 그대로). MIGRATION.md 0-2의 VPS 명령을 씁니다. 아래에 남은 mainpc 경로와 명령은 0-2 표대로 바꿔 읽습니다. 운영, 백업, 이전 절차는 저장소의 server/MIGRATION.md를 따릅니다.
 - 퀘스트북: FTB Quests, 한국어. 진행은 플레이어별이고 FTB 팀(파티)을 맺으면 공유됩니다.
 - 경제: Lightman's Currency 코인(구리, 철, 금, 에메랄드, 다이아몬드, 10:1). 코인 주조는 구리만 허용합니다. 몹은 코인을 떨구지 않고, 구조물 상자는 구리와 철 코인을 조금 줍니다. 철 이상 코인은 퀘스트, 현상금, 서버 매입소, 플레이어 거래로만 들어옵니다. 서버 상점은 잡화점(코인을 쓰는 곳)과 매입소(농작물과 몹 전리품을 하루 2번까지 사는 곳)이며, 거래 단말기나 `/lcterminal`로 엽니다. 상품과 가격은 저장소 tools/gen_shop.py가 원본입니다(server/MIGRATION.md 2-1).
 - 사망 규칙: 인벤토리 유지, 내구도 1/7 감소(배낭, 셜커 상자 속 포함), 경험치 레벨 절반 소멸, 코인 20% 소멸. 접속 직후 첫 이동 전까지 최대 60초 보호.
