@@ -20,12 +20,12 @@ LOCAL=$STAGE/$NAME
 BYTES=$(stat -c %s "$LOCAL")
 listing=$(dav -X PROPFIND -H 'Depth: 1' "$BASE/") || fail 'NAS listing failed'
 if echo "$listing" | grep -q "$NAME</"; then
-    remote=$(dav -sI "$BASE/$NAME" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}')
+    remote=$(dav -sI "$BASE/$NAME" | tr -d '\r' | awk 'tolower($1)=="content-length:"{v=$2} END{print v}')  # last response only (digest auth answers 401 first)
     [ "$remote" = "$BYTES" ] && { printf '{"completedAt":"%s","success":true,"archive":"%s","bytes":%s,"skipped":true}\n' "$(date -Is)" "$NAME" "$BYTES" > "$STATUS"; exit 0; }
 fi
 code=$(dav -o /dev/null -w '%{http_code}' -T "$LOCAL" "$BASE/$NAME.partial") || fail "upload failed ($code)"
 case $code in 200|201|204) ;; *) fail "upload returned HTTP $code" ;; esac
-remote=$(dav -sI "$BASE/$NAME.partial" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}')
+remote=$(dav -sI "$BASE/$NAME.partial" | tr -d '\r' | awk 'tolower($1)=="content-length:"{v=$2} END{print v}')  # last response only (digest auth answers 401 first)
 [ "$remote" = "$BYTES" ] || fail "size mismatch after upload (local $BYTES, NAS ${remote:-none})"
 code=$(dav -o /dev/null -w '%{http_code}' -X MOVE -H "Destination: $BASE/$NAME" -H 'Overwrite: T' "$BASE/$NAME.partial")
 case $code in 200|201|204) ;; *) fail "rename returned HTTP $code" ;; esac

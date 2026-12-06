@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Linux counterpart of snapshot.ps1. minipc's offsite-backup.ps1 runs this over SSH once a day.
+# Linux counterpart of snapshot.ps1. Run daily at 06:00 by cosmos-snapshot.timer (only while cosmos.service is enabled).
 # Pauses Chunky, turns world saving off, flushes, packs /srv/cosmos into /srv/backup-stage/cosmos-server-<time>.tar,
 # turns saving back on, keeps the newest KEEP archives, and prints one line:
 #   BACKUP_RESULT={"name":...,"sha256":...,"bytes":...,"warning":...}
