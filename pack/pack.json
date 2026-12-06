@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.20",
+ "packVersion": "1.1.21",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -34,6 +34,15 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.21",
+   "date": "2026-12-06",
+   "changes": [
+    "feat: 플레이 시간 기록 9단계와 장기 기록 단계 추가",
+    "feat: 주간 합동 의뢰와 30일마다 돌아오는 정기 보급 추가",
+    "fix: 이레 의뢰 보상 일부를 코인에서 인장, 보석 가루, 전설 상자로 변경"
+   ]
+  },
   {
    "version": "1.1.20",
    "date": "2026-12-06",

@@ -118,6 +118,13 @@ gateways = chapter(
           ["xp:30", "table:crate_4", "item:apotheosis:sigil_of_enhancement*2"],
           deps=["gates30"], optional=True),
 
+        Q("gates300", 2, 4.5, "관문 삼백 판", "관문 기록의 마지막 단계",
+          ["관문을 삼백 번 깨세요. 관문 기록의 마지막 단계입니다.",
+           "관문이 닫힐 때 근처에 있던 사람은 모두 기록이 오르니, 정기적으로 모여 관문을 여는 날을 정해 두면 함께 채울 수 있습니다."],
+          ["stat:gateways:gates_defeated*300"],
+          ["xp:40", "table:crate_4", "item:apotheosis:sigil_of_enhancement*3", "item:handcrafted:evoker_trophy*1"],
+          deps=["gates100"], optional=True),
+
         Q("ascent_rep", 6, 1.5, "오르막 재도전", "닷새마다 다시",
           ["오르막의 관문을 다시 깨는 도전입니다. 스켈레톤류 9마리(스트레이, 보그드, 위더 스켈레톤)와 허스크 3마리는 한 판에 나오는 수이고, 관문 보상으로 나오는 빛나는 수정 파편 12개 중 8개를 납품합니다. 남은 파편으로 다음 진주를 만들 수 있습니다.",
            "어포틱 관문은 여는 사람의 세계 티어가 맞아야 하니, 티어를 올린 뒤라면 CTRL+T로 잠시 내려서 여세요. 파티원 모두의 처치가 함께 쌓이고, 닷새 뒤에 다시 할 수 있습니다."],
@@ -139,7 +146,7 @@ gateways = chapter(
 # ---------------------------------------------------------------------------
 projects = chapter(
     "projects", "25. 서버 공동 프로젝트", "year", "supplementaries:statue",
-    ["여럿이 몇 주에 걸쳐 채우는 큰 납품 목표입니다. 기념비, 철도, 곡창, 등대를 함께 세웁니다.",
+    ["여럿이 몇 주에 걸쳐 채우는 큰 납품 목표입니다. 기념비, 철도, 곡창, 등대를 함께 세우고, 30일마다 돌아오는 정기 보급도 있습니다.",
      "납품한 물건은 사라지고, 파티를 맺으면 진행이 파티 단위로 함께 쌓입니다."],
     [
         Q("info", 0, 0, "공동 프로젝트 안내", "파티로 함께 채우는 장",
@@ -189,6 +196,15 @@ projects = chapter(
           ["give:minecraft:diamond_block*8", "give:minecraft:netherite_ingot*4", "obs:block:minecraft:beacon@100"],
           ["xp:50", f"item:{DIAM}*1", "choice:gear_choice", "item:supplementaries:statue*1"],
           deps=["war"], shape="gear", size=2.0),
+
+        # ---------------- monthly repeat ----------------
+        Q("monthly", 0, 1.5, "정기 보급", "30일마다 다시",
+          ["30일마다 다시 받을 수 있는 공동 납품입니다. 철 블록 64개, 황동 주괴 128개, 쌀 512개, 에메랄드 64개를 납품하세요.",
+           "광산, Create 공방, 논밭, 주민 교역에서 나오는 물건이라 여럿이 나눠 내기 좋습니다. 파티를 맺었다면 파티원 누구든 낸 물건이 같은 진행에 쌓이고, 보상은 완료된 뒤 파티원 각자가 받습니다.",
+           "극복의 증표 4개는 여신상에서 생명의 그릇이나 스태미나의 그릇 하나로 바꿀 수 있습니다."],
+          ["give:minecraft:iron_block*64", "give:create:brass_ingot*128", "give:farmersdelight:rice*512", "give:minecraft:emerald*64"],
+          ["xp:30", "table:crate_4", "item:paraglider:spirit_orb*4", "item:apotheosis:sigil_of_enhancement*1"],
+          deps=["info"], repeat=30 * DAY, shape="hexagon", size=1.25),
 
         # ---------------- upper row: rail network ----------------
         Q("rail1", 2, -1.5, "첫 노선", "두 기지를 잇는 선로",

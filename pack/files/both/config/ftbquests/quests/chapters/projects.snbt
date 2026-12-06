@@ -276,6 +276,69 @@
 			y: 0.0d
 		}
 		{
+			can_repeat: true
+			dependencies: ["09A9C7AE417C489E"]
+			id: "084F60EC9DDF4DC5"
+			repeat_cooldown: 2592000L
+			rewards: [
+				{
+					id: "2A649FB0CB757F6B"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+				{
+					id: "4162E60B6C533597"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					count: 4
+					id: "5269BC73342961CF"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
+				}
+				{
+					id: "7DB15E77953D25A9"
+					item: { count: 1, id: "apotheosis:sigil_of_enhancement" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					consume_items: true
+					count: 64L
+					id: "40B636DB0A6177B0"
+					item: { count: 1, id: "minecraft:iron_block" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 128L
+					id: "3418AFA87DF537E3"
+					item: { count: 1, id: "create:brass_ingot" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 512L
+					id: "16610F94367F2B53"
+					item: { count: 1, id: "farmersdelight:rice" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 64L
+					id: "497102F6A36B3CAA"
+					item: { count: 1, id: "minecraft:emerald" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: 1.5d
+		}
+		{
 			dependencies: ["09A9C7AE417C489E"]
 			id: "151CD6FDF18A0698"
 			optional: true

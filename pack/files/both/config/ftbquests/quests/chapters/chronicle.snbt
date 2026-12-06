@@ -11,6 +11,68 @@
 	quest_links: [ ]
 	quests: [
 		{
+			id: "1803C669C85BD8DD"
+			optional: true
+			rewards: [
+				{
+					id: "5854BCFE139AC072"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "11430122D127E893"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "633E3C8D2FD36189"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 360000
+				}
+			]
+			x: 0.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["1803C669C85BD8DD"]
+			id: "35882AB01756879F"
+			optional: true
+			rewards: [
+				{
+					id: "115BB930514D08AD"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 1"
+					elevate_perms: true
+					id: "3BB611E918ECB751"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "6C82FEE6E47B63B5"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "5659855A7BEF2933"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 720000
+				}
+			]
+			x: 2.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["35882AB01756879F"]
 			id: "47933154063AE1BF"
 			optional: true
 			rewards: [
@@ -34,11 +96,52 @@
 					value: 1440000
 				}
 			]
-			x: 0.0d
-			y: -3.0d
+			x: 4.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["47933154063AE1BF"]
+			id: "3D53EBEE07144655"
+			optional: true
+			rewards: [
+				{
+					id: "16C2C541DB097804"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:combat 1"
+					elevate_perms: true
+					id: "542AE1765F549500"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					count: 16
+					id: "78878A8CD67ED1CA"
+					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
+				{
+					id: "49BA1A2AF1265E67"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "1FE7B69F825DEFC4"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 3600000
+				}
+			]
+			x: 6.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["3D53EBEE07144655"]
 			id: "54577ABB07EB2E81"
 			optional: true
 			rewards: [
@@ -67,11 +170,121 @@
 					value: 7200000
 				}
 			]
-			x: 2.0d
-			y: -3.0d
+			x: 8.0d
+			y: -4.5d
 		}
 		{
 			dependencies: ["54577ABB07EB2E81"]
+			id: "2920697B6FD0F78A"
+			optional: true
+			rewards: [
+				{
+					id: "64DD7B48E06CED7A"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:mining 1"
+					elevate_perms: true
+					id: "39E35782D3B1EA1C"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "39C1327CC1EB8403"
+					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+					type: "item"
+				}
+				{
+					id: "061338A99A6E9628"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "2DFAB5BB2FCA3120"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 10800000
+				}
+			]
+			x: 10.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["2920697B6FD0F78A"]
+			id: "3A110FFD561A8FBB"
+			optional: true
+			rewards: [
+				{
+					id: "7B1B82078E75E0B5"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 2"
+					elevate_perms: true
+					id: "0B3C40CA8DDD1867"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "60F56FD53A23D8B7"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "12A1CC552F210594"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 14400000
+				}
+			]
+			x: 12.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["3A110FFD561A8FBB"]
+			id: "6185357E1F5AA406"
+			optional: true
+			rewards: [
+				{
+					id: "2DD8F4070D26B86D"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 2"
+					elevate_perms: true
+					id: "7F6C75DB2D52EDED"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "25A7DE306404F3FB"
+					item: { count: 1, id: "apotheosis:sigil_of_enhancement" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4848FAE1E97A87AF"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 18000000
+				}
+			]
+			x: 12.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6185357E1F5AA406"]
 			id: "7531DF39F3D7993D"
 			optional: true
 			rewards: [
@@ -99,11 +312,46 @@
 					value: 21600000
 				}
 			]
-			x: 4.0d
+			x: 10.0d
 			y: -3.0d
 		}
 		{
 			dependencies: ["7531DF39F3D7993D"]
+			id: "6A76CF3EBD41A1A2"
+			optional: true
+			rewards: [
+				{
+					id: "0C55D5F78251394A"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:combat 2"
+					elevate_perms: true
+					id: "20AC8E6D9FBDE7CF"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "6B0EFF0D89816FEC"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "187A946F304178AA"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 28800000
+				}
+			]
+			x: 8.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6A76CF3EBD41A1A2"]
 			id: "261988375156B992"
 			optional: true
 			rewards: [
@@ -137,6 +385,90 @@
 		}
 		{
 			dependencies: ["261988375156B992"]
+			id: "11E1A8AEA8B7CD1F"
+			optional: true
+			rewards: [
+				{
+					id: "69451CF8CC3D195E"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:mining 2"
+					elevate_perms: true
+					id: "37B0AFD867D067D1"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					count: 2
+					id: "3AE9107CDDC43A20"
+					item: { count: 1, id: "apotheosis:sigil_of_enhancement" }
+					type: "item"
+				}
+				{
+					id: "30C7D11EE2E9A669"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "0AE0E775F4199563"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 43200000
+				}
+			]
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["11E1A8AEA8B7CD1F"]
+			id: "6241A3598FD7655F"
+			optional: true
+			rewards: [
+				{
+					id: "2E70E363FE68F646"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 2"
+					elevate_perms: true
+					id: "1E4F8550242E427A"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 2"
+					elevate_perms: true
+					id: "70C1324CC472D1BD"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "3DA8CA689AB1380F"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "375C83EAD1372C47"
+					stat: "minecraft:play_time"
+					type: "stat"
+					value: 57600000
+				}
+			]
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["6241A3598FD7655F"]
 			id: "6BC8401564F9717A"
 			optional: true
 			rewards: [
@@ -166,7 +498,7 @@
 					value: 72000000
 				}
 			]
-			x: 8.0d
+			x: 0.0d
 			y: -3.0d
 		}
 		{
@@ -441,6 +773,434 @@
 			y: 0.75d
 		}
 		{
+			id: "20D7A2DEDCA1875C"
+			optional: true
+			rewards: [
+				{
+					id: "35F85DB35E9CE3CA"
+					type: "xp_levels"
+					xp_levels: 5
+				}
+				{
+					id: "07D2B1F72C1E15A4"
+					table_id: 6143847348146376380L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "7D2B1147FF2C4266"
+					stat: "minecraft:fish_caught"
+					type: "stat"
+					value: 100
+				}
+			]
+			x: 0.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["20D7A2DEDCA1875C"]
+			id: "01FD431360214ABA"
+			optional: true
+			rewards: [
+				{
+					id: "793A7A2942E78495"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 1"
+					elevate_perms: true
+					id: "6CF181CE3ADEDC71"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "72B54A4F39FD81C1"
+					table_id: 6143847348146376380L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "50AEF986C1463F9C"
+					stat: "minecraft:fish_caught"
+					type: "stat"
+					value: 300
+				}
+			]
+			x: 0.0d
+			y: 5.0d
+		}
+		{
+			dependencies: ["7AFAEC550AF155E4"]
+			id: "05F7E6054F2D14A7"
+			optional: true
+			rewards: [
+				{
+					id: "3A2BED0F336684E2"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 2"
+					elevate_perms: true
+					id: "12938DFFCE92B124"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "3E77CF721AD8BCE7"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					id: "41E8D199AE6383A4"
+					item: { count: 1, id: "handcrafted:tropical_fish_trophy" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "5D9E0B33866ABB6C"
+					stat: "minecraft:fish_caught"
+					type: "stat"
+					value: 3000
+				}
+			]
+			x: 0.0d
+			y: 8.0d
+		}
+		{
+			id: "229572FD1B359BFB"
+			optional: true
+			rewards: [
+				{
+					id: "5CAA549E25700B2A"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 1"
+					elevate_perms: true
+					id: "48EC75A4574CE20A"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+			]
+			tasks: [
+				{
+					id: "5FFCB4C13A3A1409"
+					stat: "minecraft:aviate_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			x: 2.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["7B96FB8CD41F9713"]
+			id: "1B1E1D4948B0DBEB"
+			optional: true
+			rewards: [
+				{
+					id: "7E214EFD080F8E99"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 2"
+					elevate_perms: true
+					id: "0B3F58F799F10A85"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "277CE79BB4CE0F0F"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					id: "766A118BCFB8DD05"
+					item: { count: 1, id: "handcrafted:phantom_trophy" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "07F87A800FA3D416"
+					stat: "minecraft:aviate_one_cm"
+					type: "stat"
+					value: 50000000
+				}
+			]
+			x: 2.0d
+			y: 6.5d
+		}
+		{
+			id: "0E439056ADD86144"
+			optional: true
+			rewards: [
+				{
+					id: "70D7E8A500D0FD1C"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 1"
+					elevate_perms: true
+					id: "4D1F6E535FCB9634"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "4ECCA3195D7DA83A"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "0B3A7A9C73D51213"
+					stat: "minecraft:boat_one_cm"
+					type: "stat"
+					value: 1000000
+				}
+			]
+			x: 4.0d
+			y: 3.5d
+		}
+		{
+			id: "47C6AEB4E3E976D7"
+			optional: true
+			rewards: [
+				{
+					id: "235B71A0E7D0D708"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 1"
+					elevate_perms: true
+					id: "4B85B310F7FB60C5"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "7197092909D2F6E7"
+					table_id: 7575570809454798339L
+					type: "choice"
+				}
+			]
+			tasks: [
+				{
+					id: "5EAAD53BD6776827"
+					stat: "minecraft:animals_bred"
+					type: "stat"
+					value: 100
+				}
+			]
+			x: 6.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["31E9963B0158D970"]
+			id: "14F43A19A56154A4"
+			optional: true
+			rewards: [
+				{
+					id: "17DC9E4D78F3C0B5"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:life 2"
+					elevate_perms: true
+					id: "7F71653474230D04"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "42EB0119D9CA4A8B"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					id: "3E293E00D661B0FD"
+					item: { count: 1, id: "handcrafted:goat_trophy" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "43FA8383A1DE8751"
+					stat: "minecraft:animals_bred"
+					type: "stat"
+					value: 2000
+				}
+			]
+			x: 6.0d
+			y: 6.5d
+		}
+		{
+			id: "7EB0E941A3E2F2D7"
+			optional: true
+			rewards: [
+				{
+					id: "211DE806B8BC4A9F"
+					type: "xp_levels"
+					xp_levels: 10
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:combat 1"
+					elevate_perms: true
+					id: "25B9A02D70656006"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					count: 16
+					id: "2A7F8369EB259661"
+					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "4247A174AFA680C0"
+					stat: "minecraft:mob_kills"
+					type: "stat"
+					value: 1000
+				}
+			]
+			x: 8.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["1461F954AF134EBA"]
+			id: "282788A57301AA34"
+			optional: true
+			rewards: [
+				{
+					id: "25B6116DEAFA4635"
+					type: "xp_levels"
+					xp_levels: 50
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:combat 2"
+					elevate_perms: true
+					id: "3A174D4E61AD904C"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "1381572BC485C1B2"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					id: "3CEF909DA4EFFB87"
+					item: { count: 1, id: "handcrafted:wither_skeleton_trophy" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "50099730600231AF"
+					stat: "minecraft:mob_kills"
+					type: "stat"
+					value: 20000
+				}
+			]
+			x: 8.0d
+			y: 6.5d
+		}
+		{
+			id: "50CBA7EB6E7DF229"
+			optional: true
+			rewards: [
+				{
+					id: "1F2B1ABFF33B5AD5"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 1"
+					elevate_perms: true
+					id: "4F9EEFE59E969505"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "332D62B642951809"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+			]
+			tasks: [
+				{
+					id: "5A7439C59785BC4D"
+					stat: "lootr:looted_stat"
+					type: "stat"
+					value: 50
+				}
+			]
+			x: 10.0d
+			y: 3.5d
+		}
+		{
+			dependencies: ["40E166E8249E0585"]
+			id: "0277C3138838AAA3"
+			optional: true
+			rewards: [
+				{
+					id: "41EAA5029D5F56E9"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					command: "/puffish_skills points add {p} puffish_skills:exploration 2"
+					elevate_perms: true
+					id: "4E931058781112B5"
+					permission_level: 2
+					silent: true
+					type: "command"
+				}
+				{
+					id: "1E8A22C27D42A536"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					id: "6AD979C88B0CEF3F"
+					item: { count: 1, id: "handcrafted:pillager_trophy" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "3388D6AED6DA4173"
+					stat: "lootr:looted_stat"
+					type: "stat"
+					value: 1000
+				}
+			]
+			x: 10.0d
+			y: 6.5d
+		}
+		{
+			dependencies: ["01FD431360214ABA"]
 			id: "7AFAEC550AF155E4"
 			optional: true
 			rewards: [
@@ -469,9 +1229,10 @@
 				}
 			]
 			x: 0.0d
-			y: 3.5d
+			y: 6.5d
 		}
 		{
+			dependencies: ["229572FD1B359BFB"]
 			id: "7B96FB8CD41F9713"
 			optional: true
 			rewards: [
@@ -503,9 +1264,10 @@
 				}
 			]
 			x: 2.0d
-			y: 3.5d
+			y: 5.0d
 		}
 		{
+			dependencies: ["0E439056ADD86144"]
 			id: "145CBE233954F9DF"
 			optional: true
 			rewards: [
@@ -537,9 +1299,10 @@
 				}
 			]
 			x: 4.0d
-			y: 3.5d
+			y: 5.0d
 		}
 		{
+			dependencies: ["47C6AEB4E3E976D7"]
 			id: "31E9963B0158D970"
 			optional: true
 			rewards: [
@@ -571,9 +1334,10 @@
 				}
 			]
 			x: 6.0d
-			y: 3.5d
+			y: 5.0d
 		}
 		{
+			dependencies: ["7EB0E941A3E2F2D7"]
 			id: "1461F954AF134EBA"
 			optional: true
 			rewards: [
@@ -606,9 +1370,10 @@
 				}
 			]
 			x: 8.0d
-			y: 3.5d
+			y: 5.0d
 		}
 		{
+			dependencies: ["50CBA7EB6E7DF229"]
 			id: "40E166E8249E0585"
 			optional: true
 			rewards: [
@@ -637,7 +1402,7 @@
 				}
 			]
 			x: 10.0d
-			y: 3.5d
+			y: 5.0d
 		}
 		{
 			id: "41EEAE4774718E97"

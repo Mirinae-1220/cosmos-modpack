@@ -446,6 +446,44 @@
 			y: 3.0d
 		}
 		{
+			dependencies: ["33F7DA26D6A8F895"]
+			id: "36480B8CBC5054B0"
+			optional: true
+			rewards: [
+				{
+					id: "78847689067B81B2"
+					type: "xp_levels"
+					xp_levels: 40
+				}
+				{
+					id: "4CDD2053A5250011"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					count: 3
+					id: "784A9EC7B8EE878A"
+					item: { count: 1, id: "apotheosis:sigil_of_enhancement" }
+					type: "item"
+				}
+				{
+					id: "43434544D7D9C1CF"
+					item: { count: 1, id: "handcrafted:evoker_trophy" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					id: "257EC5B473580742"
+					stat: "gateways:gates_defeated"
+					type: "stat"
+					value: 300
+				}
+			]
+			x: 2.0d
+			y: 4.5d
+		}
+		{
 			can_repeat: true
 			dependencies: ["10F549F6E899126D"]
 			id: "719AF1A77AE483A1"

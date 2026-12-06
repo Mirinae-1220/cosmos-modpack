@@ -462,8 +462,8 @@
 			repeat_cooldown: 604800L
 			rewards: [
 				{
-					count: 4
-					id: "7E20054A619490F9"
+					count: 2
+					id: "19EAEBC1104AE6F9"
 					item: { count: 1, id: "lightmanscurrency:coin_gold" }
 					type: "item"
 				}
@@ -471,6 +471,11 @@
 					id: "76EA62F7E0192506"
 					table_id: 241972296688701215L
 					type: "random"
+				}
+				{
+					id: "1AC87DC1B0399472"
+					item: { count: 1, id: "apotheosis:sigil_of_enhancement" }
+					type: "item"
 				}
 			]
 			tasks: [
@@ -491,14 +496,20 @@
 			repeat_cooldown: 604800L
 			rewards: [
 				{
-					count: 3
-					id: "7190D039650421AB"
+					count: 2
+					id: "488A104ADD71D2F4"
 					item: { count: 1, id: "lightmanscurrency:coin_gold" }
 					type: "item"
 				}
 				{
 					id: "7C5C638555B5847E"
 					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+					type: "item"
+				}
+				{
+					count: 16
+					id: "762730C54B5F0AA3"
+					item: { count: 1, id: "apotheosis:gem_dust" }
 					type: "item"
 				}
 			]
@@ -520,8 +531,8 @@
 			repeat_cooldown: 604800L
 			rewards: [
 				{
-					count: 3
-					id: "27A3F68CCB9DB913"
+					count: 2
+					id: "0D59AA276CA7FAF3"
 					item: { count: 1, id: "lightmanscurrency:coin_gold" }
 					type: "item"
 				}
@@ -529,6 +540,12 @@
 					id: "04E2002A6D6E06F5"
 					table_id: 241972296688701215L
 					type: "random"
+				}
+				{
+					count: 2
+					id: "7F0586C99BD71F0E"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
 				}
 			]
 			tasks: [
@@ -549,14 +566,20 @@
 			repeat_cooldown: 604800L
 			rewards: [
 				{
-					id: "546537B9B4F8DDB7"
-					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					count: 5
+					id: "69343ADAC4203177"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
 					type: "item"
 				}
 				{
 					id: "0DB3FCA5EB081E21"
 					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
 					type: "item"
+				}
+				{
+					id: "2F7184EF7FE42ED2"
+					table_id: 6271696708122607619L
+					type: "random"
 				}
 			]
 			tasks: [
@@ -576,14 +599,14 @@
 			repeat_cooldown: 604800L
 			rewards: [
 				{
-					count: 5
-					id: "584BF9DFBC933481"
+					count: 3
+					id: "7D798BA9FE6E5CA7"
 					item: { count: 1, id: "lightmanscurrency:coin_gold" }
 					type: "item"
 				}
 				{
-					id: "3B754764AB89B46B"
-					table_id: 241972296688701215L
+					id: "738428AC797ECCC3"
+					table_id: 6271696708122607619L
 					type: "random"
 				}
 			]
@@ -604,8 +627,8 @@
 			repeat_cooldown: 604800L
 			rewards: [
 				{
-					count: 4
-					id: "16E50B7FCB2846F1"
+					count: 2
+					id: "4A6A5195B8A4E114"
 					item: { count: 1, id: "lightmanscurrency:coin_gold" }
 					type: "item"
 				}
@@ -613,6 +636,11 @@
 					count: 16
 					id: "2F080D703D5E52C0"
 					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
+				{
+					id: "6DEF3FE09634C276"
+					item: { count: 1, id: "apotheosis:sigil_of_enhancement" }
 					type: "item"
 				}
 			]
@@ -632,6 +660,68 @@
 			]
 			x: 12.0d
 			y: 1.5d
+		}
+		{
+			can_repeat: true
+			id: "37F346D73740DAE4"
+			repeat_cooldown: 604800L
+			rewards: [
+				{
+					id: "0BC55EEA6394F1AE"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					count: 2
+					id: "7E8802E626C8D4DE"
+					item: { count: 1, id: "lightmanscurrency:coin_gold" }
+					type: "item"
+				}
+				{
+					id: "2A2433E9599F4355"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					count: 2
+					id: "6308A759B244C2A1"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
+				}
+			]
+			shape: "hexagon"
+			size: 1.25d
+			tasks: [
+				{
+					consume_items: true
+					count: 4L
+					id: "714F5286D115AE8F"
+					item: { count: 1, id: "vinery:red_wine" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 4L
+					id: "72C8503AEEC4B9AA"
+					item: { count: 1, id: "create:precision_mechanism" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 8L
+					id: "1DE22F8204303776"
+					item: { count: 1, id: "minecolonies:cabochis" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					id: "1F973B0AD5468703"
+					item: { count: 1, id: "minecraft:wither_skeleton_skull" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 0.0d
 		}
 	]
 }
