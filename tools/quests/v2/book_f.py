@@ -94,9 +94,9 @@ bounty = chapter("bounty", "19. 현상금 게시판", "year", "minecraft:bell",
        "볶음밥은 조리용 냄비에 쌀, 달걀, 당근, 양파를 넣어 만듭니다. 냄비는 호퍼로 재료와 그릇을 넣고 완성품을 빼낼 수 있어 자동으로 조리할 수 있고, 닭과 작물 농장을 함께 돌리면 재료 걱정이 없습니다."],
       ["give:farmersdelight:fried_rice*64"], [f"item:{GOLD}*2", "item:apotheosis:sigil_of_socketing", "item:apotheosis:gem_dust*16"], [], repeat=WEEK),
     Q("bulk_corn", 10, 1.5, "곡창 납품", "옥수수 1024개, 이레마다",
-      ["Corn Delight의 &e옥수수&r 1024개를 납품하면 금 코인 2개, 보물 상자, 극복의 증표 2개를 드립니다. 이레에 한 번 받을 수 있습니다.",
+      ["Corn Delight의 &e옥수수&r 1024개를 납품하면 금 코인 2개, 보물 상자, 소켓의 인장을 드립니다. 이레에 한 번 받을 수 있습니다.",
        "옥수수 알갱이를 심어 거둔 옥수수만 인정되며, Farm & Charm의 옥수수는 다른 아이템이니 JEI에서 이름을 확인하세요. 이 정도 양은 Create 수확기를 단 기계 수레나 기차로 넓은 밭을 도는 편이 빠릅니다."],
-      ["give:corn_delight:corn*1024"], [f"item:{GOLD}*2", "table:crate_3", "item:paraglider:spirit_orb*2"], [], repeat=WEEK),
+      ["give:corn_delight:corn*1024"], [f"item:{GOLD}*2", "table:crate_3", "item:apotheosis:sigil_of_socketing*1"], [], repeat=WEEK),
 
     # --- weekly late hunts (x=12) ---
     Q("dragon_hunt", 12, -1.5, "용 토벌", "파이어 드래곤 1마리, 이레마다",
@@ -122,7 +122,7 @@ bounty = chapter("bounty", "19. 현상금 게시판", "year", "minecraft:bell",
        "파티를 맺었다면 파티원 누구든 낸 물건이 같은 진행에 쌓입니다. 혼자라면 자기 분야가 아닌 물건은 친구의 가게에서 사서 채우세요."],
       ["give:vinery:red_wine*4", "give:create:precision_mechanism*4", "give:minecolonies:cabochis*8",
        "give:minecraft:wither_skeleton_skull*1"],
-      ["xp:20", f"item:{GOLD}*2", "table:crate_4", "item:paraglider:spirit_orb*2"], [], repeat=WEEK, shape="hexagon", size=1.25),
+      ["xp:20", f"item:{GOLD}*2", "table:crate_4", "item:apotheosis:sigil_of_enhancement*1"], [], repeat=WEEK, shape="hexagon", size=1.25),
 ])
 
 
@@ -177,27 +177,27 @@ chron.append(Q("hours150", 10, -4.5, "플레이 150시간", "",
                ["hours100"], optional=True))
 chron.append(Q("hours200", 12, -4.5, "플레이 200시간", "",
                ["이 서버에서 200시간을 보내면 완료됩니다. 아래 줄은 오른쪽에서 왼쪽으로 1000시간까지 이어집니다."],
-               [f"stat:minecraft:play_time*{200 * HOUR}"], ["xp:20", "skill:exploration*2", "table:crate_3"], ["hours150"], optional=True))
+               [f"stat:minecraft:play_time*{200 * HOUR}"], ["xp:20", "item:paraglider:spirit_orb*2", "table:crate_3"], ["hours150"], optional=True))
 chron.append(Q("hours250", 12, -3, "플레이 250시간", "",
                ["이 서버에서 250시간을 보내면 완료됩니다. 향상의 인장은 증강 작업대에서 접사 하나의 수치를 다시 굴릴 때 씁니다."],
-               [f"stat:minecraft:play_time*{250 * HOUR}"], ["xp:20", "skill:life*2", "item:apotheosis:sigil_of_enhancement*1"],
+               [f"stat:minecraft:play_time*{250 * HOUR}"], ["xp:20", "item:paraglider:spirit_orb*2", "item:apotheosis:sigil_of_enhancement*1"],
                ["hours200"], optional=True))
 chron.append(Q("hours300", 10, -3, "플레이 300시간", "",
                ["이 서버에서 300시간을 보내면 완료됩니다. 대부분의 장을 한 번씩 거쳐 갔을 시간이니, 아래쪽의 장기 기록도 하나씩 채워 보세요."],
                ["stat:minecraft:play_time*21600000"], ["xp:30", f"item:{EMER}*1", "table:crate_4"], ["hours250"], optional=True))
 chron.append(Q("hours400", 8, -3, "플레이 400시간", "",
                ["이 서버에서 400시간을 보내면 완료됩니다."],
-               [f"stat:minecraft:play_time*{400 * HOUR}"], ["xp:30", "skill:combat*2", "table:crate_4"], ["hours300"], optional=True))
+               [f"stat:minecraft:play_time*{400 * HOUR}"], ["xp:30", "item:apotheosis:sigil_of_socketing*2", "table:crate_4"], ["hours300"], optional=True))
 chron.append(Q("hours500", 6, -3, "플레이 500시간", "",
                ["이 서버에서 500시간을 보내면 완료됩니다. 주간 의뢰와 아래쪽의 장기 기록을 채우다 보면 자연스럽게 도달합니다."],
                ["stat:minecraft:play_time*36000000"], ["xp:30", f"item:{EMER}*2", "table:crate_4"], ["hours400"], optional=True))
 chron.append(Q("hours600", 4, -3, "플레이 600시간", "",
                ["이 서버에서 600시간을 보내면 완료됩니다."],
-               [f"stat:minecraft:play_time*{600 * HOUR}"], ["xp:30", "skill:mining*2", "item:apotheosis:sigil_of_enhancement*2", "table:crate_4"],
+               [f"stat:minecraft:play_time*{600 * HOUR}"], ["xp:30", "item:apotheosis:sigil_of_enhancement*2", "table:crate_4"],
                ["hours500"], optional=True))
 chron.append(Q("hours800", 2, -3, "플레이 800시간", "",
                ["이 서버에서 800시간을 보내면 완료됩니다. 다음 단계가 마지막 시간 기록입니다."],
-               [f"stat:minecraft:play_time*{800 * HOUR}"], ["xp:40", "skill:exploration*2", "skill:life*2", "table:crate_4"],
+               [f"stat:minecraft:play_time*{800 * HOUR}"], ["xp:40", "item:paraglider:spirit_orb*4", "table:crate_4"],
                ["hours600"], optional=True))
 chron.append(Q("hours1000", 0, -3, "플레이 1000시간", "",
                ["이 서버에서 1000시간을 보내면 완료됩니다. 이 서버에서 가장 오래 걸리는 기록입니다.",
@@ -236,14 +236,14 @@ chron.append(Q("fish300", 0, 5, "물고기 300마리", "낚시 기록",
 chron.append(Q("fish3000", 0, 8, "물고기 3000마리", "낚시 기록",
                ["물고기를 3000마리 낚으면 완료됩니다. 낚시 기록의 마지막 단계입니다.",
                 "이만큼 낚으려면 낚시를 꾸준히 해야 하니, 미끼와 낚싯줄 강화를 챙기세요."],
-               ["stat:minecraft:fish_caught*3000"], ["xp:40", "skill:life*2", "table:crate_4", "item:handcrafted:tropical_fish_trophy*1"],
+               ["stat:minecraft:fish_caught*3000"], ["xp:40", "item:paraglider:spirit_orb*2", "table:crate_4", "item:handcrafted:tropical_fish_trophy*1"],
                ["fish1000"], optional=True))
 chron.append(Q("fly10", 2, 3.5, "하늘길 10km", "겉날개 비행 기록",
                ["겉날개로 모두 10km(10,000블록)를 날면 완료됩니다. 비행선이나 복엽기는 세지 않고 겉날개 활공만 셉니다."],
                ["stat:minecraft:aviate_one_cm*1000000"], ["xp:8", "skill:exploration*1"], [], optional=True))
 chron.append(Q("fly500", 2, 6.5, "하늘길 500km", "겉날개 비행 기록",
                ["겉날개로 모두 500km를 날면 완료됩니다. 겉날개 비행 기록의 마지막 단계입니다."],
-               ["stat:minecraft:aviate_one_cm*50000000"], ["xp:40", "skill:exploration*2", "table:crate_4", "item:handcrafted:phantom_trophy*1"],
+               ["stat:minecraft:aviate_one_cm*50000000"], ["xp:40", "item:paraglider:spirit_orb*2", "table:crate_4", "item:handcrafted:phantom_trophy*1"],
                ["fly100"], optional=True))
 chron.append(Q("boat10", 4, 3.5, "뱃길 10km", "보트 항해 기록",
                ["보트를 타고 모두 10km(10,000블록)를 이동하면 완료됩니다. 얼음길 위를 달리는 보트도 셉니다."],
@@ -254,7 +254,7 @@ chron.append(Q("bred100", 6, 3.5, "번식 100번", "동물 번식 기록",
 chron.append(Q("bred2000", 6, 6.5, "번식 2000번", "동물 번식 기록",
                ["동물을 2000번 번식시키면 완료됩니다. 번식 기록의 마지막 단계입니다.",
                 "먹이를 자동으로 주는 장치를 여러 우리에 두면 꾸준히 쌓입니다."],
-               ["stat:minecraft:animals_bred*2000"], ["xp:40", "skill:life*2", "table:crate_4", "item:handcrafted:goat_trophy*1"],
+               ["stat:minecraft:animals_bred*2000"], ["xp:40", "item:paraglider:spirit_orb*2", "table:crate_4", "item:handcrafted:goat_trophy*1"],
                ["bred500"], optional=True))
 chron.append(Q("kills1000", 8, 3.5, "몹 1000마리", "처치 기록",
                ["적대적이든 아니든 몹을 모두 1000마리 처치하면 완료됩니다."],
@@ -262,7 +262,7 @@ chron.append(Q("kills1000", 8, 3.5, "몹 1000마리", "처치 기록",
 chron.append(Q("kills20000", 8, 6.5, "몹 20000마리", "처치 기록",
                ["몹을 모두 20000마리 처치하면 완료됩니다. 처치 기록의 마지막 단계입니다.",
                 "관문 도전과 현상금 게시판의 사냥 의뢰를 꾸준히 하면 채울 수 있습니다."],
-               ["stat:minecraft:mob_kills*20000"], ["xp:50", "skill:combat*2", "table:crate_4", "item:handcrafted:wither_skeleton_trophy*1"],
+               ["stat:minecraft:mob_kills*20000"], ["xp:50", "item:apotheosis:sigil_of_enhancement*2", "table:crate_4", "item:handcrafted:wither_skeleton_trophy*1"],
                ["kills5000"], optional=True))
 chron.append(Q("loot50", 10, 3.5, "구조물 상자 50개", "보물 상자 기록",
                ["구조물의 보물 상자와 통을 50개 열어 보면 완료됩니다. 이 서버의 구조물 상자는 사람마다 따로 채워집니다."],
@@ -270,7 +270,7 @@ chron.append(Q("loot50", 10, 3.5, "구조물 상자 50개", "보물 상자 기�
 chron.append(Q("loot1000", 10, 6.5, "구조물 상자 1000개", "보물 상자 기록",
                ["구조물의 보물 상자와 통을 1000개 열어 보면 완료됩니다. 보물 상자 기록의 마지막 단계입니다.",
                 "가까운 구조물을 다 돌았다면 철도나 비행기로 사전 생성 범위 끝까지 나가 보세요."],
-               ["stat:lootr:looted_stat*1000"], ["xp:40", "skill:exploration*2", "table:crate_4", "item:handcrafted:pillager_trophy*1"],
+               ["stat:lootr:looted_stat*1000"], ["xp:40", "item:paraglider:spirit_orb*2", "table:crate_4", "item:handcrafted:pillager_trophy*1"],
                ["loot250"], optional=True))
 chron.append(Q("fish1000", 0, 6.5, "물고기 1000마리", "낚시 기록",
                ["물고기를 1000마리 낚으면 완료됩니다. 낚싯대로 낚은 물고기가 모두 셉니다.",

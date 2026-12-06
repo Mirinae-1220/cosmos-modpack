@@ -224,12 +224,10 @@
 					xp_levels: 20
 				}
 				{
-					command: "/puffish_skills points add {p} puffish_skills:exploration 2"
-					elevate_perms: true
-					id: "0B3C40CA8DDD1867"
-					permission_level: 2
-					silent: true
-					type: "command"
+					count: 2
+					id: "33C71BCE2C39D3FD"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
 				}
 				{
 					id: "60F56FD53A23D8B7"
@@ -259,12 +257,10 @@
 					xp_levels: 20
 				}
 				{
-					command: "/puffish_skills points add {p} puffish_skills:life 2"
-					elevate_perms: true
-					id: "7F6C75DB2D52EDED"
-					permission_level: 2
-					silent: true
-					type: "command"
+					count: 2
+					id: "557F084E079EFC2D"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
 				}
 				{
 					id: "25A7DE306404F3FB"
@@ -326,12 +322,10 @@
 					xp_levels: 30
 				}
 				{
-					command: "/puffish_skills points add {p} puffish_skills:combat 2"
-					elevate_perms: true
-					id: "20AC8E6D9FBDE7CF"
-					permission_level: 2
-					silent: true
-					type: "command"
+					count: 2
+					id: "25EBF48BB5EC6722"
+					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
+					type: "item"
 				}
 				{
 					id: "6B0EFF0D89816FEC"
@@ -394,21 +388,13 @@
 					xp_levels: 30
 				}
 				{
-					command: "/puffish_skills points add {p} puffish_skills:mining 2"
-					elevate_perms: true
-					id: "37B0AFD867D067D1"
-					permission_level: 2
-					silent: true
-					type: "command"
-				}
-				{
 					count: 2
-					id: "3AE9107CDDC43A20"
+					id: "1D4699F35A3F52D8"
 					item: { count: 1, id: "apotheosis:sigil_of_enhancement" }
 					type: "item"
 				}
 				{
-					id: "30C7D11EE2E9A669"
+					id: "6B75DFC44F377A0A"
 					table_id: 6271696708122607619L
 					type: "random"
 				}
@@ -435,23 +421,13 @@
 					xp_levels: 40
 				}
 				{
-					command: "/puffish_skills points add {p} puffish_skills:exploration 2"
-					elevate_perms: true
-					id: "1E4F8550242E427A"
-					permission_level: 2
-					silent: true
-					type: "command"
+					count: 4
+					id: "3E47CA29E1A08248"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
 				}
 				{
-					command: "/puffish_skills points add {p} puffish_skills:life 2"
-					elevate_perms: true
-					id: "70C1324CC472D1BD"
-					permission_level: 2
-					silent: true
-					type: "command"
-				}
-				{
-					id: "3DA8CA689AB1380F"
+					id: "5AC0906FA76874EC"
 					table_id: 6271696708122607619L
 					type: "random"
 				}
@@ -844,12 +820,10 @@
 					xp_levels: 40
 				}
 				{
-					command: "/puffish_skills points add {p} puffish_skills:life 2"
-					elevate_perms: true
-					id: "12938DFFCE92B124"
-					permission_level: 2
-					silent: true
-					type: "command"
+					count: 2
+					id: "2FCAA4C45CE04001"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
 				}
 				{
 					id: "3E77CF721AD8BCE7"
@@ -913,12 +887,10 @@
 					xp_levels: 40
 				}
 				{
-					command: "/puffish_skills points add {p} puffish_skills:exploration 2"
-					elevate_perms: true
-					id: "0B3F58F799F10A85"
-					permission_level: 2
-					silent: true
-					type: "command"
+					count: 2
+					id: "46E929AE26ABE250"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
 				}
 				{
 					id: "277CE79BB4CE0F0F"
@@ -1021,12 +993,10 @@
 					xp_levels: 40
 				}
 				{
-					command: "/puffish_skills points add {p} puffish_skills:life 2"
-					elevate_perms: true
-					id: "7F71653474230D04"
-					permission_level: 2
-					silent: true
-					type: "command"
+					count: 2
+					id: "171B8D77406E7A2C"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
 				}
 				{
 					id: "42EB0119D9CA4A8B"
@@ -1096,12 +1066,10 @@
 					xp_levels: 50
 				}
 				{
-					command: "/puffish_skills points add {p} puffish_skills:combat 2"
-					elevate_perms: true
-					id: "3A174D4E61AD904C"
-					permission_level: 2
-					silent: true
-					type: "command"
+					count: 2
+					id: "3ED50FF6A3E87426"
+					item: { count: 1, id: "apotheosis:sigil_of_enhancement" }
+					type: "item"
 				}
 				{
 					id: "1381572BC485C1B2"
@@ -1170,12 +1138,10 @@
 					xp_levels: 40
 				}
 				{
-					command: "/puffish_skills points add {p} puffish_skills:exploration 2"
-					elevate_perms: true
-					id: "4E931058781112B5"
-					permission_level: 2
-					silent: true
-					type: "command"
+					count: 2
+					id: "0BAF38566B98EA75"
+					item: { count: 1, id: "paraglider:spirit_orb" }
+					type: "item"
 				}
 				{
 					id: "1E8A22C27D42A536"

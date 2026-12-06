@@ -542,9 +542,8 @@
 					type: "random"
 				}
 				{
-					count: 2
-					id: "7F0586C99BD71F0E"
-					item: { count: 1, id: "paraglider:spirit_orb" }
+					id: "0F583EECB46E5F82"
+					item: { count: 1, id: "apotheosis:sigil_of_socketing" }
 					type: "item"
 				}
 			]
@@ -683,9 +682,8 @@
 					type: "random"
 				}
 				{
-					count: 2
-					id: "6308A759B244C2A1"
-					item: { count: 1, id: "paraglider:spirit_orb" }
+					id: "3827B7463754044C"
+					item: { count: 1, id: "apotheosis:sigil_of_enhancement" }
 					type: "item"
 				}
 			]
