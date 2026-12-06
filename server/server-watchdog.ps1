@@ -4,6 +4,7 @@
 #    and resumes Chunky if the backup had paused it.
 # 3. If the port is open but RCON has not answered 3 checks in a row (about 30 minutes), the server is hung
 #    (max-tick-time=-1 disables Minecraft's own watchdog): kill java, run-server.bat starts it again 10 seconds later.
+# 4. Chunky pregeneration runs only while nobody is online: paused when players are on, continued when everyone has left.
 # Everything it does is logged to watchdog.log in this folder.
 $dir = Split-Path -Parent $MyInvocation.MyCommand.Path
 if (Test-Path "$dir\NO_AUTOSTART") { exit 0 }
@@ -92,6 +93,25 @@ $failFile = Join-Path $dir '.watchdog-fails'
 $reply = Invoke-Rcon @('list')
 if ($reply) {
     Remove-Item $failFile -ErrorAction SilentlyContinue
+    # 4) pregeneration only while nobody is online: pause Chunky when players are on, continue it when they have all left.
+    #    Skipped while a backup runs or its marker exists, because snapshot.ps1 pauses and continues Chunky itself.
+    $pausedFlag = Join-Path $dir '.chunky-paused-for-players'
+    $online = if ([string]$reply[0] -match 'There are (\d+) of') { [int]$Matches[1] } else { -1 }
+    if ($online -ge 0 -and -not (Test-BackupRunning) -and -not (Test-Path $marker)) {
+        if ($online -gt 0) {
+            $answer = Invoke-Rcon @('chunky pause')
+            if ($answer -and $answer[0] -match 'paused') {
+                Set-Content $pausedFlag 'paused' -Encoding ascii
+                Write-Log "players online ($online); paused Chunky: $($answer[0])"
+            }
+        } elseif (Test-Path $pausedFlag) {
+            $answer = Invoke-Rcon @('chunky continue')
+            if ($answer) {
+                Remove-Item $pausedFlag -ErrorAction SilentlyContinue
+                Write-Log "nobody online; continued Chunky: $($answer -join ' | ')"
+            }
+        }
+    }
     exit 0
 }
 $fails = 1

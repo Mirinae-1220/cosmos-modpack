@@ -21,8 +21,9 @@
   1. 서버가 꺼져 있으면 켭니다.
   2. 백업이 저장을 꺼 둔 채 중간에 죽었으면(`.save-off-marker`가 20분 넘게 남음) 저장을 다시 켜고, 멈춰 둔 Chunky를 이어 줍니다.
   3. 포트는 열려 있는데 RCON이 3번 연속(약 30분) 답하지 않으면 서버가 멈춘 것으로 보고 java를 끕니다. 재시작 루프가 10초 뒤 다시 켭니다. 이 서버는 `max-tick-time=-1`이라 마인크래프트 자체 감시가 꺼져 있어서 이 장치가 대신합니다.
+  4. 사전 생성(Chunky)은 아무도 없을 때만 돌게 합니다. 접속자가 있으면 `chunky pause`, 모두 나가면 `chunky continue`를 보냅니다(멈춘 표시 파일 `.chunky-paused-for-players`). 백업 중이거나 백업 표시 파일이 남아 있으면 백업 쪽이 Chunky를 다루므로 건드리지 않습니다. 사람이 들어온 뒤 최대 10분은 계속 돌 수 있습니다.
   - 한 일은 모두 `C:\cosmos-server\watchdog.log`에 남습니다. 꺼진 서버를 켠 일은 `server was not running; starting it`으로 남습니다(재시작 루프가 다시 켜는 중일 때는 남기지 않습니다). 파일 첫 줄은 `watchdog log created`이고, 그 뒤 줄이 없으면 아직 아무 일도 없었다는 뜻입니다. 점검 때 이 파일을 봅니다.
-  - 서버를 일부러 꺼 둘 때(점검)는 먼저 `C:\cosmos-server\NO_AUTOSTART` 파일을 만들고, 끝나면 지웁니다. 이 파일이 있으면 위 세 가지를 모두 하지 않습니다.
+  - 서버를 일부러 꺼 둘 때(점검)는 먼저 `C:\cosmos-server\NO_AUTOSTART` 파일을 만들고, 끝나면 지웁니다. 이 파일이 있으면 위 네 가지를 모두 하지 않습니다.
   - 서버 프로세스가 SYSTEM으로 돌기 때문에 `server-start.ps1`, `server-stop.ps1`, `schtasks /run /tn cosmos-server`는 관리자 권한 셸에서만 됩니다. 관리자 권한이 아니면 두 스크립트는 안내만 하고 멈춥니다.
   - `server-stop.ps1`은 재시작 루프를 끝내고 `stop`을 보낸 뒤, 서버 java가 완전히 끝날 때까지 최대 5분 기다립니다(포트는 저장이 끝나기 몇 초 전에 닫히므로 포트만 보지 않습니다). "서버가 꺼졌습니다."가 나온 뒤에만 파일을 바꿉니다.
   - 방화벽: `cosmos-server java TCP/UDP` 규칙이 C:\cosmos-server\jdk\bin\java.exe를 허용합니다. 게임 포트(TCP 25565, UDP 25565와 24454)만 엽니다(2026-12-06 적용, minipc에서 25565 열림과 RCON 25598 막힘 확인). RCON은 mainpc 안에서만 씁니다(`ssh mainpc` 뒤 127.0.0.1).
@@ -72,7 +73,7 @@
 플레이어가 비행기로 빨리 멀리 가기 때문에, 아직 생성되지 않은 땅 위를 날면 서버가 버벅입니다. 미리 만들어 두는 범위를 플레이어가 실제로 가는 만큼 넓힙니다.
 
 - 현재(2026-12-06): 오버월드 정사각형 반경 8000(중심 0,0, X와 Z 모두 -8000~8000), 네더 반경 2000.
-- 먼저 작업이 끝났는지 봅니다. `chunky progress`가 `No tasks running`일 때만 넓힙니다. 도는 중이면 다음 주로 미룹니다.
+- 먼저 작업이 끝났는지 봅니다. 멈춘 작업도 `chunky progress`에는 `No tasks running`으로 나오므로, 그것과 함께 `C:\cosmos-server\.chunky-paused-for-players`가 없고 `config\chunky\tasks\minecraft\overworld.properties`가 `cancelled=true`(끝남)일 때만 넓힙니다. 하나라도 아니면 다음 주로 미룹니다.
 - 매주 점검 때, 현재 반경 바깥에 플레이어가 실제로 만든 땅이 얼마나 있는지 셉니다. Chunky는 반경 안만 만들기 때문에 바깥의 큰 지역 파일은 플레이어가 다닌 흔적입니다. 1MB 이하 파일은 탐험가 나침반이 남긴 빈 기록이라 셈에서 뺍니다.
   ```powershell
   $R = 8000   # 현재 오버월드 반경
@@ -86,7 +87,7 @@
 - 넓히는 방법(접속자 0명일 때, 새벽 권장, 0번의 RCON):
   `chunky world minecraft:overworld` `chunky shape square` `chunky center 0 0` `chunky radius <새 반경>` `chunky start`
   이어서 `chunky world minecraft:the_nether` `chunky center 0 0` `chunky radius <새 네더 반경>` `chunky start`.
-  응답에 `confirm`을 요구하면 `chunky confirm`을 보냅니다. 이미 생성된 곳은 건너뜁니다. 진행은 `chunky progress`. 도중에 누가 접속해 렉을 호소하면 `chunky pause`, 나가면 `chunky continue`.
+  응답에 `confirm`을 요구하면 `chunky confirm`을 보냅니다. 이미 생성된 곳은 건너뜁니다. 진행은 `chunky progress`. 도중에 누가 접속하면 감시 스크립트가 멈추고, 모두 나가면 이어 갑니다(1번 4). 그래서 생성이 며칠에 걸쳐 끝날 수 있고, 다음 주 점검 때 아직 도는 중이면(멈춘 상태 포함) 넓히지 않습니다. 직접 `chunky pause`/`continue`를 보낼 필요는 없습니다.
 - 한도: 주인 승인 없이 오버월드 반경 10000을 넘기지 않습니다. 공간 확인이 먼저 막으면 그 전에 멈춥니다.
 - 넓힌 뒤 첫 백업(`backup-status.json`)이 success이고 크기가 예상과 비슷한지 확인하고 디스코드에 보고합니다(새 반경, 걸린 시간, 백업 크기).
 
