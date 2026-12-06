@@ -20,7 +20,7 @@
 - 퀘스트 생성 도구: tools/quests/ (v2/SPEC.md 작성 규칙, v2/dsl.py, v2/book_*.py 장별 원고, v2/gen2.py 생성기, v2/check_book.py 검사기, reg.json 아이템과 몹 목록, quests_v1src 원본 퀘스트)
 - 팩 빌드: python tools/pack.py build (manifest.json 갱신)
 - 작업 기록: 커밋 메시지와 디스코드 보고로 남깁니다(별도 작업 일지 파일은 없습니다).
-- 작업 위치: minipc에는 GitHub 푸시 권한이 없으므로 저장소 작업과 푸시는 `ssh mainpc`로 들어가 mainpc의 C:\Users\USER\Documents\github\cosmos-modpack에서 합니다. SSH 세션에서도 푸시되도록 이 저장소 전용 배포 키(`C:\Users\USER\.ssh\cosmos_modpack_deploy`, 저장소 git 설정 `core.sshCommand`와 `remote.origin.pushurl`)를 씁니다(2026-12-06). 키와 이 설정은 바꾸거나 다른 곳에 복사하지 않습니다.
+- 작업 위치: 저장소 작업, 커밋, 푸시는 minipc의 `C:\cosmos-mc\cosmos-modpack`에서 합니다(2026-12-06부터. mainpc는 VPS 이전 뒤 꺼집니다). 작업 전에 `git pull --ff-only`로 최신으로 맞추고, 커밋하지 않은 변경이 있으면 건드리지 말고 보고합니다. 푸시는 이 저장소 전용 배포 키(minipc `C:\Users\USER\.ssh\cosmos_modpack_deploy`, 저장소 git 설정 `core.sshCommand`와 `remote.origin.pushurl`)로 됩니다. 키와 이 설정은 바꾸거나 다른 곳에 복사하지 않습니다. mainpc의 C:\Users\USER\Documents\github\cosmos-modpack은 주인이 쓰는 곳이니 Iris는 그곳에서 작업하지 않습니다.
 
 ## 3. 절대 규칙
 1. 서버 재시작, 퀘스트 파일 교체, 월드 파일 수정은 접속자가 0명일 때만 합니다. 매번 먼저 콘솔의 `list`로 확인합니다. 접속자가 있으면 `C:\cosmos-server\kick-afk.ps1`을 실행합니다. 접속자 모두가 15분 넘게 움직이지 않았으면(잠수) 채팅으로 1분 경고한 뒤 내보내고 종료 코드 0을 냅니다. 이때는 바로 진행합니다. 종료 코드가 1이면 누군가 활동 중이니 다음 예약으로 미룹니다. 활동 중인 사람은 내보내지 않습니다. 서버 콘솔에서 `ftbquests reload`는 쓰지 않습니다(진행이 되돌아갈 수 있습니다).

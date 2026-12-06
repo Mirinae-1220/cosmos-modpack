@@ -25,7 +25,7 @@
   3. VPS: `systemctl stop cosmos`, `/srv/cosmos`를 비우고 tar를 풀기, `rm -rf /srv/cosmos/jdk`, `chown -R mc:mc /srv/cosmos`, `systemctl enable --now cosmos`, latest.log에서 `Done (`와 `Loaded ... quests` 확인.
   4. 주인에게 Cloudflare `mc` 기록을 VPS IP의 A 기록(DNS only)으로 바꿔 달라고 부탁합니다.
   5. 백업은 VPS가 혼자 합니다(06:00 tar, 07:10 NAS 업로드). minipc의 예약 작업 "COSMOS Minecraft offsite backup"은 주인 결정(2026-12-06)에 따라 지웁니다. offsite-backup.ps1의 linux 모드(`"serverKind": "linux"`, `"mainHost": "cosmos-vps"`)는 필요할 때 VPS 백업을 minipc로 손으로 받아 오는 용도로만 남깁니다.
-  6. Iris 작업(점검, 퀘스트 반영, 푸시)을 VPS 기준으로 바꿉니다. 저장소 작업과 푸시를 어디서 할지(VPS에 저장소와 배포 키)는 주인 승인 뒤에 정합니다.
+  6. Iris 작업(점검, 퀘스트 반영)을 VPS 기준으로 바꿉니다. 저장소 작업과 푸시는 2026-12-06부터 이미 minipc의 `C:\cosmos-mc\cosmos-modpack`에서 하므로 바꿀 것이 없습니다(IRIS_PROMPT 2번). mainpc의 배포 키(GitHub 저장소 Deploy keys의 "mainpc push (Iris over SSH)")는 주인에게 알리고 지웁니다.
   7. mainpc는 NO_AUTOSTART를 둔 채로 주인이 끌 때까지 그대로 둡니다.
 
 ## 0. 자주 쓰는 명령 (mainpc, PowerShell)
