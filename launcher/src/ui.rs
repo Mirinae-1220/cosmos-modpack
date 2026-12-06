@@ -738,11 +738,17 @@ impl App {
     }
 
     fn on_update_click(&mut self) {
-        let (busy, checking, pending, game) = {
+        let (busy, checking, pending, game, ready) = {
             let s = self.st.lock().unwrap();
-            (s.busy, s.checking, s.pending.clone(), s.game_running)
+            (s.busy, s.checking, s.pending.clone(), s.game_running, s.ready)
         };
         if busy || checking {
+            return;
+        }
+        // after a failed sync nothing may be "new" on the server, yet Play stays off until the files are fetched again
+        if !ready && !game {
+            self.core.status("다시 확인 중");
+            self.start_sync(false);
             return;
         }
         if let Some(p) = pending.filter(|p| p.any()) {
