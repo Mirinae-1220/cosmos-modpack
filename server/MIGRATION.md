@@ -89,7 +89,7 @@
   - `server-stop.ps1`은 재시작 루프를 끝내고 `stop`을 보낸 뒤, 서버 java가 완전히 끝날 때까지 최대 5분 기다립니다(포트는 저장이 끝나기 몇 초 전에 닫히므로 포트만 보지 않습니다). "서버가 꺼졌습니다."가 나온 뒤에만 파일을 바꿉니다.
   - 방화벽: `cosmos-server java TCP/UDP` 규칙이 C:\cosmos-server\jdk\bin\java.exe를 허용합니다. 게임 포트(TCP 25565, UDP 25565와 24454)만 엽니다(2026-12-06 적용, minipc에서 25565 열림과 RCON 25598 막힘 확인). RCON은 mainpc 안에서만 씁니다(`ssh mainpc` 뒤 127.0.0.1).
   - Java 설정: `C:\cosmos-server\user_jvm_args.txt`(저장소에 없음). 2026-12-06부터 최대 메모리 16GB, ZGC(서버를 멈추지 않고 메모리 정리), 메모리 정리 기록 `logs\gc.log`입니다. 이전 설정(10GB, 기본 방식)은 `user_jvm_args.txt.bak-20261206`. 이 PC에서 서버 말고 다른 곳이 약 30GB를 쓰므로 20GB를 넘기지 않습니다. latest.log에 `Can't keep up`이 잦으면 같은 시각의 gc.log에 `Allocation Stall (`로 시작하는 줄이나 수십 ms 넘는 `Pause`가 있는지 보고 보고합니다(`Allocation Stalls: 0 0 0 0` 같은 통계 줄은 정상입니다). 2026-12-06 재시작 직후 실제 사용량은 1.7~2.4GB였습니다.
-- 친구 접속 주소: `mc.dalbitnest.com`(팩 1.1.17부터 pack/pack.json의 `"server"`). Cloudflare에서 CNAME으로 집 회선 주소 `stellaris.kro.kr`를 가리키고, 프록시는 끔(DNS only)입니다. 서버를 옮길 때는 이 DNS 기록만 바꾸면 되고 런처 배포가 필요 없습니다.
+- 친구 접속 주소: `mc.dalbitnest.com`(팩 1.1.17부터 pack/pack.json의 `"server"`). 2026-12-07부터 Cloudflare A 기록으로 VPS IP를 가리키고, 프록시는 끔(DNS only)입니다(그 전에는 CNAME으로 집 회선의 내도메인.한국 주소 `stellaris.kro.kr`를 가리킴. 그 주소는 지금 마크 서버와 무관). 서버를 옮길 때는 이 DNS 기록만 바꾸면 되고 런처 배포가 필요 없습니다.
 - 새 호스팅: Contabo VPS 8(24GB RAM, Ubuntu)을 주문했고 본인 확인 대기 중입니다. 개통되면 IP와 root 비밀번호가 주인 메일로 옵니다.
 - 도메인: dalbitnest.com(Cloudflare, 주인 계정). Iris에게는 Cloudflare 권한이 없습니다.
 - 저장소의 `server/server-sync.ps1`은 쓰지 않습니다. 서버를 켤 때마다 GitHub에서 모드를 맞추는 예전 방식이라, 주인 없이 자동으로 돌면 위험해서 뺐습니다.
