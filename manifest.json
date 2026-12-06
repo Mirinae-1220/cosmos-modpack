@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.19",
+ "packVersion": "1.1.20",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,14 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.20",
+   "date": "2026-12-06",
+   "changes": [
+    "feat: 잡화점에 고가 상품(머리, 갑옷 장식 형판, 웨이스톤, 불사의 토템 등) 추가",
+    "fix: 보스 처치 수, ATM 환전, 파티 처치 판정 퀘스트 설명 수정"
+   ]
+  },
   {
    "version": "1.1.19",
    "date": "2026-12-06",
@@ -96,16 +104,9 @@
    "changes": [
     "fix: 퀘스트 문구를 담백하게 수정"
    ]
-  },
-  {
-   "version": "1.1.10",
-   "date": "2026-12-05",
-   "changes": [
-    "fix: 퀘스트 속 1년 표현 정리"
-   ]
   }
  ],
- "generated": "2026-12-06T01:33:17Z",
+ "generated": "2026-12-06T03:02:02Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2174,16 +2175,16 @@
   {
    "path": "config/ftbquests/quests/lang/en_us.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/en_us.snbt",
-   "sha1": "fe6ecba2804cad7e212058c0ea2ea26013289bf5",
-   "size": 252021,
+   "sha1": "8ebef02f07fa3005ed17fb7363216d8a5ebf936e",
+   "size": 253288,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/lang/ko_kr.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/ko_kr.snbt",
-   "sha1": "fe6ecba2804cad7e212058c0ea2ea26013289bf5",
-   "size": 252021,
+   "sha1": "8ebef02f07fa3005ed17fb7363216d8a5ebf936e",
+   "size": 253288,
    "side": "both",
    "kind": "config"
   },

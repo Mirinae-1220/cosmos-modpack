@@ -31,7 +31,7 @@ Write a Python file `book_<letter>.py` in this folder that defines `CHAPTERS = [
 - Item tasks are fine for crafting milestones, but group related items into one project quest instead of one quest per item.
 - `check` only for pure info pages (tips, no or tiny reward) and at most one labelled server project per chapter. Never "do X then tick it yourself" for things a task can detect.
 - `give:` (consumed) only for deliveries/bounties.
-- Kill credit goes to the player who lands the last hit, and advancements are per player; mention "파티로 가도 각자 처치해야 완료됩니다" style notes only when relevant.
+- Kill credit goes to the player who lands the last hit, and advancements are per player, but FTB Quests progress is per team: in a party (FTB team) one member's kill or advancement completes the task for the whole party (checked in the FTB Quests 2101.1.39 jar, December 2026). Without a party each player must do it. Mention this only when relevant, e.g. "처치는 마지막 일격을 넣은 사람(파티를 맺었다면 그 파티)에게 인정됩니다".
 
 ## Structure rules
 - Each chapter: an entry quest (no deps, often size 1.5 hexagon), a spine (main line, left to right on y=0, x spacing 2), side branches (y = +-1.5, +-3, x aligned with their parent or +2), and a payoff quest at the right end (shape "gear", size 2.0). Mark side branches `optional=True` when they're not part of the main line.
@@ -54,7 +54,7 @@ Rewards should often be the next step's ingredient (e.g. andesite alloy before t
 ## Chapter groups (for `group=`): start, life, town, machine, adventure, worlds, power, year
 
 ## Useful verified facts
-- Coins chain is the default 10:1. The overworld is pre-generated to a square radius of 8000 around 0,0 (nether 2000) and Iris widens it step by step (server/MIGRATION.md 2-2); structures of mods added later appear only outside the pre-generated area. Do not write fixed pre-generation distances in quest text. Galosphere crystal canyons ~6 km, Cataclysm cursed pyramid ~8 km from spawn in this seed.
+- Coins chain is the default 10:1. Entity tag c:bosses does NOT include the illusioner, Mutant Monsters, Friends&Foes wildfire or the warden; never say every boss counts. The overworld is pre-generated to a square radius of 8000 around 0,0 (nether 2000) and Iris widens it step by step (server/MIGRATION.md 2-2); structures of mods added later appear only outside the pre-generated area. Do not write fixed pre-generation distances in quest text. Galosphere crystal canyons ~6 km, Cataclysm cursed pyramid ~8 km from spawn in this seed.
 - No vanilla Swamp exists in this world (Terralith/BOP); Wetland Whimsy's marsh biome does not generate, but crawfish spawn in rivers/swamps.
 - Paragliders: running/swimming do NOT use stamina; paragliding does. 4 spirit orbs at a goddess statue = heart container or stamina vessel. Updraft from campfires is on.
 - Spice of Life Onion: diversity of recently eaten foods gives benefits (max health, strength, regeneration, speed, armor toughness). The food record resets on death.
@@ -69,8 +69,8 @@ Rewards should often be the next step's ingredient (e.g. andesite alloy before t
 - Create Deco coins are disabled; Lightman's Currency coins are the only money.
 - Pufferfish skill trees: combat, mining, life, exploration. Reward spec skill:<combat|mining|life|exploration>*N.
 - Existing chapters you must not duplicate: read the other book_*.py files first (book_a .. book_k and any newer ones) and do not repeat their quests.
-- Coin Mint (December 2026 change): only COPPER ingots can be minted into copper coins. Iron, gold, emerald, diamond and netherite minting is disabled, melting is disabled. Coins of iron and above come only from quests, bounties, trading between players and the server shop's buyer (매입소, pays iron coins). Mobs drop no coins (Lightman's Currency mob loot is off); structure chests give only small copper/iron coin loot. Never tell players to mint ingots/gems into iron/gold/emerald/diamond coins.
-- Server shop (December 2026): opened with a Trading Terminal (block or portable) or the /lcterminal command. '잡화점' sells convenience items for coins; '매입소' buys farm and mob goods for iron coins, each trade 2 times per player per day.
+- Coin Mint (December 2026 change): only COPPER ingots can be minted into copper coins. Iron, gold, emerald, diamond and netherite minting is disabled, melting is disabled. Coins of iron and above come only from quests, bounties, trading between players and the server shop's buyer (매입소, pays iron coins); the ATM also exchanges 10 coins of one kind for 1 of the next (no new value). Mobs drop no coins (Lightman's Currency mob loot is off); structure chests give only small copper/iron coin loot. Never tell players to mint ingots/gems into iron/gold/emerald/diamond coins.
+- Server shop (December 2026): opened with a Trading Terminal (block or portable) or the /lcterminal command. '잡화점' sells convenience items for coins, plus decorative and convenience goods worth 1,000 to 10,000 copper (mob heads, armor trim templates, waystones, totem and enchanted golden apple 1 per day); '매입소' buys farm and mob goods for iron coins, each trade 2 times per player per day.
 - Chapter titles are renumbered automatically; never write a chapter number in quest text. Refer to other chapters by name only, e.g. '보스 사다리' 장.
 - Live quests whose original task can no longer be completed may use tasks_override=[...] (see dsl.py); keep the live id.
 - Death XP rule changed (December 2026): a death costs HALF of the XP levels, not all of them. Fix any text that says all XP is lost.

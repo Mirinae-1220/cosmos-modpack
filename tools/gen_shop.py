@@ -8,7 +8,7 @@ import json
 import sys
 
 DAY_MS = 24 * 60 * 60 * 1000
-COINS = [('gold', 100), ('iron', 10), ('copper', 1)]
+COINS = [('diamond', 10000), ('emerald', 1000), ('gold', 100), ('iron', 10), ('copper', 1)]
 
 
 def price(copper):
@@ -50,6 +50,29 @@ SALE = [
     ('farmersdelight:tomato_seeds', 8, 20, None),
     ('farmersdelight:rice', 8, 20, None),
     ('farmersdelight:onion', 8, 20, None),
+    ('minecraft:firework_rocket', 32, 100, None),
+    ('exposure:black_and_white_film', 2, 100, None),
+    ('exposure:color_film', 2, 200, None),
+    # Higher-value goods (December 2026): players already held 2,400 to 75,000 copper worth of coins on day one,
+    # so these give quest coins somewhere to go. Decorative or convenience only; nothing skips progression.
+    ('minecraft:experience_bottle', 64, 1200, 1),
+    ('minecraft:sniffer_egg', 1, 1000, None),
+    ('minecraft:creeper_head', 1, 1000, None),
+    ('minecraft:zombie_head', 1, 1000, None),
+    ('minecraft:skeleton_skull', 1, 1000, None),
+    ('minecraft:piglin_head', 1, 1000, None),
+    ('waystones:waystone', 1, 2000, None),
+    ('waystones:warp_stone', 1, 3000, None),
+    ('minecraft:heart_of_the_sea', 1, 3000, None),
+    ('minecraft:coast_armor_trim_smithing_template', 1, 2000, None),
+    ('minecraft:wild_armor_trim_smithing_template', 1, 2000, None),
+    ('minecraft:dune_armor_trim_smithing_template', 1, 2000, None),
+    ('minecraft:sentry_armor_trim_smithing_template', 1, 2000, None),
+    ('minecraft:wayfinder_armor_trim_smithing_template', 1, 3000, None),
+    ('minecraft:eye_armor_trim_smithing_template', 1, 5000, None),
+    ('minecraft:silence_armor_trim_smithing_template', 1, 10000, None),
+    ('minecraft:totem_of_undying', 1, 5000, 1),
+    ('minecraft:enchanted_golden_apple', 1, 10000, 1),
 ]
 
 PURCHASE = [

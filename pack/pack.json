@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.19",
+ "packVersion": "1.1.20",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -34,6 +34,14 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.20",
+   "date": "2026-12-06",
+   "changes": [
+    "feat: 잡화점에 고가 상품(머리, 갑옷 장식 형판, 웨이스톤, 불사의 토템 등) 추가",
+    "fix: 보스 처치 수, ATM 환전, 파티 처치 판정 퀘스트 설명 수정"
+   ]
+  },
   {
    "version": "1.1.19",
    "date": "2026-12-06",
