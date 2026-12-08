@@ -33,6 +33,10 @@ ufw --force enable
 # key-only SSH (owner, 2026-12-07); 10- sorts before cloud-init's 50- file, so these values win
 printf '%s\n' 'PasswordAuthentication no' 'KbdInteractiveAuthentication no' 'PermitRootLogin prohibit-password' > /etc/ssh/sshd_config.d/10-cosmos-keyonly.conf
 sshd -t && systemctl reload ssh
+# unattended-upgrades runs needrestart, which restarted the game server by itself after a libc update (2026-12-09).
+# Restarts must be done by hand with nobody online, so needrestart may not restart these units.
+mkdir -p /etc/needrestart/conf.d
+printf '%s\n' '$nrconf{override_rc}{qr(^cosmos\.service$)} = 0;' '$nrconf{override_rc}{qr(^lag-sampler-week\.service$)} = 0;' > /etc/needrestart/conf.d/50-cosmos-no-auto-restart.conf
 
 cat > /etc/systemd/system/cosmos.service <<EOF
 [Unit]

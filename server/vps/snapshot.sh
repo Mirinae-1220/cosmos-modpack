@@ -54,10 +54,23 @@ if [ $online -eq 1 ]; then
 fi
 
 ok=0
+# tar exit 1 with only "<directory>: file changed as we read it" means a directory listing changed (a mod created or
+# renamed a small file next to the world data); every file was still archived whole, so that archive is kept.
+dir_change_only() {
+    [ -s /tmp/snapshot-tar.err ] || return 1
+    while IFS= read -r line; do
+        p=$(printf '%s' "$line" | sed -n 's/^tar: \(.*\): file changed as we read it$/\1/p')
+        [ -n "$p" ] && [ -d "$DIR/$p" ] || return 1
+    done < /tmp/snapshot-tar.err
+}
 for attempt in 1 2 3; do
-    if tar -cf "$PARTIAL" -C "$DIR" --exclude=./simplebackups --exclude=./backups-manual --exclude=./logs \
+    tar -cf "$PARTIAL" -C "$DIR" --exclude=./simplebackups --exclude=./backups-manual --exclude=./logs \
         --exclude=./crash-reports --exclude=./.snapshot.lock --exclude=./.save-off-marker --exclude=./.watchdog-fails \
-        --exclude=./.watchdog-last-run --exclude=./session.lock --exclude=./world/session.lock . 2>/tmp/snapshot-tar.err; then
+        --exclude=./.watchdog-last-run --exclude=./session.lock --exclude=./world/session.lock . 2>/tmp/snapshot-tar.err
+    rc=$?
+    if [ $rc -eq 0 ]; then ok=1; break; fi
+    if [ $rc -eq 1 ] && dir_change_only; then
+        WARNING="$WARNING tar attempt $attempt kept (only a directory listing changed: $(head -c 200 /tmp/snapshot-tar.err | tr '\n' ' '))"
         ok=1; break
     fi
     WARNING="$WARNING tar attempt $attempt failed: $(head -c 300 /tmp/snapshot-tar.err | tr '\n' ' ')"
