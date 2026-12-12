@@ -1,0 +1,25 @@
+modLoader = "javafml"
+loaderVersion = "*"
+license = "All rights reserved"
+[[mods]]
+modId = "cosmosperf"
+version = "1.0.0"
+displayName = "Cosmos Perf"
+displayTest = "IGNORE_SERVER_VERSION"
+description = '''
+Server-only fixes for the cosmos pack: held maps and Tide's nearby-block scan no longer load chunks.
+'''
+[[mixins]]
+config = "cosmosperf.mixins.json"
+[[dependencies.cosmosperf]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "SERVER"
+[[dependencies.cosmosperf]]
+modId = "tide"
+type = "required"
+versionRange = "[2.1.1]"
+ordering = "AFTER"
+side = "SERVER"

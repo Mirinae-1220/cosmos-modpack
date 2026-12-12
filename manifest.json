@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.21",
+ "packVersion": "1.1.22",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.22",
+   "date": "2026-12-12",
+   "changes": [
+    "fix: 지도를 들고 다닐 때와 낚시 모드 때문에 서버가 멈추던 렉 수정"
+   ]
+  },
   {
    "version": "1.1.21",
    "date": "2026-12-06",
@@ -100,16 +107,9 @@
     "feat: 모드 화면 글자와 메시지 한국어 번역 추가",
     "fix: 아이템 툴팁 네모 글자와 영어 꼬리표 수정"
    ]
-  },
-  {
-   "version": "1.1.12",
-   "date": "2026-12-06",
-   "changes": [
-    "fix: 접속 직후 몹에게 죽는 문제 수정"
-   ]
   }
  ],
- "generated": "2026-12-06T13:20:07Z",
+ "generated": "2026-12-12T05:16:51Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2360,6 +2360,14 @@
    "kind": "config"
   },
   {
+   "path": "config/modernfix-mixins.properties",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/config/modernfix-mixins.properties",
+   "sha1": "9080e1b4ef7f6ca0dff1cca3f05dd3bb69430aa3",
+   "size": 5802,
+   "side": "server",
+   "kind": "config"
+  },
+  {
    "path": "config/simplebackups-common.toml",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/config/simplebackups-common.toml",
    "sha1": "10c51e7132f801d72e20a14f256371eb90910ed3",
@@ -2380,6 +2388,14 @@
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-death-1.0.7.jar",
    "sha1": "fe6fb39f9aaff00e144b6b903558da5f4dbae2e7",
    "size": 18136,
+   "side": "server",
+   "kind": "mod"
+  },
+  {
+   "path": "mods/cosmos-perf-1.0.0.jar",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-perf-1.0.0.jar",
+   "sha1": "62b37cccc71fd452f5f1b7c71a12ac38ce9ca27d",
+   "size": 5012,
    "side": "server",
    "kind": "mod"
   },
