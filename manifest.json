@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.23",
+ "packVersion": "1.1.24",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.24",
+   "date": "2026-12-20",
+   "changes": [
+    "feat: 전송석(Waystones)을 Create Aeronautics 배 위에서도 쓸 수 있게 하는 Waystones: Sable 추가"
+   ]
+  },
   {
    "version": "1.1.23",
    "date": "2026-12-20",
@@ -96,17 +103,9 @@
    "changes": [
     "fix: 셜커 상자와 예비 지갑 속 사망 패널티 누락 수정"
    ]
-  },
-  {
-   "version": "1.1.14",
-   "date": "2026-12-06",
-   "changes": [
-    "fix: 배낭과 장신구 칸 아이템 사망 패널티 누락 수정",
-    "feat: 능력치 이름과 툴팁 안내 한국어 번역 추가"
-   ]
   }
  ],
- "generated": "2026-12-19T15:51:32Z",
+ "generated": "2026-12-19T15:58:37Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -1337,6 +1336,14 @@
    "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/EpHwPiaA/waystones-neoforge-1.21.1-21.1.48.jar",
    "sha1": "0ae4ae9ae6622e9dfca22cf611f995b0d5468919",
    "size": 1254655,
+   "side": "both",
+   "kind": "mod"
+  },
+  {
+   "path": "mods/waystonessable-2.0.0-SNAPSHOT.jar",
+   "url": "https://cdn.modrinth.com/data/BxhPGfcK/versions/oFvFX8W4/waystonessable-2.0.0-SNAPSHOT.jar",
+   "sha1": "a1232c2ba255dffecfe7e24551928eaec503f472",
+   "size": 136386,
    "side": "both",
    "kind": "mod"
   },

@@ -2338,6 +2338,21 @@
   "requiredBy": []
  },
  {
+  "id": "waystones-sable",
+  "title": "Waystones: Sable (Create Aeronautics Addon)",
+  "source": "modrinth",
+  "project": "BxhPGfcK",
+  "versionId": "oFvFX8W4",
+  "version": "2.0.0-SNAPSHOT",
+  "file": "waystonessable-2.0.0-SNAPSHOT.jar",
+  "url": "https://cdn.modrinth.com/data/BxhPGfcK/versions/oFvFX8W4/waystonessable-2.0.0-SNAPSHOT.jar",
+  "sha1": "a1232c2ba255dffecfe7e24551928eaec503f472",
+  "size": 136386,
+  "side": "both",
+  "dep": false,
+  "requiredBy": []
+ },
+ {
   "id": "wetland-whimsy",
   "title": "Wetland Whimsy",
   "source": "modrinth",
