@@ -289,6 +289,21 @@
   "requiredBy": []
  },
  {
+  "id": "cacb",
+  "title": "Create-Aeronautics:Compatibility + Bug fixes",
+  "source": "modrinth",
+  "project": "YS1hdEUp",
+  "versionId": "7yXD09Rw",
+  "version": "1.8.0",
+  "file": "fuck-sable-1.8.0.jar",
+  "url": "https://cdn.modrinth.com/data/YS1hdEUp/versions/7yXD09Rw/fuck-sable-1.8.0.jar",
+  "sha1": "25208bfed79dded5d3b56431bc78d715588a543e",
+  "size": 203063,
+  "side": "server",
+  "dep": false,
+  "requiredBy": []
+ },
+ {
   "id": "carry-on",
   "title": "Carry On",
   "source": "modrinth",
@@ -3294,7 +3309,8 @@
   "side": "both",
   "dep": true,
   "requiredBy": [
-   "create-aeronautics"
+   "create-aeronautics",
+   "cacb"
   ]
  },
  {

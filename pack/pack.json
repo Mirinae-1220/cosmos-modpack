@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.22",
+ "packVersion": "1.1.23",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -10,7 +10,10 @@
   "lithostitched": "both",
   "repurposed-structures-farmers-delight-compat": "server",
   "repurposed-structures-friends-and-foes-compat": "server",
-  "biolith": "both"
+  "biolith": "both",
+  "cacb": "server",
+  "almanac": "server",
+  "lmd": "server"
  },
  "skipDeps": {
   "lambdynamiclights": [
@@ -34,6 +37,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.23",
+   "date": "2026-12-20",
+   "changes": [
+    "feat: Create-Aeronautics:Compatibility + Bug fixes 추가"
+   ]
+  },
   {
    "version": "1.1.22",
    "date": "2026-12-12",
@@ -186,70 +196,6 @@
    "changes": [
     "fix: FTB Ultimine 제거",
     "fix: Create Deco 장식 코인 제작 제거"
-   ]
-  },
-  {
-   "version": "1.1.3",
-   "date": "2026-12-05",
-   "changes": [
-    "feat: 사망 시 인벤토리 유지와 패널티 추가",
-    "fix: Corpse 제거"
-   ]
-  },
-  {
-   "version": "1.1.2",
-   "date": "2026-12-05",
-   "changes": [
-    "fix: 기존 설치의 단축키 충돌 수정",
-    "fix: Iris 단축키 제거"
-   ]
-  },
-  {
-   "version": "1.1.1",
-   "date": "2026-12-05",
-   "changes": [
-    "fix: 첫 실행 안내 화면과 후원 메시지 제거",
-    "feat: 새로 설치할 때 한국어 기본 설정 추가"
-   ]
-  },
-  {
-   "version": "1.1.0",
-   "date": "2026-12-05",
-   "changes": [
-    "feat: Joy of Painting 추가",
-    "feat: MineColonies 추가",
-    "feat: Ars Nouveau 추가",
-    "feat: Steam 'n' Rails 추가",
-    "feat: Pufferfish's Skills 기술 나무 추가",
-    "feat: Paragliders 추가",
-    "feat: Spice of Life Onion 추가",
-    "feat: Gateways to Eternity 추가",
-    "feat: 지하정원, 깊은 에테르, BetterEnd, Galosphere 지역 추가",
-    "feat: Brewin' And Chewin' 등 요리 모드 9종 추가",
-    "feat: Repurposed Structures 등 구조물 모드 6종 추가",
-    "feat: Critters and Companions 등 생물 모드 5종 추가",
-    "feat: FramedBlocks 등 건축과 음악 모드 5종 추가",
-    "feat: Ping Wheel 등 편의 모드 12종 추가",
-    "feat: AmbientSounds 등 분위기 모드 4종 추가",
-    "feat: Noisium 등 성능 모드 6종 추가",
-    "fix: 단축키 충돌 수정",
-    "fix: 인벤토리 버튼과 사이드바 아이콘 겹침 수정"
-   ]
-  },
-  {
-   "version": "1.0.1",
-   "date": "2026-12-05",
-   "changes": [
-    "feat: Create Aeronautics 비행선 추가",
-    "feat: Sable 물리 엔진 추가",
-    "feat: Iris Flywheel Compat 셰이더 호환 추가"
-   ]
-  },
-  {
-   "version": "1.0.0",
-   "date": "2026-12-05",
-   "changes": [
-    "feat: 모드 144개와 한국어 퀘스트 70개 첫 배포"
    ]
   }
  ]
