@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.25",
+ "packVersion": "1.1.26",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,17 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.26",
+   "date": "2026-12-21",
+   "changes": [
+    "feat: Create: Connected 추가(Create 편의 블록 모음)",
+    "feat: Create Crafts & Additions 추가(전기 모터, 발전기, 전선)",
+    "feat: Aeronautics 배 위에서 Create: Connected 유체 용기, Crafts & Additions 전선, 도킹 커넥터 전력 전달이 되게 하는 호환 모드 3개 추가",
+    "feat: Aeronautics 배 위의 Etched, Storage Drawers 문제를 고치는 Create Aeronautics: Compatibility 추가",
+    "feat: 배 위 블록에도 Jade 정보가 맞게 나오는 Jade Sable Compat 추가(클라이언트 전용)"
+   ]
+  },
   {
    "version": "1.1.25",
    "date": "2026-12-20",
@@ -91,21 +102,9 @@
    "changes": [
     "fix: 서버 주소를 mc.dalbitnest.com으로 변경 (같은 서버, 이사 대비)"
    ]
-  },
-  {
-   "version": "1.1.16",
-   "date": "2026-12-06",
-   "changes": [
-    "feat: TrashSlot 추가",
-    "feat: 퀘스트 4장 추가와 철도, 현상금 퀘스트 보강",
-    "feat: 관문 도전과 서버 공동 프로젝트 장 추가",
-    "fix: 퀘스트 안내 오류와 완료 불가 퀘스트 수정",
-    "fix: 사망 시 경험치 손실을 절반으로 조정",
-    "fix: 코인 주조를 구리만 가능하게 수정"
-   ]
   }
  ],
- "generated": "2026-12-20T08:21:02Z",
+ "generated": "2026-12-20T16:22:29Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -356,11 +355,51 @@
    "kind": "mod"
   },
   {
+   "path": "mods/sable_createaddition_compat-0.1.13.jar",
+   "url": "https://cdn.modrinth.com/data/5njdnAZ8/versions/x7OaOLDX/sable_createaddition_compat-0.1.13.jar",
+   "sha1": "560ad8f9818f03abdbd42f18a2a27102a3de7e79",
+   "size": 23908,
+   "side": "both",
+   "kind": "mod"
+  },
+  {
    "path": "mods/create-aeronautics-bundled-1.21.1-1.3.3.jar",
    "url": "https://cdn.modrinth.com/data/oWaK0Q19/versions/demX2roU/create-aeronautics-bundled-1.21.1-1.3.3.jar",
    "sha1": "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3",
    "size": 33133981,
    "side": "both",
+   "kind": "mod"
+  },
+  {
+   "path": "mods/aeroconnectedfluidvessel-1.0.0.jar",
+   "url": "https://cdn.modrinth.com/data/59EBKVqI/versions/IAyRzWB7/aeroconnectedfluidvessel-1.0.0.jar",
+   "sha1": "ce5be5d77836c966cc99d690b108409537ca1171",
+   "size": 21269,
+   "side": "both",
+   "kind": "mod"
+  },
+  {
+   "path": "mods/aeronauticscompat-1.1.3.jar",
+   "url": "https://cdn.modrinth.com/data/aLVC5usA/versions/j10zlI9h/aeronauticscompat-1.1.3.jar",
+   "sha1": "4d1aea2d6e27705e284d4603aa3422d84464e406",
+   "size": 43764,
+   "side": "both",
+   "kind": "mod"
+  },
+  {
+   "path": "mods/create_connected-1.3.4-mc1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/Vg5TIO6d/versions/nu0SRAzo/create_connected-1.3.4-mc1.21.1.jar",
+   "sha1": "62d5040bc2411dda50b09187d721388255b285a1",
+   "size": 6806594,
+   "side": "both",
+   "kind": "mod"
+  },
+  {
+   "path": "mods/aeroadditionbridge-1.0.0.jar",
+   "url": "https://cdn.modrinth.com/data/tum2vG0T/versions/zibO5DQH/aeroadditionbridge-1.0.0.jar",
+   "sha1": "d0b3df817ee16da492b1c0c215a9b3e086be95bf",
+   "size": 12911,
+   "side": "server",
    "kind": "mod"
   },
   {
@@ -376,6 +415,14 @@
    "url": "https://cdn.modrinth.com/data/L3Jv0QZI/versions/HOPX5oro/railways-0.2.1%2Bneoforge-mc1.21.1.jar",
    "sha1": "f2d71927ef504b597a6c992d02118c1e6ee6e369",
    "size": 12118736,
+   "side": "both",
+   "kind": "mod"
+  },
+  {
+   "path": "mods/createaddition-1.7.2.jar",
+   "url": "https://cdn.modrinth.com/data/kU1G12Nn/versions/hsjVajlP/createaddition-1.7.2.jar",
+   "sha1": "8e7158d3144b1ee97e58092fe006675b0e09f6d8",
+   "size": 1772844,
    "side": "both",
    "kind": "mod"
   },
@@ -673,6 +720,14 @@
    "sha1": "88ee316e68900080b017f60c12162e2731924cf8",
    "size": 726853,
    "side": "both",
+   "kind": "mod"
+  },
+  {
+   "path": "mods/sablejade-1.3.0.jar",
+   "url": "https://cdn.modrinth.com/data/jCrJ4iGH/versions/cxUohR7A/sablejade-1.3.0.jar",
+   "sha1": "beb78d81a4d5768780c8566fa869ced5dbe08263",
+   "size": 301532,
+   "side": "client",
    "kind": "mod"
   },
   {

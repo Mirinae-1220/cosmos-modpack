@@ -469,8 +469,25 @@
   "requiredBy": [
    "create-aeronautics",
    "create-steam-n-rails-1.21.1",
-   "slice-and-dice"
+   "slice-and-dice",
+   "create-connected",
+   "create-aeronautics-and-connected-fluid-vessel-compatability"
   ]
+ },
+ {
+  "id": "create-additions-sable-compat",
+  "title": "Create Additions - Sable Compat",
+  "source": "modrinth",
+  "project": "5njdnAZ8",
+  "versionId": "x7OaOLDX",
+  "version": "0.1.13",
+  "file": "sable_createaddition_compat-0.1.13.jar",
+  "url": "https://cdn.modrinth.com/data/5njdnAZ8/versions/x7OaOLDX/sable_createaddition_compat-0.1.13.jar",
+  "sha1": "560ad8f9818f03abdbd42f18a2a27102a3de7e79",
+  "size": 23908,
+  "side": "both",
+  "dep": false,
+  "requiredBy": []
  },
  {
   "id": "create-aeronautics",
@@ -484,6 +501,71 @@
   "sha1": "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3",
   "size": 33133981,
   "side": "both",
+  "dep": false,
+  "requiredBy": [
+   "create-aeronautics-and-connected-fluid-vessel-compatability",
+   "create-crafts-additions-and-aeronautics-compat"
+  ]
+ },
+ {
+  "id": "create-aeronautics-and-connected-fluid-vessel-compatability",
+  "title": "Create Aeronautics and Connected Fluid Vessel Compatability",
+  "source": "modrinth",
+  "project": "59EBKVqI",
+  "versionId": "IAyRzWB7",
+  "version": "1.0.0",
+  "file": "aeroconnectedfluidvessel-1.0.0.jar",
+  "url": "https://cdn.modrinth.com/data/59EBKVqI/versions/IAyRzWB7/aeroconnectedfluidvessel-1.0.0.jar",
+  "sha1": "ce5be5d77836c966cc99d690b108409537ca1171",
+  "size": 21269,
+  "side": "both",
+  "dep": false,
+  "requiredBy": []
+ },
+ {
+  "id": "create-aeronautics-compatability",
+  "title": "Create Aeronautics: Compatibility",
+  "source": "modrinth",
+  "project": "aLVC5usA",
+  "versionId": "j10zlI9h",
+  "version": "1.1.3",
+  "file": "aeronauticscompat-1.1.3.jar",
+  "url": "https://cdn.modrinth.com/data/aLVC5usA/versions/j10zlI9h/aeronauticscompat-1.1.3.jar",
+  "sha1": "4d1aea2d6e27705e284d4603aa3422d84464e406",
+  "size": 43764,
+  "side": "both",
+  "dep": false,
+  "requiredBy": []
+ },
+ {
+  "id": "create-connected",
+  "title": "Create: Connected",
+  "source": "modrinth",
+  "project": "Vg5TIO6d",
+  "versionId": "nu0SRAzo",
+  "version": "1.3.4-mc1.21.1",
+  "file": "create_connected-1.3.4-mc1.21.1.jar",
+  "url": "https://cdn.modrinth.com/data/Vg5TIO6d/versions/nu0SRAzo/create_connected-1.3.4-mc1.21.1.jar",
+  "sha1": "62d5040bc2411dda50b09187d721388255b285a1",
+  "size": 6806594,
+  "side": "both",
+  "dep": false,
+  "requiredBy": [
+   "create-aeronautics-and-connected-fluid-vessel-compatability"
+  ]
+ },
+ {
+  "id": "create-crafts-additions-and-aeronautics-compat",
+  "title": "Create: Crafts & Additions and Aeronautics Compat",
+  "source": "modrinth",
+  "project": "tum2vG0T",
+  "versionId": "zibO5DQH",
+  "version": "1.0.0",
+  "file": "aeroadditionbridge-1.0.0.jar",
+  "url": "https://cdn.modrinth.com/data/tum2vG0T/versions/zibO5DQH/aeroadditionbridge-1.0.0.jar",
+  "sha1": "d0b3df817ee16da492b1c0c215a9b3e086be95bf",
+  "size": 12911,
+  "side": "server",
   "dep": false,
   "requiredBy": []
  },
@@ -516,6 +598,23 @@
   "side": "both",
   "dep": false,
   "requiredBy": []
+ },
+ {
+  "id": "createaddition",
+  "title": "Create Crafts & Additions",
+  "source": "modrinth",
+  "project": "kU1G12Nn",
+  "versionId": "hsjVajlP",
+  "version": "neoforge-1.21.1-1.7.2",
+  "file": "createaddition-1.7.2.jar",
+  "url": "https://cdn.modrinth.com/data/kU1G12Nn/versions/hsjVajlP/createaddition-1.7.2.jar",
+  "sha1": "8e7158d3144b1ee97e58092fe006675b0e09f6d8",
+  "size": 1772844,
+  "side": "both",
+  "dep": false,
+  "requiredBy": [
+   "create-crafts-additions-and-aeronautics-compat"
+  ]
  },
  {
   "id": "creeper-overhaul",
@@ -1077,6 +1176,21 @@
   "sha1": "88ee316e68900080b017f60c12162e2731924cf8",
   "size": 726853,
   "side": "both",
+  "dep": false,
+  "requiredBy": []
+ },
+ {
+  "id": "jade-sable-compat",
+  "title": "Jade Sable Compat",
+  "source": "modrinth",
+  "project": "jCrJ4iGH",
+  "versionId": "cxUohR7A",
+  "version": "1.3.0",
+  "file": "sablejade-1.3.0.jar",
+  "url": "https://cdn.modrinth.com/data/jCrJ4iGH/versions/cxUohR7A/sablejade-1.3.0.jar",
+  "sha1": "beb78d81a4d5768780c8566fa869ced5dbe08263",
+  "size": 301532,
+  "side": "client",
   "dep": false,
   "requiredBy": []
  },
@@ -3340,7 +3454,8 @@
   "dep": true,
   "requiredBy": [
    "create-aeronautics",
-   "cacb"
+   "cacb",
+   "create-aeronautics-compatability"
   ]
  },
  {

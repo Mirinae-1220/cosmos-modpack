@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.25",
+ "packVersion": "1.1.26",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -38,6 +38,17 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.26",
+   "date": "2026-12-21",
+   "changes": [
+    "feat: Create: Connected 추가(Create 편의 블록 모음)",
+    "feat: Create Crafts & Additions 추가(전기 모터, 발전기, 전선)",
+    "feat: Aeronautics 배 위에서 Create: Connected 유체 용기, Crafts & Additions 전선, 도킹 커넥터 전력 전달이 되게 하는 호환 모드 3개 추가",
+    "feat: Aeronautics 배 위의 Etched, Storage Drawers 문제를 고치는 Create Aeronautics: Compatibility 추가",
+    "feat: 배 위 블록에도 Jade 정보가 맞게 나오는 Jade Sable Compat 추가(클라이언트 전용)"
+   ]
+  },
   {
    "version": "1.1.25",
    "date": "2026-12-20",
@@ -188,14 +199,6 @@
    "date": "2026-12-05",
    "changes": [
     "feat: 손에 든 광원으로 주변을 밝히는 LambDynamicLights 추가"
-   ]
-  },
-  {
-   "version": "1.1.6",
-   "date": "2026-12-05",
-   "changes": [
-    "feat: 모드 아이템 이름과 설명 한국어 번역 추가",
-    "fix: 퀘스트 속 아이템 이름을 한국어 이름으로 수정"
    ]
   }
  ]
