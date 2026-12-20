@@ -105,7 +105,7 @@
    ]
   }
  ],
- "generated": "2026-12-19T15:58:37Z",
+ "generated": "2026-12-20T04:57:35Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2382,8 +2382,8 @@
   {
    "path": "config/simplebackups-common.toml",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/config/simplebackups-common.toml",
-   "sha1": "10c51e7132f801d72e20a14f256371eb90910ed3",
-   "size": 3260,
+   "sha1": "bd377f41a1c3f874341e2ae74ab700d08cf270bd",
+   "size": 3265,
    "side": "server",
    "kind": "config"
   },
