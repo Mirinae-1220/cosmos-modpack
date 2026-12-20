@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.24",
+ "packVersion": "1.1.25",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -13,7 +13,8 @@
   "biolith": "both",
   "cacb": "server",
   "almanac": "server",
-  "lmd": "server"
+  "lmd": "server",
+  "contraption-lights": "client"
  },
  "skipDeps": {
   "lambdynamiclights": [
@@ -37,6 +38,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.25",
+   "date": "2026-12-20",
+   "changes": [
+    "feat: Create 장치와 Aeronautics 배에 단 등불·횃불 빛이 함께 움직이게 하는 Contraption Lights 추가(클라이언트 전용)"
+   ]
+  },
   {
    "version": "1.1.24",
    "date": "2026-12-20",
@@ -188,13 +196,6 @@
    "changes": [
     "feat: 모드 아이템 이름과 설명 한국어 번역 추가",
     "fix: 퀘스트 속 아이템 이름을 한국어 이름으로 수정"
-   ]
-  },
-  {
-   "version": "1.1.5",
-   "date": "2026-12-05",
-   "changes": [
-    "feat: 21개 장 276개 퀘스트의 새 퀘스트북 추가"
    ]
   }
  ]

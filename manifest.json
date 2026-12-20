@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.24",
+ "packVersion": "1.1.25",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.25",
+   "date": "2026-12-20",
+   "changes": [
+    "feat: Create 장치와 Aeronautics 배에 단 등불·횃불 빛이 함께 움직이게 하는 Contraption Lights 추가(클라이언트 전용)"
+   ]
+  },
   {
    "version": "1.1.24",
    "date": "2026-12-20",
@@ -96,16 +103,9 @@
     "fix: 사망 시 경험치 손실을 절반으로 조정",
     "fix: 코인 주조를 구리만 가능하게 수정"
    ]
-  },
-  {
-   "version": "1.1.15",
-   "date": "2026-12-06",
-   "changes": [
-    "fix: 셜커 상자와 예비 지갑 속 사망 패널티 누락 수정"
-   ]
   }
  ],
- "generated": "2026-12-20T04:57:35Z",
+ "generated": "2026-12-20T08:21:02Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -313,6 +313,14 @@
    "sha1": "21d6bee3821d62fe3356c51fb1d697871a3087ff",
    "size": 422658,
    "side": "both",
+   "kind": "mod"
+  },
+  {
+   "path": "mods/contraption-lights-neoforge-1.21.1-1.6.2.jar",
+   "url": "https://cdn.modrinth.com/data/gUdYw8o3/versions/f15ihSbY/contraption-lights-neoforge-1.21.1-1.6.2.jar",
+   "sha1": "877ddbe7ecdc321b8eeb42715e40abd790701ecc",
+   "size": 1036294,
+   "side": "client",
    "kind": "mod"
   },
   {
