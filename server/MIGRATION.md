@@ -175,7 +175,7 @@ mainpc 명령은 minipc에서 `ssh mainpc '명령'`(PowerShell), VPS 명령은 `
 
 ### 4-1. 순서 (minipc에서)
 1. `ssh cosmos-vps 'ls -l /srv/backup-stage'`로 최신 `cosmos-server-<시각>.tar`와 `.sha256`을 확인합니다.
-2. `ssh cosmos-vps 'bash /srv/cosmos-ops/migrate-in.sh /srv/backup-stage/cosmos-server-<시각>.tar'`. 해시를 확인하고, 예전 `/srv/cosmos`를 `/srv/cosmos-before-<시각>`으로 남기고, 새로 풀어 서비스를 켭니다. 마지막 줄 `MIGRATE_IN={"ok":1,...}`과 퀘스트 수를 확인합니다.
+2. `ssh cosmos-vps 'bash /srv/cosmos-ops/migrate-in.sh /srv/backup-stage/cosmos-server-<시각>.tar'`. 해시를 확인하고, 예전 `/srv/cosmos`를 `/srv/cosmos-before-<시각>`으로 남기고, 새로 풀어 서비스를 켭니다. 마지막 줄 `MIGRATE_IN={"ok":1,...}`과 퀘스트 수를 확인합니다. 2026-12-27에 mainpc가 만든 20.7GB 백업을 VPS의 별도 폴더에서 풀어 켜 봤을 때 접속 가능까지 5분 30초 걸렸고 퀘스트 432개가 맞았습니다.
 3. VPS에 맞게 낮추고 다시 켭니다: `sed -i -e 's/^view-distance=.*/view-distance=7/' -e 's/^simulation-distance=.*/simulation-distance=5/' /srv/cosmos/server.properties; sed -i 's/^sub_level_substeps_per_tick = .*/sub_level_substeps_per_tick = 1/' /srv/cosmos/config/sable-server.toml; systemctl restart cosmos`.
 4. 접속 주소: pack/pack.json의 `"server"`를 `mc.dalbitnest.com`(VPS를 가리킴)으로 바꾸고 packVersion과 changelog를 고친 뒤 `python tools/pack.py build`, 커밋, 푸시합니다. 긴급 이전 때의 이 변경은 주인 승인 없이 해도 됩니다.
 5. 디스코드에 새 서버로 옮겼다는 안내와, 게임을 끄고 런처에서 플레이를 다시 누르면 접속된다는 안내를 올립니다. Iris 예약 지시문은 minipc에서 `python C:\cosmos-mc\iris\swap-to-vps.py`로 VPS용으로 바꿉니다.
