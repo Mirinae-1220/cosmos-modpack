@@ -11,7 +11,7 @@
 - 접속 주소는 `stellaris.kro.kr`(집 회선)입니다. 팩 1.1.27부터 pack/pack.json의 `"server"`에 있고, 친구 런처는 플레이를 누를 때마다 이 값을 다시 받으므로 친구가 할 일은 없습니다. `mc.dalbitnest.com`(Cloudflare A 기록)은 VPS를 가리킨 채이고 주인만 바꿀 수 있습니다. 집 인터넷 주소(IP)가 바뀌면 `stellaris.kro.kr`는 저절로 따라가지 않습니다(4-3).
 - 설정: VPS가 느려서 낮췄던 값을 되돌렸습니다. server.properties의 view-distance 10과 simulation-distance 8(VPS는 7과 5), config/sable-server.toml의 sub_level_substeps_per_tick 2(VPS는 1). 배는 플레이어의 시뮬레이션 거리 안에 있어야 보이므로 이제 약 130칸까지 보입니다.
 - 보이스챗(UDP 24454): 공유기가 이 포트를 mainpc로 넘기지 않아 바깥 친구는 음성이 되지 않습니다. 2026-12-27에 바깥에서 보낸 패킷을 mainpc에서 잡아 확인했습니다(25565는 TCP와 UDP 모두 들어오고 24454만 들어오지 않음). 주인이 공유기에서 UDP 24454를 mainpc로 넘기면 됩니다. UDP 25565는 Sable이 배 움직임을 보내는 데 쓰므로 보이스챗에 넘기지 않습니다.
-- mainpc는 주인이 쓰던 PC입니다. 윈도우 업데이트가 설치되면 11:00~17:00(사용 시간 밖)에 스스로 다시 시작할 수 있습니다(2026-12-09 11:44에 그랬음). 켜지고 1분 뒤 서버가 스스로 켜지고, 저장은 5분마다 하므로 최대 5분이 되돌아갈 수 있습니다. 윈도우 설정 변경, PC 재시작, 다른 프로그램 종료, 파일 삭제, 설치는 주인에게 묻고 합니다. mainpc에서 봇을 켜지 않습니다.
+- mainpc는 주인이 쓰던 PC입니다. 윈도우 업데이트가 설치되면 11:00~17:00(사용 시간 밖)에 스스로 다시 시작할 수 있습니다(2026-12-09 11:44에 그랬음). 켜지고 1분 뒤 서버가 스스로 켜지고, 저장은 5분마다 하므로 최대 5분이 되돌아갈 수 있습니다. 다만 PC 자체가 켜지지 못할 수 있습니다. 2026-12-09 11:49에 이어진 두 번째 재시작 뒤 2026-12-12 13:44까지 74시간 동안 이벤트 기록이 하나도 없습니다(같은 집의 minipc는 계속 켜져 있어서 정전은 아니고, 윈도우가 뜨기 전에 멈췄거나 전원이 꺼져 있던 것). 2026-11-25에도 비정상 종료가 두 번 있었습니다(07:58, 21:55, 블루스크린 기록 없음). 그래서 mainpc가 응답하지 않으면 바로 4번의 켜기 신호를 보내고, 그래도 켜지지 않으면 집에서 전원 버튼을 눌러 줄 사람이 있는지 주인에게 묻습니다. 윈도우 설정 변경, PC 재시작, 다른 프로그램 종료, 파일 삭제, 설치는 주인에게 묻고 합니다. mainpc에서 봇을 켜지 않습니다.
 - 화이트리스트는 끕니다(white-list=false, 2026-12-07과 12-19 주인 결정). 모드팩 저장소와 접속 주소가 공개라 모드를 맞추면 누구나 들어올 수 있으니, 처음 보는 이름이 실제로 접속하면 바로 보고합니다. 모르는 계정 MinecartMadison이 12-05~06, 12-16, 12-19에 시도했지만 모드가 맞지 않아 들어오지 못했습니다. BONKGD08625는 아는 친구입니다(2026-12-19 주인 확인).
 - VPS는 꺼 둔 대기 서버입니다. 하는 일은 매일 백업을 받아 NAS로 올리는 것뿐입니다(3번). mainpc가 오래 죽어 있으면 4번대로 VPS에서 켭니다. 서버를 두 곳에서 함께 켜지 않습니다.
 
@@ -63,6 +63,7 @@ mainpc 명령은 minipc에서 `ssh mainpc '명령'`(PowerShell), VPS 명령은 `
   - 서버를 일부러 꺼 둘 때(점검)는 먼저 `E:\cosmos-server\NO_AUTOSTART` 파일을 만들고, 끝나면 지웁니다. 이 파일이 있으면 위 네 가지를 모두 하지 않습니다.
   - 서버 프로세스가 SYSTEM으로 돌기 때문에 `server-start.ps1`, `server-stop.ps1`, `schtasks /run /tn cosmos-server`는 관리자 권한 셸에서만 됩니다. 관리자 권한이 아니면 두 스크립트는 안내만 하고 멈춥니다.
   - `server-stop.ps1`은 재시작 루프를 끝내고 `stop`을 보낸 뒤, 서버 java가 완전히 끝날 때까지 최대 5분 기다립니다(포트는 저장이 끝나기 몇 초 전에 닫히므로 포트만 보지 않습니다). "서버가 꺼졌습니다."가 나온 뒤에만 파일을 바꿉니다.
+  - 우선순위(2026-12-28 고침): 예약 작업이 켠 프로그램은 CPU, 디스크, 메모리 우선순위가 모두 낮고, 그 안에서 `Start-Process`로 켠 서버도 이를 물려받습니다. 그러면 PC가 바쁠 때 서버가 멈춥니다(CPU를 다 쓰는 프로그램 16개를 돌리면 12초 동안 응답 없음, 같은 드라이브를 다른 프로그램이 계속 읽으면 읽기 한 번에 526ms). 그래서 `server-start.ps1`은 WMI(`Win32_Process`의 `Create`)로 서버를 켭니다. 보통 우선순위에서는 같은 시험에서 20 TPS와 16ms였습니다. 확인: mainpc에서 `(Get-CimInstance Win32_Process -Filter "Name='java.exe'").Priority`가 8이면 보통, 6이면 낮은 것입니다. 백업 작업 `cosmos-backup`은 서버에 양보하도록 낮은 우선순위로 둡니다.
   - 방화벽: `cosmos-server java TCP/UDP` 규칙이 E:\cosmos-server\jdk\bin\java.exe를 허용합니다. 게임 포트(TCP 25565, UDP 25565와 24454)만 엽니다(2026-12-27 E:로 다시 적용, minipc에서 25565 열림과 RCON 25598 막힘 확인). RCON은 mainpc 안에서만 씁니다(`ssh mainpc` 뒤 127.0.0.1).
   - Java 설정: `E:\cosmos-server\user_jvm_args.txt`(저장소에 없음). 2026-12-06부터 최대 메모리 16GB, ZGC(서버를 멈추지 않고 메모리 정리), 메모리 정리 기록 `logs\gc.log`입니다. 이전 설정(10GB, 기본 방식)은 `user_jvm_args.txt.bak-20261206`. 이 PC에서 서버 말고 다른 곳이 약 30GB를 쓰므로 20GB를 넘기지 않습니다. latest.log에 `Can't keep up`이 잦으면 같은 시각의 gc.log에 `Allocation Stall (`로 시작하는 줄이나 수십 ms 넘는 `Pause`가 있는지 보고 보고합니다(`Allocation Stalls: 0 0 0 0` 같은 통계 줄은 정상입니다). 2026-12-06 재시작 직후 실제 사용량은 1.7~2.4GB였습니다.
 - 친구 접속 주소: `stellaris.kro.kr`(팩 1.1.27부터 pack/pack.json의 `"server"`, 0-1). 런처가 플레이를 누를 때마다 manifest.json에서 읽으므로, 주소를 바꿀 때 런처를 다시 배포하지 않습니다.
@@ -90,7 +91,8 @@ mainpc 명령은 minipc에서 `ssh mainpc '명령'`(PowerShell), VPS 명령은 `
 - 2026-12-21(팩 1.1.26): 친구(Topsynsee) 요청으로 Create: Connected 1.3.4, Create Crafts & Additions 1.7.2, Create Aeronautics and Connected Fluid Vessel Compatability 1.0.0, Create Additions - Sable Compat 0.1.13(베타라 mods.json 에 versionId 고정, 필요한 sablecompanion 1.6.0 은 Sable 안에 들어 있음) 추가. 판단으로 Create: Crafts & Additions and Aeronautics Compat 1.0.0(서버 전용, 도킹 커넥터 전력 전달), Create Aeronautics: Compatibility 1.1.3(Etched, Storage Drawers, 조립 보조), Jade Sable Compat 1.3.0(클라이언트 전용)도 추가. 넣기 전에 모든 mixin 대상이 우리 버전에 있는지 확인했고, mainpc 시험 사본(`E:\cosmos-bench`)에서 켜서 큰 배를 불러 봤습니다. 실서버 시작 오류는 Create: Connected 의 Dye Depot 전리품 표 16개만 늘었습니다(그 모드가 없어서 나는 무해한 오류). 뺀 것: Ars Sable(Modrinth 의존성이 없는 프로젝트를 가리켜 pack.py 가 받지 못하고 아직 개발 중), Carry On + Aeronautics Compat(Sable 2.0 이전판이고 cacb 의 carryon-compat 과 겹침), Sable Assembly Fix(내려받기가 적고 Create Aeronautics: Compatibility 와 같은 곳을 고침). 문제가 생기면 해당 jar 를 서버 mods 에서 빼고 `python tools/pack.py remove <id>` 후 푸시합니다. 그 모드의 블록은 모드를 빼면 사라집니다.
 - 2026-12-21 01:42(서버 설정만): 친구(Topsynsee)가 배에서 조금만 멀어져도 배가 안 보인다고 알려 와서 simulation-distance 를 4→5 로 올리고 재시작했습니다(백업 /root/server.properties.bak-20261221-sim4). Sable 은 플레이어의 시뮬레이션 거리(블록 틱 범위) 안에 있는 배만 서버에 불러옵니다(SubLevelHoldingChunk.canLoadSubLevel → PhysicsChunkTicketManager.isChunkLoadedEnough = DistanceManager.inBlockTickingRange, javap 로 확인). sable-common.toml 의 sub_level_tracking_range(320)는 이미 불러온 배를 보내는 거리라 상관없습니다. 그래서 4 에서는 배 한가운데에서 약 70칸, 5 면 약 80칸, 6 이면 약 100칸까지 보입니다. 계산 범위는 5 가 4 의 약 1.5배, 6 이 약 2배입니다. 친구가 5 를 골랐고, 부족하면 6, 렉이 심하면 4 로 되돌립니다. 멀리서도 배를 보이게 하는 Separate Sable Render Distance 는 Distant Horizons 같은 원거리 지형 모드가 꼭 있어야 하고 Sable 추적을 다시 써서 넣지 않았습니다.
 - 2026-12-27(팩 1.1.27): 주인 결정으로 본 서버를 VPS에서 mainpc `E:\cosmos-server`로 옮기고 접속 주소를 `stellaris.kro.kr`로 바꿨습니다. VPS 때문에 낮췄던 view-distance, simulation-distance, Sable substeps를 되돌렸습니다(0-1). 매일 백업은 mainpc가 만들어 VPS를 거쳐 NAS로 올립니다(3번).
-- 주의(2026-12-20 조사): Sable 2.0.6 은 Sodium 0.8.12-alpha.2~0.8.13 에서만 켜집니다(Sodium 0.8.14 이상은 Sable 안의 Veil 4.3.2 와 맞지 않아 클라이언트가 시작되지 않음, sable #1709). Sable 2.0.7 이 나오기 전에는 Sodium(지금 0.8.13)과 Iris(1.8.14-beta.1)를 올리지 않습니다. 2.0.7 이 나오면 모든 클라이언트의 Sodium 이 0.8.14-beta.3 이상이어야 합니다. 그 밖에 알려진 Aeronautics 문제: Open Parties and Claims 는 Aeronautics 를 지원하지 않음(자기 땅에서 조립기 사용 불가, 배 드릴이 남의 땅을 부숨), Entity Culling 때문에 움직이는 배 위의 플레이어가 안 보일 수 있음, Carry On 으로 플레이어를 들고 배에 오르면 서버가 멈출 수 있음(pickupPlayers=false 권장, 아직 바꾸지 않음), Sophisticated Storage 와 MineColonies 선반, Farmer's Delight 냄비는 조립할 때 아이템이 복사될 수 있음.
+- 주의(2026-12-28 조사): Sable 2.0.6 은 Sodium 0.8.12-alpha.2~0.8.13 에서만 켜집니다(Sodium 0.8.14 이상은 Sable 안의 Veil 4.3.2 와 맞지 않아 클라이언트가 시작되지 않음, sable #1709). 2026-12-20 에 나온 Sable 2.0.7(배 저장 파일이 드물게 깨지는 문제 수정, Veil 4.6.0)은 반대로 Sodium 0.8.14-beta.3 이상만 받습니다. 그래서 Sable 2.0.7 과 Sodium 0.8.15 는 서버와 모든 클라이언트에서 한 번에 올려야 합니다. 아직 올리지 않았고, 주인이나 친구가 원할 때 올립니다. 확인한 것: 모드 239개의 클래스와 mixin 연결을 새 버전과 대조해 끊기는 곳 없음, mainpc 시험 사본(`E:\cosmos-bench`)에서 2.0.7 로 켜서 2.0.6 이 저장한 큰 배(블록 21,608개)를 불러옴. 확인하지 못한 것: 클라이언트 화면. Iris 1.8.14-beta.1 이 Sodium 의 `push` 에 거는 선택 연결이 0.8.14 부터 이름이 바뀌어(`sodium$push`) 빠지므로, 올린 뒤 셰이더를 켠 화면을 친구에게 봐 달라고 합니다. Iris 는 1.8.14-beta.1 이 최신입니다. 그 밖에 알려진 Aeronautics 문제: 배 위 침대를 부활 지점으로 쓴 사람이 죽으면 서버가 반복해서 꺼질 수 있음(sable #1733, 2.0.6 에서 신고, 우리 월드에는 `world\region` 에 r.40001 같은 파일이 없어 해당 없음), Open Parties and Claims 는 Aeronautics 를 지원하지 않음(자기 땅에서 조립기 사용 불가, 배 드릴이 남의 땅을 부숨), Entity Culling 때문에 움직이는 배 위의 플레이어가 안 보일 수 있음, Carry On 으로 플레이어를 들고 배에 오르면 서버가 멈출 수 있음(pickupPlayers=false 권장, 아직 바꾸지 않음), Sophisticated Storage 와 MineColonies 선반, Farmer's Delight 냄비는 조립할 때 아이템이 복사될 수 있음.
+- 올릴 후보(2026-12-28 조사, 주인 허락 뒤에 올림): 새 판에서 튕김이나 아이템 문제를 고친 모드 6개. Carry On 2.2.8(물건을 든 채 Create 창고 관리인 창을 열면 튕김), [Let's Do] Foundation 1.1.5(기계가 음식 블록을 놓으면 튕김, 인벤토리가 가득 차면 옷장이 갑옷을 지움, 재시작하면 배운 조리법이 사라짐), Sophisticated Core 1.5.55와 Backpacks 3.26.28과 Storage 1.6.32(아이템 복사), Friends&Foes 5.0.9(좀비 말 함정에서 서버가 튕김). 시험 사본에 여섯 개를 넣어 정상으로 켜졌고(퀘스트 432개), 나머지 모드 234개와 끊기는 연결, 없어지는 블록과 아이템 이름은 없었습니다. 서버와 클라이언트에 함께 올립니다.
 - 퀘스트 글 파일만 바꿀 때 주의: 서버가 꺼지면서 퀘스트 파일을 다시 저장할 수 있으니, 파일 교체는 서버가 완전히 꺼진 뒤에 합니다(아래 순서의 3번 뒤).
 - 앞으로 서버 파일을 바꿀 때 순서:
   1. 0번 명령으로 `list`를 보내 접속자 0명 확인. 접속자가 있으면 `powershell -NoProfile -ExecutionPolicy Bypass -File E:\cosmos-server\kick-afk.ps1`을 실행합니다. 모두 15분 넘게 움직이지 않았으면(위치와 시선이 그대로) 1분 경고 뒤 내보내고 종료 코드 0을 내니 바로 2번으로 갑니다. 1이면 누군가 활동 중이니 미룹니다(최대 약 17분 걸림). 내보낸 사람이 곧바로 다시 들어올 수 있으니 3번 직전에 `list`를 한 번 더 봅니다. `E:\cosmos-server\.save-off-marker`가 있으면 05:00 백업이 월드를 묶는 중이니 없어질 때까지(1분 안쪽) 기다립니다.
@@ -122,11 +124,11 @@ mainpc 명령은 minipc에서 `ssh mainpc '명령'`(PowerShell), VPS 명령은 `
 
 - 현재(2026-12-27): 오버월드 정사각형 반경 8000(중심 0,0, X와 Z 모두 -8000~8000), 네더 반경 2000, 엔드 반경 4000, 범블존과 언더가든 중심 (-512, -1280) 반경 1500, Otherside 중심 (-2048, -4608) 반경 1500, 트와일라잇 750, 에테르 500. 모두 끝났습니다.
 - 먼저 작업이 끝났는지 봅니다. 멈춘 작업도 `chunky progress`에는 `No tasks running`으로 나오므로, 그것과 함께 `E:\cosmos-server\.chunky-paused-for-players`가 없고 `config\chunky\tasks\minecraft\overworld.properties`가 `cancelled=true`(끝남)일 때만 넓힙니다. 하나라도 아니면 다음 주로 미룹니다.
-- 매주 점검 때, 현재 반경 바깥에 플레이어가 실제로 만든 땅이 얼마나 있는지 셉니다. Chunky는 반경 안만 만들기 때문에 바깥의 큰 지역 파일은 플레이어가 다닌 흔적입니다. 1MB 이하 파일은 탐험가 나침반이 남긴 빈 기록이라 셈에서 뺍니다.
+- 매주 점검 때, 현재 반경 바깥에 플레이어가 실제로 만든 땅이 얼마나 있는지 셉니다. Chunky는 반경 안만 만들기 때문에 바깥의 큰 지역 파일은 플레이어가 다닌 흔적입니다. 1MB 이하 파일은 탐험가 나침반이 남긴 빈 기록이라 셈에서 뺍니다. r.16~18.16~18의 8개는 2026-12-20 성능 시험이 만든 것이라 역시 뺍니다(2026-12-28 결과 16개, 모두 12-06~12-11에 생김).
   ```powershell
   $R = 8000   # 현재 오버월드 반경
   (Get-ChildItem E:\cosmos-server\world\region -Filter 'r.*.mca' | Where-Object Length -gt 1MB | Where-Object {
-      $_.Name -match '^r\.(-?\d+)\.(-?\d+)\.mca$' -and [Math]::Max([Math]::Abs([int]$Matches[1]*512+256), [Math]::Abs([int]$Matches[2]*512+256)) -gt $R
+      $_.Name -notmatch '^r\.1[678]\.1[678]\.mca$' -and $_.Name -match '^r\.(-?\d+)\.(-?\d+)\.mca$' -and [Math]::Max([Math]::Abs([int]$Matches[1]*512+256), [Math]::Abs([int]$Matches[2]*512+256)) -gt $R
   }).Count
   ```
 - 넓히는 기준: 위 숫자가 20 이상이면 오버월드 반경을 1000 늘립니다. 네더는 오버월드 반경의 4분의 1로 맞춥니다(9000이면 2250).
@@ -145,7 +147,7 @@ mainpc 명령은 minipc에서 `ssh mainpc '명령'`(PowerShell), VPS 명령은 `
 
 1. SimpleBackups(서버 안): `E:\cosmos-server\simplebackups`. 접속자가 있을 때만 3시간마다 만들고, 하루 한 번은 전체, 나머지는 그 전체 이후 바뀐 파일만 담습니다(MODIFIED_SINCE_FULL). 24개, 최대 60GB까지 둡니다. 최근 며칠 안의 시점으로 되돌릴 때 씁니다. 2026-12-27 이전 것은 VPS `/srv/cosmos/simplebackups`에 있습니다.
 2. 매일 전체 백업(mainpc): 예약 작업 `cosmos-backup`이 매일 05:00에 `E:\cosmos-server\backup-tools\server\backup-to-vps.py`를 실행합니다(사용자 계정 S4U, 로그인 없이 돎).
-   - 하는 일: snapshot.ps1이 Chunky를 멈추고 저장을 끈 뒤 서버 폴더를 tar 하나로 묶고 저장을 다시 켭니다(2026-12-27에 20.7GB, 저장을 멈춘 시간 29초). 그동안 `.save-off-marker`가 있고, 중간에 죽으면 1번의 감시 스크립트가 저장을 다시 켭니다. 이어서 VPS `/srv/backup-stage`로 보내고(40분쯤) 해시를 비교합니다.
+   - 하는 일: snapshot.ps1이 Chunky를 멈추고 저장을 끈 뒤 서버 폴더를 tar 하나로 묶고 저장을 다시 켭니다(2026-12-28에 20.8GB, 저장을 멈춘 시간 51초). 그동안 `.save-off-marker`가 있고, 중간에 죽으면 1번의 감시 스크립트가 저장을 다시 켭니다. 이어서 VPS `/srv/backup-stage`로 보내고(40분쯤) 해시를 비교합니다.
    - 보관: mainpc `E:\cosmos-backup-stage`에 최근 3개, VPS에 최근 3개. VPS 것이 집 밖에 있는 유일한 사본입니다.
    - 결과: `E:\cosmos-backup-stage\backup-status.json`의 `success`, `completedAt`, `archive`, `bytes`, `vps`, `warning`. 실패하면 `error`에 이유가 있습니다.
    - 손으로 한 번 더 백업하려면 `(Get-ScheduledTask cosmos-backup).State`가 Running이 아닌지 보고 `Start-ScheduledTask cosmos-backup`을 한 번만 실행합니다. 백업 파일을 손으로 지우지 않습니다.
@@ -171,7 +173,7 @@ mainpc 명령은 minipc에서 `ssh mainpc '명령'`(PowerShell), VPS 명령은 `
 ## 4. mainpc가 죽었을 때 (VPS에서 켬)
 
 - 판단 기준: mainpc가 48시간 동안 응답하지 않으면 주인에게 묻고, 72시간 동안 답이 없으면 VPS에서 켭니다. 월드는 마지막 백업 시점으로 돌아가므로 디스코드에 그 시각을 알립니다.
-- 먼저 집에 있는 사람이 mainpc 전원 버튼을 눌러 줄 수 있는지 주인에게 묻습니다. PC가 켜지면 서버는 스스로 켜집니다.
+- 먼저 minipc에서 `python C:\cosmos-mc\iris\wake-mainpc.py`로 켜기 신호를 보내고 3분 기다립니다(PC가 그냥 꺼져 있던 경우에만 켜집니다. 신호가 mainpc까지 가는 것은 2026-12-28에 확인했지만 메인보드 설정에 따라 켜지지 않을 수 있음). 그래도 응답이 없으면 집에 있는 사람이 mainpc 전원 버튼을 눌러 줄 수 있는지 주인에게 묻습니다. PC가 켜지면 서버는 스스로 켜집니다.
 
 ### 4-1. 순서 (minipc에서)
 1. `ssh cosmos-vps 'ls -l /srv/backup-stage'`로 최신 `cosmos-server-<시각>.tar`와 `.sha256`을 확인합니다.

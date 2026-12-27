@@ -20,6 +20,9 @@ if ($loop) {
     exit
 }
 $arg = '/c ""' + "$dir\run-server.bat" + '" >> "' + "$dir\console-hidden.log" + '" 2>&1"'
-Start-Process -FilePath "cmd.exe" -ArgumentList $arg -WorkingDirectory $dir -WindowStyle Hidden
+# Task Scheduler runs this script with below-normal CPU, low disk and low memory priority. Start-Process would pass all three on
+# and the server would freeze whenever the PC is busy. A process created through WMI gets normal priorities.
+$created = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = "cmd.exe $arg"; CurrentDirectory = $dir }
+if ($created.ReturnValue -ne 0) { throw "run-server.bat could not be started (WMI code $($created.ReturnValue))" }
 Write-Host "서버를 켰습니다. 접속할 수 있을 때까지 1~2분 걸립니다."
 Start-Sleep -Seconds 3
