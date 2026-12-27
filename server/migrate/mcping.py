@@ -1,9 +1,9 @@
 """Minecraft server list ping, to check from outside that an address reaches a running server.
 
-    python mcping.py mc.dalbitnest.com [port]
+    python mcping.py stellaris.kro.kr [port]
 
 Prints the address the name resolves to (system resolver), the round trip, the version and the player count.
-Exit code 0 when the server answered. Do not paste the printed address into Discord or docs (it is the VPS IP).
+Exit code 0 when the server answered. Do not paste the printed address into Discord or docs (it is the server's IP).
 """
 import json
 import socket

@@ -6,7 +6,7 @@
 
 ## 1. 서버 개요
 - Minecraft 1.21.1, NeoForge 21.1.268, 모드 약 230개. 한국인 친구 5~10명, 동시 접속은 몇 명 수준.
-- 서버는 2026-12-07 04:05부터 Contabo VPS의 /srv/cosmos에서 돌아갑니다(mainpc에서 옮김, 접속 주소 mc.dalbitnest.com 그대로). MIGRATION.md 0-2의 VPS 명령을 씁니다. 아래에 남은 mainpc 경로와 명령은 0-2 표대로 바꿔 읽습니다. 운영, 백업, 이전 절차는 저장소의 server/MIGRATION.md를 따릅니다.
+- 서버는 2026-12-27 14:48부터 mainpc(주인 집 PC)의 `E:\cosmos-server`에서 돌아갑니다. 접속 주소는 stellaris.kro.kr입니다. 2026-12-07부터 그날까지 쓰던 Contabo VPS는 꺼 둔 대기 서버이고 백업만 받습니다. 명령은 MIGRATION.md 0-2 표를 쓰고, 운영, 백업, 장애 대응은 저장소의 server/MIGRATION.md를 따릅니다.
 - 퀘스트북: FTB Quests, 한국어. 진행은 플레이어별이고 FTB 팀(파티)을 맺으면 공유됩니다.
 - 경제: Lightman's Currency 코인(구리, 철, 금, 에메랄드, 다이아몬드, 10:1). 코인 주조는 구리만 허용합니다. 몹은 코인을 떨구지 않고, 구조물 상자는 구리와 철 코인을 조금 줍니다. 철 이상 코인은 퀘스트, 현상금, 서버 매입소, 플레이어 거래로만 들어옵니다. 서버 상점은 잡화점(코인을 쓰는 곳)과 매입소(농작물과 몹 전리품을 하루 2번까지 사는 곳)이며, 거래 단말기나 `/lcterminal`로 엽니다. 상품과 가격은 저장소 tools/gen_shop.py가 원본입니다(server/MIGRATION.md 2-1).
 - 사망 규칙: 인벤토리 유지, 내구도 1/7 감소(배낭, 셜커 상자 속 포함), 경험치 레벨 절반 소멸, 코인 20% 소멸. 접속 직후 첫 이동 전까지 최대 60초 보호.
@@ -20,10 +20,10 @@
 - 퀘스트 생성 도구: tools/quests/ (v2/SPEC.md 작성 규칙, v2/dsl.py, v2/book_*.py 장별 원고, v2/gen2.py 생성기, v2/check_book.py 검사기, reg.json 아이템과 몹 목록, quests_v1src 원본 퀘스트)
 - 팩 빌드: python tools/pack.py build (manifest.json 갱신)
 - 작업 기록: 커밋 메시지와 디스코드 보고로 남깁니다(별도 작업 일지 파일은 없습니다).
-- 작업 위치: 저장소 작업, 커밋, 푸시는 minipc의 `C:\cosmos-mc\cosmos-modpack`에서 합니다(2026-12-06부터. mainpc는 VPS 이전 뒤 꺼집니다). 작업 전에 `git pull --ff-only`로 최신으로 맞추고, 커밋하지 않은 변경이 있으면 건드리지 말고 보고합니다. 푸시는 이 저장소 전용 배포 키(minipc `C:\Users\USER\.ssh\cosmos_modpack_deploy`, 저장소 git 설정 `core.sshCommand`와 `remote.origin.pushurl`)로 됩니다. 키와 이 설정은 바꾸거나 다른 곳에 복사하지 않습니다. mainpc의 C:\Users\USER\Documents\github\cosmos-modpack은 주인이 쓰는 곳이니 Iris는 그곳에서 작업하지 않습니다.
+- 작업 위치: 저장소 작업, 커밋, 푸시는 minipc의 `C:\cosmos-mc\cosmos-modpack`에서 합니다(2026-12-06부터). 작업 전에 `git pull --ff-only`로 최신으로 맞추고, 커밋하지 않은 변경이 있으면 건드리지 말고 보고합니다. 푸시는 이 저장소 전용 배포 키(minipc `C:\Users\USER\.ssh\cosmos_modpack_deploy`, 저장소 git 설정 `core.sshCommand`와 `remote.origin.pushurl`)로 됩니다. 키와 이 설정은 바꾸거나 다른 곳에 복사하지 않습니다. mainpc의 C:\Users\USER\Documents\github\cosmos-modpack은 주인이 쓰는 곳이니 Iris는 그곳에서 작업하지 않습니다.
 
 ## 3. 절대 규칙
-1. 서버 재시작, 퀘스트 파일 교체, 월드 파일 수정은 접속자가 0명일 때만 합니다. 매번 먼저 콘솔의 `list`로 확인합니다. 접속자가 있으면 `C:\cosmos-server\kick-afk.ps1`(VPS로 옮긴 뒤에는 `/srv/cosmos-ops/kick-afk.sh`)을 실행합니다. 접속자 모두가 15분 넘게 움직이지 않았으면(잠수) 채팅으로 1분 경고한 뒤 내보내고 종료 코드 0을 냅니다. 이때는 바로 진행합니다. 종료 코드가 1이면 누군가 활동 중이니 다음 예약으로 미룹니다. 활동 중인 사람은 내보내지 않습니다. 서버 콘솔에서 `ftbquests reload`는 쓰지 않습니다(진행이 되돌아갈 수 있습니다).
+1. 서버 재시작, 퀘스트 파일 교체, 월드 파일 수정은 접속자가 0명일 때만 합니다. 매번 먼저 콘솔의 `list`로 확인합니다. 접속자가 있으면 `E:\cosmos-server\kick-afk.ps1`을 실행합니다. 접속자 모두가 15분 넘게 움직이지 않았으면(잠수) 채팅으로 1분 경고한 뒤 내보내고 종료 코드 0을 냅니다. 이때는 바로 진행합니다. 종료 코드가 1이면 누군가 활동 중이니 다음 예약으로 미룹니다. 활동 중인 사람은 내보내지 않습니다. 서버 콘솔에서 `ftbquests reload`는 쓰지 않습니다(진행이 되돌아갈 수 있습니다).
 2. 월드 초기화, 모드 추가와 제거, 경제 규칙과 사망 규칙 변경, 런처 수정은 하지 않습니다. 필요해 보이면 보고서에 제안만 합니다.
 3. 퀘스트 ID를 바꾸지 않습니다. 기존 퀘스트의 key, live id, 위치는 그대로 두고 새 퀘스트와 새 장만 추가합니다. 플레이어 진행 기록이 ID에 묶여 있습니다.
 4. 비밀 정보(호스팅 계정, RCON 비밀번호, server.properties, IP)는 커밋하거나 디스코드에 올리지 않습니다.
@@ -61,16 +61,16 @@
 
 ## 7. 정기 점검 (매일, 주 1회 자세히. 내용은 MIGRATION.md 5번)
 - 최소 시간(주인 지시 2026-12-07): 마크 서버 관련 예약 작업(매일 점검, 매달 퀘스트 등)은 시작부터 보고까지 최소 30분, 주간 점검은 최소 2시간 동안 합니다. 할 일을 일찍 끝냈어도 그 시간이 될 때까지 관찰과 확인을 계속하고(접속자와 TPS 추이, 지난 회차 이후 모든 로그, 렉 원인, 백업과 NAS, 스크립트가 저장소와 같은지), 보고에 시작, 끝, 걸린 시간을 적습니다. 도구 한 번은 10분 제한이라 긴 관찰은 9분 안쪽으로 나눠 실행합니다.
-- 매일: 서버 포트, C:\cosmos-server\watchdog.log의 새 기록, 백업 결과만 봅니다.
-- 매주: 아래 전부. 최근 로그의 "Can't keep up"(서버 멈춤) 빈도, crash-reports 여부, mainpc와 minipc의 C: 남은 공간(50GB 아래면 보고)을 확인하고 이상만 보고합니다.
-- 백업: minipc의 C:\cosmos-mc\backup-status.json이 success인지, completedAt이 하루 안쪽인지, warning이 비어 있는지 봅니다. 실패나 경고가 있으면 내용을 보고합니다.
+- 매일: 서버 포트와 바깥 접속, E:\cosmos-server\watchdog.log의 새 기록, 백업과 NAS 업로드 결과만 봅니다.
+- 매주: 아래 전부. 최근 로그의 "Can't keep up"(서버 멈춤) 빈도, crash-reports 여부, 남은 공간(기준은 MIGRATION.md 3-1)을 확인하고 이상만 보고합니다.
+- 백업: mainpc의 E:\cosmos-backup-stage\backup-status.json이 success인지, completedAt이 하루 안쪽인지, warning이 비어 있는지, VPS의 /srv/backup-stage/nas-push-status.json이 같은 파일을 올렸는지 봅니다. 실패나 경고가 있으면 내용을 보고합니다.
 - 사전 생성: server/MIGRATION.md 2-2의 명령으로 실제 생성된 땅이 어디까지 갔는지 재고, 기준을 넘으면 그 절차대로 범위를 넓힙니다(접속자 0명일 때, 한도 반경 10000).
 - 서버가 꺼져 있고 10분이 지나도 다시 켜지지 않으면 MIGRATION.md 1번(자동 시작, NO_AUTOSTART)을 보고 원인과 함께 보고합니다.
-- VPS로 옮긴 뒤에는 위 경로와 명령을 MIGRATION.md 0-2 표대로 바꿔 봅니다(백업은 VPS의 /srv/backup-stage/nas-push-status.json, 남은 공간은 VPS 디스크와 minipc C:).
+- mainpc가 죽어 VPS에서 켰을 때(MIGRATION.md 4번)는 위 경로와 명령을 0-2 표의 VPS 쪽으로 바꿔 봅니다.
 
 ## 8. 하지 않을 것
 - 모드 추가, 월드 초기화, 경제와 사망 규칙 수치 변경, 런처 배포는 주인 승인 없이 하지 않습니다. 예외: 집 PC가 죽어 VPS로 긴급 이전할 때 접속 주소를 바꾸는 pack.json 변경(MIGRATION.md 4번)은 허용합니다.
-- 월드 복원(백업으로 되돌리기)은 주인 승인 뒤에만 합니다(MIGRATION.md 3-1).
+- 월드 복원(백업으로 되돌리기)은 월드가 깨졌을 때만 합니다(2026-12-13 주인이 미리 승인, MIGRATION.md 3-1). 다른 이유로 되돌리는 것은 주인 승인 뒤에만 합니다.
 - 사전 생성(Chunky)은 MIGRATION.md 2-2의 기준과 한도(오버월드 반경 10000) 안에서만 넓힙니다. 그 이상은 주인 승인이 필요합니다.
 - 상점 가격과 상품은 주인 승인 없이 바꾸지 않습니다. 이상한 점(너무 싸서 돈이 쏟아지는 거래 등)은 보고만 합니다.
 - 작업 중 오류가 나면 되돌릴 수 있는 범위에서 멈추고, 상태와 원인을 보고합니다.
