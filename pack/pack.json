@@ -1,10 +1,10 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.26",
+ "packVersion": "1.1.27",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
- "server": "mc.dalbitnest.com",
+ "server": "stellaris.kro.kr",
  "rawBase": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main",
  "forceSide": {
   "lithostitched": "both",
@@ -38,6 +38,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.27",
+   "date": "2026-12-27",
+   "changes": [
+    "fix: 서버를 더 빠른 PC 로 옮겨 렉 완화(접속 주소는 런처가 자동으로 바꿈)"
+   ]
+  },
   {
    "version": "1.1.26",
    "date": "2026-12-21",
@@ -192,13 +199,6 @@
    "date": "2026-12-05",
    "changes": [
     "fix: 드래곤 뼈 활과 화살 이름이 뒤바뀐 문제 수정"
-   ]
-  },
-  {
-   "version": "1.1.7",
-   "date": "2026-12-05",
-   "changes": [
-    "feat: 손에 든 광원으로 주변을 밝히는 LambDynamicLights 추가"
    ]
   }
  ]
