@@ -853,19 +853,17 @@
 					type: "random"
 				}
 				{
-					count: 12
-					id: "238708F52A0A5F96"
-					item: { count: 1, id: "apotheosis:gem_dust" }
+					id: "1C8F9DF0A8524221"
+					item: { count: 1, id: "simulated:engine_assembly" }
 					type: "item"
 				}
 			]
 			tasks: [
 				{
-					consume_items: true
-					count: 6L
-					id: "06EF3A64F99FA412"
-					item: { count: 1, id: "minecraft:phantom_membrane" }
-					type: "item"
+					entity: "mowziesmobs:naga"
+					id: "5D95DCE61674FBC6"
+					type: "kill"
+					value: 2L
 				}
 			]
 			x: 0.0d

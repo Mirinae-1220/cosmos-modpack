@@ -72,6 +72,8 @@ for i, (name, t) in enumerate(tables.TABLES.items()):
     lang[f"reward_table.{tid}.title"] = t["title"]
 
 refs = {"item": set(), "entity": set(), "dimension": set(), "structure": set(), "biome": set(), "advancement": set()}
+KILLTAG_NAMES = {"minecraft:zombies": "좀비류", "minecraft:skeletons": "스켈레톤류", "minecraft:arthropod": "절지동물",
+                 "minecraft:raiders": "습격대 몬스터", "minecraft:undead": "언데드", "c:bosses": "보스"}
 
 
 def task(spec, base, idx):
@@ -92,6 +94,7 @@ def task(spec, base, idx):
     elif kind == "killtag":
         rid, _, n = rest.partition("*")
         t.update(type="kill", entity="minecraft:zombie", entityTypeTag=rid, value=L(int(n or 1)))
+        lang[f"task.{t['id']}.title"] = f"처치: {int(n or 1)}마리 {KILLTAG_NAMES[rid]}"
     elif kind == "adv":
         refs["advancement"].add(rest)
         t.update(type="advancement", advancement=rest, criterion="")

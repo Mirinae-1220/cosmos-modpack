@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.28",
+ "packVersion": "1.1.29",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,14 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.29",
+   "date": "2027-01-01",
+   "changes": [
+    "fix: 퀘스트의 종류별 처치 목표가 #minecraft:zombies 처럼 보이던 이슈 수정",
+    "fix: 하늘 순찰을 팬텀 막 납품에서 나가 2마리 처치로 변경"
+   ]
+  },
   {
    "version": "1.1.28",
    "date": "2027-01-01",
@@ -92,16 +100,9 @@
     "feat: 잡화점에 고가 상품(머리, 갑옷 장식 형판, 웨이스톤, 불사의 토템 등) 추가",
     "fix: 보스 처치 수, ATM 환전, 파티 처치 판정 퀘스트 설명 수정"
    ]
-  },
-  {
-   "version": "1.1.19",
-   "date": "2026-12-06",
-   "changes": [
-    "fix: 서버 상점 이름을 잡화점과 매입소로 변경"
-   ]
   }
  ],
- "generated": "2026-12-31T19:14:03Z",
+ "generated": "2026-12-31T19:27:52Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2202,8 +2203,8 @@
   {
    "path": "config/ftbquests/quests/chapters/projects.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/projects.snbt",
-   "sha1": "5fccfd8e203abcb26f9cfceda5a5f54336ad8712",
-   "size": 18460,
+   "sha1": "9616efc868cb4ed2ddea54d6cb895dc540edd58c",
+   "size": 18398,
    "side": "both",
    "kind": "config"
   },
@@ -2250,16 +2251,16 @@
   {
    "path": "config/ftbquests/quests/lang/en_us.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/en_us.snbt",
-   "sha1": "67eed31fbc0e8069d7e2ff629593b6b8f9ae27f1",
-   "size": 267713,
+   "sha1": "b05d582dbd748160b05b60a009265490d1d3b6a5",
+   "size": 268667,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/lang/ko_kr.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/ko_kr.snbt",
-   "sha1": "67eed31fbc0e8069d7e2ff629593b6b8f9ae27f1",
-   "size": 267713,
+   "sha1": "b05d582dbd748160b05b60a009265490d1d3b6a5",
+   "size": 268667,
    "side": "both",
    "kind": "config"
   },

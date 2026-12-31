@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.28",
+ "packVersion": "1.1.29",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -38,6 +38,14 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.29",
+   "date": "2027-01-01",
+   "changes": [
+    "fix: 퀘스트의 종류별 처치 목표가 #minecraft:zombies 처럼 보이던 이슈 수정",
+    "fix: 하늘 순찰을 팬텀 막 납품에서 나가 2마리 처치로 변경"
+   ]
+  },
   {
    "version": "1.1.28",
    "date": "2027-01-01",
