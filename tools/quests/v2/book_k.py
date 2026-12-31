@@ -138,6 +138,22 @@ gateways = chapter(
           ["killtag:minecraft:skeletons*4", "killtag:minecraft:zombies*3", "give:apotheosis:arcane_sands*16"],
           ["xp:20", "table:crate_4", "item:apotheosis:sigil_of_rebirth*2"],
           deps=["summit"], optional=True, repeat=7 * DAY),
+
+        Q("frontier_rep", 4, 1.5, "개척지 재도전", "사흘마다 다시",
+          ["개척지의 관문을 다시 깨는 도전입니다. 좀비 9마리와 스켈레톤 6마리는 한 판에 나오는 수이고, 관문 보상으로 나오는 &e빛바랜 원단&r 8개 중 6개를 납품합니다.",
+           "진주 재료가 철 주괴, 엔더 진주와 흔한 몹 전리품뿐이라 어포틱 관문 중 가장 가볍게 열 수 있습니다. 세계 티어를 올린 뒤라면 CTRL+T로 개척지까지 내려서 여세요.",
+           "인출의 인장은 장비에 박은 보석을 빼낼 때 씁니다."],
+          ["killtag:minecraft:zombies*9", "killtag:minecraft:skeletons*6", "give:apotheosis:timeworn_fabric*6"],
+          ["xp:8", "table:crate_2", "item:apotheosis:sigil_of_withdrawal*2"],
+          deps=["frontier"], optional=True, repeat=3 * DAY),
+
+        Q("pinnacle_rep", 10, 3, "정점 재도전", "일주일마다 다시",
+          ["정점의 관문을 다시 깨는 도전입니다. 둘째 웨이브의 환술사 둘과 소환사 둘(습격대 몬스터 4마리)을 처치하고, 관문 보상으로 나오는 &e신이 벼려낸 진주&r 64개 중 40개를 납품하세요.",
+           "소환사는 벡스를 불러내고 환술사는 분신을 만드니 이 넷부터 처치하는 편이 낫습니다. 세계 티어가 정점일 때만 열리고, 셋 이상이 함께 여는 것을 권합니다.",
+           "보상인 &e사악의 인장&r은 다음 진주에 들어가는 두 개 중 하나로 쓸 수 있습니다."],
+          ["killtag:minecraft:raiders*4", "give:apotheosis:godforged_pearl*40"],
+          ["xp:25", "table:crate_4", "item:apotheosis:sigil_of_malice*1"],
+          deps=["pinnacle"], optional=True, repeat=7 * DAY),
     ])
 
 # ---------------------------------------------------------------------------
@@ -146,7 +162,7 @@ gateways = chapter(
 # ---------------------------------------------------------------------------
 projects = chapter(
     "projects", "25. 서버 공동 프로젝트", "year", "supplementaries:statue",
-    ["여럿이 몇 주에 걸쳐 채우는 큰 납품 목표입니다. 기념비, 철도, 곡창, 등대를 함께 세우고, 30일마다 돌아오는 정기 보급도 있습니다.",
+    ["여럿이 몇 주에 걸쳐 채우는 큰 납품 목표입니다. 기념비, 철도, 곡창, 등대, 하늘 항구를 함께 세우고, 사흘, 일주일, 30일마다 다시 받는 의뢰도 있습니다.",
      "납품한 물건은 사라지고, 파티를 맺으면 진행이 파티 단위로 함께 쌓입니다."],
     [
         Q("info", 0, 0, "공동 프로젝트 안내", "파티로 함께 채우는 장",
@@ -251,6 +267,61 @@ projects = chapter(
           ["give:minecraft:white_concrete*384", "give:minecraft:red_concrete*192", "give:minecraft:sea_lantern*32"],
           ["xp:20", "item:minecraft:beacon*1", "table:crate_3"],
           deps=["pillar"], optional=True),
+
+        # ---------------- top row: sky harbor (2027-01) ----------------
+        # Verified in create-aeronautics-bundled 1.3.3: levitite has no loot table (breaking it drops nothing), so it can
+        # only be a reward, never a give: task. a_calculated_connection goes to players within 16 blocks of the docking.
+        Q("sky1", 2, -3, "하늘 항구 터", "부두에 쓸 거더와 비계",
+          ["비행선이 함께 쓸 항구를 세 단계로 짓는 프로젝트입니다. 첫 단계로 금속 거더 256개, 안산암 비계 256개, 로프 권양기 4개, 로프 연결기 8개를 납품하세요.",
+           "거더는 철 판 3개와 안산암 합금 3개로 8개가 나오고, 비계는 &e안산암 합금&r을 석재 절단기에 넣으면 2개씩 나옵니다. 합금이 230개 가까이 들어가니 믹서로 미리 만들어 두세요.",
+           "로프 권양기와 연결기는 배를 부두에 묶어 둘 때 쓰고, 보상인 기낭은 다음 단계 납품에 보탤 수 있습니다."],
+          ["give:create:metal_girder*256", "give:create:andesite_scaffolding*256",
+           "give:simulated:rope_winch*4", "give:simulated:rope_connector*8"],
+          ["xp:12", "table:crate_3", "item:aeronautics:white_envelope*64"],
+          deps=["info"], optional=True),
+
+        Q("sky2", 4, -3, "도킹 부두", "도킹 연결기 한 쌍 맞물리기",
+          ["배를 부두에 붙이는 단계입니다. 도킹 연결기 8개, 프로펠러 베어링 16개, 열기구 기낭 512개(양털 256개 분량)를 납품하고, 부두와 배에 단 &e도킹 연결기&r를 실제로 맞물려 보세요.",
+           "연결기는 레드스톤 신호를 받으면 펼쳐지고, 펼쳐진 두 개가 가까이서 방향이 맞으면 서로 고정됩니다. 고정되는 순간 16칸 안에 있던 사람에게 완료가 인정됩니다.",
+           "보상인 &e자석석&r을 항구에 놓고 나침반으로 우클릭한 뒤, 그 나침반을 배의 항법대에 넣으면 항구 쪽을 가리킵니다."],
+          ["adv:simulated:a_calculated_connection", "give:simulated:docking_connector*8",
+           "give:aeronautics:propeller_bearing*16", "give:aeronautics:white_envelope*512"],
+          ["xp:20", "table:crate_3", "item:minecraft:lodestone*1"],
+          deps=["sky1"], optional=True),
+
+        Q("sky3", 6, -3, "비행선 정비소", "엔진, 자이로, 부양석 재료",
+          ["항구의 마지막 단계입니다. 엔진 부품 16개, 자이로 기계장치 24개, 정밀 기계장치 16개와 부양석의 원료인 엔드 돌가루 1024개를 납품하세요.",
+           "엔진 부품은 철 판을 톱과 압착기로 여덟 번 되풀이해 다듬는 순차 조립으로 만들고, 절반쯤은 다른 부스러기로 나옵니다. 엔드 돌가루는 엔드 돌을 분쇄 휠로 갈아 얻습니다.",
+           "보상인 &e부양석&r 32개는 굳히는 과정 없이 바로 놓을 수 있습니다. &c한 번 놓으면 캐도 돌아오지 않으니&r 자리를 정한 뒤에 쓰세요."],
+          ["give:simulated:engine_assembly*16", "give:simulated:gyroscopic_mechanism*24",
+           "give:create:precision_mechanism*16", "give:aeronautics:end_stone_powder*1024"],
+          ["xp:30", "table:crate_4", f"item:{EMER}*2", "item:aeronautics:levitite*32"],
+          deps=["sky2"], optional=True),
+
+        Q("parts", 4, -4.5, "비행선 부품", "일주일마다 다시",
+          ["항구 창고에 부품을 채우는 의뢰입니다. 열기구 기낭 128개, 프로펠러 베어링 4개, 엔진 부품 4개를 납품하세요.",
+           "기낭에는 양털과 막대기가 64개씩 들어가고, 베어링에는 황동 케이스와 철 판이 들어갑니다. 항구의 다음 단계에도 쓰는 부품이니 조립 라인을 만들어 두면 양쪽에 모두 쓸 수 있습니다.",
+           "재탄생의 인장은 재단조 작업대에서 장비의 접사를 다시 뽑을 때 씁니다."],
+          ["give:aeronautics:white_envelope*128", "give:aeronautics:propeller_bearing*4", "give:simulated:engine_assembly*4"],
+          ["xp:15", "table:crate_3", "item:apotheosis:sigil_of_rebirth*4"],
+          deps=["sky1"], optional=True, repeat=7 * DAY),
+
+        # ---------------- repeatables open from the start ----------------
+        Q("patrol", 0, -1.5, "하늘 순찰", "팬텀 막 6개, 사흘마다 다시",
+          ["밤하늘의 &c팬텀&r을 처치해 팬텀 막 6개를 모아 납품하세요. 급강하할 때를 기다렸다가 치거나 활로 떨어뜨리면 됩니다.",
+           "팬텀은 게임 시간으로 사흘(현실 시간 1시간) 넘게 자지 않은 사람을 노리고, 밤에 해수면보다 높고 하늘이 트인 곳에 나타납니다. 오래 자지 않을수록 자주 나오고, 침대에서 자면 처음부터 다시 셉니다.",
+           "막은 플레이어가 처치해야 나오고 하나도 안 나올 때도 많으니 약탈이 붙은 무기를 쓰세요."],
+          ["give:minecraft:phantom_membrane*6"],
+          ["xp:8", "table:crate_2", "item:apotheosis:gem_dust*12"],
+          deps=["info"], optional=True, repeat=3 * DAY),
+
+        Q("arcana", 2, 3, "마법 재료 창고", "일주일마다 다시",
+          ["함께 쓸 마법 재료를 모으는 의뢰입니다. 마나 보석 64개와 신비한 정수 24개를 납품하세요.",
+           "&e마나 보석&r은 주입 챔버에 청금석이나 자수정 조각을 넣어 만들고, 챔버에서 두 칸 안에 마나가 든 마나 단지를 두면 훨씬 빨라집니다. &e신비한 정수&r는 이교도, 강령술사, 화염술사 같은 마법사 몹이 떨어뜨립니다.",
+           "향상의 인장은 증강 작업대에서 접사 하나의 수치를 다시 굴릴 때 씁니다."],
+          ["give:ars_nouveau:source_gem*64", "give:irons_spellbooks:arcane_essence*24"],
+          ["xp:12", "table:magic_box", "item:apotheosis:sigil_of_enhancement*1", "item:apotheosis:gem_dust*12"],
+          deps=["info"], optional=True, repeat=7 * DAY),
     ])
 
 CHAPTERS = [gateways, projects]

@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.27",
+ "packVersion": "1.1.28",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.28",
+   "date": "2027-01-01",
+   "changes": [
+    "feat: 1월 퀘스트 8개 추가(하늘 항구 3단계, 비행선 부품, 하늘 순찰, 마법 재료 창고, 개척지와 정점의 관문 재도전)"
+   ]
+  },
   {
    "version": "1.1.27",
    "date": "2026-12-27",
@@ -92,19 +99,9 @@
    "changes": [
     "fix: 서버 상점 이름을 잡화점과 매입소로 변경"
    ]
-  },
-  {
-   "version": "1.1.18",
-   "date": "2026-12-06",
-   "changes": [
-    "fix: 몹 코인 드롭을 끄고 구조물 상자 코인을 구리와 철 정도로 줄임",
-    "feat: 퀘스트북에 서버 상점(/lcterminal) 안내 추가",
-    "fix: 사망 패널티, 코인 얻는 방법, 사전 생성 범위 등 낡은 퀘스트 설명 수정",
-    "fix: 상점 엔더 진주 가격 조정"
-   ]
   }
  ],
- "generated": "2026-12-27T05:49:15Z",
+ "generated": "2026-12-31T19:14:03Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2157,8 +2154,8 @@
   {
    "path": "config/ftbquests/quests/chapters/gateways.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/gateways.snbt",
-   "sha1": "af93860a28061783701c14ad173a93ecc2fbfd62",
-   "size": 11261,
+   "sha1": "c751ec20cb729d1b16720b65a874e07baae81ce0",
+   "size": 13101,
    "side": "both",
    "kind": "config"
   },
@@ -2205,8 +2202,8 @@
   {
    "path": "config/ftbquests/quests/chapters/projects.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/chapters/projects.snbt",
-   "sha1": "24c8770a823d758dd4551c6f34003692e7eacecd",
-   "size": 12254,
+   "sha1": "5fccfd8e203abcb26f9cfceda5a5f54336ad8712",
+   "size": 18460,
    "side": "both",
    "kind": "config"
   },
@@ -2253,16 +2250,16 @@
   {
    "path": "config/ftbquests/quests/lang/en_us.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/en_us.snbt",
-   "sha1": "07be13300b5d73d5e13220c26d0da1467ad29daa",
-   "size": 261928,
+   "sha1": "67eed31fbc0e8069d7e2ff629593b6b8f9ae27f1",
+   "size": 267713,
    "side": "both",
    "kind": "config"
   },
   {
    "path": "config/ftbquests/quests/lang/ko_kr.snbt",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/both/config/ftbquests/quests/lang/ko_kr.snbt",
-   "sha1": "07be13300b5d73d5e13220c26d0da1467ad29daa",
-   "size": 261928,
+   "sha1": "67eed31fbc0e8069d7e2ff629593b6b8f9ae27f1",
+   "size": 267713,
    "side": "both",
    "kind": "config"
   },
@@ -2445,8 +2442,8 @@
   {
    "path": "config/simplebackups-common.toml",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/config/simplebackups-common.toml",
-   "sha1": "bd377f41a1c3f874341e2ae74ab700d08cf270bd",
-   "size": 3265,
+   "sha1": "9686bb1712f224e059b9963e181abae8203cd767",
+   "size": 3266,
    "side": "server",
    "kind": "config"
   },

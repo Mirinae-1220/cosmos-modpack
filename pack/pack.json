@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.27",
+ "packVersion": "1.1.28",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -38,6 +38,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.28",
+   "date": "2027-01-01",
+   "changes": [
+    "feat: 1월 퀘스트 8개 추가(하늘 항구 3단계, 비행선 부품, 하늘 순찰, 마법 재료 창고, 개척지와 정점의 관문 재도전)"
+   ]
+  },
   {
    "version": "1.1.27",
    "date": "2026-12-27",

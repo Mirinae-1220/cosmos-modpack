@@ -582,5 +582,97 @@
 			x: 8.0d
 			y: 1.5d
 		}
+		{
+			can_repeat: true
+			dependencies: ["583A4002A76C7C5B"]
+			id: "374934CA032C8BDB"
+			optional: true
+			repeat_cooldown: 259200L
+			rewards: [
+				{
+					id: "3CD47B3770ED530B"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					id: "4D22FFB35C719504"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+				{
+					count: 2
+					id: "62080F7B088317C4"
+					item: { count: 1, id: "apotheosis:sigil_of_withdrawal" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:zombies"
+					id: "42AFFB7E2DC723C8"
+					type: "kill"
+					value: 9L
+				}
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:skeletons"
+					id: "1DB63C136DE82029"
+					type: "kill"
+					value: 6L
+				}
+				{
+					consume_items: true
+					count: 6L
+					id: "548E39F083C9FB78"
+					item: { count: 1, id: "apotheosis:timeworn_fabric" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: 1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: ["60A204B7D7A9A178"]
+			id: "3027C99CF37E35B8"
+			optional: true
+			repeat_cooldown: 604800L
+			rewards: [
+				{
+					id: "719DC5E5EA13ABBB"
+					type: "xp_levels"
+					xp_levels: 25
+				}
+				{
+					id: "340E70FEC98F7EE4"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					id: "47AACE66B29D4610"
+					item: { count: 1, id: "apotheosis:sigil_of_malice" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					entity: "minecraft:zombie"
+					entityTypeTag: "minecraft:raiders"
+					id: "055907B74A4FD09A"
+					type: "kill"
+					value: 4L
+				}
+				{
+					consume_items: true
+					count: 40L
+					id: "78707A3D881B6FF3"
+					item: { count: 1, id: "apotheosis:godforged_pearl" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 3.0d
+		}
 	]
 }

@@ -7,7 +7,7 @@ enabled = true
 #Allowed Values: FULL_BACKUPS, MODIFIED_SINCE_LAST, MODIFIED_SINCE_FULL
 backupType = "MODIFIED_SINCE_FULL"
 #Should a save-all be forced before backup?
-saveAll = true
+saveAll = false
 #How often should a full backup be created if only modified files should be saved? This creates a full backup when x minutes are over and the next backup needs to be done. Once a year is default.
 # Default: 525960
 # Range: 1 ~ 5259600

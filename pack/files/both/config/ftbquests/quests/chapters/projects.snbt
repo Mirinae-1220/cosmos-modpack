@@ -616,5 +616,308 @@
 			x: 6.0d
 			y: 1.5d
 		}
+		{
+			dependencies: ["09A9C7AE417C489E"]
+			id: "0A470D550A767EEC"
+			optional: true
+			rewards: [
+				{
+					id: "25E6A9A24E1C4469"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					id: "0B477471DC34DC32"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+				{
+					count: 64
+					id: "5117ACA8788E5E68"
+					item: { count: 1, id: "aeronautics:white_envelope" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 256L
+					id: "0E2A37483F7529CF"
+					item: { count: 1, id: "create:metal_girder" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 256L
+					id: "6623513D35C60B28"
+					item: { count: 1, id: "create:andesite_scaffolding" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 4L
+					id: "110D6774A0E26C51"
+					item: { count: 1, id: "simulated:rope_winch" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 8L
+					id: "4A26A21805354D4A"
+					item: { count: 1, id: "simulated:rope_connector" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["0A470D550A767EEC"]
+			id: "634081A67217EE46"
+			optional: true
+			rewards: [
+				{
+					id: "77301B01ECE49E88"
+					type: "xp_levels"
+					xp_levels: 20
+				}
+				{
+					id: "437F968B0D853CE1"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+				{
+					id: "78B28035F0B6A143"
+					item: { count: 1, id: "minecraft:lodestone" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					advancement: "simulated:a_calculated_connection"
+					criterion: ""
+					id: "6F899FDFB390E7F6"
+					type: "advancement"
+				}
+				{
+					consume_items: true
+					count: 8L
+					id: "779C31844357D4C7"
+					item: { count: 1, id: "simulated:docking_connector" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 16L
+					id: "13BE6AE8CD891D2A"
+					item: { count: 1, id: "aeronautics:propeller_bearing" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 512L
+					id: "53A53BA4EFD5B333"
+					item: { count: 1, id: "aeronautics:white_envelope" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["634081A67217EE46"]
+			id: "370BFE3F8F2BDDC8"
+			optional: true
+			rewards: [
+				{
+					id: "19790C14FA08CAC3"
+					type: "xp_levels"
+					xp_levels: 30
+				}
+				{
+					id: "3F132034FFD2D8E5"
+					table_id: 6271696708122607619L
+					type: "random"
+				}
+				{
+					count: 2
+					id: "7B63A23048B90AD4"
+					item: { count: 1, id: "lightmanscurrency:coin_emerald" }
+					type: "item"
+				}
+				{
+					count: 32
+					id: "4D7B7A5798BC5803"
+					item: { count: 1, id: "aeronautics:levitite" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 16L
+					id: "52DAB09AF457CC2D"
+					item: { count: 1, id: "simulated:engine_assembly" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 24L
+					id: "2F302832E32519CE"
+					item: { count: 1, id: "simulated:gyroscopic_mechanism" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 16L
+					id: "490C571ACAA42D50"
+					item: { count: 1, id: "create:precision_mechanism" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 1024L
+					id: "5C6C16E190D8AF5F"
+					item: { count: 1, id: "aeronautics:end_stone_powder" }
+					type: "item"
+				}
+			]
+			x: 6.0d
+			y: -3.0d
+		}
+		{
+			can_repeat: true
+			dependencies: ["0A470D550A767EEC"]
+			id: "4DE1A6416C7B1E15"
+			optional: true
+			repeat_cooldown: 604800L
+			rewards: [
+				{
+					id: "4D29B7BDF0621790"
+					type: "xp_levels"
+					xp_levels: 15
+				}
+				{
+					id: "7FCA4D130CDB4D3A"
+					table_id: 241972296688701215L
+					type: "random"
+				}
+				{
+					count: 4
+					id: "181013F1FBF5A34E"
+					item: { count: 1, id: "apotheosis:sigil_of_rebirth" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 128L
+					id: "036E85049980F184"
+					item: { count: 1, id: "aeronautics:white_envelope" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 4L
+					id: "4858371AB85B6FA5"
+					item: { count: 1, id: "aeronautics:propeller_bearing" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 4L
+					id: "08C8218965414301"
+					item: { count: 1, id: "simulated:engine_assembly" }
+					type: "item"
+				}
+			]
+			x: 4.0d
+			y: -4.5d
+		}
+		{
+			can_repeat: true
+			dependencies: ["09A9C7AE417C489E"]
+			id: "1811BE965CAD2C4F"
+			optional: true
+			repeat_cooldown: 259200L
+			rewards: [
+				{
+					id: "7A9F9DD5B140821D"
+					type: "xp_levels"
+					xp_levels: 8
+				}
+				{
+					id: "7200672FCACE93E5"
+					table_id: 5138115053183790512L
+					type: "random"
+				}
+				{
+					count: 12
+					id: "238708F52A0A5F96"
+					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 6L
+					id: "06EF3A64F99FA412"
+					item: { count: 1, id: "minecraft:phantom_membrane" }
+					type: "item"
+				}
+			]
+			x: 0.0d
+			y: -1.5d
+		}
+		{
+			can_repeat: true
+			dependencies: ["09A9C7AE417C489E"]
+			id: "30BDC0BF03CEFF26"
+			optional: true
+			repeat_cooldown: 604800L
+			rewards: [
+				{
+					id: "48B3D192EFB72F2C"
+					type: "xp_levels"
+					xp_levels: 12
+				}
+				{
+					id: "3902D3E5270A84B5"
+					table_id: 59452767506378557L
+					type: "random"
+				}
+				{
+					id: "60F10460E583A7EB"
+					item: { count: 1, id: "apotheosis:sigil_of_enhancement" }
+					type: "item"
+				}
+				{
+					count: 12
+					id: "0ABAE4E73A7ABCB2"
+					item: { count: 1, id: "apotheosis:gem_dust" }
+					type: "item"
+				}
+			]
+			tasks: [
+				{
+					consume_items: true
+					count: 64L
+					id: "61FFE0FD69807585"
+					item: { count: 1, id: "ars_nouveau:source_gem" }
+					type: "item"
+				}
+				{
+					consume_items: true
+					count: 24L
+					id: "339EDB8CB45BF41E"
+					item: { count: 1, id: "irons_spellbooks:arcane_essence" }
+					type: "item"
+				}
+			]
+			x: 2.0d
+			y: 3.0d
+		}
 	]
 }
