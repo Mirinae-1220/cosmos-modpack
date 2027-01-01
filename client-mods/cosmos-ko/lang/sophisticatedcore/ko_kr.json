@@ -151,6 +151,8 @@
  "key.sophisticatedcore.transfer_to_storage": "보관함으로 옮기기",
  "sophisticatedcore.configuration.client": "클라이언트",
  "sophisticatedcore.configuration.common": "공통",
+ "sophisticatedcore.configuration.disabledItems": "비활성화된 모드 아이템",
+ "sophisticatedcore.configuration.disabledItems.tooltip": "제작법에서 빼고 크리에이티브 탭에서 숨길 아이템의 레지스트리 ID를 적습니다. 적지 않은 아이템은 그대로 활성화됩니다.\n예시: sophisticatedbackpacks:smelting_upgrade",
  "sophisticatedcore.configuration.enabledItems": "활성화된 모드 아이템",
  "sophisticatedcore.configuration.enabledItems.tooltip": "지원되는 모든 아이템이 미리 채워져 있습니다. 아이템을 비활성화하려면 |true를 |false로 바꾸십시오.\n형식: item_id|true_or_false\n예시: sophisticatedbackpacks:smelting_upgrade|true",
  "sophisticatedcore.configuration.mouseTweaksScrollEnabled": "Mouse Tweaks 스크롤 제어",

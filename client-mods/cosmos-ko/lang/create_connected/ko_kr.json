@@ -1,0 +1,5 @@
+{
+ "block.create_connected.brass_chute": "황동 슈트",
+ "block.create_connected.brass_chute.tooltip.summary": "많은 아이템을 빠르게 옮기는 개량형 슈트입니다. 한 번에 최대 _64개_를 옮깁니다.",
+ "block.create_connected.dashboard": "계기판"
+}
