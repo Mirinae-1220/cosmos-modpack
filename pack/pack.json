@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.29",
+ "packVersion": "1.1.30",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -38,6 +38,13 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.30",
+   "date": "2027-01-01",
+   "changes": [
+    "fix: 배낭 아이템 복사, 옷장에서 갑옷이 사라지는 문제, 물건을 든 채 튕기는 문제 등을 고친 모드 6개 업데이트(Carry On, Foundation, Sophisticated Core, Backpacks, Storage, Friends&Foes)"
+   ]
+  },
   {
    "version": "1.1.29",
    "date": "2027-01-01",
@@ -190,30 +197,6 @@
    "date": "2026-12-05",
    "changes": [
     "fix: 퀘스트 문구를 담백하게 수정"
-   ]
-  },
-  {
-   "version": "1.1.10",
-   "date": "2026-12-05",
-   "changes": [
-    "fix: 퀘스트 속 1년 표현 정리"
-   ]
-  },
-  {
-   "version": "1.1.9",
-   "date": "2026-12-05",
-   "changes": [
-    "fix: 보스와 약탈자 처치 퀘스트가 좀비로 인정되던 문제 수정",
-    "fix: 퀘스트북 장 순서 수정",
-    "fix: 바닐라와 겹치거나 틀린 번역 이름 수정",
-    "fix: 사망 패널티 코인 거스름돈이 사망 지점에 떨어지던 문제 수정"
-   ]
-  },
-  {
-   "version": "1.1.8",
-   "date": "2026-12-05",
-   "changes": [
-    "fix: 드래곤 뼈 활과 화살 이름이 뒤바뀐 문제 수정"
    ]
   }
  ]
