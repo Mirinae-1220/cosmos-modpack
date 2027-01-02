@@ -1,6 +1,6 @@
 {
  "name": "cosmos",
- "packVersion": "1.1.31",
+ "packVersion": "1.1.32",
  "minecraft": "1.21.1",
  "neoforge": "21.1.268",
  "memoryMB": 8192,
@@ -22,6 +22,15 @@
  },
  "notice": "",
  "changelog": [
+  {
+   "version": "1.1.32",
+   "date": "2027-01-02",
+   "changes": [
+    "feat: 서버 시야거리를 10에서 16으로 확대(설정의 비디오 설정에서 렌더 거리를 16까지 올리면 더 멀리 보임)",
+    "feat: 떨어져 있는 배가 보이는 거리를 약 130칸에서 160칸으로 확대",
+    "fix: 에테르에서 새 땅이 만들어지지 않고 멈출 수 있던 이슈 수정"
+   ]
+  },
   {
    "version": "1.1.31",
    "date": "2027-01-01",
@@ -89,16 +98,9 @@
    "changes": [
     "feat: Create-Aeronautics:Compatibility + Bug fixes 추가"
    ]
-  },
-  {
-   "version": "1.1.22",
-   "date": "2026-12-12",
-   "changes": [
-    "fix: 지도를 들고 다닐 때와 낚시 모드 때문에 서버가 멈추던 렉 수정"
-   ]
   }
  ],
- "generated": "2027-01-01T00:38:44Z",
+ "generated": "2027-01-02T06:55:18Z",
  "files": [
   {
    "path": "mods/skinlayers3d-neoforge-1.11.4-mc1.21.1.jar",
@@ -2439,8 +2441,8 @@
   {
    "path": "config/simplebackups-common.toml",
    "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/config/simplebackups-common.toml",
-   "sha1": "9686bb1712f224e059b9963e181abae8203cd767",
-   "size": 3266,
+   "sha1": "2ec4475cc68bc0c9f28c8395a8d458271929af45",
+   "size": 3267,
    "side": "server",
    "kind": "config"
   },
@@ -2469,10 +2471,10 @@
    "kind": "mod"
   },
   {
-   "path": "mods/cosmos-perf-1.0.0.jar",
-   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-perf-1.0.0.jar",
-   "sha1": "62b37cccc71fd452f5f1b7c71a12ac38ce9ca27d",
-   "size": 5012,
+   "path": "mods/cosmos-perf-1.0.1.jar",
+   "url": "https://raw.githubusercontent.com/Mirinae-1220/cosmos-modpack/main/pack/files/server/mods/cosmos-perf-1.0.1.jar",
+   "sha1": "07ea928469bf6cebe3432c6d53c0df17a9aa0153",
+   "size": 6319,
    "side": "server",
    "kind": "mod"
   },

@@ -8,6 +8,6 @@ public final class CosmosPerf {
     public static final String MODID = "cosmosperf";
 
     public CosmosPerf() {
-        LogUtils.getLogger().info("cosmos perf: maps and Tide info scan no longer load chunks");
+        LogUtils.getLogger().info("cosmos perf: maps and Tide info scan no longer load chunks, Aether generation no longer locks up");
     }
 }

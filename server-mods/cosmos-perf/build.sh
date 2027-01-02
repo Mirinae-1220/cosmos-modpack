@@ -13,5 +13,5 @@ OUT="$HERE/out"
 rm -rf "$OUT"; mkdir -p "$OUT/classes"
 "${JBIN}javac" --release 21 -proc:none -nowarn -encoding UTF-8 -cp "$CP" -d "$OUT/classes" $(find "$HERE/src" -name "*.java")
 cp -r "$HERE/resources/." "$OUT/classes/"
-(cd "$OUT/classes" && "${JBIN}jar" --create --file "$OUT/cosmos-perf-1.0.0.jar" .)
-echo "$OUT/cosmos-perf-1.0.0.jar"
+(cd "$OUT/classes" && "${JBIN}jar" --create --file "$OUT/cosmos-perf-1.0.1.jar" .)
+echo "$OUT/cosmos-perf-1.0.1.jar"
