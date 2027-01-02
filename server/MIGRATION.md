@@ -13,7 +13,11 @@
 - 보이스챗(UDP 24454): 공유기가 이 포트를 mainpc로 넘기지 않아 바깥 친구는 음성이 되지 않습니다. 2026-12-27에 바깥에서 보낸 패킷을 mainpc에서 잡아 확인했습니다(25565는 TCP와 UDP 모두 들어오고 24454만 들어오지 않음). 주인이 공유기에서 UDP 24454를 mainpc로 넘기면 됩니다. UDP 25565는 Sable이 배 움직임을 보내는 데 쓰므로 보이스챗에 넘기지 않습니다.
 - mainpc는 주인이 쓰던 PC입니다. 윈도우 업데이트가 설치되면 11:00~17:00(사용 시간 밖)에 스스로 다시 시작할 수 있습니다(2026-12-09 11:44에 그랬음). 켜지고 1분 뒤 서버가 스스로 켜지고, 저장은 5분마다 하므로 최대 5분이 되돌아갈 수 있습니다. 다만 PC 자체가 켜지지 못할 수 있습니다. 2026-12-09 11:49에 이어진 두 번째 재시작 뒤 2026-12-12 13:44까지 74시간 동안 이벤트 기록이 하나도 없습니다(같은 집의 minipc는 계속 켜져 있어서 정전은 아니고, 윈도우가 뜨기 전에 멈췄거나 전원이 꺼져 있던 것). 2026-11-25에도 비정상 종료가 두 번 있었습니다(07:58, 21:55, 블루스크린 기록 없음). 그래서 mainpc가 응답하지 않으면 바로 4번의 켜기 신호를 보내고, 그래도 켜지지 않으면 집에서 전원 버튼을 눌러 줄 사람이 있는지 주인에게 묻습니다. 윈도우 설정 변경, PC 재시작, 다른 프로그램 종료, 파일 삭제, 설치는 주인에게 묻고 합니다. mainpc에서 봇을 켜지 않습니다.
 - 화이트리스트는 끕니다(white-list=false, 2026-12-07과 12-19 주인 결정). 모드팩 저장소와 접속 주소가 공개라 모드를 맞추면 누구나 들어올 수 있으니, 처음 보는 이름이 실제로 접속하면 바로 보고합니다. 모르는 계정 MinecartMadison이 12-05~06, 12-16, 12-19에 시도했지만 모드가 맞지 않아 들어오지 못했습니다. BONKGD08625는 아는 친구입니다(2026-12-19 주인 확인).
-- VPS는 꺼 둔 대기 서버입니다. 하는 일은 매일 백업을 받아 NAS로 올리는 것뿐입니다(3번). mainpc가 오래 죽어 있으면 4번대로 VPS에서 켭니다. 서버를 두 곳에서 함께 켜지 않습니다.
+- **VPS는 2027-01-05에 끝납니다**(2027-01-02 15:06 주인이 해지, Contabo 접수 메일 확인). 그날 아무 때나 지워질 수 있습니다. 그때까지는 백업을 받아 NAS로 올립니다(3번). 2027-01-05부터는 이렇게 합니다.
+  - `ssh cosmos-vps`로 접속하지 않습니다. 같은 IP가 다른 사람에게 넘어갈 수 있습니다. 이 문서와 예약 지시문에서 VPS를 쓰라는 부분(VPS 점검, VPS 공간, NAS 업로드 확인, VPS에서 바깥 접속 확인, 4-1, 4-3의 중계)은 모두 건너뛰고 실패로 보고하지 않습니다.
+  - 백업 정상 기준은 `backup-status.json`의 `"success": true`, `"second": "copied"`입니다. `"vps"`는 2027-01-06부터 `"ended"`가 정상입니다.
+  - NAS로 가는 길과 집 밖 사본, 대신 켤 서버가 없습니다. NAS 로그인 정보는 VPS에만 있으므로, 주인이 허락하면 VPS가 끝나기 전에 mainpc로 옮겨 NAS 업로드를 잇습니다(2027-01-02에 여쭘, 아직 답 없음).
+  - 해지를 되돌리거나 새 서버를 주문하지 않습니다.
 
 ## 0-2. 명령 표
 
@@ -34,7 +38,7 @@ mainpc 명령은 minipc에서 `ssh mainpc '명령'`(PowerShell), VPS 명령은 `
 | 남은 공간 | `Get-PSDrive C,E` | `df -h /` |
 | 반경 밖 지역 파일 수(2-2) | 2-2의 PowerShell 식 | `/srv/cosmos-ops/count-outside.sh <현재 반경>` |
 
-## 0-3. VPS (대기 서버)
+## 0-3. VPS (대기 서버, 2027-01-05 종료)
 
 - Contabo Cloud VPS Plus 8(Tokyo 2, Ubuntu 24.04, 8코어, 메모리 23GB, 디스크 435GB, 한국 시간). 2026-12-07 04:05부터 2026-12-27 14:46까지 본 서버였습니다. 마크 서버 말고 다른 서비스는 올리지 않습니다.
 - 접속: minipc와 mainpc에서 `ssh cosmos-vps`(root, 키 `~/.ssh/cosmos_contabo`). 키로만 들어갈 수 있습니다(`/etc/ssh/sshd_config.d/10-cosmos-keyonly.conf`). 키를 잃으면 Contabo 웹 콘솔(VNC)에서 root 비밀번호로 고칩니다. IP는 디스코드나 문서에 쓰지 않습니다. 여러 줄 명령은 .sh 파일(줄 끝 LF)을 scp로 `/tmp`에 보내 `bash`로 실행하고 지웁니다. SSH, 방화벽, 서비스 설정은 바꾸지 않습니다.
@@ -148,9 +152,9 @@ mainpc 명령은 minipc에서 `ssh mainpc '명령'`(PowerShell), VPS 명령은 `
 
 1. SimpleBackups(서버 안): `E:\cosmos-server\simplebackups`. 접속자가 있을 때만 3시간마다 만들고, 하루 한 번은 전체, 나머지는 그 전체 이후 바뀐 파일만 담습니다(MODIFIED_SINCE_FULL). 24개, 최대 60GB까지 둡니다. 백업 직전에 강제 저장은 하지 않습니다(saveAll=false, 이유는 2번의 2027-01-01 항목). 최근 며칠 안의 시점으로 되돌릴 때 씁니다. 2026-12-27 이전 것은 VPS `/srv/cosmos/simplebackups`에 있습니다.
 2. 매일 전체 백업(mainpc): 예약 작업 `cosmos-backup`이 매일 05:00에 `E:\cosmos-server\backup-tools\server\backup-to-vps.py`를 실행합니다(사용자 계정 S4U, 로그인 없이 돎).
-   - 하는 일: snapshot.ps1이 Chunky를 멈추고 저장을 끈 뒤 서버 폴더를 tar 하나로 묶고 저장을 다시 켭니다(2026-12-28에 20.8GB, 저장을 멈춘 시간 51초). 그동안 `.save-off-marker`가 있고, 중간에 죽으면 1번의 감시 스크립트가 저장을 다시 켭니다. 이어서 VPS `/srv/backup-stage`로 보내고(40분쯤) 해시를 비교합니다.
-   - 보관: mainpc `E:\cosmos-backup-stage`에 최근 3개, VPS에 최근 3개. VPS 것이 집 밖에 있는 유일한 사본입니다.
-   - 결과: `E:\cosmos-backup-stage\backup-status.json`의 `success`, `completedAt`, `archive`, `bytes`, `vps`, `warning`. 실패하면 `error`에 이유가 있습니다.
+   - 하는 일: snapshot.ps1이 Chunky를 멈추고 저장을 끈 뒤 서버 폴더를 tar 하나로 묶고 저장을 다시 켭니다(2026-12-28에 20.8GB, 저장을 멈춘 시간 51초). 그동안 `.save-off-marker`가 있고, 중간에 죽으면 1번의 감시 스크립트가 저장을 다시 켭니다. 이어서 다른 SSD인 `D:\cosmos-backup`에 복사해 해시를 비교하고(2027-01-02 추가, 1분쯤), 2027-01-05까지만 VPS `/srv/backup-stage`로도 보냅니다(40분쯤).
+   - 보관: mainpc `E:\cosmos-backup-stage`에 최근 3개, `D:\cosmos-backup`에 최근 3개, VPS에 최근 3개(2027-01-05까지). VPS가 끝나면 집 밖 사본은 없습니다.
+   - 결과: `E:\cosmos-backup-stage\backup-status.json`의 `success`(D: 사본까지 확인되면 true), `completedAt`, `archive`, `bytes`, `second`, `vps`(실패해도 success는 true), `warning`. 실패하면 `error`에 이유가 있습니다.
    - 손으로 한 번 더 백업하려면 `(Get-ScheduledTask cosmos-backup).State`가 Running이 아닌지 보고 `Start-ScheduledTask cosmos-backup`을 한 번만 실행합니다. 백업 파일을 손으로 지우지 않습니다.
    - 등록은 `install-mainpc-backup.ps1`로 했습니다. 저장소의 snapshot.ps1, backup-to-vps.py, tools/rcon.py를 고치면 `E:\cosmos-server\backup-tools`의 실행 사본도 함께 바꾸고 해시를 비교합니다.
 3. NAS: VPS의 `push-nas.sh`(`cosmos-nas-push.timer`, 매일 07:10 전후)가 `/srv/backup-stage`의 가장 최근 `cosmos-server-YYYYMMDD-HHMMSS.tar`와 `.sha256`을 집 NAS(ipTIME NAS4dual)의 WebDAV 폴더 `cosmos-mc`로 올립니다. `.partial`로 올리고 크기를 확인한 뒤 이름을 바꿉니다. 최근 3개에 더해 최근 4주의 주마다 1개, 최근 3달의 달마다 1개를 남깁니다(2026-12-07 주인 결정, 약 2달 전까지 복원 가능). 결과는 VPS `/srv/backup-stage/nas-push-status.json`이고, archive 날짜가 하루 넘게 그대로면 보고합니다.
@@ -172,6 +176,8 @@ mainpc 명령은 minipc에서 `ssh mainpc '명령'`(PowerShell), VPS 명령은 `
 - 정전: 두 PC가 전기가 돌아오면 스스로 켜지려면 BIOS의 "전원 복구 시 켜짐" 설정이 필요합니다(주인이 해야 하는 일, 아직 확인 안 됨). PC가 켜지지 않으면 집에 있는 사람에게 전원 버튼을 부탁하도록 주인에게 알립니다.
 
 ## 4. mainpc가 죽었을 때 (VPS에서 켬)
+
+2027-01-05부터는 켤 VPS가 없으므로 4-1을 하지 않습니다. 켜기 신호를 보내 보고, 안 되면 집에 있는 사람이 전원 버튼을 눌러 줄 수 있는지 주인에게 묻습니다.
 
 - 판단 기준: mainpc가 48시간 동안 응답하지 않으면 주인에게 묻고, 72시간 동안 답이 없으면 VPS에서 켭니다. 월드는 마지막 백업 시점으로 돌아가므로 디스코드에 그 시각을 알립니다.
 - 먼저 minipc에서 `python C:\cosmos-mc\iris\wake-mainpc.py`로 켜기 신호를 보내고 3분 기다립니다(PC가 그냥 꺼져 있던 경우에만 켜집니다. 신호가 mainpc까지 가는 것은 2026-12-28에 확인했지만 메인보드 설정에 따라 켜지지 않을 수 있음). 그래도 응답이 없으면 집에 있는 사람이 mainpc 전원 버튼을 눌러 줄 수 있는지 주인에게 묻습니다. PC가 켜지면 서버는 스스로 켜집니다.

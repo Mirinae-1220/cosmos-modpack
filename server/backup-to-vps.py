@@ -1,12 +1,15 @@
 """Daily backup while the server runs on the main PC (task cosmos-backup, see install-mainpc-backup.ps1).
-snapshot.ps1 -> E:\\cosmos-backup-stage (newest 3) -> VPS /srv/backup-stage (newest 3); cosmos-nas-push.timer on the VPS
-copies the newest one to the NAS after 07:10. Result: E:\\cosmos-backup-stage\\backup-status.json
+snapshot.ps1 -> E:\\cosmos-backup-stage (newest 3) -> D:\\cosmos-backup (another SSD, newest 3)
+-> VPS /srv/backup-stage (newest 3) -> NAS, only until the VPS contract ends on 2027-01-05.
+Result: E:\\cosmos-backup-stage\\backup-status.json (success = the D: copy is verified; vps = state of the VPS step)
 """
 import datetime
+import hashlib
 import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,7 +19,9 @@ from concurrent.futures import ThreadPoolExecutor
 TOOLS = pathlib.Path(__file__).resolve().parent
 SERVER = TOOLS.parents[1]
 STAGE = pathlib.Path(r"E:\cosmos-backup-stage")
+SECOND, KEEP_SECOND = pathlib.Path(r"D:\cosmos-backup"), 3
 REMOTE, KEEP_REMOTE = "/srv/backup-stage", 3
+VPS_LAST_DAY = datetime.date(2027, 1, 5)  # cancelled by the owner on 2027-01-02; never connect after this day
 CHUNK, STREAMS, TRIES = 256 << 20, 4, 6
 SYSTEM32 = pathlib.Path(os.environ["WINDIR"]) / "System32"
 SSH = [str(SYSTEM32 / "OpenSSH" / "ssh.exe"), "-T", "-o", "BatchMode=yes", "-o", "ConnectTimeout=15",
@@ -75,6 +80,24 @@ def snapshot():
     return STAGE / found[1], found[2], " ".join(line.strip() for line in text.splitlines() if line.startswith("WARNING"))
 
 
+def copy_second(path, sha):
+    SECOND.mkdir(exist_ok=True)
+    for old in SECOND.glob("cosmos-server-*.tar.partial"):
+        old.unlink()
+    if shutil.disk_usage(SECOND).free < path.stat().st_size + (20 << 30):
+        raise RuntimeError(f"not enough free space on {SECOND.drive}")
+    partial = SECOND / (path.name + ".partial")
+    shutil.copyfile(path, partial)
+    with open(partial, "rb") as copied:
+        if hashlib.file_digest(copied, "sha256").hexdigest().upper() != sha.upper():
+            raise RuntimeError(f"hash mismatch on {partial}")
+    os.replace(partial, SECOND / path.name)
+    (SECOND / (path.name + ".sha256")).write_text(f"{sha}  {path.name}\n", encoding="ascii")
+    for old in sorted(SECOND.glob("cosmos-server-*.tar"), reverse=True)[KEEP_SECOND:]:
+        old.unlink()
+        (SECOND / (old.name + ".sha256")).unlink(missing_ok=True)
+
+
 def upload(path, sha):
     size = path.stat().st_size
     remote(f"rm -f {REMOTE}/cosmos-server-*.tar.partial && truncate -s {size} {REMOTE}/{path.name}.partial")
@@ -93,10 +116,19 @@ def main():
     try:
         path, sha, warning = snapshot()
         status.update(archive=path.name, bytes=path.stat().st_size, sha256=sha, warning=warning,
-                      snapshotSeconds=round(time.time() - start), vps="pending")
+                      snapshotSeconds=round(time.time() - start), second="pending", vps="pending")
         start = time.time()
-        upload(path, sha)
-        status.update(vps="copied", uploadSeconds=round(time.time() - start), success=True)
+        copy_second(path, sha)
+        status.update(second="copied", secondSeconds=round(time.time() - start), success=True)
+        if datetime.date.today() > VPS_LAST_DAY:
+            status["vps"] = "ended"
+        else:
+            start = time.time()
+            try:
+                upload(path, sha)
+                status.update(vps="copied", uploadSeconds=round(time.time() - start))
+            except Exception as error:
+                status["vps"] = f"failed: {type(error).__name__}: {error}"
     except Exception as error:
         status["error"] = f"{type(error).__name__}: {error}"
     status["completedAt"] = now()
